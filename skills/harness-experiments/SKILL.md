@@ -9,14 +9,13 @@ description: "Run ordinary dispatches as single-variable harness experiments: tr
 
 This skill is the controlled comparison the others lean on. The `trace-mining` skill finds recurring friction in raw traces and the `reflect` skill runs the maintenance cadence; this one supplies the evidence that a rule, a skill or a seat choice changed an outcome, instead of an impression that it did.
 
-The whole practice is six moves:
+Five practices, each a section below:
 
-1. **Ask one question** — a claim about one piece of the harness, and the effect you expect.
-2. **Tag ordinary runs** — a baseline and one arm, on work that was going to be dispatched anyway.
-3. **Log every run** — arm, slice size, phase durations, passes used and the independent verdict.
-4. **Read the clock** on each run, green or not.
-5. **Compare** the arm with baseline runs of similar size and kind.
-6. **Decide** — keep, delete, promote or inconclusive — and change the harness in one reviewable change.
+- **Measure the harness, don't guess** — run one-variable arms on ordinary work, log every run, and never ablate the floor.
+- **Read the clock** — phase-level wall-clock time against diff size, on every run, green or not.
+- **Size slices and seats** — small slices; deep-reasoning seats decompose, fast seats build.
+- **Bound the retries** — a repair cap set before the run, and a clean park at it.
+- **Prune and graduate** — recurring friction becomes code; what the ledger cannot defend is deleted.
 
 ## 1. Measure the harness, don't guess
 
@@ -37,14 +36,12 @@ State each piece of the harness as a claim that could be wrong — "this rule ra
 - **Compare like with like.** Judge an arm against baseline runs of similar size and kind, with the same definition of done and the same independent verifier.
 - **Small numbers are leads.** State how many runs sit behind every claim. A surprising result is repeated before it changes the harness.
 
-**Never ablate the floor.** Four things are not arms, whatever the hypothesis:
+**Never ablate the floor.** Four things are not arms, whatever the hypothesis, because an experiment that risks a leak to learn something has no acceptable result:
 
 - **Safety boundaries** and the operator's stop conditions: spend, outside communication, irreversible deletion, production writes.
 - **Secret handling** — where credentials live and what may be printed or logged.
 - **Isolation** between domains, tenants and sandboxes.
 - **Independent verification.** Removing the verifier removes the instrument every other arm is read with.
-
-An experiment that risks a leak to learn something has no acceptable result.
 
 Log every run to the experiment ledger described below: append-only, kept beside the method and outside every agent's always-on context, and secret-free by construction — identifiers, counts, durations and verdicts, never prompts, tokens, credentials, environment dumps or customer data.
 
@@ -60,7 +57,7 @@ A green check says the work is correct. The clock says whether the system that p
 
 ## 3. Slice sizing and seat allocation
 
-The largest effect in the ledger behind this skill was not a rule or a model; it was the size of the slice. Across 35 recorded runs, slices of about 600 changed lines or fewer passed verification roughly five times as often, and about three times faster, than monoliths near 4,000 lines. Treat those numbers as a prior and re-measure them in your own ledger.
+The largest effect in the ledger behind this skill was not a rule or a model; it was the size of the slice. Across 35 recorded runs in one harness, slices of about 600 changed lines or fewer passed verification roughly five times as often, and about three times faster, than monoliths near 4,000 lines. Those figures are a prior to re-measure in your own ledger, not a law: the direction is the claim, the ratios are local.
 
 - **One concern per slice.** A slice does one thing, statable in a sentence and provable by one real-path flow — typically under about 600 changed lines. A larger one is a decomposition problem, not a patience problem.
 - **Cut along seams.** Each slice leaves the system working and can be verified alone. A piece that only proves out once three others land is not a slice.
@@ -90,20 +87,24 @@ Evidence nobody reads changes nothing. On a cadence — a nightly maintenance pa
 
 ## The ledger
 
-One row per run, in whatever format the harness already writes (JSON Lines, a table); the fields matter, the format does not.
+One row per run, in whatever format the harness already writes (JSON Lines, a table); the fields matter, the format does not. The first block is written before dispatch and never edited after; the second is filled in when the run ends.
 
 ```
-experiment: <id — the one question being asked>
+# declared before dispatch
+experiment: <id> · <the one question being asked>
 arm: baseline | omit-rule | add-rule | omit-skill | add-skill | seat
 variable: <the single thing changed; "none" for baseline>
-expected: <the effect predicted before dispatch>
+expected: <the effect predicted>
+cap: <repair passes allowed after the first verdict>
+
+# recorded after the run
 run: <run id> · <date> · <repository>
 slice: <one-line intent>
 seats: <role = tier or model identifier, per seat>
 diff: <changed lines> lines · <files> files
 wall-clock: boot <s> · build <s> · test <s> · verify <s> · total <s>
 passes: <used> of <cap> · parked: yes | no
-verdict: PASS | PASS_WITH_MINOR_FINDINGS | FAIL
+verdict: PASS | PASS_WITH_MINOR_FINDINGS | FAIL · by <verifier role>
 anomaly: <phase out of proportion, with its measurement> | none
 note: <one line; no prompts, tokens, credentials or customer data>
 ```
