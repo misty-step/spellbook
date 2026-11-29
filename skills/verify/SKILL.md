@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
+description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
 ---
 
 # Verify
@@ -37,6 +37,8 @@ Run the change the way its users meet it, as the primitive requires. `FAIL` is r
 4. Proof that is missing, fabricated or does not reproduce.
 
 Every blocking finding carries its reproduction — exact command or steps, expected versus observed — and names the intent or failure-model line it violates. No reproduction, no block.
+
+**Scope rendered checks; claim only what ran.** A visual or copy check names its region — a selector or pixel box — and keeps the footer and page chrome inside it, because a crop that ends above the footer cannot see a duplicated or missing legal line. It reads text inside embedded third-party panels as well (iframes, shadow roots, vendor components): a builder can pass a copy rule by moving the forbidden sentence into a widget's localization subtitle. Map each acceptance criterion to the check that exercised it; a criterion no check touched is reported unverified, and claiming it real-path verified is proof that does not reproduce (class 4). Tests that assert UI prose sentences rather than behavior and wiring are Axis 2 tautologies.
 
 **Time the proof.** Wall-clock time is evidence, and passing tests are not enough when duration is wildly out of proportion to the change's scope. Note how long `boot`, `build`, `test` and `verify` take as you reproduce them, and report any that is disproportionate — a 50-minute test suite on a 10-line fix, traced to a disk fsync on every write — with the measurement, even when everything is green. It blocks only as class 2, when the change itself introduced the slowdown on a normal path; a slowdown that was already there is a follow-up Spark, not a reason to hold the change.
 

@@ -1,11 +1,13 @@
 ---
 name: design
-description: "Visual and interaction craft: DESIGN.md Active Folio parity, brief inference and art direction before code, anti-slop bans, purposeful sub-300ms ease-out motion with immediate pending states, complete accessible interface states, Calm Editorial Evidence, and a deterministic zero-LLM slop-check gate."
+description: "Visual and interaction craft: DESIGN.md Active Folio parity with exact-or-absent copy and screenshot-recorded third-party widgets, brief inference and art direction before code, anti-slop bans, purposeful sub-300ms ease-out motion with immediate pending states, complete accessible interface states, Calm Editorial Evidence, and a deterministic zero-LLM slop-check gate."
 ---
 
 # Design
 
 Pair `DESIGN.md` with `PRODUCT.md` as the visual half of the **Active Folio** — living present-tense visual craft, hierarchy, typography, spacing, motion and design tokens kept in exact parity with shipped stylesheets and assets so a clean-room rebuild preserves visual trust without drift. Following the **3-Layer Intent Stack**, keep `DESIGN.md` to product-specific identity, tokens and explicit opt-outs rather than restating universal or surface-class baselines; let its headings fit the project.
+
+**Copy in `DESIGN.md` is exact or absent.** An open directive ("a subtitle clarifies the trial", "a line explains why") is an instruction to invent narrator copy, and every builder obeys it differently. When words are required, give the exact string, where it sits, and its budget in words or characters; otherwise write that the region carries no copy. For each embedded third-party widget (Clerk, Stripe and the like), take a real screenshot and record what it already renders — title, subtitle, legal footer, branding — so the page around it neither duplicates nor contradicts it, and theme it through the vendor's appearance options rather than rewriting its localization strings to carry page copy.
 
 ## Infer the brief, then direct
 
