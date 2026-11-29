@@ -1,4 +1,4 @@
-// Single copy home for the stack.mistystep.io home page.
+// Single copy home for the spellbook.mistystep.io home page.
 // Dynamic counts, verbatim core rules, and skill listings are read from the repository by src/lib/home.mjs.
 
 export const home = {

@@ -1,3 +1,5 @@
+import { CANONICAL_ORIGIN } from './hosts.mjs';
+
 export const MODEL = '~typesafe/jev-latest';
 export const QUESTION_VERSION = 'skill-fit-2';
 export const MAX_QUERY_LENGTH = 1000;
@@ -81,7 +83,7 @@ export async function rankSkills({ query, skills, apiKey, fetcher = fetch, versi
       try {
         const response = await fetcher(endpoint, {
           method: 'POST',
-          headers: { Authorization: `Bearer ${apiKey.trim()}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://stack.mistystep.io', 'X-Title': 'Spellbook skill finder' },
+          headers: { Authorization: `Bearer ${apiKey.trim()}`, 'Content-Type': 'application/json', 'HTTP-Referer': CANONICAL_ORIGIN, 'X-Title': 'Spellbook skill finder' },
           body: JSON.stringify(batch),
           signal: AbortSignal.timeout(timeoutMs),
           redirect: 'manual',

@@ -4,7 +4,7 @@ Portable craft and philosophy for coding agents. Formerly `mistystack`.
 
 Models keep getting better; procedures rot. Spellbook keeps only what compounds as capability grows: **present-tense intent**, a few **standing invariants**, short skills that state **what and why**, and **deterministic scripts** for anything a machine can check. Everything else is left to the model.
 
-Read it at <https://stack.mistystep.io> · the reasoning lives in [`docs/philosophy.md`](docs/philosophy.md).
+Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spellbook.mistystep.io/llms.txt)) · the reasoning lives in [`docs/philosophy.md`](docs/philosophy.md).
 
 ## The idea
 
@@ -55,7 +55,7 @@ List intentional legacy exceptions in a repo-root `.misty-check.allow` (one path
 
 ## Stable names
 
-The rename changes the brand, not the contracts people already depend on: the `misty` skill, `misty-check.mjs` and its flags, `.misty-check.allow`, the `mistystack@mistystack` Claude plugin, and the `stack.mistystep.io` reader all keep working as before. `github.com/misty-step/mistystack` redirects here.
+The rename changes the brand, not the contracts people already depend on: the `misty` skill, `misty-check.mjs` and its flags, `.misty-check.allow`, the `mistystack@mistystack` Claude plugin, and old `stack.mistystep.io` links (now permanent redirects to `spellbook.mistystep.io`) all keep working as before. `github.com/misty-step/mistystack` redirects here.
 
 ## Verify locally
 

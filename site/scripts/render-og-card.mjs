@@ -27,7 +27,7 @@ const html = `<!doctype html><html lang="en" data-brand="misty-step"><head><meta
   <div class="lockup">${mark(42)}<span>spellbook</span></div>
   <h1>Craft for coding agents<span>.</span></h1>
   <div class="big">${mark(200)}</div>
-  <div class="host">stack.mistystep.io</div>
+  <div class="host">spellbook.mistystep.io</div>
 </div></body></html>`;
 
 const work = mkdtempSync(path.join(tmpdir(), 'og-card-'));
