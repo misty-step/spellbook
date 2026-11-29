@@ -9,7 +9,7 @@ Entropy accumulates by default. Every session adds a rule, a test, a guard or a 
 
 ## 1. Session reflection → skill and rule pruning
 
-After a significant session or a batch of runs, turn repeated friction into the smallest durable fix and retire what no longer earns its place. Extraction, triage, graduation and measurement belong to the `trace-mining` skill; this loop adds the **deletion test**: a standing rule or skill paragraph stays only if removing it changes behavior on a recent real task. Re-run one such task without it; if a current model does as well, delete it.
+After a significant session or a batch of runs, turn repeated friction into the smallest durable fix and retire what no longer earns its place. Extraction, triage, graduation and measurement belong to the `trace-mining` skill; this loop adds the **deletion test**: a standing rule or skill paragraph stays only if removing it changes behavior on a recent real task. Re-run one such task without it — an `omit-rule` or `omit-skill` arm, as the `harness-experiments` skill describes; if a current model does as well, delete it.
 
 ## 2. Verification health check
 
