@@ -231,3 +231,21 @@ ${sel}${pending} { cursor: progress; }
       'a state inside :not() is excluded, never styled');
   } finally { [onlyPrimary, ...stateClasses, everyButton, excluded].forEach((s) => s.done()); }
 });
+
+test('inline style attributes are read whether double- or single-quoted (CLI exits 1 with transition-all on both)', () => {
+  const page = (attr) => `<!doctype html>\n<main>\n<a href="/" ${attr}>Home</a>\n</main>\n`;
+  const double = scratch({ 'index.html': page('style="transition: all 180ms ease-out"') });
+  const single = scratch({ 'index.html': page("style='transition: all 180ms ease-out'") });
+  const calm = scratch({ 'index.html': page("style='color: #222'") });
+  try {
+    for (const { dir } of [double, single]) {
+      const cli = spawnSync(process.execPath, [script, dir], { encoding: 'utf8' });
+      assert.equal(cli.status, 1, cli.stdout);
+      assert.match(cli.stdout, /transition-all/);
+    }
+    const at = ({ report }) => report.findings.filter((f) => f.rule === 'transition-all').map((f) => [f.line, f.detail]);
+    assert.deepEqual(at(single), [[3, 'transition: all 180ms ease-out']]);
+    assert.deepEqual(at(single), at(double), 'quote style never changes what is reported');
+    assert.equal(spawnSync(process.execPath, [script, calm.dir], { encoding: 'utf8' }).status, 0, 'a calm single-quoted style is clean');
+  } finally { [double, single, calm].forEach((s) => s.done()); }
+});

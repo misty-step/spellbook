@@ -34,8 +34,9 @@ const calm = format(scan(['calm-editorial'], { cwd: fixtures }));
       </div>
       <div class="doc-body prose">
         <h2 id="usage">Usage</h2>
-        <pre class="sp-code" tabindex="0"><code>{`node ${tool.path} src/styles src/pages
-node ${tool.path} dist --json`}</code></pre>
+        <pre class="sp-code" tabindex="0"><code>{`node ${tool.path} site/src
+node ${tool.path} site/src/styles site/src/pages --json`}</code></pre>
+        <p>On this site, scan <code class="sp-code-inline">site/src</code>: the built <code class="sp-code-inline">site/dist</code> also carries generated Pagefind search assets that are not this site's styles.</p>
         <p>Exit <code class="sp-code-inline">0</code> clean, <code class="sp-code-inline">1</code> findings, <code class="sp-code-inline">2</code> usage or read error. A file opts out of one rule with a justified comment: <code class="sp-code-inline">slop-check-allow: side-stripe -- printed pull-quote rule</code>.</p>
         <h2 id="rules">Rules</h2>
         <table>

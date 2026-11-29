@@ -327,7 +327,8 @@ function markupFindings(file, source, out) {
 function blocks(text) {
   const css = [];
   for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) css.push({ css: m[1], line: lineAt(text, m.index + m[0].indexOf('>') + 1) });
-  for (const m of text.matchAll(/\sstyle\s*=\s*"([^"{}]*)"/gi)) css.push({ css: `[style] { ${m[1]} }`, line: lineAt(text, m.index) });
+  // Inline `style` attributes, double- or single-quoted; JSX `style={{…}}` objects are out of scope.
+  for (const m of text.matchAll(/\sstyle\s*=\s*(?:"([^"{}]*)"|'([^'{}]*)')/gi)) css.push({ css: `[style] { ${m[1] ?? m[2]} }`, line: lineAt(text, m.index) });
   return css;
 }
 
