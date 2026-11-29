@@ -259,7 +259,7 @@ async function main() {
   required('find/index.html');
 
   const worker = required('.worker/index.js')?.toString('utf8') ?? '';
-  expect(worker.includes('/api/find') && worker.includes('/healthz'), '.worker/index.js: missing bundled finder or /healthz route');
+  expect(worker.includes('/api/find') && worker.includes('/healthz') && worker.includes('/api/health'), '.worker/index.js: missing bundled finder, /healthz or /api/health route');
   expect(worker.includes('/api/client-error') && required('error-beacon.js')?.includes('/api/client-error'), 'browser error beacon: Worker route and /error-beacon.js must both exist');
   for (const [file, page] of pages) {
     if (!file.endsWith('.html') || !page.tags.some(({ name }) => name === 'main')) continue;

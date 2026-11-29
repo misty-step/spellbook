@@ -1,16 +1,15 @@
 import index from '../.generated/skill-index.json';
 import { handleClientError } from '../src/lib/client-error.mjs';
 import { handleFind } from '../src/lib/find-api.mjs';
+import { HEALTH_PATHS, handleHealth } from '../src/lib/health.mjs';
+import { version } from '../../package.json';
 
 const service = 'mistystack-site';
 
 function route(request, env) {
   const { pathname } = new URL(request.url);
-  if (pathname === '/healthz') {
-    return new Response(
-      JSON.stringify({ ok: true, service, revision: index.revision, skills: index.skills.length }),
-      { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } },
-    );
+  if (HEALTH_PATHS.includes(pathname)) {
+    return handleHealth(request, env, { service, revision: index.revision, version, skills: index.skills.length });
   }
   if (pathname === '/api/find') return handleFind(request, env, index.skills);
   if (pathname === '/api/client-error') return handleClientError(request, env, { service, release: index.revision });

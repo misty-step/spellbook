@@ -129,7 +129,7 @@ Spellbook was published as Mistystack until the November 2026 rename; `github.co
 ### Review and operate
 
 - Review previews identify their reviewed commit, link affected pages and carry `noindex` without exposing deploy credentials to untrusted code.
-- Production releases expose their serving content revision, promote tested artifacts safely, return real `404` status with search/library recovery on unknown routes, report browser errors, unhandled rejections, Content Security Policy violations and Worker faults to production logs with the release identity, protect query/private text from telemetry, and keep telemetry non-blocking and evidence-backed under the [Foundation checklist](skills/foundation/checklist.md).
+- Production releases expose their serving content revision, answer `GET`/`HEAD` on `/healthz` and `/api/health` with one uncached JSON health contract (`status: "ok"`, an allowlisted `environment` label and a validated Git SHA or semver `release`, never a reflected raw environment string), promote tested artifacts safely, return real `404` status with search/library recovery on unknown routes, report browser errors, unhandled rejections, Content Security Policy violations and Worker faults to production logs with the release identity, protect query/private text from telemetry, and keep telemetry non-blocking and evidence-backed under the [Foundation checklist](skills/foundation/checklist.md).
 
 ## Decision records
 

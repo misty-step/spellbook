@@ -11,6 +11,7 @@
     "not_found_handling": "404-page"
   },
   "observability": { "enabled": true },
+  "vars": { "ENVIRONMENT": "production" },
   "ratelimits": [
     {
       "name": "SKILL_SEARCH_LIMITER",

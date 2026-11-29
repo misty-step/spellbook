@@ -229,12 +229,23 @@ The closure classes are listed below (`scripts/check-runner.ts:73-109`):
   and must be 40 hex characters. The version comes from root `package.json`
   (`site/src/lib/release.mjs:8-16`).
 - **Runtime.** Cloudflare Workers Static Assets serves the files. Only `/api/*`
-  runs the Worker first (`site/wrangler.jsonc:4-12`). The Worker routes
-  `/api/find` to the skill finder, `/api/client-error` to the browser error
-  beacon (`site/src/lib/client-error.mjs`), returns a JSON 404 for other `/api/*`
-  paths, and serves assets for everything else (`site/worker/index.mjs:7-23`).
+  and `/healthz` run the Worker first (`site/wrangler.jsonc:6-12`). The Worker
+  routes `/healthz` and `/api/health` to one shared health helper
+  (`site/src/lib/health.mjs`), `/api/find` to the skill finder,
+  `/api/client-error` to the browser error beacon
+  (`site/src/lib/client-error.mjs`), returns a JSON 404 for other `/api/*`
+  paths, and serves assets for everything else (`site/worker/index.mjs:9-23`).
   A fault is logged once with the release identity and rethrown; Workers
   observability is enabled (`site/wrangler.jsonc:13`).
+- **Health contract.** `GET`/`HEAD` on `/healthz` and `/api/health` return
+  `200`, `application/json`, `Cache-Control: no-store` and
+  `{status: "ok", ok, service, environment, release, revision, skills}` (empty
+  body on `HEAD`; other methods get `405`). `environment` is an allowlisted
+  label (`production`, `preview`, `staging`, `development`, `test`, `local`;
+  `prod`/`dev` aliases) read from `APP_ENV` or `ENVIRONMENT`, falling back to
+  `production`; `release` is the bundled index commit when it is a Git SHA,
+  else the root `package.json` semver, else `unknown`. Raw environment strings
+  are never reflected (`site/scripts/health.test.mjs`).
   `/api/find` enforces these limits (`site/src/lib/find-api.mjs:39-55`):
   - POST only, same-origin only, JSON body of at most 8 KiB.
   - It needs `OPENROUTER_API_KEY` and the `SKILL_SEARCH_LIMITER` binding.
