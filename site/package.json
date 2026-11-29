@@ -11,7 +11,7 @@
     "build": "node scripts/build-skill-index.mjs && astro build && pagefind --site dist && node scripts/bundle-worker.mjs",
     "check": "node --test scripts/*.test.mjs && node scripts/check.mjs",
     "preview": "astro preview",
-    "serve": "wrangler dev --local"
+    "serve": "wrangler dev --local --var ENVIRONMENT:local"
   },
   "dependencies": {
     "@misty-step/brand": "https://github.com/misty-step/aesthetic/releases/download/brand-v0.3.0/misty-step-brand-0.3.0.tgz",
