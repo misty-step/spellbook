@@ -1,6 +1,6 @@
 ---
 name: foundations
-description: "Baseline project-health standards and deterministic repo audit (misty-check.mjs) for every repository: agents as first-class headless users with full human-action parity, self-describing services with route-generated /llms.txt and /openapi.json, searchable logs, wall-clock time as a diagnostic signal, Unix scope discipline, and production observability, error and CSP capture, and auto-triage readiness as a default on anything deployed."
+description: "Baseline project-health standards and deterministic repo audit (misty-check.mjs) for every repository: agents as first-class headless users with full human-action parity, self-describing services with route-generated /llms.txt and /openapi.json, searchable logs, wall-clock time as a diagnostic signal, Unix scope discipline, capability-only stories with exact-or-absent copy, behavior-only tests and region-scoped rendered proof, and production observability, error and CSP capture, and auto-triage readiness as a default on anything deployed."
 ---
 
 # Foundations
@@ -28,6 +28,15 @@ Run `node skills/foundations/scripts/misty-check.mjs [path]` for a fast baseline
 - **Zero mocks-as-proof:** Use test doubles only at true external boundaries; never present mocked passes as proof of shipped behavior.
 - **Minimal dependencies and dead-code deletion:** Prefer standard library and deterministic scripts over sprawling wrappers; delete obsolete paths in the same slice.
 - **Clean teardown:** Stop temporary servers, sandboxes, and scratch directories after collecting verification evidence.
+
+## Intent, copy and proof laws
+
+Graduated from a 56-run `/signin` forensics experiment, where every open line of intent became narrator copy, a test froze it, and proof claimed what it never looked at:
+
+- **Capability-only product stories:** `PRODUCT.md` stories state capabilities and flows — who can do what, and what is true afterward — never UI prose, labels or click-path choreography, which builders transcribe onto the screen verbatim. When a third party owns part of a flow (Clerk sign-in, Stripe checkout), the story names that owner so nobody rebuilds or narrates what the widget already does; naming that external auth or billing provider is the sole exception to zero implementation lock-in in stories, because it states an ownership boundary and prescribes nothing about the product's own implementation.
+- **No open copy directives in `DESIGN.md`:** never write "a line clarifies…" or "a subtitle explains…" — every builder answers an open directive with a new narrator sentence. Copy is either an exact string with its placement and budget, or absent. Record what each embedded third-party widget renders itself (title, subtitle, footer, branding) from a real screenshot, not from memory of its docs.
+- **Behavior-only tests:** automated tests prove behavior and wiring — the route mounts, the widget loads, the redirect lands, the session exists — never UI prose sentences. A test that asserts a sentence freezes copy a designer should be free to delete, and stays green while the flow is broken.
+- **Region-scoped rendered checks:** every visual or copy check on a rendered surface declares its region bounds and keeps footers and chrome in frame; it reads text inside embedded third-party panels too, since a widget's localization strings can carry the very copy a check forbids; and no requirement is marked real-path verified by a check that did not exercise it, as the `verify` skill describes.
 
 ## Surface-class baselines (3-Layer Intent Stack)
 

@@ -1,15 +1,23 @@
 ---
 name: verify
-description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, and a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format."
+description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
 ---
 
 # Verify
 
-**The Verifier exists to give independent, real-path proof that a change achieves its stated intent.** Everything below serves that one sentence: the verdict turns on whether the change does what it was asked to do, shown on the running path by someone other than its Builder, and on safety — nothing else. Refactoring, tidying and redesign are real work that belongs in separate passes: name them, hand them on, and never make them a condition of this verdict. **Verifier** is the current label for this role; where an older brief says critic or reviewer, read Verifier.
+## The primitive
+
+Verification is one principle: **independent proof, on the real running path, that the change achieves its stated intent.** Everything below serves it. *Independent* means someone other than the Builder — a reviewer from a different model family that reads the intent, the diff and the evidence, never the builder's rationale, and reproduces the proof itself. *Real running path* means the artifact users meet: a headed browser for UI, the real CLI, worker or service for systems — never mocks, summaries or green CI alone. *Stated intent* bounds the review: the acceptance criteria and Active Folio lines this change claims, inside a failure model proportional to how the system actually runs.
+
+The role that does this is the **Verifier**. The name is only the current label for the principle; where an older brief says cold critic or reviewer, read Verifier, and when a name and the principle disagree, the principle wins.
+
+What verification is not: refactoring, tidying, redesign, dependency upgrades and full-project recompilation. Those are real work with their own cadence, and folding them into a slice's review turns proof into an open-ended rewrite. The Verifier grades simplicity and names deletions (Axis 2), but larger structural work routes to a separately scheduled or triggered pass — the `reflect` loops, a recompile, a design arena — never into the blocking gate of the change under review.
 
 **No contrived edge-case ping-pong.** A finding built on input nobody produces — a synthetic combination of flags no caller can pass, exotic parser trivia outside normal real-world usage — is not a defect in the change. It is the review manufacturing work, and every round of it trades a new guard and a new test for nothing a user will ever meet. Exercise the change the way its real users, human and agent, actually run it.
 
-Review answers two questions, not one: **does the change do what its intent says on the real running path**, and **did it leave the code deeper or more tangled**. A reviewer asked only "can you break it?" is rewarded for every defect it finds and never charged for the code its findings add, so with no stated failure model and no memory of earlier passes it keeps inventing narrower hypotheticals, and the builder keeps bolting on guards and tests that mirror the implementation. This skill keeps the independence — a Verifier from a different model family than the Builder, reading the intent, the diff and the evidence, never the builder's rationale, and reproducing the proof itself — and removes the gradient that turns review into armor.
+## Why two axes
+
+Review answers two questions, not one: **does the change do what its intent says on the real running path**, and **did it leave the code deeper or more tangled**. A reviewer asked only "can you break it?" is rewarded for every defect it finds and never charged for the code its findings add, so with no stated failure model and no memory of earlier passes it keeps inventing narrower hypotheticals, and the builder keeps bolting on guards and tests that mirror the implementation. This skill keeps the independence and removes the gradient that turns review into armor.
 
 ## Before reviewing
 
@@ -21,7 +29,7 @@ Write down three things; a verdict without them is not a verdict.
 
 ## Axis 1 — Real-path proof (blocking)
 
-Run the change the way its users meet it: a headed browser for UI, the real CLI, worker or service for systems — never mocks, summaries or green CI alone. `FAIL` is reserved for four things:
+Run the change the way its users meet it, as the primitive requires. `FAIL` is reserved for four things:
 
 1. An acceptance criterion is not met.
 2. A regression on a normal path, or on a failure mode inside the stated failure model.
@@ -30,11 +38,13 @@ Run the change the way its users meet it: a headed browser for UI, the real CLI,
 
 Every blocking finding carries its reproduction — exact command or steps, expected versus observed — and names the intent or failure-model line it violates. No reproduction, no block.
 
+**Scope rendered checks; claim only what ran.** A visual or copy check names its region — a selector or pixel box — and keeps the footer and page chrome inside it, because a crop that ends above the footer cannot see a duplicated or missing legal line. It reads text inside embedded third-party panels as well (iframes, shadow roots, vendor components): a builder can pass a copy rule by moving the forbidden sentence into a widget's localization subtitle. Map each acceptance criterion to the check that exercised it; a criterion no check touched is reported unverified, and claiming it real-path verified is proof that does not reproduce (class 4). Tests that assert UI prose sentences rather than behavior and wiring are Axis 2 tautologies.
+
 **Time the proof.** Wall-clock time is evidence, and passing tests are not enough when duration is wildly out of proportion to the change's scope. Note how long `boot`, `build`, `test` and `verify` take as you reproduce them, and report any that is disproportionate — a 50-minute test suite on a 10-line fix, traced to a disk fsync on every write — with the measurement, even when everything is green. It blocks only as class 2, when the change itself introduced the slowdown on a normal path; a slowdown that was already there is a follow-up Spark, not a reason to hold the change.
 
 ## Axis 2 — Simplicity (counter-pressure)
 
-Grade the diff's effect on design: **deeper**, **neutral** or **shallower**, with file references. Look for defensive code against failures outside the failure model, shallow layers that only forward calls, speculative compatibility shims and flags with no caller, tests that mirror the implementation (asserting mocks were called, snapshotting source, restating constants) instead of observable behavior, duplicated logic, and growth out of proportion to the behavior added. Recommend deletions as readily as additions.
+Grade the diff's effect on design: **deeper**, **neutral** or **shallower**, with file references. Scope it to what this diff touched; structural debt elsewhere becomes a Spark for the next scheduled `reflect` pass, not a request to rewrite it here. Look for defensive code against failures outside the failure model, shallow layers that only forward calls, speculative compatibility shims and flags with no caller, tests that mirror the implementation (asserting mocks were called, snapshotting source, restating constants) instead of observable behavior, duplicated logic, and growth out of proportion to the behavior added. Recommend deletions as readily as additions.
 
 Apply the axis to the review itself: before asking for a guard or a test, name the failure-model line it defends and the smallest change that would satisfy it. If neither exists, it is not a finding. Axis 2 never blocks alone — taste as an open-ended gate rebuilds the gradient this skill removes — but it is always graded and always visible.
 
