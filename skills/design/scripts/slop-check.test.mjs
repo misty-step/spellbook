@@ -198,3 +198,36 @@ test('an HTML-commented <style> block is dead: its prefers-reduced-motion never 
     assert.deepEqual(lines.report.findings.filter((f) => f.rule === 'transition-all').map((f) => f.line), [5], 'blanking comments keeps line numbers');
   } finally { dead.done(); live.done(); lines.done(); }
 });
+
+test('every non-state class keys its own button: only .btn.primary has states, so .btn and .btn.quiet fail (CLI exits 1)', () => {
+  const states = (sel, pending) => `
+${sel}:hover { background: #222; }
+${sel}:active { transform: scale(0.97); }
+${sel}:focus-visible { outline: 2px solid #222; }
+${sel}:disabled { opacity: 0.5; }
+${sel}${pending} { cursor: progress; }
+`;
+  const base = '.btn { color: white; }\n.btn.primary { background: #111; }\n.btn.quiet { background: transparent; }\n';
+  const html = '<button class="btn">Plain</button>\n<button class="btn primary">Save</button>\n<button class="btn quiet">Cancel</button>\n';
+  const all = ':hover, :active, disabled, pending, :focus-visible';
+  const onlyPrimary = scratch({ 'b.css': `${base}${states('.btn.primary', '[aria-busy="true"]')}`, 'index.html': html });
+  const stateClasses = ['.is-busy', '.is-loading', '.pending', '.sending'].map((cls) => scratch({ 'b.css': `${base}${states('.btn.primary', cls)}` }));
+  const everyButton = scratch({ 'b.css': `${base}${states('.btn', '.is-loading')}${states('.btn.primary', '.sending')}${states('.quiet.btn', '.is-busy')}` });
+  const excluded = scratch({ 'b.css': '.btn.primary:not(.is-busy):not(:disabled):hover { background: #222; }\n' });
+  try {
+    assert.deepEqual(onlyPrimary.report.findings.map((f) => [f.rule, f.line, f.detail]), [
+      ['button-states', 1, `.btn missing ${all}`],
+      ['button-states', 3, `.btn.quiet missing ${all}`],
+    ]);
+    const cli = spawnSync(process.execPath, [script, onlyPrimary.dir], { encoding: 'utf8' });
+    assert.equal(cli.status, 1, cli.stdout);
+    assert.match(cli.stdout, /\.btn\.quiet missing/);
+    for (const { report } of stateClasses) {
+      assert.deepEqual(report.findings.map((f) => f.detail), [`.btn missing ${all}`, `.btn.quiet missing ${all}`],
+        'a state class on the same compound credits pending to .btn.primary and never mints its own button');
+    }
+    assert.deepEqual(everyButton.report.findings, [], 'class order never matters: .quiet.btn is .btn.quiet');
+    assert.deepEqual(excluded.report.findings.map((f) => f.detail), ['.btn.primary missing :active, disabled, pending, :focus-visible'],
+      'a state inside :not() is excluded, never styled');
+  } finally { [onlyPrimary, ...stateClasses, everyButton, excluded].forEach((s) => s.done()); }
+});

@@ -45,12 +45,15 @@ export const RULES = {
 };
 
 const VIOLET_NAMES = /\b(?:purple|violet|indigo|fuchsia|magenta|orchid|blueviolet|darkviolet|mediumpurple|rebeccapurple|plum)\b/i;
-const BUTTON_SELECTOR = /(?:^|[\s,>+~(])(?:button|\.btn\b|\.button\b|\[type=["']?(?:submit|button)|\[role=["']?button)/i;
+/** Gate for rules that may style a button; `buttonKey` decides. A `.btn` class anywhere in a compound counts (`.primary.btn`). */
+const BUTTON_SELECTOR = /(?:^|[\s,>+~(])button|\.(?:btn|button)\b|\[type=["']?(?:submit|button)|\[role=["']?button/i;
+/** Class names (bare or `is-` prefixed) that mark a button as busy with an action in flight. */
+const PENDING_CLASS = '(?:busy|loading|pending|sending|submitting|saving|processing|waiting|in-progress)';
 const BUTTON_STATES = [
   [':hover', /:hover/],
   [':active', /:active/],
-  ['disabled', /:disabled|\[disabled|\[aria-disabled/],
-  ['pending', /\[aria-busy|\[data-(?:pending|loading)|\[data-state=["']?(?:pending|loading)|\.is-(?:pending|loading)|:has\([^)]*(?:spinner|loading)/],
+  ['disabled', /:disabled|\[disabled|\[aria-disabled|\.(?:is-)?disabled(?![\w-])/],
+  ['pending', new RegExp(`\\[aria-busy|\\[data-(?:pending|loading)|\\[data-state=["']?(?:pending|loading)|\\.(?:is-)?${PENDING_CLASS}(?![\\w-])|:has\\([^)]*(?:spinner|loading)`)],
 ];
 const VISIBLE_FOCUS = (d) => /^(outline|box-shadow|border)/.test(d.prop) && !/^(none|0)$/.test(d.value);
 const MOTION_PROPS = new Set(['transition', 'transition-duration', 'animation', 'animation-duration']);
@@ -185,19 +188,26 @@ function compounds(selector) {
   return out;
 }
 
+/** Classes that put the button they sit on into an interaction state; they never name a different button. */
+const STATE_CLASS = new RegExp(`^(?:is-)?(?:${PENDING_CLASS}|disabled|active|hover|hovered|focus|focused|focus-visible|pressed|selected|current|checked|open|expanded)$`);
+
 /**
- * The one button a compound selector styles, by priority: its `.btn`/`.button`-family classes
- * (all of them, so `.btn.btn-primary` is its own selector, distinct from `.btn` and `.btn-primary`),
- * then the `button` element, then a submit/button type or role attribute. Contents of
- * `:not()` and `:has()` never name the subject. States never pool across keys.
+ * The one button a compound selector styles. It is a button when it carries a `.btn`/`.button`-family
+ * class, else the `button` element, else a submit/button type or role attribute. Its key keeps every
+ * non-state class on the compound, so `.btn`, `.btn.primary`, `.btn.quiet` and `.btn.btn-primary` are
+ * four selectors, while state classes (`.is-busy`, `.is-loading`, `.pending`, `.sending`, …) drop out so
+ * `.btn.primary.is-busy` is a state of `.btn.primary`. Contents of `:not()` and `:has()` never name the
+ * subject. States never pool across keys.
  */
 function buttonKey(compound) {
   const subject = compound.replace(/:(?:not|has)\((?:[^()]|\([^()]*\))*\)/gi, '');
-  const cls = [...subject.matchAll(/\.((?:btn|button)(?:[-_][\w-]*)?)(?![\w-])/gi)].map((m) => `.${m[1].toLowerCase()}`);
-  if (cls.length) return [...new Set(cls)].sort().join('');
-  if (/(?:^|[(,])button(?![\w-])/i.test(subject)) return 'button';
+  const classes = [...new Set([...subject.replace(/\[[^\]]*\]/g, '').matchAll(/\.((?:\\.|[\w-])+)/g)].map((m) => m[1].toLowerCase()))]
+    .filter((c) => !STATE_CLASS.test(c)).sort();
+  const mods = classes.map((c) => `.${c}`).join('');
+  if (classes.some((c) => /^(?:btn|button)(?:[-_]|$)/.test(c))) return mods;
+  if (/(?:^|[(,])button(?![\w-])/i.test(subject)) return `button${mods}`;
   const attr = /\[(type|role)\s*=\s*["']?(submit|button)["']?\s*\]/i.exec(subject);
-  return attr ? `[${attr[1].toLowerCase()}=${attr[2].toLowerCase()}]` : null;
+  return attr ? `[${attr[1].toLowerCase()}=${attr[2].toLowerCase()}]${mods}` : null;
 }
 
 function cssFindings(file, rules, out, project) {
@@ -216,10 +226,12 @@ function cssFindings(file, rules, out, project) {
         for (const compound of parts) {
           const key = buttonKey(compound);
           if (!key) continue;
+          // A state inside `:not()` is the state the rule excludes, never one it styles.
+          const styled = compound.replace(/:not\((?:[^()]|\([^()]*\))*\)/gi, '');
           const entry = project.buttons.get(key) ?? { key, file, line: rule.line, states: new Set() };
           project.buttons.set(key, entry);
-          for (const [state, re] of BUTTON_STATES) if (re.test(compound)) entry.states.add(state);
-          if (visibleFocus && /:focus-visible/.test(compound)) entry.states.add(':focus-visible');
+          for (const [state, re] of BUTTON_STATES) if (re.test(styled)) entry.states.add(state);
+          if (visibleFocus && /:focus-visible/.test(styled)) entry.states.add(':focus-visible');
         }
       }
     }
