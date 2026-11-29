@@ -29,7 +29,7 @@ lists what was actually run.
 | Antigravity adapter | `.antigravity-plugin/plugin.json`, `.agents/skills.json`, `.agents/rules.json` | Skills plus the `rules/` directory, which carries the core. |
 | Vendored skills | `vendor/pocock.lock.json`, `vendor/warp.lock.json`, `scripts/skill-locks.mjs`, `scripts/sync-skills.ts` | Upstream skill bytes pinned by commit and SHA-256. |
 | Checks | `scripts/check` → `scripts/verify` → `scripts/check-runner.ts`, `scripts/verify-plugin.ts` | One gate entry point with `doctor`, `fast`, `verify`, and the older `plugin`/`all` selections. |
-| Site | `site/` (Astro, Pagefind, Cloudflare Worker) | Public handbook, library and skill finder at `stack.mistystep.io`. |
+| Site | `site/` (Astro, Pagefind, Cloudflare Worker) | Public handbook, library and skill finder at `spellbook.mistystep.io` (legacy `stack.mistystep.io` redirects). |
 | Release | `.github/workflows/{landmark-release,ci,site-deploy}.yml`, `.landmark.yml`, `scripts/stamp-version.ts`, `scripts/protected-release-check.ts` | A manually dispatched train: notes, CI, tag, `verified` cursor, deploy. |
 | Secret scanning | `scripts/bootstrap`, `.githooks/*`, `.gitleaks.toml`, `.gitleaksignore` | Local pre-commit and pre-push scans, enabled per clone. |
 | Repo-local proof skill | `.agents/skills/verify-mistystack/SKILL.md` | How to prove a change to this repository. It is not part of the shipped tree. |
@@ -228,13 +228,18 @@ The closure classes are listed below (`scripts/check-runner.ts:73-109`):
   The commit comes from `SITE_COMMIT`, `GITHUB_SHA` or `git rev-parse HEAD`,
   and must be 40 hex characters. The version comes from root `package.json`
   (`site/src/lib/release.mjs:8-16`).
-- **Runtime.** Cloudflare Workers Static Assets serves the files. Only `/api/*`
-  and `/healthz` run the Worker first (`site/wrangler.jsonc:6-12`). The Worker
-  routes `/healthz` and `/api/health` to one shared health helper
-  (`site/src/lib/health.mjs`), `/api/find` to the skill finder,
-  `/api/client-error` to the browser error beacon
-  (`site/src/lib/client-error.mjs`), returns a JSON 404 for other `/api/*`
-  paths, and serves assets for everything else (`site/worker/index.mjs:9-23`).
+- **Runtime.** Cloudflare Workers Static Assets serves the files behind one
+  Worker that runs first for every path (`site/wrangler.jsonc`), on two custom
+  domains: canonical `spellbook.mistystep.io` and legacy `stack.mistystep.io`
+  (`site/src/lib/hosts.mjs`). One route table (`site/src/lib/site-worker.mjs`)
+  drives dispatch and the generated `/llms.txt` and `/openapi.json`
+  (`site/src/lib/discovery.mjs`). `/healthz` and `/api/health` go to one shared
+  health helper (`site/src/lib/health.mjs`) on both hosts; every other request
+  on the legacy host gets a permanent redirect to the same path and query on
+  the canonical host. On the canonical host `/api/find` goes to the skill
+  finder, `/api/client-error` to the browser error beacon
+  (`site/src/lib/client-error.mjs`), other `/api/*` paths get a JSON 404, and
+  everything else is served from assets.
   A fault is logged once with the release identity and rethrown; Workers
   observability is enabled (`site/wrangler.jsonc:13`).
 - **Health contract.** `GET`/`HEAD` on `/healthz` and `/api/health` return
@@ -297,8 +302,10 @@ in-flight train is never cancelled (`landmark-release.yml:13-15`).
 5. **deploy** (`site-deploy.yml`, its own concurrency group at `:11-13`):
    - Downloads the artifact that CI checked and runs `wrangler deploy` with
      the Cloudflare secrets (`:38-47`).
-   - Polls `https://stack.mistystep.io/?v=<sha>` for up to 120 s until the
-     page contains the candidate SHA, then fetches four reading routes (`:48-62`).
+   - Polls `https://spellbook.mistystep.io/?v=<sha>` for up to 300 s until the
+     page contains the candidate SHA, then fetches the reading routes and
+     `/llms.txt`, and proves the legacy host still answers health and
+     redirects (`:48-67`).
 
 After publication, installed consumers refresh through `setup-mistystack`
 (`docs/release-convention.md:92-96`). No step in the workflow automates rollback.

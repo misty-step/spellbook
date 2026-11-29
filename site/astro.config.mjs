@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
+import { CANONICAL_ORIGIN } from './src/lib/hosts.mjs';
 
 const retired = (base, names, to) => Object.fromEntries(names.map((name) => [`${base}${name}/`, to]));
 
@@ -112,7 +113,7 @@ export const siteRedirects = {
 };
 
 export default defineConfig({
-  site: 'https://stack.mistystep.io',
+  site: CANONICAL_ORIGIN,
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },

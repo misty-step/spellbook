@@ -94,9 +94,8 @@ test('malformed revision and token-like environment are never reflected', async 
 test('wrangler config keeps observability on and runs the Worker first for both health routes', () => {
   const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
   assert.equal(config.observability?.enabled, true);
-  const first = config.assets.run_worker_first;
-  assert.ok(first.includes('/healthz'));
-  assert.ok(first.includes('/api/*'), '/api/health is served by the /api/* Worker-first rule');
+  // Every path reaches the Worker first: health on both hosts and the legacy-host redirect depend on it.
+  assert.equal(config.assets.run_worker_first, true);
   assert.equal(healthEnvironment(config.vars), 'production');
 });
 

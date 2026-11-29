@@ -6,7 +6,7 @@ import { handleFind } from '../src/lib/find-api.mjs';
 
 const skill = (id) => ({ id: `test:${id}`, name: id, description: `Help with ${id}`, core: `The procedure for ${id}.`, source: { pack: 'test', pin: 'a'.repeat(40), repository: 'https://github.com/test/skills', path: `skills/${id}/SKILL.md` }, invoke: { skill: `/skill:${id}`, install: null }, url: `/library/skills/${id}/` });
 const answer = (level) => ({ type: 'score', probabilities: Object.fromEntries(Array.from({ length: 5 }, (_, i) => [String(i), i === level ? 1 : 0])), score: level, confidence: 1 });
-const request = (body, extra = {}) => new Request('https://stack.mistystep.io/api/find', { method: 'POST', headers: { 'Content-Type': 'application/json', ...extra }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+const request = (body, extra = {}) => new Request('https://spellbook.mistystep.io/api/find', { method: 'POST', headers: { 'Content-Type': 'application/json', ...extra }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 const env = { OPENROUTER_API_KEY: 'test-key', SKILL_SEARCH_LIMITER: { limit: async () => ({ success: true }) } };
 
 test('all indexed skills are judged once within byte and Worker subrequest limits', async () => {

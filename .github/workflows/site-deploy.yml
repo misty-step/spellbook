@@ -49,14 +49,19 @@ jobs:
         env:
           BUILT: ${{ inputs.revision }}
         run: |
-          for i in $(seq 1 12); do
-            if curl -fsSL "https://stack.mistystep.io/?v=$BUILT" | grep -q "$BUILT"; then
-              for path in /library/misty/ /library/skills/foundations/ /tools/misty-check/ /philosophy/ /search/; do
-                curl -fsS -o /dev/null "https://stack.mistystep.io$path"
+          canonical=https://spellbook.mistystep.io
+          legacy=https://stack.mistystep.io
+          for i in $(seq 1 30); do
+            if curl -fsSL "$canonical/?v=$BUILT" | grep -q "$BUILT"; then
+              for path in /library/misty/ /library/skills/foundations/ /tools/misty-check/ /philosophy/ /search/ /llms.txt /openapi.json; do
+                curl -fsS -o /dev/null "$canonical$path"
               done
-              echo "stack.mistystep.io serves $BUILT; lean method reading journey passed" >> "$GITHUB_STEP_SUMMARY"
+              curl -fsS "$legacy/healthz" | grep -q '"status":"ok"'
+              location=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$legacy/library/skills/foundations/?q=deploy")
+              test "$location" = "301 $canonical/library/skills/foundations/?q=deploy"
+              echo "spellbook.mistystep.io serves $BUILT; reading journey, discovery docs and legacy redirect passed" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 10
           done
-          echo "stack.mistystep.io does not serve $BUILT"; exit 1
+          echo "spellbook.mistystep.io does not serve $BUILT"; exit 1
