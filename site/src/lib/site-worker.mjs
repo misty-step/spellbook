@@ -152,7 +152,7 @@ const QUICKSTART = [
 const NOTES = [
   'Content: every page is static HTML; every document has its raw Markdown at /source/<repository path> and is listed in /content-index.json.',
   'Errors: JSON bodies carry a machine-readable "reason"; 429 responses carry Retry-After.',
-  'Legacy host: stack.mistystep.io permanently redirects (301, path and query kept) to this host; only /healthz and /api/health answer there directly.',
+  'Legacy host: stack.mistystep.io permanently redirects to this host (301 for GET and HEAD, 308 otherwise; path and query kept); only /healthz and /api/health answer there directly.',
   'Source: https://github.com/misty-step/spellbook',
 ];
 
