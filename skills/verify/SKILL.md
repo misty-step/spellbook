@@ -1,11 +1,15 @@
 ---
 name: verify
-description: "Two-Axis Proof & Simplicity Verifier for cross-family review: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract, a hard two-pass convergence cap, and a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format."
+description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, and a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format."
 ---
 
 # Verify
 
-Review answers two questions, not one: **does the change do what its intent says on the real running path**, and **did it leave the code deeper or more tangled**. A reviewer asked only "can you break it?" is rewarded for every defect it finds and never charged for the code its findings add, so with no stated failure model and no memory of earlier passes it keeps inventing narrower hypotheticals, and the builder keeps bolting on guards and tests that mirror the implementation. This skill keeps the independence — a verifier from a different model family than the builder, reading the intent, the diff and the evidence, never the builder's rationale, and reproducing the proof itself — and removes the gradient that turns review into armor.
+**The Verifier exists to give independent, real-path proof that a change achieves its stated intent.** Everything below serves that one sentence: the verdict turns on whether the change does what it was asked to do, shown on the running path by someone other than its Builder, and on safety — nothing else. Refactoring, tidying and redesign are real work that belongs in separate passes: name them, hand them on, and never make them a condition of this verdict. **Verifier** is the current label for this role; where an older brief says critic or reviewer, read Verifier.
+
+**No contrived edge-case ping-pong.** A finding built on input nobody produces — a synthetic combination of flags no caller can pass, exotic parser trivia outside normal real-world usage — is not a defect in the change. It is the review manufacturing work, and every round of it trades a new guard and a new test for nothing a user will ever meet. Exercise the change the way its real users, human and agent, actually run it.
+
+Review answers two questions, not one: **does the change do what its intent says on the real running path**, and **did it leave the code deeper or more tangled**. A reviewer asked only "can you break it?" is rewarded for every defect it finds and never charged for the code its findings add, so with no stated failure model and no memory of earlier passes it keeps inventing narrower hypotheticals, and the builder keeps bolting on guards and tests that mirror the implementation. This skill keeps the independence — a Verifier from a different model family than the Builder, reading the intent, the diff and the evidence, never the builder's rationale, and reproducing the proof itself — and removes the gradient that turns review into armor.
 
 ## Before reviewing
 
@@ -25,6 +29,8 @@ Run the change the way its users meet it: a headed browser for UI, the real CLI,
 4. Proof that is missing, fabricated or does not reproduce.
 
 Every blocking finding carries its reproduction — exact command or steps, expected versus observed — and names the intent or failure-model line it violates. No reproduction, no block.
+
+**Time the proof.** Wall-clock time is evidence, and passing tests are not enough when duration is wildly out of proportion to the change's scope. Note how long `boot`, `build`, `test` and `verify` take as you reproduce them, and report any that is disproportionate — a 50-minute test suite on a 10-line fix, traced to a disk fsync on every write — with the measurement, even when everything is green. It blocks only as class 2, when the change itself introduced the slowdown on a normal path; a slowdown that was already there is a follow-up Spark, not a reason to hold the change.
 
 ## Axis 2 — Simplicity (counter-pressure)
 
@@ -53,6 +59,7 @@ Pass: <n> · Failure model: <one line>
 
 ## Axis 1 — Observed on the real path
 <what ran, exact commands or steps, what was seen>
+Wall-clock: <boot, build, test and verify durations as run; flag any out of proportion to the change>
 
 ## Axis 2 — Simplicity & architecture
 Depth: deeper | neutral | shallower — <why, with file references>
