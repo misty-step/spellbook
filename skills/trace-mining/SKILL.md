@@ -38,7 +38,7 @@ Graduation is also subtraction. In the same change, delete rules, steps and guar
 
 ## Measure
 
-Each graduated artifact names the signal that proves it works — the cluster it targets and how to count it in fresh traces. The next mining pass checks whether that failure stopped recurring. If it recurs, the fix was wrong or in the wrong place: revise or remove it instead of stacking another rule on top. Keep a short ledger (pattern, evidence links, artifact, date, recurrences since) beside the method, outside every agent's always-on context.
+Each graduated artifact names the signal that proves it works — the cluster it targets and how to count it in fresh traces. The next mining pass checks whether that failure stopped recurring. If it recurs, the fix was wrong or in the wrong place: revise or remove it instead of stacking another rule on top. When recurrence alone cannot show whether a rule or skill changes outcomes, test it as a single-variable arm, as the `harness-experiments` skill describes. Keep a short ledger (pattern, evidence links, artifact, date, recurrences since) beside the method, outside every agent's always-on context.
 
 ## Cadence
 

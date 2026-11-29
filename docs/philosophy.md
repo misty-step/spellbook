@@ -20,7 +20,7 @@ Everything else is left to the model, and improves when the model does.
 Long procedural playbooks, rigid templates, and hardcoded model tables burn context, contradict each other as tools evolve, and train agents to perform theater instead of thinking. Spellbook keeps:
 
 - **Six standing rules** in `rules/core.md` — always on, under twenty lines.
-- **Fifteen concise skills** in `skills/` — each a few paragraphs (or a terse checklist for `foundations`).
+- **Sixteen concise skills** in `skills/` — each a few paragraphs (or a terse checklist for `foundations`).
 - **Deterministic scripts over prose** — `misty-check.mjs` (including its structural layout thresholds, its observability guard for anything deployed, and the `.misty-check.allow` ratchet), `extract_conflict_context.py`, and `.githooks/trufflehog-gate.py`.
 - **Zero auto-mounted companion packs** — every repository and operator decides what loads into context.
 
@@ -87,6 +87,7 @@ Systems rarely fail because a pure helper computed the wrong integer; they fail 
 - **Look before you lock:** before a one-way design decision, the `research` skill surveys at least three genuinely different approaches from primary sources — pinned docs, exemplary open-source code, postmortems — and compares them on depth, operational burden and failure modes, so the first plausible design does not win by default. The `pre-design-research` skill is the checkpoint in front of it: a fold-in, resurrect or start-fresh verdict with the search shown, two to four real references with the mechanism that makes each work, the headless agent contract sketched before any screen, and a one-page brief with wall-clock and complexity budgets and a named real-path proof.
 - **Snapshots over drifting docs:** the `project-anatomy` skill derives a dated, self-contained map of a repository's real modules, live surface and Folio status from the checked-out revision, archived as a milestone to compare across time instead of an architecture document that silently goes stale.
 - **Mine the exhaust:** every human correction and harness stall is signal about where the method is wrong. The `trace-mining` skill clusters recurring ones from raw traces, graduates each into the smallest durable fix — a check first, then a sharper rule, then a pruned workflow — deletes what the evidence shows is obsolete, and watches whether the failure stops recurring. The `reflect` skill runs it beside three other loops — verification health, a day-one entropy audit, and learning extraction for the human operator — each judged by what it removes.
+- **Measure the harness:** every rule, skill, prompt section and orchestration layer is a hypothesis that was true for some earlier model. The `harness-experiments` skill tests them on ordinary work — one variable per run against a baseline, logged to a secret-free ledger with slice size, phase-level wall-clock time, passes used and the independent verdict — never ablating safety, secrets, isolation or verification, and ends each experiment in a keep, delete or promote decision. It also carries what that ledger has shown so far: small single-concern slices pass far more often and faster than monoliths, a green run with a disproportionate duration is a bug, and an unattended repair loop needs a cap and a clean park.
 
 ## Lineage
 
