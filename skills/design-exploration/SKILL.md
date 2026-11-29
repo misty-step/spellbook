@@ -1,6 +1,6 @@
 ---
 name: design-exploration
-description: "Run high-signal design explorations: problem-first framing, genuinely distinct structural and typographic directions instead of costume themes, zero narrator copy, locked canonical assets, a headed visual pre-critique gate before human eyes, a three-config blind Design Arena on every new UI surface, redesign and visual-system change with durable owner verdicts fed back into taste and skills, and compact Bitter-Lesson briefs and rubrics."
+description: "Run high-signal design explorations: problem-first framing, genuinely distinct structural and typographic directions instead of costume themes, zero narrator copy, locked canonical assets, a headed visual pre-critique gate before human eyes, a three-config blind Design Arena whenever new visual design is introduced (new product UI surfaces, redesigns, visual-system changes) with durable owner verdicts fed back into taste and skills, and compact Bitter-Lesson briefs and rubrics."
 ---
 
 # Design exploration
@@ -38,12 +38,12 @@ No candidate reaches the decision-maker unseen. Render every direction in a head
 
 Fix or drop what fails. Present the survivors side by side as the `present` skill describes.
 
-## Design Arena on new surfaces, redesigns and visual-system changes
+## Design Arena when new visual design is introduced
 
 Taste is learned from verdicts, not asserted. One rule decides when that costs three builds:
 
-- **Required:** every new product UI surface, every redesign, and every visual-system change — tokens, type scale, color, layout grid, shared component styling or motion language. These run as an arena of three distinct `model+pack` candidates and a blind owner pick, never as a single attempt.
-- **Not required:** a documentation or tool-reference page that inherits an existing locked site layout and adds no new component or token, and a fix or copy edit on a settled surface. Say so in the hand-off; the `design` skill's `slop-check` gate and headed-browser proof still apply. A page that needs a new component or bends the locked layout is a visual-system change and runs the arena.
+- **Required:** whenever the work introduces new visual design — a new product UI surface, a redesign, or a visual-system change (tokens, type scale, color, layout grid, shared component styling or motion language). These run as an arena of three distinct `model+pack` candidates and a blind owner pick, never as a single attempt.
+- **Not required:** a plain documentation or reference page that reuses the locked site layout and tokens — even when its markup is refactored into a page-local Astro component — and a fix or copy edit on a settled surface. Say so in the hand-off; the `design` skill's `slop-check` gate and headed-browser proof still apply. A page that adds a token, changes shared component styling or bends the locked layout is introducing new visual design and runs the arena.
 
 An arena runs in four steps:
 

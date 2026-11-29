@@ -120,8 +120,8 @@ test('button states are checked per button selector: an incomplete second button
   } finally { done(); }
 });
 
-test('button states: complete per-selector states pass, variants inherit their base, the button element stands alone', () => {
-  const complete = scratch({ 'b.css': `${FULL_BTN}.btn-quiet { background: transparent; }\n.btn .icon { width: 1em; }\n` });
+test('button states: complete per-selector states pass, a selector list credits each listed selector, the button element stands alone', () => {
+  const complete = scratch({ 'b.css': `${FULL_BTN}.btn .icon { width: 1em; }\n` });
   const sameSelectorList = scratch({
     'b.css': `
 .btn, .button { color: white; }
@@ -132,7 +132,7 @@ test('button states: complete per-selector states pass, variants inherit their b
 .btn[aria-busy], .button.is-loading { cursor: progress; }
 `,
   });
-  const strayElement = scratch({ 'b.css': `${FULL_BTN}form button { margin: 0; }\n.btn-group:hover { color: red; }\n:focus-visible { outline: 2px solid #222; }\n` });
+  const strayElement = scratch({ 'b.css': `${FULL_BTN}form button { margin: 0; }\n:focus-visible { outline: 2px solid #222; }\n` });
   try {
     assert.deepEqual(complete.report.findings, []);
     assert.deepEqual(sameSelectorList.report.findings, []);
@@ -153,4 +153,48 @@ test('reduced motion needs a real @media rule: a commented-out prefers-reduced-m
     assert.deepEqual(real.report.findings, []);
     assert.deepEqual(inStyleBlock.report.findings, []);
   } finally { commented.done(); htmlComment.done(); real.done(); inStyleBlock.done(); }
+});
+
+test('button variants never pool: only .btn-primary has states, so .btn and .btn-quiet fail (CLI exits 1)', () => {
+  const states = (sel) => `
+${sel}:hover { background: #222; }
+${sel}:active { transform: scale(0.97); }
+${sel}:focus-visible { outline: 2px solid #222; }
+${sel}:disabled { opacity: 0.5; }
+${sel}[aria-busy="true"] { cursor: progress; }
+`;
+  const html = '<button class="btn">Plain</button>\n<button class="btn btn-primary">Save</button>\n<button class="btn btn-quiet">Cancel</button>\n';
+  const suffix = scratch({ 'b.css': `.btn { color: white; }\n.btn-primary { background: #111; }\n.btn-quiet { background: transparent; }\n${states('.btn-primary')}`, 'index.html': html });
+  const compound = scratch({ 'b.css': `.btn { color: white; }\n.btn.btn-primary { background: #111; }\n.btn.btn-quiet { background: transparent; }\n${states('.btn.btn-primary')}`, 'index.html': html });
+  const list = scratch({ 'b.css': `.btn, .btn-quiet:hover { color: white; }\n${states('.btn-primary')}` });
+  try {
+    const all = ':hover, :active, disabled, pending, :focus-visible';
+    assert.deepEqual(suffix.report.findings.map((f) => f.detail), [`.btn missing ${all}`, `.btn-quiet missing ${all}`]);
+    assert.deepEqual(compound.report.findings.map((f) => f.detail), [`.btn missing ${all}`, `.btn.btn-quiet missing ${all}`]);
+    assert.deepEqual(list.report.findings.map((f) => f.detail), [`.btn missing ${all}`, '.btn-quiet missing :active, disabled, pending, :focus-visible'],
+      'a selector list applies to each listed selector; `.btn-primary` states never credit `.btn` or `.btn-quiet`');
+    for (const { dir } of [suffix, compound]) {
+      const cli = spawnSync(process.execPath, [script, dir], { encoding: 'utf8' });
+      assert.equal(cli.status, 1, cli.stdout);
+      assert.match(cli.stdout, /button-states/);
+    }
+  } finally { suffix.done(); compound.done(); list.done(); }
+});
+
+test('an HTML-commented <style> block is dead: its prefers-reduced-motion never counts (CLI exits 1)', () => {
+  const motion = '.fade { transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); }\n';
+  const dead = scratch({
+    'm.css': motion,
+    'm.html': '<!--\n<style>@media (prefers-reduced-motion: reduce) { .fade { transition: none; } }</style>\n-->\n<p>Hi</p>\n',
+  });
+  const live = scratch({ 'm.css': motion, 'm.html': '<!-- note -->\n<style>@media (prefers-reduced-motion: reduce) { .fade { transition: none; } }</style>\n' });
+  const lines = scratch({ 'm.html': '<!--\n\n-->\n<style>\n.x { transition: all 100ms ease-out; }\n</style>\n' });
+  try {
+    assert.deepEqual(dead.report.findings.map((f) => [f.rule, f.file]), [['reduced-motion', 'm.css']]);
+    const cli = spawnSync(process.execPath, [script, dead.dir], { encoding: 'utf8' });
+    assert.equal(cli.status, 1, cli.stdout);
+    assert.match(cli.stdout, /reduced-motion/);
+    assert.deepEqual(live.report.findings, [], 'a live <style> after an unrelated comment still counts');
+    assert.deepEqual(lines.report.findings.filter((f) => f.rule === 'transition-all').map((f) => f.line), [5], 'blanking comments keeps line numbers');
+  } finally { dead.done(); live.done(); lines.done(); }
 });

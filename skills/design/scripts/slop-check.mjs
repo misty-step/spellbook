@@ -38,7 +38,7 @@ export const RULES = {
   'slow-motion': `UI motion longer than ${MAX_UI_MS}ms. Keep feedback under ${MAX_UI_MS}ms; allow justified modal or drawer exceptions.`,
   'reduced-motion': 'Motion ships without a `prefers-reduced-motion` alternative.',
   'focus-outline': 'Focus outline removed with no `:focus-visible` replacement anywhere.',
-  'button-states': 'A button selector is styled without every interaction state of its own: hover, active (press), disabled, pending and focus-visible. Variants inherit their base class; unrelated buttons never share states.',
+  'button-states': 'A button selector is styled without every interaction state of its own: hover, active (press), disabled, pending and focus-visible. Each selector stands alone: states set on a variant never credit its base class or a sibling variant, and states on the base never cover a variant.',
   'raw-dump': 'Raw JSON or ISO timestamps shown as prose. Render the few fields a reader needs as labelled, formatted values.',
   'img-size': '`<img>` without width and height shifts layout as it loads.',
   'spacing-scale': `More than ${SPACING_LIMIT} distinct raw px or rem spacing values. Calibrate a spacing scale in tokens (type-relative em offsets are exempt).`,
@@ -186,14 +186,15 @@ function compounds(selector) {
 }
 
 /**
- * The one button a compound selector styles, by priority: a `.btn`/`.button` class family,
+ * The one button a compound selector styles, by priority: its `.btn`/`.button`-family classes
+ * (all of them, so `.btn.btn-primary` is its own selector, distinct from `.btn` and `.btn-primary`),
  * then the `button` element, then a submit/button type or role attribute. Contents of
- * `:not()` and `:has()` never name the subject.
+ * `:not()` and `:has()` never name the subject. States never pool across keys.
  */
 function buttonKey(compound) {
   const subject = compound.replace(/:(?:not|has)\((?:[^()]|\([^()]*\))*\)/gi, '');
-  const cls = /\.((?:btn|button)(?:[-_][\w-]*)?)(?![\w-])/i.exec(subject);
-  if (cls) return `.${cls[1].toLowerCase()}`;
+  const cls = [...subject.matchAll(/\.((?:btn|button)(?:[-_][\w-]*)?)(?![\w-])/gi)].map((m) => `.${m[1].toLowerCase()}`);
+  if (cls.length) return [...new Set(cls)].sort().join('');
   if (/(?:^|[(,])button(?![\w-])/i.test(subject)) return 'button';
   const attr = /\[(type|role)\s*=\s*["']?(submit|button)["']?\s*\]/i.exec(subject);
   return attr ? `[${attr[1].toLowerCase()}=${attr[2].toLowerCase()}]` : null;
@@ -348,20 +349,14 @@ export function scan(targets, { cwd = process.cwd() } = {}) {
     if (CSS_EXT.has(ext)) cssFindings(file, parseCss(text), raw, project);
     else {
       markupFindings(file, text, raw);
-      if (/\smedia\s*=\s*["'][^"']*prefers-reduced-motion/i.test(text.replace(/<!--[\s\S]*?-->/g, ''))) project.reducedMotion = true;
-      for (const b of blocks(text)) cssFindings(file, parseCss(b.css, b.line), raw, project);
+      // Commented-out markup is dead: blank it (keeping line numbers) before reading `media=` or `<style>` blocks.
+      const live = text.replace(/<!--[\s\S]*?-->/g, blank);
+      if (/\smedia\s*=\s*["'][^"']*prefers-reduced-motion/i.test(live)) project.reducedMotion = true;
+      for (const b of blocks(live)) cssFindings(file, parseCss(b.css, b.line), raw, project);
     }
   }
   if (project.motion && !project.reducedMotion) raw.push(finding('reduced-motion', project.motion.file, project.motion.line));
   if (!project.focusVisible) for (const o of project.outlineRemoved) raw.push(finding('focus-outline', o.file, o.line));
-  // Variants (`.btn-primary`, `.button--quiet`) inherit their base class's states; unrelated buttons never pool.
-  for (const [key, entry] of project.buttons) {
-    const base = /^\.(btn|button)[-_]/.exec(key);
-    const parent = base && project.buttons.get(`.${base[1]}`);
-    if (!parent) continue;
-    for (const state of entry.states) parent.states.add(state);
-    project.buttons.delete(key);
-  }
   for (const entry of project.buttons.values()) {
     const missing = [...BUTTON_STATES.map(([n]) => n), ':focus-visible'].filter((n) => !entry.states.has(n) && !(n === ':focus-visible' && project.focusVisibleAll));
     if (missing.length) raw.push(finding('button-states', entry.file, entry.line, `${entry.key} missing ${missing.join(', ')}`));
