@@ -5,7 +5,7 @@ description: "Pre-design research before locking a Folio capability, architectur
 
 # Research
 
-The first plausible design is an anchor, not an answer. Looking costs minutes; rebuilding a subsystem built on the wrong idea costs weeks, and model memory of an ecosystem is always a little stale. Before writing a Folio section that locks a capability, an architecture or protocol choice, a new subsystem, a dependency, or the references behind a visual direction, survey what already exists and how it fails. Skip it for small, reversible changes — research is a lever for one-way doors, not a ritual.
+The first plausible design is an anchor, not an answer. Looking costs minutes; rebuilding a subsystem built on the wrong idea costs weeks, and model memory of an ecosystem is always a little stale. Before writing a Folio section that locks a capability, an architecture or protocol choice, a new subsystem, a dependency, or the references behind a visual direction, survey what already exists and how it fails. Skip it for small, reversible changes — research is a lever for one-way doors, not a ritual. Whether to build at all, and the headless contract and budgets a design must meet, are settled by the checkpoint the `pre-design-research` skill describes; this skill is how its surveys are run.
 
 ## Two modes
 
