@@ -29,6 +29,8 @@ Write down three things; a verdict without them is not a verdict.
 
 ## Axis 1 — Real-path proof (blocking)
 
+**Cue the action: “Prove it empirically.”** “Verify” alone can elicit a plausible summary; “be empirical” asks the agent to exercise the real path and report what it observed against what it expected. Measure the difference by counting claims backed by a reproducible run, not by how confidently the agent reports success.
+
 Run the change the way its users meet it, as the primitive requires. `FAIL` is reserved for four things:
 
 1. An acceptance criterion is not met.
