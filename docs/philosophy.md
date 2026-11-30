@@ -15,6 +15,8 @@ So Spellbook encodes only what capability cannot supply on its own:
 
 Everything else is left to the model, and improves when the model does.
 
+Hillclimbable decision seams put the bitter lesson into practice: fix the decision contract, keep labeled examples and a measure of success, and let implementations compete. Extracting hidden classification from prompts and heuristics lets a calibrated decision model earn its place by measurement and be replaced when a better one comes along.
+
 ## Why a few small skills beat forty playbooks
 
 Long procedural playbooks, rigid templates, and hardcoded model tables burn context, contradict each other as tools evolve, and train agents to perform theater instead of thinking. Spellbook keeps:
