@@ -1,6 +1,6 @@
 ---
 name: misty
-description: "Core software-factory method: Active Folio-to-code reconciliation, information-hiding decomposition, explicit state machines, deterministic simulation testing, subtract-and-inline craft, cross-family two-axis verification, and autonomous delivery."
+description: "Core software-factory method: Active Folio-to-code reconciliation, information-hiding decomposition, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline craft, cross-family two-axis verification, and autonomous delivery."
 ---
 
 # Misty
@@ -12,6 +12,12 @@ Read real source code, the Active Folio, and failing output directly instead of 
 ## Change-Decision Decomposition Check
 
 Before splitting a system into modules or files, explicitly list the **3–5 difficult or likely-to-change design decisions** (storage layout, transport/protocol, auth/grants, external provider/wire format, scheduling/execution order) and assign each behind **one** information-hiding module boundary — never split along sequential flowchart steps that leak shared raw data structures across files. Keep module interfaces minimal so callers cannot depend on accidental ordering or format assumptions, and keep the `uses` dependency graph acyclic so lower layers never depend on or call upward into higher layers.
+
+## Hillclimbable Seams & Decision Models
+
+From day one, put every judgment, score, route, rank, or triage decision behind a pure typed seam (`input → structured decision`); keep side effects outside it. Give each seam a small labeled fixture corpus and one scalar objective (such as accuracy, false-positive rate, macro-F1, or latency). Compare prompts, thresholds, rules, and models offline in seconds instead of guessing in production.
+
+Look for binary or multiclass classification, routing, triage, deduplication, and grading buried in heavyweight frontier prompts or brittle regexes. Extract them into fast, cheap, calibrated decision models. Set explicit confidence thresholds from labeled evidence; escalate only uncertain cases to a frontier model. Keep concrete model IDs in each repository's `RADAR.md`.
 
 ## Verification & Delivery
 
