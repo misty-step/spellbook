@@ -27,6 +27,8 @@ const SKILL_ORDER = [
   'research',
   'design',
   'design-exploration',
+  'council',
+  'be-delusional',
   'verify',
   'present',
   'project-anatomy',

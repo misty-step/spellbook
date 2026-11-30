@@ -3,7 +3,7 @@
 Spellbook (formerly `mistystack`): portable agent craft and philosophy in Agent Skills format (`skills/<name>/SKILL.md`), paired with `rules/core.md` and the static reader in `site/` (`spellbook.mistystep.io`; the legacy `stack.mistystep.io` redirects there).
 
 - `rules/core.md`: 6-bullet always-on standing rules (Active Folio first).
-- `skills/`: 16 lean skills (`misty`, `foundations`, `pre-design-research`, `research`, `design`, `design-exploration`, `verify`, `present`, `project-anatomy`, `trace-mining`, `reflect`, `harness-experiments`, `define-product`, `security-audit`, `release-watch`, `resolve-merge-conflicts`) plus deterministic scripts (`misty-check.mjs`, `slop-check.mjs`, `arena.mjs`, `extract_conflict_context.py`).
+- `skills/`: 18 lean skills (`misty`, `foundations`, `pre-design-research`, `research`, `design`, `design-exploration`, `council`, `be-delusional`, `verify`, `present`, `project-anatomy`, `trace-mining`, `reflect`, `harness-experiments`, `define-product`, `security-audit`, `release-watch`, `resolve-merge-conflicts`) plus deterministic scripts (`misty-check.mjs`, `slop-check.mjs`, `arena.mjs`, `extract_conflict_context.py`).
 - `.claude-plugin/`, `.agents/`, `package.json`: thin native manifests with zero external companion packs.
 - `.githooks/`: TruffleHog secret-scanning hooks (`./scripts/bootstrap`).
 - `docs/philosophy.md`: human-readable philosophy and lineage, with `docs/verification-philosophy.md` for the why behind `verify` (never auto-loaded into agent prompts).
