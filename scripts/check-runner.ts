@@ -24,6 +24,7 @@ const SHELL_SCRIPTS = [
 ];
 
 const NON_EXEC_EXACT = new Set([
+	".chimera/factory.yaml",
 	".claude/settings.json",
 	".coderabbit.yaml",
 	".coderabbit.yml",
