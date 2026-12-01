@@ -51,9 +51,10 @@ test("doctor passes on the current spellbook repository including new runner fil
 
 test("doctor rejects unmapped files in the surface closure", () => {
 	const result = runDoctorChecks(repoRoot, {
-		paths: ["AGENTS.md", "unmapped/orphan.bin"],
+		paths: ["AGENTS.md", ".chimera/factory.yaml", ".chimera/other.yaml", "unmapped/orphan.bin"],
 	});
 	expect(result.ok).toBe(false);
+	expect(result.errors).toContain("unmapped tracked file in surface closure: .chimera/other.yaml");
 	expect(result.errors).toContain("unmapped tracked file in surface closure: unmapped/orphan.bin");
 });
 
@@ -92,6 +93,7 @@ test("doctor rejects active CodeRabbit auto_review and allows disabled auto_revi
 
 test("surface closure classifies non-exec, site, plugin, shared and fail-closed unmapped paths", () => {
 	expect(classifyRepoPath("AGENTS.md")).toEqual({ kind: "non-exec" });
+	expect(classifyRepoPath(".chimera/factory.yaml")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("skills/verification/LICENSE")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("docs/decisions/0000-template.md")).toEqual({ kind: "non-exec" });
 

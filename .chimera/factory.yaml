@@ -1,5 +1,5 @@
 version: 1
-extends: misty-step-standard-v1
+extends: misty-step-standard-v2
 repo: misty-step/spellbook
 domain: business
 surfaces:
