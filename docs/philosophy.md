@@ -22,7 +22,7 @@ Hillclimbable decision seams put the bitter lesson into practice: fix the decisi
 Long procedural playbooks, rigid templates, and hardcoded model tables burn context, contradict each other as tools evolve, and train agents to perform theater instead of thinking. Spellbook keeps:
 
 - **Six standing rules** in `rules/core.md` — always on, under twenty lines.
-- **Eighteen concise skills** in `skills/` — each a few paragraphs (or a terse checklist for `foundations`).
+- **Nineteen concise skills** in `skills/` — each a few paragraphs (or a terse checklist for `foundations`).
 - **Deterministic scripts over prose** — `misty-check.mjs` (including its structural layout thresholds, its observability guard for anything deployed, and the `.misty-check.allow` ratchet), `extract_conflict_context.py`, and `.githooks/trufflehog-gate.py`.
 - **Zero auto-mounted companion packs** — every repository and operator decides what loads into context.
 
