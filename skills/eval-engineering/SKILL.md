@@ -1,6 +1,6 @@
 ---
 name: eval-engineering
-description: "Use when designing, auditing or operating evals for agents, harnesses, skills, verifiers or design and copywriting loops: before writing a grader or rubric, before trusting an automated judge's score, before promoting or pruning a skill, rule or scaffold on measured evidence, and whenever an eval suite needs to run continuously across the factory."
+description: "Use when designing, auditing or operating evals for in-app AI features, for cold agents driving tools and apps on a human's behalf, or for factory agents, harnesses, skills, verifiers and design or copywriting loops: before writing a grader or rubric, before trusting an automated judge's score, before promoting or pruning a skill, rule or scaffold on measured evidence, and whenever an eval suite needs to run continuously across the factory."
 prevents: "Rubrics invented before anyone read a failure, judges that grade plausible prose instead of what happened, uncalibrated scores trusted as truth, suites that stay green in a broken world, and single noisy rollouts promoted to conclusions."
 owner: Misty Step
 sunset: "2027-06-01"
@@ -9,9 +9,17 @@ source: "Owner-directed, 2026-12-02: frontier agentic evaluation practice (error
 
 # Eval engineering
 
-**An eval is an instrument, and an uncalibrated instrument produces confident noise.** Agents are stochastic, their prose is persuasive and their failures hide in side effects, so a score is worth exactly as much as the evidence that it moves when, and only when, behavior does. This skill designs and operates those instruments for every agent, harness, skill, verifier and design or copywriting loop.
+**An eval is an instrument, and an uncalibrated instrument produces confident noise.** Agents are stochastic, their prose is persuasive and their failures hide in side effects, so a score is worth exactly as much as the evidence that it moves when, and only when, behavior does. This skill designs and operates those instruments with one engine across three rings.
 
 It is the measurement layer the other loops lean on. The `trace-mining` skill supplies raw failures, the `harness-experiments` skill runs one-variable arms on ordinary work, and the `verify` skill proves one change on the real path. Eval engineering makes the graders those loops read trustworthy.
+
+## Three rings, one engine
+
+Every section below runs unchanged on each ring; only the subject, the environment and the state being asserted change.
+
+- **Product ring: in-app AI capabilities.** The model-backed features people touch: an answer, a summary, an extraction, an assistant turn, an agentic action inside the app. Traces are real sessions with personal data redacted; state is what the feature returned, wrote or changed.
+- **Agent Experience ring: cold drivers.** A fresh agent with no project memory gets a human's goal and only the public surface (CLI, API, docs, UI) and must finish the job on that human's behalf. Grade whether the goal's end state was reached, the dead ends, retries and misread errors on the way, and whether the agent stayed inside what the human authorized. A recurring failure mode is a defect in the tool's names, errors, affordances or docs, and is fixed there.
+- **Factory ring: the agents that build.** Orchestrator judgment (decomposition, dispatch, when to stop or escalate), builders, verifiers, the skills and rules they load (ablated one at a time through the `harness-experiments` skill), and design and copywriting loops judged in blind arenas. A verifier is itself an eval and is mutation-tested like one (§4).
 
 ## 1. Read failures before writing graders
 
@@ -38,7 +46,7 @@ An automated judge is a classifier and is trusted only after it is measured like
 
 - **Label truth by hand.** A human operator labels a set of traces `PASS` or `FAIL` for the judge's one criterion. Split it: a few examples for the judge prompt, a dev set to iterate on, and a held-out test set touched once per judge revision.
 - **Report TPR and TNR on held-out labels.** Treating failure as the positive class, TPR is the share of real failures the judge catches and TNR is the share of real passes it lets through. Accuracy alone hides a judge that passes everything when failures are rare. Fix the minimum acceptable TPR and TNR before iterating.
-- **Correct the headline rate.** With observed pass rate `p`, the estimated true pass rate is `(p + TPR − 1) / (TPR + TNR − 1)`. Report it with an interval, not the raw judge rate.
+- **Correct the headline rate, and know when you cannot.** With observed judge pass rate `p`, the estimated true pass rate is `(p + TPR − 1) / (TPR + TNR − 1)`. It is defined only when `TPR + TNR > 1` and explodes as the sum nears 1. Clip it to `[0, 1]` and bootstrap traces and labels together so the interval carries the judge's own uncertainty. If that interval is too wide to act on, report the judge as unfit, not a number.
 - **Perturb the surface, hold behavior fixed.** Rename tools, reorder options, paraphrase the task, reformat the output. A verdict or score that moves under a behavior-preserving change measures brittleness, in the judge or the agent, not capability.
 - **Recalibrate on a cadence.** Re-label a fresh sample whenever the judge, the agent's model or the task mix changes, and at least monthly for continuously running judges.
 
@@ -57,7 +65,7 @@ On a stochastic agent, a single-rollout `pass@1` delta is noise until shown othe
 - **Run k trials per task and pick the metric for the deployment.** `pass@k` (at least one of k trials succeeds) fits human-retriable workflows where a person picks the best attempt. `pass^k` (all k trials succeed) fits autonomous background agents and gates, where every run must hold. From `n` trials with `c` successes: `pass@k = 1 − C(n−c, k) / C(n, k)` and `pass^k = C(c, k) / C(n, k)`.
 - **Paired, one-variable A/B arms.** Both arms run the same tasks under the same harness revision, differing only in the variable being tested, and are graded by blind verifiers that cannot see which arm produced a trace. Compare per-task outcomes in pairs, not two pooled averages.
 - **Decide the power before running.** Fix the smallest effect worth acting on and the trial count needed to see it. Near a 50% pass rate, 100 trials carry a standard error of about five points; a five-point delta there is not a result.
-- **No promotion or pruning on noise.** A skill, rule or scaffold is promoted or deleted only when the paired difference clears the pre-declared threshold. Otherwise the verdict is inconclusive, and more trials or a sharper eval come next.
+- **No promotion or pruning on noise.** A skill, rule or scaffold is promoted or deleted only when the paired difference clears the pre-declared threshold *and* its paired confidence interval excludes zero (an exact sign test on the discordant pairs, or a paired bootstrap). Otherwise the verdict is inconclusive, and more trials or a sharper eval come next.
 
 ## 6. Keep raw records immutable and conclusions revisitable
 
