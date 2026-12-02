@@ -35,6 +35,7 @@ const SKILL_ORDER = [
   'trace-mining',
   'reflect',
   'harness-experiments',
+  'eval-engineering',
   'define-product',
   'security-audit',
   'release-watch',
