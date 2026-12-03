@@ -22,7 +22,7 @@ Hillclimbable decision seams put the bitter lesson into practice: fix the decisi
 Long procedural playbooks, rigid templates, and hardcoded model tables burn context, contradict each other as tools evolve, and train agents to perform theater instead of thinking. Spellbook keeps:
 
 - **Six standing rules** in `rules/core.md` — always on, under twenty lines.
-- **Twenty concise skills** in `skills/` — each a few paragraphs (or a terse checklist for `foundations`).
+- **Twenty-four concise skills** in `skills/` — each Misty-authored one a few paragraphs (or a terse checklist for `foundations`), plus four vendored interaction and motion skills kept as their upstream wrote them.
 - **Deterministic scripts over prose** — `misty-check.mjs` (including its structural layout thresholds, its observability guard for anything deployed, and the `.misty-check.allow` ratchet), `extract_conflict_context.py`, and `.githooks/trufflehog-gate.py`.
 - **Zero auto-mounted companion packs** — every repository and operator decides what loads into context.
 
@@ -112,4 +112,4 @@ Named credit for each idea lives in the repository's `ATTRIBUTION.md`; published
 
 ## Portable by design
 
-Every rule and skill is written in portable language ("the user", "the human operator") with no personal names, machine-specific paths, or hardcoded model rankings. Model routing stays provider-agnostic, and verification favors real execution and formal checks over abstract nitpicks. Any team can drop `rules/core.md` and `skills/` into Claude Code, Codex, Cursor, Antigravity, pi, or any other Agent Skills harness without editing a line.
+Every Misty-authored rule and skill is written in portable language ("the user", "the human operator") with no personal names, machine-specific paths, or hardcoded model rankings. Model routing stays provider-agnostic, and verification favors real execution and formal checks over abstract nitpicks. Any team can drop `rules/core.md` and `skills/` into Claude Code, Codex, Cursor, Antigravity, pi, or any other Agent Skills harness without editing a line. Skills vendored unchanged from an upstream keep their author's text and licence, pinned and hashed beside them, so their provenance stays exact.

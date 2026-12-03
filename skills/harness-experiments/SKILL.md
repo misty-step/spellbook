@@ -1,6 +1,6 @@
 ---
 name: harness-experiments
-description: "Run ordinary dispatches as single-variable harness experiments: treat every rule, skill, prompt section and orchestration layer as a falsifiable hypothesis, tag real runs as ablation arms in a secret-free ledger (never ablating safety, secrets, isolation or independent verification), read phase-level wall-clock time against diff size on every run, keep slices small and deep-reasoning seats on decomposition, cap unattended repair passes, and periodically graduate recurring friction into deterministic code while deleting scaffolding the ledger shows has stopped earning its place."
+description: "Run ordinary dispatches as single-variable harness experiments: treat every rule, skill, prompt section and orchestration layer as a falsifiable hypothesis, tag real runs as ablation arms in a secret-free ledger (never ablating safety, secrets, isolation or independent verification), read phase-level wall-clock time against diff size on every run, keep slices small and deep-reasoning seats on decomposition, cap unattended repair passes, close every substantive owner taste or workflow critique as a tracked harness-exp-NNN record (trigger, one concrete skill, schema or gate mutation, a measurable next-run check, and a kept, reverted or pending outcome), and periodically graduate recurring friction into deterministic code while deleting scaffolding the ledger shows has stopped earning its place."
 ---
 
 # Harness experiments
@@ -9,13 +9,14 @@ description: "Run ordinary dispatches as single-variable harness experiments: tr
 
 This skill is the controlled comparison the others lean on. The `trace-mining` skill finds recurring friction in raw traces and the `reflect` skill runs the maintenance cadence; this one supplies the evidence that a rule, a skill or a seat choice changed an outcome, instead of an impression that it did.
 
-Five practices, each a section below:
+Six practices, each a section below:
 
 - **Measure the harness, don't guess** — run one-variable arms on ordinary work, log every run, and never ablate the floor.
 - **Read the clock** — phase-level wall-clock time against diff size, on every run, green or not.
 - **Size slices and seats** — small slices; deep-reasoning seats decompose, fast seats build.
 - **Bound the retries** — a repair cap set before the run, and a clean park at it.
 - **Prune and graduate** — recurring friction becomes code; what the ledger cannot defend is deleted.
+- **Close the critique loop** — every substantive critique becomes one tracked mutation with a check the next run reads.
 
 ## 1. Measure the harness, don't guess
 
@@ -85,6 +86,17 @@ Evidence nobody reads changes nothing. On a cadence — a nightly maintenance pa
 - **Untested is not proven.** A piece of harness with no arm behind it goes on the list of next experiments, starting with whatever loads on every run.
 - **Close the experiment.** Each one ends in a written verdict — keep, delete, promote or inconclusive — with the number of runs behind it, so the same question is not reopened from nothing.
 
+## 6. Close the critique loop
+
+An owner's critique is the highest-signal trace a harness gets, and the easiest to lose. It arrives in conversation, the surface in front of everyone gets fixed, and the next run repeats the mistake because nothing upstream changed. Every substantive taste or workflow critique — a direction the owner never wants again, a review step that wasted their time, a result that was correct but wrong — opens a tracked `harness-exp-NNN` record before the session that received it ends. The record names four things:
+
+- **Trigger** — the critique in one line and where it came from (review, session, arena verdict), by reference. Paraphrase it; never paste a transcript, a person's name, a client or tenant detail, or anything that could not be published.
+- **Mutation** — the one concrete change it produced, by repository path: a skill paragraph, a schema field, a gate rule, a check. "Remember next time" is not a mutation, and neither is a fix to the single surface that drew the critique. If the critique cannot yet be written as a change to a file, it is not yet understood; ask.
+- **Check** — a measurable test that the next relevant run passes or fails, named before that run: a deterministic gate that exits `1` on a seeded fixture, a ledger field against a threshold, a binary criterion graded blind. Prefer the gate; prose alone is checked only by luck.
+- **Outcome** — `pending` until that run reads the check; `kept` when it passes and the mutation earned its context; `reverted` when it failed or cost more than it saved, with the revert linked. The check closes the record, never the agent's impression.
+
+One critique, one record, one mutation: a critique that needs two changes is two records, for the same reason an arm changes one variable. Ids are sequential and never reused. The next run that exercises a mutation is tagged with the record's id, so the critique joins the ledger as an ordinary `add-rule` or `add-skill` arm. On the prune-and-graduate cadence, a record still `pending` after the run that should have read it is itself a finding. The `session-retro` skill finds critiques in a transcript after the fact; this record carries each accepted one to a verdict.
+
 ## The ledger
 
 One row per run, in whatever format the harness already writes (JSON Lines, a table); the fields matter, the format does not. The first block is written before dispatch and never edited after; the second is filled in when the run ends.
@@ -111,6 +123,26 @@ note: <one line; no prompts, tokens, credentials or customer data>
 
 A row is complete when a cold reader can answer five questions from it alone: what changed, how big was the work, where did the time go, how many passes did it take, and who judged it?
 
+Critique records live in the same ledger, under the same secret-free rules. The first four lines are written when the critique lands; only `outcome` changes afterwards:
+
+```
+id: harness-exp-<NNN>
+trigger: <one-line critique, paraphrased> · source: <review | session | arena verdict> <reference>
+mutation: <repository path> · <the one change> · <commit or pull request>
+check: <command or criterion> · pass when: <condition> · read by: <the next run that exercises it>
+outcome: pending | kept | reverted · <date> · <evidence reference>
+```
+
+For example, the critique behind the `design` skill's newspaper ban becomes one record:
+
+```
+id: harness-exp-001
+trigger: a generated report arrived dressed as a "Morning Paper" broadsheet · source: owner design review
+mutation: skills/design/scripts/slop-check.mjs · rule newspaper-cosplay, with the ban in skills/design/SKILL.md
+check: slop-check on the next design-exploration arena's built output · pass when: zero newspaper-cosplay findings
+outcome: pending
+```
+
 An experiment closes with its comparison and a verdict, in the same shape every time:
 
 ```
@@ -136,3 +168,5 @@ Change: <the commit or pull request that applied it>
 - **Model tables in prose.** Named models hardcoded into rules, stale within a quarter.
 - **A leaky ledger.** Prompts, tokens or customer data in a file meant to be read widely.
 - **A write-only ledger.** Rows appended forever, nothing ever graduated or deleted.
+- **Critique without a record.** A taste correction fixed on one surface, acknowledged in chat, and repeated by the next run.
+- **Self-closed records.** An outcome marked `kept` because the change looks right, with no check ever read.
