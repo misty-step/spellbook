@@ -12,7 +12,7 @@ itself is unchanged.
 
 ## Context
 
-Phaedrus, 2026-10-28, in
+The owner, 2026-10-28, in
 [#591](https://github.com/misty-step/mistystack/issues/591):
 
 > we want mistystack to be agent and harness agnostic. should work with grok bot, should work with codex, should work with claude and pi and omp
@@ -39,16 +39,16 @@ OMP, Claude Code, Codex and pi use native adapters; their mechanics and proof
 boundaries live in the [harness references](../../skills/misty/SKILL.md). The Grok
 target is the [Grok Bot runtime](../../skills/misty/harnesses/grok-bot.md): Maren
 and Shipwright install Mistystack themselves from a brief and establish the
-runtime's loading contract. Phaedrus, 2026-10-28: "i don't think we'll ever use
+runtime's loading contract. the owner, 2026-10-28: "i don't think we'll ever use
 grok build". Grok Build CLI is not supported and no `.grok-plugin` is shipped.
-Kaylee's Hermes already consumes the shared tree; its private runtime does not
+The previous Hermes integration already consumes the shared tree; its private runtime does not
 need a second method copy.
 
 ## Consequences
 
 - One content tree, private machinery and native integration without a custom
-  installer remain the boundaries. Fleet runtime, hosts, credentials and Kaylee
-  stay in private `misty-step/workstation`; that repository consumes the method
+  installer remain the boundaries. Fleet runtime, hosts, credentials and coordination
+  stay in the operator’s private runtime repository; that repository consumes the method
   without owning a second copy.
 - ADR 0015's references-not-packs and Foundations-redirect decisions remain
   accepted. Its body stays unchanged as the historical record of the earlier

@@ -85,27 +85,33 @@ test('markup rules read <style> blocks and style attributes and skip code and sc
   } finally { done(); }
 });
 
-test('newspaper cosplay: edition furniture, broadsheet classes and ruled columns fail; a site masthead bar and unruled columns pass', () => {
-  const { report, done } = scratch({
-    'paper.html': `<header class="masthead"><nav class="masthead-links"><a href="/">Home</a></nav></header>
-<p class="dateline">Tuesday</p>
-<p>Vol. IV, No. 12</p>
-<p>The Late Edition</p>
-<div class="newspaper"><p>Columns of nothing</p></div>
-<p>Volume control and the first edition of the guide</p>`,
-    'paper.css': `.story { column-count: 3; column-rule: 1px solid #ccc; }
-.list { columns: 2 16rem; }
-.flat { column-count: 3; column-rule: none; }`,
+test('editorial datelines and ruled columns pass while image, focus and motion defects still fail', () => {
+  const markup = `<article class="broadsheet">
+<p class="dateline"><time datetime="2026-12-03">December 3, 2026</time> · Vol. IV, No. 12 · Morning Edition</p>
+<div class="story"><p>Field notes from the coast.</p><p>Observations from the harbor.</p></div>
+<img src="harbor.jpg" alt="Fishing boats at the harbor" width="640" height="480">
+<a href="/archive">Read the archive</a>
+</article>`;
+  const styles = `.story { columns: 2 16rem; column-rule: 1px solid #ccc; }
+a { outline: none; transition: opacity 160ms ease-out; }`;
+  const editorial = scratch({
+    'editorial.html': markup,
+    'editorial.css': `${styles}
+a:focus-visible { outline: 2px solid #222; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }`,
+  });
+  const defects = scratch({
+    'editorial.html': markup.replace(' width="640" height="480"', ''),
+    'editorial.css': styles,
   });
   try {
-    assert.deepEqual(report.findings.map((f) => [f.file, f.rule, f.line]), [
-      ['paper.css', 'newspaper-cosplay', 1],
-      ['paper.html', 'newspaper-cosplay', 2],
-      ['paper.html', 'newspaper-cosplay', 3],
-      ['paper.html', 'newspaper-cosplay', 4],
-      ['paper.html', 'newspaper-cosplay', 5],
+    assert.deepEqual(editorial.report.findings, []);
+    assert.deepEqual(defects.report.findings.map(({ file, line, rule }) => [file, line, rule]), [
+      ['editorial.css', 2, 'focus-outline'],
+      ['editorial.css', 2, 'reduced-motion'],
+      ['editorial.html', 4, 'img-size'],
     ]);
-  } finally { done(); }
+  } finally { editorial.done(); defects.done(); }
 });
 
 test('CLI exits 1 with findings, 0 when clean, 2 on bad usage, and emits parseable --json', () => {

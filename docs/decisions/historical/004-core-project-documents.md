@@ -1,7 +1,7 @@
 # ADR-004: Core project documents
 
 Accepted 2026-09-25 (MIS-150). The operator approved option C, staged, with
-the calls recorded under Decisions, relayed by Kaylee. This record amends
+the calls recorded under Decisions, relayed by the coordinator. This record amends
 ADR-003's Documents row (FND-DOC-001), FND-WS-001's applicability, and the
 Foundation Standard catalog.
 
@@ -104,7 +104,7 @@ praetor, pii-gate), and Powder is archived. Eight read-only audits then covered
      search. `docs/api/scry-v1.md` still describes the retired Rust `/v1`
      contract. Scry's other retained QA, evidence and history files are
      labelled as history and are not in conflict.
-   - Workstation paths appear in Waymark, Tangle (`~/Development/r90`) and
+   - Workstation paths appear in Waymark, Tangle (a local checkout) and
      Liminal (`/home/exedev/shots`).
 6. **Setup is executable or it is missing.** Outside Scry, every sampled
    repository assumes its toolchains are already installed. `.env.pass` files

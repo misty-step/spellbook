@@ -9,7 +9,7 @@
 
 [0022](0022-pstack-governs-owner-rulings.md) row 7 deleted Misty's `grill`
 skill and left unsettled product intent to the owner with no route. On
-2026-11-05 Phaedrus asked for one grilling and shaping method present in every
+2026-11-05 the owner asked for one grilling and shaping method present in every
 OMP session, and chose Matt Pocock's `grilling`, `grill-me`, `grill-with-docs`,
 `to-spec`, `to-tickets`, `domain-modeling` and `to-questionnaire`.
 

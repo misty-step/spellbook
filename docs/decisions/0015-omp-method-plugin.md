@@ -18,8 +18,8 @@ plugin and one machinery owner make those boundaries explicit.
   `docs/references.md`; install only the method we maintain. Derived material
   records its source and required notices in skill metadata and ATTRIBUTION.md.
 - **Q14 — machinery has a private home.** Move OMP configuration and extensions,
-  launchers, host installation, credentials, audio, session backup and Kaylee to
-  private `misty-step/workstation`, preserving their history and consumer
+  launchers, host installation, credentials, audio, session backup and the coordinator to
+  the operator’s private runtime repository, preserving their history and consumer
   stories. The workstation plugin consumes mistystack; it owns no second copy
   of the method. Setup writes model assignments through OMP config.
 - **Q15 — retire the Foundations site.** Its audit rubric has one home in

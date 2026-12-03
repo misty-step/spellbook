@@ -7,7 +7,10 @@ import { HEALTH_PATHS, handleHealth, healthBody, healthEnvironment, releaseIdent
 const SHA = '3a171bcead3225a5a9b8500cda6657eb9dbde94f';
 const identity = { service: 'mistystack-site', revision: SHA, version: '0.5.11', skills: 15 };
 const request = (path, method = 'GET') => new Request(`https://stack.example${path}`, { method });
-const CREDENTIAL_URL = 'https://deploy-bot:ghp_SuperSecretToken123@github.com/misty-step/spellbook.git';
+const FIXTURE_PASSWORD = 'ghp_SuperSecretToken123';
+const CREDENTIAL_URL = new URL('https://github.com/misty-step/spellbook.git');
+CREDENTIAL_URL.username = 'deploy-bot';
+CREDENTIAL_URL.password = FIXTURE_PASSWORD;
 const TOKEN_ENV = 'sk9f3TokenLikeValue0042Zq';
 
 async function assertContract(response, method) {
@@ -65,28 +68,28 @@ test('release accepts only a Git SHA (lowercased) or clean semver', () => {
   assert.equal(releaseIdentifier('0.5.11'), '0.5.11');
   assert.equal(releaseIdentifier('v1.2.3-rc.1'), 'v1.2.3-rc.1');
   assert.equal(releaseIdentifier('1.2.3+build.7'), '1.2.3+build.7');
-  for (const bad of [undefined, null, 7, '', 'abc12', 'g'.repeat(40), 'a'.repeat(41), CREDENTIAL_URL, `${SHA}\n`, '1.2', '1.2.3 ; x', 'v1.2.3/../../etc', TOKEN_ENV]) {
+  for (const bad of [undefined, null, 7, '', 'abc12', 'g'.repeat(40), 'a'.repeat(41), CREDENTIAL_URL.href, `${SHA}\n`, '1.2', '1.2.3 ; x', 'v1.2.3/../../etc', TOKEN_ENV]) {
     assert.equal(releaseIdentifier(bad), null, String(bad));
   }
 });
 
 test('malformed revision and token-like environment are never reflected', async () => {
   for (const path of HEALTH_PATHS) {
-    for (const env of [{ APP_ENV: TOKEN_ENV }, { ENVIRONMENT: TOKEN_ENV }, { APP_ENV: CREDENTIAL_URL }]) {
-      const response = handleHealth(request(path), env, { ...identity, revision: CREDENTIAL_URL });
+    for (const env of [{ APP_ENV: TOKEN_ENV }, { ENVIRONMENT: TOKEN_ENV }, { APP_ENV: CREDENTIAL_URL.href }]) {
+      const response = handleHealth(request(path), env, { ...identity, revision: CREDENTIAL_URL.href });
       const text = await response.clone().text();
       const body = await assertContract(response, 'GET');
-      for (const secret of [CREDENTIAL_URL, TOKEN_ENV, 'ghp_SuperSecretToken123', 'deploy-bot', 'github.com']) {
+      for (const secret of [CREDENTIAL_URL.href, TOKEN_ENV, FIXTURE_PASSWORD, 'deploy-bot', 'github.com']) {
         assert.ok(!text.includes(secret), `${path} reflected ${secret}`);
       }
       assert.equal(body.status, 'ok');
       assert.equal(body.environment, 'production');
       assert.equal(body.release, '0.5.11', 'falls back to the package version');
       assert.equal(body.revision, null);
-      await assertContract(handleHealth(request(path, 'HEAD'), env, { ...identity, revision: CREDENTIAL_URL }), 'HEAD');
+      await assertContract(handleHealth(request(path, 'HEAD'), env, { ...identity, revision: CREDENTIAL_URL.href }), 'HEAD');
     }
   }
-  const unidentified = healthBody({}, { service: 'mistystack-site', revision: CREDENTIAL_URL, version: CREDENTIAL_URL });
+  const unidentified = healthBody({}, { service: 'mistystack-site', revision: CREDENTIAL_URL.href, version: CREDENTIAL_URL.href });
   assert.equal(unidentified.release, 'unknown');
   assert.ok(!JSON.stringify(unidentified).includes('ghp_'));
 });

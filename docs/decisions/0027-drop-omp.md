@@ -8,7 +8,7 @@ Supersedes the OMP adapter and the OMP marketplace home for companion pins kept 
 
 ## Context
 
-Phaedrus, 2026-11-13, ruled that the supported harnesses are Claude Code, Codex,
+the owner, 2026-11-13, ruled that the supported harnesses are Claude Code, Codex,
 pi, Antigravity, Prime Agent and Cursor. OMP (oh-my-pi) is no longer one of them.
 
 Until this change OMP had the most native weight in the tree: a plugin manifest

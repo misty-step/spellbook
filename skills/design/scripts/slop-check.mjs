@@ -39,7 +39,6 @@ export const RULES = {
   'reduced-motion': 'Motion ships without a `prefers-reduced-motion` alternative.',
   'focus-outline': 'Focus outline removed with no `:focus-visible` replacement anywhere.',
   'button-states': 'A button selector is styled without every interaction state of its own: hover, active (press), disabled, pending and focus-visible. Each selector stands alone: states set on a variant never credit its base class or a sibling variant, and states on the base never cover a variant.',
-  'newspaper-cosplay': 'Fake newspaper layout: volume/issue or edition furniture, datelines, broadsheet classes or ruled multi-column text on a surface that is not a newspaper. Use the product\'s own hierarchy; borrow an editorial grid, never its costume.',
   'raw-dump': 'Raw JSON or ISO timestamps shown as prose. Render the few fields a reader needs as labelled, formatted values.',
   'img-size': '`<img>` without width and height shifts layout as it loads.',
   'spacing-scale': `More than ${SPACING_LIMIT} distinct raw px or rem spacing values. Calibrate a spacing scale in tokens (type-relative em offsets are exempt).`,
@@ -56,10 +55,6 @@ const BUTTON_STATES = [
   ['disabled', /:disabled|\[disabled|\[aria-disabled|\.(?:is-)?disabled(?![\w-])/],
   ['pending', new RegExp(`\\[aria-busy|\\[data-(?:pending|loading)|\\[data-state=["']?(?:pending|loading)|\\.(?:is-)?${PENDING_CLASS}(?![\\w-])|:has\\([^)]*(?:spinner|loading)`)],
 ];
-/** Newspaper furniture as text: "Vol. XII, No. 3", "Morning Edition", "Morning Paper". */
-const NEWSPAPER_TEXT = /\bVol(?:ume)?\.?\s+[IVXLCDM\d]+\s*[,.·|-]?\s*(?:No|Number|Issue)\.?\s*\d+|\b(?:Morning|Evening|Early|Late|Final|Weekend|Sunday)\s+Edition\b|\bMorning\s+Paper\b/i;
-/** Newspaper costume as class names. `masthead` is excluded: it is also the ordinary name for a site header bar. */
-const NEWSPAPER_CLASS = /^(?:broadsheet|newspaper|gazette|dateline)(?:[-_]|$)|[-_](?:broadsheet|newspaper|gazette|dateline)$/i;
 const VISIBLE_FOCUS = (d) => /^(outline|box-shadow|border)/.test(d.prop) && !/^(none|0)$/.test(d.value);
 const MOTION_PROPS = new Set(['transition', 'transition-duration', 'animation', 'animation-duration']);
 
@@ -240,9 +235,6 @@ function cssFindings(file, rules, out, project) {
         }
       }
     }
-    const ruled = rule.decls.find((d) => /^column-rule(?:-style|-width)?$/.test(d.prop) && !/^(?:none|hidden|0(?:px)?)$/i.test(d.value.trim()));
-    const columnCount = rule.decls.filter((d) => d.prop === 'column-count' || d.prop === 'columns').map((d) => Number(/(?:^|\s)(\d+)(?=\s|$)/.exec(d.value)?.[1] ?? 0));
-    if (ruled && columnCount.some((n) => n >= 2)) out.push(finding('newspaper-cosplay', file, ruled.line, `${ruled.prop}: ${ruled.value}`));
     for (const d of rule.decls) {
       const v = d.value.toLowerCase();
       if (sideStripe(d) && !/blockquote/i.test(sel) && !rule.decls.some((o) => crossSide(o))) out.push(finding('side-stripe', file, d.line, `${d.prop}: ${d.value}`));
@@ -308,8 +300,6 @@ function markupFindings(file, source, out) {
     if (stack.some((e) => CODE_TAGS.has(e.name))) return;
     const dump = /\{\s*"[\w-]+"\s*:|\b\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)\b/.exec(segment);
     if (dump) out.push(finding('raw-dump', file, lineAt(text, textStart + dump.index), segment.trim().slice(0, 80)));
-    const paper = NEWSPAPER_TEXT.exec(segment);
-    if (paper) out.push(finding('newspaper-cosplay', file, lineAt(text, textStart + paper.index), paper[0]));
   };
   const tagRe = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w.-]*)((?:\s+(?:"[^"]*"|'[^']*'|\{[^}]*\}|[^\s>"'{}])*)*)\s*(\/?)>/g;
   for (const m of text.matchAll(tagRe)) {
@@ -328,7 +318,6 @@ function markupFindings(file, source, out) {
     const isCard = classes.some((c) => CARD_TOKEN.test(c));
     if (isCard && stack.some((e) => e.card)) out.push(finding('nested-card', file, line, `<${tag} class="${classes.join(' ')}">`));
     if (classes.some((c) => /^(?:eyebrow|kicker|overline)$|[-_](?:eyebrow|kicker)$/i.test(c))) out.push(finding('eyebrow', file, line, `<${tag} class="${classes.join(' ')}">`));
-    if (classes.some((c) => NEWSPAPER_CLASS.test(c))) out.push(finding('newspaper-cosplay', file, line, `<${tag} class="${classes.join(' ')}">`));
     if (tag === 'img' && !(/\swidth\s*=/.test(attrs) && /\sheight\s*=/.test(attrs))) out.push(finding('img-size', file, line, m[0].slice(0, 80)));
     if (!selfClose && !VOID.has(name)) stack.push({ name, card: isCard });
   }

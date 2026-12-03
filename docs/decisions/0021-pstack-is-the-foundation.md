@@ -6,7 +6,7 @@ override restrictions superseded by [0022](0022-pstack-governs-owner-rulings.md)
 
 ## Context
 
-Phaedrus, 2026-11-02:
+the owner, 2026-11-02:
 
 > Execute the full plan end to end. Before doing so, iterate on the plan itself: it
 > should be grounded in the P-stack as its foundation, with targeted modifications
@@ -22,7 +22,7 @@ keeps pstack as the base and adds a personal `<name>-mode` router alongside
 `poteto-mode`. Rewriting portable primitives into Misty-specific copies obscures
 that foundation and makes upstream changes harder to recognize.
 
-On 2026-11-03, Phaedrus directed wholesale adoption: everything is the baseline,
+On 2026-11-03, the owner directed wholesale adoption: everything is the baseline,
 with limited modifications only where a primitive's mechanism cannot run outside
 Cursor. This replaces the curated include/exclude rationale and the zero-patch
 target. The owner waived the S5 empirical gate for this adoption

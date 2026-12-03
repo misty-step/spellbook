@@ -7,12 +7,12 @@ below describe the retired interface, not a current delivery method.
 
 ## Context
 
-Phaedrus, 2026-10-30:
+the owner, 2026-10-30:
 
 > please use entire instead of gh wherever possible. make this a core piece of
 > mistystack, and any other references that need be
 
-> entire for *everything*. when there is no repo, we have trails in daybook.
+The owner asked for traces to reach the authoritative repository or, for work without a repository, an authorized notes store.
 
 He chose to migrate ship-loop's ledger now rather than leave it on GitHub.
 The independent ruling on [trail 140](https://entire.com/gh/misty-step/-/trails/140/changes/mistystack/32)
@@ -40,7 +40,7 @@ Measured on trail 140 and change `workstation/6` with Entire CLI 0.12.2:
   the measured gate threshold. `medium` and `low` do not. Resolved, dismissed
   and stale findings need `--status any --include-dismissed --freshness any`
   to remain visible to replay.
-- `entire trail comment` refuses agent writes. Every agent acts as Phaedrus's
+- `entire trail comment` refuses agent writes. Every agent acts as the owner's
   Entire account, so an account approval cannot establish judge independence.
 - `entire trail merge` checks the gates and uses the backing repository's
   allowed merge method. It has no method flag. The owner approved and verified

@@ -6,7 +6,7 @@ The PR-ledger mechanism recorded here is superseded and removed by
 
 ## Context
 
-Phaedrus, 2026-11-02:
+The owner, 2026-11-02:
 
 > we're migrating off entire and onto github for code and prs and linear for work items
 
@@ -26,7 +26,7 @@ requests to Linear issues.
 
 GitHub hosts code and pull requests. Misty Step tracks work items in Linear,
 and a pull request names its Linear issue so the integration links it.
-Projects outside Misty Step keep their established tracker. R90 work stays
+Projects outside Misty Step keep their established tracker. External work stays
 in Habitat. Current delivery follows [0023](0023-live-verification-and-release-gate.md).
 
 The revert of [#636](https://github.com/misty-step/mistystack/pull/636) and

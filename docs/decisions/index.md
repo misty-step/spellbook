@@ -68,7 +68,7 @@ Records explain trade-offs; current method guidance lives in the
   snapshot-backed Boat slice lifecycle.
 - [0016](0016-harness-agnostic.md): one harness-neutral Agent Skills content tree
   with thin native adapters; OMP shipped first, remaining integrations in #591.
-  Its Kaylee/Hermes consumer statement is superseded by
+  Its statement about the earlier Hermes integration is superseded by
   [0017](0017-tern-omp-and-boat-workers.md).
 - [0015](0015-omp-method-plugin.md): references instead of packs, private
   workstation machinery and the Foundations redirect remain accepted; its
@@ -79,7 +79,7 @@ Records explain trade-offs; current method guidance lives in the
 ## Workstation decisions
 
 These accepted records describe machinery now owned by private
-`misty-step/workstation`. Their original paths and runtime observations remain
+operator’s private runtime repository. Their original paths and runtime observations remain
 historical evidence, not current mistystack instructions.
 
 - [0013](0013-application-management-not-desktop-control.md): native application

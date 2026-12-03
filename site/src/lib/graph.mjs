@@ -67,7 +67,7 @@ export const TOOL_SCRIPTS = [
     url: '/tools/slop-check/',
     language: 'JavaScript (Node built-ins only)',
     command: 'node skills/design/scripts/slop-check.mjs [path ...] [--json]',
-    summary: 'Deterministic zero-model anti-slop gate for CSS and HTML-like markup: flags decorative side stripes, nested cards, violet gradients and gradient text, neon glows, hard shadows, eyebrow labels, raw metadata dumps, transition: all, ease-in, scale(0), UI motion over 300ms, missing reduced-motion, removed focus outlines, incomplete button states, unsized images and uncalibrated spacing, and exits 1 on any finding.',
+    summary: 'Deterministic checks for CSS and HTML-like markup, including decorative side stripes, nested cards, violet gradients and gradient text, neon glows, hard shadows, eyebrow labels, raw metadata dumps, transition: all, ease-in, scale(0), UI motion over 300ms, missing reduced-motion, removed focus outlines, incomplete button states, unsized images and uncalibrated spacing. Exits 1 on any finding.',
   },
   {
     id: 'arena',

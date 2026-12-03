@@ -4,7 +4,7 @@ Status: accepted (2026-10-06)
 
 ## Context
 
-Serenity (macOS) cannot use Mirrodin’s Omarchy theme or account inventory.
+A macOS machine needs its own theme and accounts when defaults originate on Linux.
 A source-owned OMP email policy can prevent startup when that account is absent.
 Shared defaults should install on both hosts without copying credentials or
 requiring Linux workstation packages.

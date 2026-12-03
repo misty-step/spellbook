@@ -18,7 +18,7 @@ backlogs. Foundation article 3 also banned UI descriptions outright, which left
 specs brittle on technical mechanics while under-specifying the product feel
 a fresh rebuild needs.
 
-On 2026-11-13, Phaedrus settled the model around recompiling a program from
+On 2026-11-13, the owner settled the model around recompiling a program from
 first principles and keeping the live application synchronized with its
 specification without ticket-backlog drift.
 
@@ -54,7 +54,7 @@ specification without ticket-backlog drift.
    `skills/to-spec/` and `skills/to-tickets/` and drop them from
    [`vendor/pocock.lock.json`](../../vendor/pocock.lock.json). Any automated bot
    dispatch or webhook scheduling triggered by `SPEC.md` diffs belongs in private
-   `misty-step/workstation`, not shared method prose.
+   operator’s private runtime repository, not shared method prose.
 
 ## Consequences
 

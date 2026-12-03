@@ -1,6 +1,6 @@
 # 0030: Five-stage flow is the default; pstack returns as a pinned companion
 
-Status: accepted, 2026-11-17 (Phaedrus, chat:phaedrus/t3545u via Kaylee; [MIS-1277](https://linear.app/misty-step/issue/MIS-1277)).
+Status: accepted, 2026-11-17 (owner decision).
 Refines [0026](0026-one-page-method.md): the method stays one page and pstack stays unvendored, but pstack is now a pinned companion pack.
 
 ## Context

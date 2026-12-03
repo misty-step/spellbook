@@ -1,7 +1,7 @@
 # ADR-003: Foundation checks, cadence, and bootstrap
 
 Accepted 2026-09-25 (MIS-150): the operator approved all three decisions below,
-relayed by Kaylee, with two changes to who approves (see Review authority).
+relayed by the coordinator, with two changes to who approves (see Review authority).
 
 The 2026-10-05 packaging update retired GitHub App posting, the review
 template and `foundation-check review`. The
@@ -113,7 +113,7 @@ The retired server integration used the following mechanics:
   the base and fetched candidate commits as objects, avoiding execution of PR
   files. A static-analysis finding had rejected an earlier head checkout on
   2026-09-25.
-- On misty-step, the designated identity was `kaylee-agent[bot]`, App 4978618.
+- On misty-step, the designated identity was `designated review bot`.
   The shared author account was not an independently attributed reviewer.
   r90group had no reviewer App; its `moomooskycow` records carried
   `foundation-review: approved <head sha>` or escalation/resolution markers.
@@ -254,13 +254,13 @@ verification, applied merge/deploy effects and live readback establish the latte
 
 Commission K-20261002-deletions-that-remove-a-user-story-need authorizes one
 narrow exception to advisory-only semantic findings: a deletion that removes or
-weakens base user-story capability is breaking and is held for Phaedrus's
+weakens base user-story capability is breaking and is held for the owner's
 explicit approval. The failure prevented is loss of a promised user action
 hidden inside “cleanup,” including a PR that rewrites the story to excuse its
 own implementation removal. Deleted bytes without capability loss do not earn
 a gate.
 
-The operator's delegate selected **Kaylee-owned release**, not a server-required
+The operator's delegate selected **the coordinator-owned release**, not a server-required
 check or settings change. The historical `story-deletion-check` design used one
 bounded Jev Decisions request over immutable base stories and the proposal, with
 a ≥0.80 loss-probability threshold. Probabilities and uncertainty remained
@@ -271,7 +271,7 @@ fabricated pass.
 The retired `agent-review` integration recorded capability holds as
 `REQUEST_CHANGES`. Its exact-head markers and rerun requirements are not current
 delivery steps. The substantive authority boundary remains: an intentional
-removal or weakening of the owner's promised user action needs Phaedrus's direct
+removal or weakening of the owner's promised user action needs the owner's direct
 approval. A dismissal, label, bot approval, PR text or shared-account identity
 does not prove that authorization. Preserve capability or obtain the real owner
 decision, then prove affected behavior and use ADR 0023's normal delivery path.

@@ -133,13 +133,13 @@ check: <command or criterion> · pass when: <condition> · read by: <the next ru
 outcome: pending | kept | reverted · <date> · <evidence reference>
 ```
 
-For example, the critique behind the `design` skill's newspaper ban becomes one record:
+An example experiment tests whether showing an exemplar improves evidence briefings.
 
 ```
 id: harness-exp-001
-trigger: a generated report arrived dressed as a "Morning Paper" broadsheet · source: owner design review
-mutation: skills/design/scripts/slop-check.mjs · rule newspaper-cosplay, with the ban in skills/design/SKILL.md
-check: slop-check on the next design-exploration arena's built output · pass when: zero newspaper-cosplay findings
+trigger: readers had to scroll past release metadata to find the proof · source: owner design review
+mutation: skills/present/SKILL.md · add an exemplar that leads with the verdict and the real capture
+check: blind comparison with identical brief and data · pass when: the exemplar arm wins and both arms pass structural checks · read by: the next briefing arena
 outcome: pending
 ```
 

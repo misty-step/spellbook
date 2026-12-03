@@ -6,11 +6,11 @@ const retired = (base, names, to) => Object.fromEntries(names.map((name) => [`${
 
 const retiredSkills = [
   'agent-design', 'artifact-standard', 'bespoke-resume', 'boat-workers',
-  'coordinator', 'daily-retro', 'daybook', 'daybook-dream', 'deepen', 'domain-modeling',
+  'coordinator', 'daily-retro', 'deepen', 'domain-modeling',
   'finance-friday', 'grilling', 'grill-me', 'grill-with-docs', 'herdr', 'merge-risk',
   'monologue-digest', 'recompile', 'retro', 'setup-mistystack', 'ship-loop',
   'synthesize', 'system-maintenance', 'test-audit', 'to-questionnaire', 'verification',
-  'verify-daybook', 'watchdog', 'whiteboard-defense', 'wiki',
+  'watchdog', 'whiteboard-defense', 'wiki',
 ];
 
 const legacyPlaybooks = [

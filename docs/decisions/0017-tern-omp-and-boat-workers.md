@@ -6,19 +6,12 @@ harness, below). The public Boat placement requirement is superseded by
 
 ## Context
 
-Phaedrus, 2026-10-28:
+On 2026-10-28, the owner chose Tern+OMP for local development, isolated Boat workers, and Grok Bots for unattended work.
 
-> we are decommissioning kaylee and hermes. we are moving to tern+omp locally,
-> and then grok bots.
-
-> consolidate onto tern+omp for local development, and lean into boat
-> dispatched workers.
-
-Kaylee commissioned engineering from a shared exe.dev coordinator through a
-private dispatcher. A direct Boat procedure for local OMP agents existed only in
+Engineering had used a private dispatcher on a shared remote environment. A direct Boat procedure for local OMP agents existed only in
 the private workstation plugin, which other adapters and Grok Bots do not
 install, and the method named no default for where commands run. An assessment
-of native execution, Boat, Fly.io Sprites and exe.dev in Phaedrus's session
+of native execution, Boat, Fly.io Sprites and exe.dev in the owner's session
 (unpublished) concluded that platform fidelity, data and credential boundaries,
 interaction and environment continuity decide placement. Cloud placement alone
 is neither isolation nor proof.
@@ -35,10 +28,8 @@ is neither isolation nor proof.
 - **Own-environment execution** remains for platform, device,
   signed-in-session, private-network and non-transferable-data checks, and for
   quick trusted inner-loop work.
-- **Cloud coordination** for unattended work moves to Grok Bots. Kaylee and
-  Hermes are being decommissioned: no adapter, dispatcher or consumer role
-  remains for them.
-- **Allowance.** Phaedrus's direction to lean into Boat workers authorizes
+- **Cloud coordination** for unattended work moves to Grok Bots. This retires the prior Hermes integration.
+- **Allowance.** the owner's direction to lean into Boat workers authorizes
   workers inside the plan's included VM time. Anything that charges the wallet,
   purchases, plan changes, provider connections and new keys still follow the
   core's ask-first rule.
@@ -49,7 +40,7 @@ is neither isolation nor proof.
 [ADR 0016](0016-harness-agnostic.md) stands: the content tree stays
 harness-neutral and its Claude Code, Codex, pi and Grok Bot integrations remain.
 This decision sets Misty Step's operating default, not the harnesses the method
-supports. Only 0016's statement that Kaylee's Hermes consumes the tree is
+supports. Only 0016's statement that the prior Hermes integration consumes the tree is
 superseded.
 
 ## Consequences
@@ -60,14 +51,14 @@ superseded.
   Bot receives it; the private workstation plugin keeps machine facts only.
 - Boat workers are x86_64 Linux without GPUs; macOS, device and GPU acceptance
   checks stay off workers.
-- Herdr pane control and Kaylee machinery in private repositories retire through
+- Herdr pane control and legacy coordination in private repositories retire through
   their own live cutovers.
 - Revisit when Boat cannot meet a measured workload need, or when Grok Bots need
   workers their runtime cannot dispatch.
 
 ## Amendment, 2026-10-29
 
-Phaedrus:
+The owner:
 
 > grok bot should probably be encourage to use boat but probably not tern+omp
 
@@ -81,9 +72,7 @@ computer, its shared credentials and the Boat credential prerequisite.
 
 ## Amendment, 2026-10-29: exit exe.dev and Hermes; Grok Bots orchestrate
 
-Phaedrus:
-
-> Kaylee should be decommissioned.
+The owner retired the previous coordinator.
 >
 > Migrations and deprecations:
 > - Migrate off exe.dev.
@@ -111,4 +100,4 @@ isolated execution on Boat. This amendment changes three things:
   harnesses.
 
 The Grok Bot harness note names these dispatch targets. Live cutovers of the
-private machinery stay in `misty-step/workstation`.
+private machinery stay in the operator’s private runtime repository.
