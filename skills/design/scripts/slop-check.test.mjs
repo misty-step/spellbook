@@ -85,6 +85,29 @@ test('markup rules read <style> blocks and style attributes and skip code and sc
   } finally { done(); }
 });
 
+test('newspaper cosplay: edition furniture, broadsheet classes and ruled columns fail; a site masthead bar and unruled columns pass', () => {
+  const { report, done } = scratch({
+    'paper.html': `<header class="masthead"><nav class="masthead-links"><a href="/">Home</a></nav></header>
+<p class="dateline">Tuesday</p>
+<p>Vol. IV, No. 12</p>
+<p>The Late Edition</p>
+<div class="newspaper"><p>Columns of nothing</p></div>
+<p>Volume control and the first edition of the guide</p>`,
+    'paper.css': `.story { column-count: 3; column-rule: 1px solid #ccc; }
+.list { columns: 2 16rem; }
+.flat { column-count: 3; column-rule: none; }`,
+  });
+  try {
+    assert.deepEqual(report.findings.map((f) => [f.file, f.rule, f.line]), [
+      ['paper.css', 'newspaper-cosplay', 1],
+      ['paper.html', 'newspaper-cosplay', 2],
+      ['paper.html', 'newspaper-cosplay', 3],
+      ['paper.html', 'newspaper-cosplay', 4],
+      ['paper.html', 'newspaper-cosplay', 5],
+    ]);
+  } finally { done(); }
+});
+
 test('CLI exits 1 with findings, 0 when clean, 2 on bad usage, and emits parseable --json', () => {
   const slop = spawnSync(process.execPath, [script, fixture('left-border-slop'), '--json'], { encoding: 'utf8' });
   assert.equal(slop.status, 1);
