@@ -363,7 +363,11 @@ async function main() {
 }
 
 function checkPagefind(documents) {
-  for (const file of ['pagefind/pagefind.js', 'pagefind/pagefind-ui.js', 'pagefind/pagefind-ui.css']) required(file);
+  for (const file of ['pagefind/pagefind.js', 'pagefind/pagefind-ui.css']) required(file);
+  for (const file of ['pagefind/pagefind-ui.js', 'pagefind/pagefind-component-ui.js']) {
+    const script = required(file)?.toString('utf8') ?? '';
+    expect(!/<[\w.+%-]+@[\w.-]+\.[a-z]{2,}>/i.test(script), `${file}: translator contact address in a public asset`);
+  }
   const entry = json('pagefind/pagefind-entry.json');
   if (!entry) return;
   expect(nonempty(entry.version) && entry.languages && Object.keys(entry.languages).length > 0, 'Pagefind: missing bundle version/languages');

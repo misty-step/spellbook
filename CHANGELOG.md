@@ -26,7 +26,7 @@
 ### Bug Fixes
 
 * **friction:** qualify Codex subagents and Misty completion journeys (#731) ([498c42e](https://github.com/misty-step/mistystack/commit/498c42e5f7cb238495601ffa6912b34db90b0a29))
-* **context:** route agent work through Supercortex (#738) ([86403fd](https://github.com/misty-step/mistystack/commit/86403fd11635b8bb17a27cefbcd79563afb6b472))
+* **context:** route agent work through authorized context (#738) ([86403fd](https://github.com/misty-step/mistystack/commit/86403fd11635b8bb17a27cefbcd79563afb6b472))
 * **context:** honor explicit source intent for personal material (#739) ([747395b](https://github.com/misty-step/mistystack/commit/747395b235b0af80f70ee488d696b938bd6fe0db))
 # [0.5.7](https://github.com/misty-step/mistystack/compare/v0.5.6...v0.5.7) (2026-11-16)
 <!-- landmark:protected-release previous=v0.5.6 source=8b87cf5c5b66d8447b0db7a1d1665f9783412cbc7786e1384e08904bc05bb9a5 -->
@@ -63,7 +63,7 @@
 
 ### Bug Fixes
 
-* **daybook:** keep verification procedures with installed guidance (#708) ([732d4b9](https://github.com/misty-step/mistystack/commit/732d4b9eee9c1241393862bd58b06ff418bee175))
+* **verification:** keep verification procedures with installed guidance (#708) ([732d4b9](https://github.com/misty-step/mistystack/commit/732d4b9eee9c1241393862bd58b06ff418bee175))
 # [0.5.3](https://github.com/misty-step/mistystack/compare/v0.5.2...v0.5.3) (2026-11-15)
 <!-- landmark:protected-release previous=v0.5.2 source=29a17030267e5f03af7a493904648731c8d3890be9ac1c6b6a22fdccab6f26dc -->
 
@@ -326,7 +326,7 @@
 
 ### Features
 
-* **chief:** Kaylee dispatches every engineering task as OMP on its own Boat VM (#534) ([c768b84](https://github.com/misty-step/mistystack/commit/c768b848e4b2a9a1d5fa206e64fff6eeb667c4c1))
+* **chief:** dispatch engineering tasks on isolated workers (#534) ([c768b84](https://github.com/misty-step/mistystack/commit/c768b848e4b2a9a1d5fa206e64fff6eeb667c4c1))
 
 ### Bug Fixes
 
@@ -425,7 +425,7 @@
 
 ### Features
 
-* **daybook:** publish isolated concurrent note changes (#461) ([1226661](https://github.com/misty-step/harness/commit/1226661f4897f0003c4f73c569d2391117a0a29b))
+* **notes:** publish isolated concurrent changes (#461) ([1226661](https://github.com/misty-step/harness/commit/1226661f4897f0003c4f73c569d2391117a0a29b))
 # [0.2.27](https://github.com/misty-step/harness/compare/v0.2.26...v0.2.27) (2026-10-21)
 <!-- landmark:protected-release previous=v0.2.26 source=f59d1f07678b80a7906b71f432a7a8fd899434ada8f8f16effeb0741435953c2 -->
 
@@ -581,7 +581,7 @@
 ### Bug Fixes
 
 * **session-backup:** don't fail when retired glass is absent (#306) ([3a9e254](https://github.com/misty-step/harness/commit/3a9e254ce3b2d0e0f101574c66a5859508b7ecd6))
-* **session-backup:** retire Kaylee from the nightly backup (#308) ([b152bd9](https://github.com/misty-step/harness/commit/b152bd91f3e9839e450882025e3135cf1f903d5e))
+* **session-backup:** remove a retired agent from the nightly backup (#308) ([b152bd9](https://github.com/misty-step/harness/commit/b152bd91f3e9839e450882025e3135cf1f903d5e))
 * **lage:** hand off through a scratch launch when the coordinator's checkout has its own CLAUDE.md ([54908fc](https://github.com/misty-step/harness/commit/54908fc35b783fb655b2b0b2a3769e06ba7cad09))
 * **ship-loop:** fold in the Team Rocket pilot: stacks, routing, deploy-gated watches ([b6c9779](https://github.com/misty-step/harness/commit/b6c9779eeaf7439075a3a17f1d8922543e3a8904))
 * **installers:** never delete or overwrite what the installer doesn't own ([7b64584](https://github.com/misty-step/harness/commit/7b6458458c7d0e851f0462c0f83cc5df69dc4f5c))
@@ -620,8 +620,8 @@
 
 ### Bug Fixes
 
-* **skills:** name Phaedrus's GitHub token for what it is (#256) ([bb3af18](https://github.com/misty-step/harness/commit/bb3af186e90772bacd20536a0bfd48501b3923e4))
-* **omp:** no engineer launch requires one account; drop the r90.dev pin (#257) ([b00a655](https://github.com/misty-step/harness/commit/b00a65531b23bcf8968336bf3d80baf7ef96b75a))
+* **skills:** clarify GitHub credential terminology (#256) ([bb3af18](https://github.com/misty-step/harness/commit/bb3af186e90772bacd20536a0bfd48501b3923e4))
+* **omp:** remove the individual account requirement for engineer launches (#257) ([b00a655](https://github.com/misty-step/harness/commit/b00a65531b23bcf8968336bf3d80baf7ef96b75a))
 * **omp:** route cage evidence notes through canonical Glass writer (#260) ([911c950](https://github.com/misty-step/harness/commit/911c950d76717026475a2dfd1df5117f4645208a))
 * **omp:** preserve usage-aware specialist roles and gated fallback (#270) ([48f3c45](https://github.com/misty-step/harness/commit/48f3c45458a9755dbf0052394208e99731a93218))
 * **scripts:** refuse LOC change across different scopes ([fdb2435](https://github.com/misty-step/harness/commit/fdb2435bd094f1ccf9fd3c8b570e9b0c366dcedf))
@@ -719,7 +719,7 @@
 
 ### Features
 
-* **foundation:** the reviewing agent approves as kaylee-agent[bot]; CodeRabbit is advisory (US-027) (#169) ([d57543b](https://github.com/misty-step/harness/commit/d57543b157c7e301a6f2f0a36fa628633c05ad0f))
+* **foundation:** the reviewing agent approves through its designated account (US-027) (#169) ([d57543b](https://github.com/misty-step/harness/commit/d57543b157c7e301a6f2f0a36fa628633c05ad0f))
 # [0.1.74](https://github.com/misty-step/harness/compare/v0.1.73...v0.1.74) (2026-09-29)
 <!-- landmark:protected-release previous=v0.1.73 source=a394c2135e68f14c28dd9284c928edb2188b343806b9065d99a64d86cbc4c124 -->
 
@@ -767,7 +767,7 @@
 
 ### Bug Fixes
 
-* **openrouter:** point the R90 launcher entry at the existing pass key (#151) ([461b37c](https://github.com/misty-step/harness/commit/461b37cc056281d579b44c12bb3fcf15e34f669d))
+* **openrouter:** reuse the existing credential reference for launchers (#151) ([461b37c](https://github.com/misty-step/harness/commit/461b37cc056281d579b44c12bb3fcf15e34f669d))
 # [0.1.66](https://github.com/misty-step/harness/compare/v0.1.65...v0.1.66) (2026-09-29)
 <!-- landmark:protected-release previous=v0.1.65 source=4a8f24295881301c1d6db8e6cf5e3eb98d8061278d8676914fa18980696cc48a -->
 
@@ -889,7 +889,7 @@
 * **agent-config:** accept only ship conditions and upstream gates that keep every green push shipping (ADR-005, US-040, MIS-150) ([2faccb8](https://github.com/misty-step/harness/commit/2faccb8009ab890bc05c0a845f228d9d56bf0546))
 * **agent-config:** hold the jobs a ship job needs to the same gate rules (ADR-005, US-040, MIS-150) ([678bf98](https://github.com/misty-step/harness/commit/678bf986db61de80d4f9df6ec46cbca7fde395a2))
 * **agent-config:** report a story with no walk yet as advisory instead of failing the story walk (US-027, MIS-150) ([41f0e8e](https://github.com/misty-step/harness/commit/41f0e8ec83294424cbc29ea6b8453e729845d000))
-* **agent-config:** give Pi a readable constitution path and keep escape removal with Phaedrus (US-041, MIS-150) ([a308564](https://github.com/misty-step/harness/commit/a30856438b6e32963d192abf032ec364088d56f1))
+* **agent-config:** give Pi a readable constitution path and reserve escape removal for the operator (US-041, MIS-150) ([a308564](https://github.com/misty-step/harness/commit/a30856438b6e32963d192abf032ec364088d56f1))
 * **agent-config:** stop promising dated gaps before catalog 1.5.0 ships (US-041, MIS-150) ([0eb31db](https://github.com/misty-step/harness/commit/0eb31db1cac38aefeab41a5f1291c53f162d2bcf))
 * **system-one:** abstain on any unapproved Jev revision in the foundation pilot (US-042, MIS-150) ([597de35](https://github.com/misty-step/harness/commit/597de353798a64dad385f1fc79e53d797d093dc4))
 * **system-one:** close foundation pilot review findings (US-042, MIS-150) ([db084f0](https://github.com/misty-step/harness/commit/db084f080f747378753037f77e5664cdfb3cbf44))

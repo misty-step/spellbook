@@ -1,6 +1,6 @@
 # 0023: Verify the running product, merge, then gate the release
 
-Status: accepted, 2026-11-03. Owner directive from Phaedrus. Refined on 2026-11-14 by
+Status: accepted, 2026-11-03. Owner directive from the owner. Refined on 2026-11-14 by
 [0029](0029-agentic-verification-and-release-trains.md) for `./scripts/check`
 budgets and surface closures, `refs/heads/verified` trunk sweeps and pinned-SHA
 release trains (superseding only the release-only CI phrasing below where

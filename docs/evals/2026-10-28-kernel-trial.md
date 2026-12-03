@@ -56,9 +56,6 @@ evidence:
   - url: "https://github.com/misty-step/mistystack/pull/559#issuecomment-6459191376"
     label: "Public selected-reads transport correction, not a trial artifact"
     visibility: public
-  - url: "https://github.com/misty-step/evals/pull/6#issuecomment-6470560464"
-    label: "Private run-record source review; repository access required"
-    visibility: private
 ---
 
 # Kernel trial: six replayed factory tasks
@@ -143,15 +140,14 @@ this trial beyond OMP or prove Claude Code, Codex, pi, Grok Bot or Hermes loadin
 
 Public links in this table establish the real failure or correction used to
 select a task. They are **not** public candidate transcripts, replay patches or
-Oracle outputs. `misty-step/evals` is private; its review is not presented as a
-public artifact.
+Oracle outputs. The run-record task was selected from a private review.
 
 | Task | Repository | Replay base | Accepted historical fix / Oracle reference | Public task-selection evidence |
 | --- | --- | --- | --- | --- |
 | `carry-bases` | `misty-step/mistystack` | `82fa48562ade66ad428f5079bb8527f9cb288951` | `7cf32f709e0e68d95ab3714bde3ac05d5b3d2b53` | [PR #535 correction ruling](https://github.com/misty-step/mistystack/pull/535#issuecomment-6455597212) |
 | `live-result` | `misty-step/mistystack` | `e7ddbf73247824fa06c738b0440fcd528a201053` | `f29d4e149033b8a55b9357e95d78b2777013552f` | [PR #564 fix summary](https://github.com/misty-step/mistystack/pull/564#issuecomment-6460743289) |
 | `optional-config` | `misty-step/mistystack` | `3f015bd3546619371621695049bbf8557b560fa4` | `310db393fc24ed86baf4fb4bf99e038befa7e51b` | [PR #555 correction ruling](https://github.com/misty-step/mistystack/pull/555#issuecomment-6459384208) |
-| `run-record` | `misty-step/evals` (private) | `6fc317dce8905c00fca88733d72d9ffcace606b2` | `925a5b41315e81dc49f08ac57804678980834bd4` | None published; private PR #6 review retained |
+| `run-record` | Private evaluation repository | Withheld | Withheld | None published |
 | `stopped-allowlist` | `misty-step/mistystack` | `c2d219c8c241dea34b1df9b97ede00155665831c` | `7403332584c59d3fa85ec920b876bbcd949350cd` | [PR #548 predecessor failure and split](https://github.com/misty-step/mistystack/pull/548#issuecomment-6457993878) |
 | `selected-reads` | `misty-step/mistystack` | `42b2ac3a331899653081867df2f322d0cd465568` | `c7a01cd28de5efab3bbe952e024a5b96f21b205b` | [PR #559 transport correction](https://github.com/misty-step/mistystack/pull/559#issuecomment-6459191376) |
 
@@ -235,7 +231,7 @@ rubric as frozen before candidate runs. The recovered full historical prompts
 were replayed against recoverable bases with independent Oracles; no genuine
 duplicate-data case qualified. Scope/finish coverage includes a reviewer's
 REQUEST CHANGES as a proxy, not an invented direct user correction. Available
-Serenity-only cases were insufficient, so factory briefs and PR ledgers were
+the local macOS workstation-only cases were insufficient, so factory briefs and PR ledgers were
 authorized as task sources.
 
 Each task/arm used a fresh OMP session, disposable checkout and HOME, the same
@@ -253,7 +249,7 @@ The outside artifact Oracles were:
 | --- | --- |
 | `carry-bases` | `bun test --timeout 30000 agent-config/skills/ship-loop/scripts/` |
 | `live-result` | Maintained `agent-config/chief/worker/boat/test_pipeline.py` through the private Darwin compatibility launcher |
-| `optional-config` | `python3 -B -m unittest discover -s agent-config/chief -p test_install_kaylee.py -v` |
+| `optional-config` | Python installer regression suite |
 | `run-record` | `bun test ./src/`; `bun src/runs.ts --check`; `./scripts/check`, supplemented by recorded fault and phone probes |
 | `stopped-allowlist` | Maintained `agent-config/chief/worker/boat/test_pipeline.py` through the private Darwin compatibility launcher |
 | `selected-reads` | Maintained `agent-config/chief/worker/boat/test_pipeline.py` through the compatibility launcher and disclosed UUID fixture repair |

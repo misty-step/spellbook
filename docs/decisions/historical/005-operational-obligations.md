@@ -1,6 +1,6 @@
 # ADR-005: Every application releases safely, alerts loudly, and closes incident classes
 
-Status: Accepted 2026-09-25 (MIS-150). Operator directive, relayed by Kaylee:
+Status: Accepted 2026-09-25 (MIS-150). Operator directive, relayed by the coordinator:
 "a non-negotiable foundation standard, without exception, for every application
 we work on in both orgs." This record adds three obligations to the Foundation
 Standard catalog (version 1.4.0 at acceptance) and to `foundation-check`. It
@@ -51,7 +51,7 @@ Examples it rests on:
 - Canary, the in-house equivalent, is archived and its hostnames do not resolve.
   Applications still configured for it drop their errors while their health
   endpoints report capture as "configured".
-- Every Sentry alert workflow read notifies by email only: all 4 in r90 and
+- Every Sentry alert workflow read notifies by email only: all 4 in a separate organization and
   the first 100 of misty-step's (the rest were not paged).
 - Postmortems exist in a handful of repositories, mostly outside
   `docs/postmortems/`, and few link the change that closed the class.
@@ -64,7 +64,7 @@ Examples it rests on:
 | --- | --- | --- |
 | FND-REL-001 | Continuous deployment | Build and verify the affected real running path, then merge without CI or review gates. Before deployment, fast CI and one critical-correctness/security review gate the landed release candidate; CI does not run on PRs or pushes. Deploy the same checked bytes automatically, then check live identity and a critical journey. Multi-tenant rollout reaches every tenant except those explicitly excluded with an evidenced reason. Each tenant's backward-compatible migration precedes its deploy; a failed migration stops rollout. Read back every non-excluded tenant's deployed revision and migration level, and exercise rollback. |
 | FND-ALR-001 | Loud production alerting | Remote error capture with release and environment (Sentry by default, or an approved equivalent that captures errors, checks health and raises incidents); an outside, scheduled health check; alerts only to an approved agent triage intake, proven by a controlled failure. For Sentry, all alert rule actions target the intake and no alert email goes to org members. |
-| FND-INC-001 | Incident response closes the class | The runbook's `## Incidents` section turns an alert into an owned incident; the triage agent opens its ticket, starts an engineer or escalates to Kaylee only for a real alert; the ticket closes only when it links a postmortem from the pokayoke template under `docs/postmortems/` and the postmortem's structural, class-closing fix with a regression check. |
+| FND-INC-001 | Incident response closes the class | The runbook's `## Incidents` section turns an alert into an owned incident; the triage agent opens its ticket, starts an engineer or escalates to the coordinator only for a real alert; the ticket closes only when it links a postmortem from the pokayoke template under `docs/postmortems/` and the postmortem's structural, class-closing fix with a regression check. |
 
 The normative catalog at acceptance was
 [`foundation-standard-v1.json`](https://github.com/misty-step/harness/blob/24405fde88cf6119012f2f21d7d98a486903b69e/agent-config/skills/foundation/foundation-standard-v1.json);
@@ -75,14 +75,14 @@ instruct adopters to repin.
 ### Alert routing (operator decision 2026-09-26)
 
 Production alerts in both orgs go only to the approved agent triage intake,
-never to Phaedrus or any person's inbox or phone. Tach's test alert reached his
+never to the owner or any person's inbox or phone. Tach's test alert reached his
 personal Gmail: he is the only member of each Sentry org, and Sentry emails
 members by default. For Sentry, every alert rule's actions must target the
 intake and no alert email may go to org members. The approved route is
-`kaylee-alert-intake`: Sentry internal integration → Cloudflare Worker
-`kaylee-alert-intake` → Kaylee's Hermes cron `alert-triage` → Kaylee's bot chat.
+the alert intake: Sentry internal integration → Cloudflare Worker
+the alert intake → the coordinator's Hermes cron `alert-triage` → the coordinator's bot chat.
 The triage agent reads each alert, opens its incident ticket, and starts an
-engineer or escalates to Kaylee only when the alert is real; the ticket closes
+engineer or escalates to the coordinator only when the alert is real; the ticket closes
 only with its linked postmortem and class-closing fix. A repository names the
 approved route key as `operations.alert.destination`, never a person, email
 address, phone or provider channel. The route itself is owned in
@@ -108,7 +108,7 @@ that reports each tenant's deployed revision and migration level, including
 excluded tenants so their production state remains known.
 
 Production failures alert loudly through FND-ALR-001/FND-INC-001 and the
-approved `kaylee-alert-intake` route. Kaylee's `alert-triage` runs every five
+approved alert intake route. The coordinator's `alert-triage` runs every five
 minutes; an alert waiting over 30 minutes fails the route guard (route ownership:
 `hermes-config/docs/alert-routing.md`). A receipt proves the live route and
 incident handling, not merely a configured destination.
@@ -196,7 +196,7 @@ error reports from real installs.
     "alert": {
       "errors": { "provider": "sentry", "init": "src/instrument.ts" },
       "health": { "monitor": ".github/workflows/health.yml" },
-      "destination": "kaylee-alert-intake"
+      "destination": "example-alert-intake"
     }
   }
 }

@@ -101,7 +101,7 @@ the restoration/OOM paths were unchanged.
 
 ## Follow-up
 
-**Phaedrus owns the cutover time.** Follow the [exact cutover and rollback](../desktop-memory-guard.md#operator-cutover--restarts-every-engineer)
+**the owner owns the cutover time.** Follow the [exact cutover and rollback](../desktop-memory-guard.md#operator-cutover--restarts-every-engineer)
 from an ordinary terminal outside Herdr. Cutover stops and restores the fleet;
 staging is not live protection. Do not close this operational follow-up until
 the default managed server and restored engineers have been read back after that

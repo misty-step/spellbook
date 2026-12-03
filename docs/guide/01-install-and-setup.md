@@ -21,7 +21,7 @@ a Claude Code pass does not prove another adapter. Native
 installation, file inventory and hook/extension registration are not proof that
 a model received the core in a fresh session. Follow the matching reference's
 consumer path and report every skipped or unproved part separately. Fleet
-machinery remains in private `misty-step/workstation`.
+machinery remains in the operator’s private runtime repository.
 
 Follow [the core's placement rule](../../rules/core.md) through your
 environment's isolation skill. The matching harness note names local constraints

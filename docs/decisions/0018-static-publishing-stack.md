@@ -59,7 +59,7 @@ transform; unresolved source links, fragments or required metadata must fail the
 build rather than silently omit material. Decisions disclose supersession;
 retired executable delivery instructions are removed and Git retains their history.
 
-**Deployment commissioned.** Phaedrus commissioned `stack.mistystep.io`
+**Deployment commissioned.** the owner commissioned `stack.mistystep.io`
 deployment on 2026-10-29 and automation on 2026-10-30. Under
 [0023](0023-live-verification-and-release-gate.md), production is promoted by the
 dispatched release workflow, after fast CI and one critical assessment, using

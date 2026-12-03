@@ -1,7 +1,7 @@
 # ADR-006: Foundations constitution, dated gaps, and agent authority
 
 Status: Accepted 2026-09-26 (MIS-150). The operator approved six decisions from
-the foundations research brief, relayed by Kaylee:
+the foundations research brief, relayed by the coordinator:
 "carry out his six decisions from your brief as approved". Evidence:
 `~/.cache/research-briefs/2026-09-26/foundations-system.md`, which covers the
 Pocock study, the fleet survey, the practitioner survey and the Jev probes.

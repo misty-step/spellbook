@@ -6,7 +6,7 @@
 
 ## Context
 
-[Upkeep issue 208](https://github.com/misty-step/upkeep/issues/208) records a Codex exhaustion observation from October 21 that Home, Heartbeat, and lanes repeated for two days. A successful call on October 23 disproved the routing assumption after a plan upgrade.
+A dated account-exhaustion report was repeated for two days. A later successful call disproved the routing assumption.
 
 The [previous workstation guidance](https://github.com/misty-step/harness/blob/c97cda01/agent-config/guidance/workstation.md) embedded a dated availability sentence and an exhaustion reset clock beside dispatch instructions. Although it also called for live checks, that placement let a one-time reading act as routing truth. The issue documents the stale routing assumption; the source shows how temporary state entered durable instructions. Neither establishes the cause of every later routing choice.
 

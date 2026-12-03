@@ -35,7 +35,7 @@ would have blocked.
 | 2026-09-28 19:17 | First `ENTRY` failure: the entry `jev.env.pass` named no longer exists. Reviews stop. |
 | 2026-09-28 to 10-01 | 5,656 disabled reviews; each logs its reason; writes proceed. |
 | 2026-10-01 | Retro counts 467 runs, 463 disabled; #199 retires the automatic extension. |
-| 2026-10-02 | Glass design twin surfaces the log; Phaedrus commissions K-20261002. |
+| 2026-10-02 | Glass design twin surfaces the log; the owner commissions K-20261002. |
 
 ## Evidence and mechanism
 
@@ -66,7 +66,7 @@ How can we pokayoke this so this kind of error never happens again?
 - **One outcome per run.** Every hook check and the Pi automatic review record
   their run through `outcome record`: ok, or failed with a cause such as
   `key-unreadable`, `no-key` or `exit-3`. A missing recorder prints loudly.
-- **One path to an incident.** Kaylee's alert intake keeps the run ledger; the
+- **One path to an incident.** The coordinator's alert intake keeps the run ledger; the
   first failed run of a cause opens one episode and one alert, later runs only
   count, and an ok run closes it. The same 5,656 runs now make one incident
   within five minutes, routed to the owner with a postmortem required to close.

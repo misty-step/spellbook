@@ -2,7 +2,7 @@
 
 Proposed 2026-09-21. This record becomes accepted when its change merges.
 
-The research baseline (`recommendation.md`, `design-brand-copy.md` in the Kaylee
+The research baseline (`recommendation.md`, `design-brand-copy.md` in the coordinator
 research reports) found that the three games shipped with zero brand artifacts, and
 that `design-studio` alone did not prevent it. Task t_2a376f19 ran a bounded trial:
 one Kindred redesign brief, three guidance payloads (existing guidance; Impeccable,

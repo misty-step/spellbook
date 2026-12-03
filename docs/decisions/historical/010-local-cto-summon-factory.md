@@ -3,8 +3,7 @@
 Status: Initial local source boundary accepted 2026-10-03; delivery outcome
 expanded 2026-10-04 under Glass K-20261002-engineers-run-on-the-right-harness-per-p
 and K-20261003-factory-architecture-stays-clear-in-a-ma, read at revision 4136.
-The target is the full Cloudflare-hosted factory, not a local pilot or proxy to
-mirrodin. The blanket hosted activation pause is superseded within existing
+The target is the full Cloudflare-hosted factory. The blanket hosted activation pause is superseded within existing
 access and spending authority. This ADR is not a deployment/completion receipt;
 prior frozen briefs, origins and evidence retain their original meaning.
 
@@ -24,7 +23,7 @@ credential, permission and individual-probe limits remain distinct.
 
 ## Scope precedence
 
-The governing parent was reread at Glass revision 4359 after Kaylee's revision
+The governing parent was reread at Glass revision 4359 after the coordinator's revision
 4347 clarification. Its authored full-factory description, scope and latest
 notes govern. The retained Small summon decision brief and its “Nothing switches
 over” text are stale context, not an unanswered decision or release hold.
@@ -36,7 +35,7 @@ K-20261003-factory-works-across-agents-devices-and and
 K-20261003-factory-stays-simple-and-survives-changi constrain the current contracts;
 their Later placement is not an unrelated rollout or tracker-migration grant.
 CTO owns technical discovery, detailed engineering briefs, sequencing and
-artifacts. Kaylee owns rank, commitments, strategy and acceptance. Preserve the
+artifacts. The coordinator owns rank, commitments, strategy and acceptance. Preserve the
 three material source-correctness findings and prove their repairs, along with
 actual account/cash/provider limits, credential-location restrictions and the
 unanswered Claude visual exception. After source repairs and real-path proof,
@@ -77,16 +76,16 @@ The companion HTML explainer teaches those contracts; it is not their authority.
 The current visual target is the whole system through tap-friendly granular
 disclosure, sharp-corner Omarchy and purposeful ASCII Magic-inspired art, with
 phone-accessible HTTPS and actual desktop/mobile browser proof. Sonnet 5.5
-xhigh/max remains the authoring route unless Phaedrus explicitly grants an
-exception. Kaylee owns Maren Vane's contact verification and notification after
+xhigh/max remains the authoring route unless the owner explicitly grants an
+exception. The coordinator owns contact verification and notification after
 actual artifact delivery; neither contact nor delivery is implied here.
 
 ## One authority per fact
 
 | Module/actor | Owns | Independently useful contract |
 | --- | --- | --- |
-| Glass / current project commitment owner | Commitments, decisions, reviewed marks and original acceptance | Kaylee can read/write commitments with CTO or Summon unavailable; Glass reads external facts, failed readers show unknown |
-| COO (Kaylee on Hermes) | Priority, commitment writes, business decisions and accountability to Phaedrus | Strategy/conversation does not wait for an engineer or change her identity/profile |
+| Glass / current project commitment owner | Commitments, decisions, reviewed marks and original acceptance | the coordinator can read/write commitments with CTO or Summon unavailable; Glass reads external facts, failed readers show unknown |
+| COO (the coordinator on Hermes) | Priority, commitment writes, business decisions and accountability to the owner | Strategy/conversation does not wait for an engineer or change her identity/profile |
 | CTO | Scoped engineering dispatch, technical dispositions, real-path verification, authorized merge and the single pre-deploy critical assessment | Native persistent session receives acknowledged commissions and concise completion/decision reports; watchdog supervision does not impose an agent deadline |
 | Mage | Executive client and communication transport | Submit/read/acknowledge messages without becoming a scheduler, incident or run ledger; another executive can use the same contracts |
 | Summon | Run/input/attempt/hold/proof records, including the Cloudflare object | A standalone task works without Glass, Git or Mage; source reference and Git revision are optional |
@@ -105,7 +104,7 @@ Native relay journals contain delivery IDs, exact payload/session bindings,
 queued/send-intent/ACK/uncertainty and native receipt references only. They contain
 no run phase, product acceptance, priorities or second mutable run history.
 An executive replacement reads Summon records and native references; it does not
-rewrite them or copy Kaylee's profile state.
+rewrite them or copy the coordinator's profile state.
 
 ## Factory visibility and evidence packets
 
@@ -280,7 +279,7 @@ native ACK. No credential copying or new integration grant follows here.
 
 | Boundary | Concrete current actor / command | Guard and remaining implementation |
 | --- | --- | --- |
-| Admit | Kaylee commission/ticket; CTO reads native Glass and existing `ai-usage`/Herdr; frozen `TaskSpec` via `POST /v1/intake` | Original scope/roster/action authority, current exact-account/resource facts; DO validates shape/identity, not Linux confinement, entitlement or cross-run capacity |
+| Admit | Coordinator’s commission or ticket; CTO reads native Glass and existing `ai-usage`/Herdr; frozen `TaskSpec` via `POST /v1/intake` | Original scope/roster/action authority, current exact-account/resource facts; DO validates shape/identity, not Linux confinement, entitlement or cross-run capacity |
 | Execute | Fresh `POST .../claim`; native adapter starts/resumes the exact session and returns `POST .../observe` | Durable send-intent before native dispatch; `replayed:true` permits observation only; ordered input, exact attempt/payload/session, native permissions; runtime consumer must be actually exercised |
 | Repair | Slice owner reproduces an actual defect; `POST .../input` carries the targeted correction | A changed candidate invalidates affected proof and needs real-path re-verification, not a separate exact-head reviewer, judge or correction-round ledger |
 | Verify consumer | Project-owned affected check and real consumer walk on immutable isolated candidate; `POST .../proof` binds its receipt | Complete relevant source/artifact coverage, actual allowed/denied/data/recovery postconditions; declared snapshot/hash alone is not a pass; supplied checks vary by task |
@@ -413,11 +412,11 @@ remote consumer, denied-access and recovery postconditions.
 
 No unspecified purchases, widened cash authority, unapproved credential
 relocation, copied workstation OAuth, silent metered or paid Anthropic fallback,
-R90 production data access, unrelated fleet cutover, paused audit activation,
+Production data access for another organization, unrelated fleet cutover, paused audit activation,
 forced live reload or story weakening follows from this source. A required plan,
 principal, provider-supported auth or budget outside existing authority is a
-concrete decision for Kaylee/Phaedrus, not a blanket hosted pause. CTO owns
-engineering plans/dispatch and keeps driving full delivery; Kaylee owns
+concrete decision for the coordinator and the owner, not a blanket hosted pause. CTO owns
+engineering plans/dispatch and keeps driving full delivery; the coordinator owns
 commitments and gets board-ready refinements, results and genuine approval
 blockers, not raw worker chatter.
 
@@ -425,6 +424,4 @@ Sources: [constitution](../../../agent-config/skills/foundation/constitution.md)
 [normative catalog](../../../agent-config/skills/foundation/foundation-standard-v1.json),
 [adoption/cadence](../../../agent-config/skills/foundation/foundation-standard-v1.md),
 [ADR-007](../../principles/007-braver-engineers-continuous-deployment.md),
-[ADR-009](../../principles/009-nothing-fails-silently.md),
-[existing architecture review](https://mirrodin.tail5f5eb4.ts.net/review/summon-architectures-2026-10-03/),
-[retained factory-state dossier](https://mirrodin.tail5f5eb4.ts.net/review/harness/laboratory/factory.html).
+[ADR-009](../../principles/009-nothing-fails-silently.md).

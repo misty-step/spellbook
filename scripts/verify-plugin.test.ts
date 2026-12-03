@@ -54,7 +54,7 @@ test("current lean repository passes strict plugin lint with 24 skills", () => {
 
 test("rejects personal names, external companion packs, oversized core, and broken links", () => {
 	const { root, put } = makeFixture();
-	put("skills/misty/SKILL.md", "---\nname: misty\ndescription: \"Core.\"\n---\nAsk Phaedrus and read [missing](nope.md).\n");
+	put("skills/misty/SKILL.md", "---\nname: misty\ndescription: \"Core.\"\n---\nAsk Ousterhout and read [missing](nope.md).\n");
 	put(
 		".claude-plugin/marketplace.json",
 		JSON.stringify({

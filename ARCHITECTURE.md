@@ -400,7 +400,7 @@ deviation. None is fixed on this branch.
 6. **Proof receipts.** `SPEC.md:37`, `:40` and `:85-86` define clean-runner
    Merkle proof receipts and say the release gate consumes them. No code in
    this repository mints, stores or reads one. ADR 0029 assigns them to
-   `misty-step/conductor` (`docs/decisions/0029-agentic-verification-and-release-trains.md:36`). Spellbook's release
+   the verification orchestrator (`docs/decisions/0029-agentic-verification-and-release-trains.md:36`). Spellbook's release
    always takes the fallback of running checks directly.
 7. **Train pinning.** `SPEC.md:40` says newer trunk landings "wait for the next
    train". In the workflow, a landing between dispatch and `prepare` fails the

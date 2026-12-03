@@ -8,8 +8,8 @@ Supersedes [0021](0021-pstack-is-the-foundation.md) and the "pstack governs" rul
 
 ## Context
 
-Phaedrus, 2026-11-10: "radically simplify and reimagine mistystack in the most
-fable-forward manner possible", drawing on what is here and on the Daybook backlog.
+the owner, 2026-11-10: "radically simplify and reimagine mistystack in the most
+fable-forward manner possible", drawing on what is here and on the private notes backlog.
 
 From 2026-11-03 the method was three layers. The vendored pstack tree was written
 for Cursor. A 12.7 KB names map translated its tool, model and skill names. The
@@ -40,7 +40,7 @@ No comparison supported the layered tree. The
 [kernel trial](../evals/2026-10-28-kernel-trial.md) predates pstack adoption and
 ran on another model, and 0021 waived the empirical gate.
 
-Phaedrus, later on 2026-11-10, on whether to hold this for a comparison: "I
+the owner, later on 2026-11-10, on whether to hold this for a comparison: "I
 don't want us to do too much thumb twiddling on evals. I want to just go with
 whatever the research suggests and whatever your judgment suggests, and err on
 the side of simplicity."
@@ -81,7 +81,7 @@ pack from its repository at that pin. pstack is not added to it.
 
 Method changes ship on evidence and judgment. Agent-design's three-arm
 comparison is a tool for a disputed or expensive call, not a gate on every edit.
-This replaces Daybook decision 6's rule that every slimming be a three-arm
+This replaces private notes decision 6's rule that every slimming be a three-arm
 comparison.
 
 ## Consequences
