@@ -45,11 +45,11 @@ function makeFixture() {
 	return { root, put };
 }
 
-test("current lean repository passes strict plugin lint with 19 skills", () => {
+test("current lean repository passes strict plugin lint with 20 skills", () => {
 	const report = lintPlugin(repoRoot, true);
 	expect(report.errors).toEqual([]);
 	expect(report.warnings).toEqual([]);
-	expect(report.skillCount).toBe(19);
+	expect(report.skillCount).toBe(20);
 });
 
 test("rejects personal names, external companion packs, oversized core, and broken links", () => {

@@ -32,6 +32,7 @@ const SKILL_ORDER = [
   'verify',
   'present',
   'project-anatomy',
+  'session-retro',
   'trace-mining',
   'reflect',
   'harness-experiments',
