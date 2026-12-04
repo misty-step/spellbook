@@ -146,11 +146,13 @@ const QUICKSTART = [
   'curl -s {origin}/healthz',
   `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"review a pull request for security issues"}'`,
   'curl -s {origin}/content-index.json',
+  'curl -s {origin}/catalog.json',
   'curl -s {origin}/source/skills/foundations/SKILL.md',
 ];
 
 const NOTES = [
   'Content: every page is static HTML; every document has its raw Markdown at /source/<repository path> and is listed in /content-index.json.',
+  'Composition: /catalog.json lists role presets and skill SHA-256 digests. Run node scripts/compose.mjs compose --preset ui-builder --json from the repository to verify and record the skill bytes read.',
   'Errors: JSON bodies carry a machine-readable "reason"; 429 responses carry Retry-After.',
   'Legacy host: stack.mistystep.io permanently redirects to this host (301 for GET and HEAD, 308 otherwise; path and query kept); only /healthz and /api/health answer there directly.',
   'Source: https://github.com/misty-step/spellbook',

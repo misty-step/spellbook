@@ -45,6 +45,7 @@ const SHARED_EXACT = new Set([
 	"bun.lock",
 	"bun.lockb",
 	"catalog.json",
+	"presets.json",
 	"package.json",
 ]);
 

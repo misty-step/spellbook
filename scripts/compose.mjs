@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 export const CATALOG_SCHEMA = 'spellbook.catalog/v1';
 export const COMPOSE_SCHEMA = 'spellbook.compose/v1';
 export const CATALOG_FILE = 'catalog.json';
+const PRESETS_FILE = 'presets.json';
 export const DEFAULT_CATEGORY = 'general';
 export const ROOT_ENV = 'SPELLBOOK_ROOT';
 
@@ -61,18 +62,21 @@ const CATEGORY_RE = /^[a-z0-9][a-z0-9-]*$/;
 const USAGE = `Usage:
   node scripts/compose.mjs catalog --write [--root <dir>]
   node scripts/compose.mjs catalog --check [--root <dir>]
+  node scripts/compose.mjs compose --preset <name> [--skills <a,b,...>] [--json] [--out <file>] [--root <dir>]
   node scripts/compose.mjs compose --skills <a,b,...> [--json] [--out <file>] [--root <dir>]
 
-catalog --write   Regenerate ${CATALOG_FILE} from skills/*/SKILL.md (sorted by name,
-                  SHA-256 and byte length of each file, no timestamps).
+catalog --write   Regenerate ${CATALOG_FILE} from skills/*/SKILL.md and ${PRESETS_FILE}
+                  (sorted skill names, SHA-256 and byte length, no timestamps).
 catalog --check   Exit 1 if ${CATALOG_FILE} is missing or stale (skill added, removed,
-                  or changed); exit 0 when in sync.
+                  or changed, or preset invalid or changed); exit 0 when in sync.
 compose           Resolve skills against ${CATALOG_FILE}, re-hash each SKILL.md, and fail
-                  closed on an unknown skill or digest mismatch. Prints the concatenated
-                  prompt Markdown, or the ${COMPOSE_SCHEMA} manifest with --json.
+                  closed on an unknown skill, unknown preset, or digest mismatch. Prints
+                  prompt Markdown, or the ${COMPOSE_SCHEMA} manifest with file_hashes.
 
 Options:
+  --preset <name>  Start with a curated role from ${CATALOG_FILE}.
   --skills <list>   Comma-separated skill names, in prompt order (no duplicates).
+                    With --preset, append skills not already in the preset.
   --json            Print the manifest JSON instead of prompt Markdown.
   --out <file>      Write output to <file> instead of stdout.
   --root <dir>      Repository root (default: $${ROOT_ENV}, else this script's repo).
@@ -158,6 +162,17 @@ export function categoryFor(name, data) {
 
 const byCodepoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
+function validatePreset(name, preset, skillNames) {
+  const skills = preset?.skills;
+  if (!CATEGORY_RE.test(name) || typeof preset?.description !== 'string' || !preset.description.trim()
+    || !Array.isArray(skills) || skills.length === 0 || skills.some((skill) => typeof skill !== 'string')
+    || new Set(skills).size !== skills.length) {
+    throw new Error(`invalid preset "${name}": expected a name, description, and non-empty list of unique skills`);
+  }
+  const unknown = skills.filter((skill) => !skillNames.has(skill));
+  if (unknown.length) throw new Error(`preset "${name}" references unknown skill(s): ${unknown.join(', ')}`);
+}
+
 /** Build the catalog object from skills/<dir>/SKILL.md under root. */
 export function buildCatalog(root) {
   const skillsDir = path.join(root, 'skills');
@@ -179,7 +194,18 @@ export function buildCatalog(root) {
     skills.push({ name, description, path: rel, sha256: sha256Hex(bytes), bytes: bytes.length, category: categoryFor(name, data) });
   }
   skills.sort((a, b) => byCodepoint(a.name, b.name));
-  return { schema: CATALOG_SCHEMA, skills };
+  const catalog = { schema: CATALOG_SCHEMA, skills };
+  const presetsFile = path.join(root, PRESETS_FILE);
+  if (existsSync(presetsFile)) {
+    const presets = JSON.parse(readFileSync(presetsFile, 'utf8'));
+    if (!presets || typeof presets !== 'object' || Array.isArray(presets)) {
+      throw new Error(`${PRESETS_FILE} must be an object keyed by preset name`);
+    }
+    const skillNames = new Set(skills.map((skill) => skill.name));
+    for (const [name, preset] of Object.entries(presets)) validatePreset(name, preset, skillNames);
+    catalog.presets = presets;
+  }
+  return catalog;
 }
 
 export function serialize(value) {
@@ -218,6 +244,7 @@ export function checkCatalog(root) {
   for (const [name, old] of listed) {
     if (!current.has(name)) problems.push(`removed: ${old?.path ?? name} (still in ${CATALOG_FILE})`);
   }
+  if (serialize(actual?.presets) !== serialize(expected.presets)) problems.push(`presets differ from ${PRESETS_FILE}`);
   if (problems.length === 0) problems.push(`${CATALOG_FILE} formatting or ordering differs from generated output`);
   return { ok: false, problems };
 }
@@ -251,9 +278,17 @@ function loadCatalog(root) {
 }
 
 /** Resolve and re-verify skills; throws on unknown names or digest mismatch. */
-export function compose(root, names) {
+export function compose(root, names, presetName) {
   const { catalog, catalogSha256 } = loadCatalog(root);
   const index = new Map(catalog.skills.map((s) => [s?.name, s]));
+  if (presetName !== undefined) {
+    if (!catalog.presets || !Object.hasOwn(catalog.presets, presetName)) {
+      throw new Error(`unknown preset "${presetName}" not in ${CATALOG_FILE}`);
+    }
+    const preset = catalog.presets[presetName];
+    validatePreset(presetName, preset, index);
+    names = [...new Set([...preset.skills, ...names])];
+  }
   const unknown = names.filter((n) => !index.has(n));
   if (unknown.length > 0) throw new Error(`unknown skill(s) not in ${CATALOG_FILE}: ${unknown.join(', ')}`);
   const skills = [];
@@ -279,12 +314,13 @@ export function compose(root, names) {
   }
   const header = `# Composed skills\n\n<!-- ${COMPOSE_SCHEMA} catalog_sha256: ${catalogSha256} -->\n\nSkills in order: ${names.join(', ')}.\n`;
   const prompt_markdown = [header, ...sections].join('\n---\n\n');
-  return { schema: COMPOSE_SCHEMA, catalog_sha256: catalogSha256, skills, prompt_markdown };
+  const file_hashes = Object.fromEntries(skills.map((skill) => [skill.path, skill.sha256]));
+  return { schema: COMPOSE_SCHEMA, catalog_sha256: catalogSha256, skills, file_hashes, prompt_markdown };
 }
 
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
-  const opts = { command, write: false, check: false, json: false, help: false, skills: undefined, out: undefined, root: undefined };
+  const opts = { command, write: false, check: false, json: false, help: false, preset: undefined, skills: undefined, out: undefined, root: undefined };
   for (let i = 0; i < rest.length; i++) {
     let arg = rest[i];
     let inline;
@@ -303,6 +339,7 @@ export function parseArgs(argv) {
       case '--write': opts.write = true; break;
       case '--check': opts.check = true; break;
       case '--json': opts.json = true; break;
+      case '--preset': opts.preset = value(); break;
       case '--skills': opts.skills = value(); break;
       case '--out': opts.out = value(); break;
       case '--root': opts.root = value(); break;
@@ -330,7 +367,7 @@ export function main(argv, io = { stdout: process.stdout, stderr: process.stderr
     const root = path.resolve(opts.root ?? io.env[ROOT_ENV] ?? defaultRoot());
     if (opts.command === 'catalog') {
       if (opts.write === opts.check) throw new UsageError('catalog requires exactly one of --write or --check');
-      if (opts.skills !== undefined || opts.json || opts.out !== undefined) throw new UsageError('catalog accepts only --write, --check and --root');
+      if (opts.preset !== undefined || opts.skills !== undefined || opts.json || opts.out !== undefined) throw new UsageError('catalog accepts only --write, --check and --root');
       if (opts.write) {
         const catalog = writeCatalog(root);
         io.stdout.write(`wrote ${CATALOG_FILE}: ${catalog.skills.length} skills\n`);
@@ -342,12 +379,14 @@ export function main(argv, io = { stdout: process.stdout, stderr: process.stderr
         io.stderr.write('Regenerate with: node scripts/compose.mjs catalog --write\n');
         return 1;
       }
-      io.stdout.write(`PASS ${CATALOG_FILE} in sync with skills/*/SKILL.md\n`);
+      io.stdout.write(`PASS ${CATALOG_FILE} in sync with skills and presets\n`);
       return 0;
     }
     if (opts.command === 'compose') {
       if (opts.write || opts.check) throw new UsageError('compose does not accept --write or --check');
-      const manifest = compose(root, parseSkillList(opts.skills));
+      if (opts.preset === undefined && opts.skills === undefined) throw new UsageError('compose requires --preset or --skills');
+      const names = opts.skills === undefined ? [] : parseSkillList(opts.skills);
+      const manifest = compose(root, names, opts.preset);
       const output = opts.json ? serialize(manifest) : manifest.prompt_markdown;
       if (opts.out !== undefined) {
         writeFileSync(path.resolve(opts.out), output);

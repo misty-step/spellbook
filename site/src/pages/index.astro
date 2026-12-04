@@ -4,42 +4,66 @@ import HeadlineText from '../components/HeadlineText.astro';
 import { getGraph } from '../lib/content.mjs';
 import { getHome } from '../lib/home.mjs';
 import '../styles/home.css';
-const page = getHome(await getGraph());
-const { hero, sections: { skills, core, check, install, philosophy } } = page;
+const graph = await getGraph();
+const page = getHome(graph);
+const { hero, sections: { catalog, quintessence, skills, core, check, install, philosophy } } = page;
 ---
 <SiteLayout title={page.title} description={hero.sub} nav={page.nav} navCta={page.navCta}>
   <div class="frame">
-    <section class="hero">
-      <h1><HeadlineText text={hero.headline} /></h1>
-      <p class="hero-sub">{hero.sub}</p>
-      <div class="actions">
-        <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
-        <a class="sp-secondary" href={hero.secondary.href}>{hero.secondary.label}</a>
+    <div class="hero home-split">
+      <div class="hero-copy">
+        <h1><HeadlineText text={hero.headline} /></h1>
+        <p class="hero-sub">{hero.sub}</p>
+        <div class="actions">
+          <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
+          <a class="sp-link" href={hero.secondary.href}>{hero.secondary.label}</a>
+        </div>
       </div>
-      <p class="hero-proof">{hero.proof}</p>
+      <section class="compose-panel" id="catalog">
+        <div class="compose-head">
+          <h2>{catalog.title}</h2>
+          <a class="sp-link" href={catalog.source.href}><code>{catalog.source.label}</code></a>
+        </div>
+        <dl class="role-list">
+          {catalog.presets.map(([name, preset]) => (
+            <div class="role-row">
+              <dt><code>{name}</code></dt>
+              <dd>{preset.description}</dd>
+            </div>
+          ))}
+        </dl>
+        <pre class="sp-code compose-example" tabindex="0" aria-label="Compose a prompt from a role preset"><code>{catalog.example}</code></pre>
+        <p class="compose-note">Add skills with <code>--skills</code>. The JSON manifest records the exact SHA-256 of every skill file read in <code>file_hashes</code>.</p>
+      </section>
+    </div>
+
+    <section class="home-section home-split principle" id="quintessence">
+      <div class="section-head">
+        <h2>{quintessence.title}</h2>
+        <p class="principle-definition">{quintessence.definition}</p>
+      </div>
+      <div class="section-head">
+        <p class="section-intro">{quintessence.body}</p>
+        <div class="actions"><a class="sp-link" href={quintessence.source.href}>{quintessence.source.label}</a></div>
+      </div>
     </section>
 
     <section class="home-section" id="skills">
       <div class="section-head">
         <h2><HeadlineText text={skills.title} /></h2>
         <p class="section-intro">{skills.intro}</p>
+        <div class="actions"><a class="sp-link" href={skills.library.href}>{skills.library.label}</a></div>
       </div>
-      <ol class="skill-grid" role="list">
-        {skills.items.map((item) => (
-          <li class="sp-card skill-card">
-            <div class="skill-card-head">
-              <span class="skill-index">{item.index}</span>
-              {item.script && <a class="sp-tag skill-script-tag" href={item.script.url}>+ {item.script.name}</a>}
-            </div>
-            <h3 class="skill-card-title"><a class="sp-link" href={item.url}>{item.name}</a></h3>
-            <p class="skill-card-desc">{item.description}</p>
-            <div class="skill-card-foot">
-              <code class="skill-path">{item.id}</code>
-              <a class="sp-link skill-read" href={item.url}>Read</a>
-            </div>
-          </li>
+      <div class="skill-groups">
+        {skills.groups.map(([category, entries]) => (
+          <div class="skill-group">
+            <h3>{category}</h3>
+            <ul role="list">
+              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a></li>)}
+            </ul>
+          </div>
         ))}
-      </ol>
+      </div>
     </section>
 
     <section class="home-section home-split" id="core">

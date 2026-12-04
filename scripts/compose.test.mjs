@@ -123,11 +123,14 @@ test('compose emits a verified manifest with skills in requested order', () => {
   assert.equal(manifest.schema, 'spellbook.compose/v1');
   assert.equal(manifest.catalog_sha256, sha(catalogBytes));
   assert.deepEqual(manifest.skills.map((s) => s.name), ['zeta', 'alpha']);
+  const expectedHashes = {};
   for (const entry of manifest.skills) {
     const raw = readFileSync(path.join(root, entry.path));
-    assert.equal(entry.sha256, sha(raw));
+    expectedHashes[entry.path] = sha(raw);
+    assert.equal(entry.sha256, expectedHashes[entry.path]);
     assert.equal(entry.bytes, raw.length);
   }
+  assert.deepEqual(manifest.file_hashes, expectedHashes);
   assert.deepEqual(manifest.skills.map((s) => s.category), ['design', 'research']);
   const md = manifest.prompt_markdown;
   assert.ok(md.indexOf('## Skill: zeta') < md.indexOf('## Skill: alpha'));
@@ -142,6 +145,82 @@ test('compose emits a verified manifest with skills in requested order', () => {
   const out = path.join(root, 'out.json');
   assert.equal(run(['compose', '--skills', 'zeta,alpha', '--json', '--out', out], root).code, 0);
   assert.deepEqual(JSON.parse(readFileSync(out, 'utf8')), manifest);
+});
+
+test('all four catalog presets resolve in curated order and hash the skill bytes', () => {
+  const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
+  assert.deepEqual(Object.keys(catalog.presets), ['chief', 'orchestrator', 'ui-builder', 'verifier']);
+  for (const [name, preset] of Object.entries(catalog.presets)) {
+    const result = run(['compose', '--preset', name, '--json'], REPO);
+    assert.equal(result.code, 0, result.stderr);
+    const manifest = JSON.parse(result.stdout);
+    assert.deepEqual(manifest.skills.map((skill) => skill.name), preset.skills);
+    assert.deepEqual(manifest.file_hashes, Object.fromEntries(preset.skills.map((skill) => {
+      const file = `skills/${skill}/SKILL.md`;
+      return [file, sha(readFileSync(path.join(REPO, file)))];
+    })));
+  }
+});
+
+test('compose appends new skills to a preset in requested order and writes the JSON manifest', () => {
+  const root = makeFixture();
+  writeFileSync(path.join(root, 'presets.json'), JSON.stringify({
+    chief: { description: 'Guide the work.', skills: ['zeta'] },
+  }));
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+
+  const out = path.join(root, 'out.json');
+  const result = run(['compose', '--preset', 'chief', '--skills', 'mid,zeta,alpha', '--json', '--out', out], root);
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stdout, '');
+  const manifest = JSON.parse(readFileSync(out, 'utf8'));
+  assert.equal(manifest.schema, 'spellbook.compose/v1');
+  assert.deepEqual(manifest.skills.map((skill) => skill.name), ['zeta', 'mid', 'alpha']);
+  assert.equal(run(['compose', '--preset', 'chief', '--skills', 'alpha,alpha'], root).code, 2);
+});
+
+test('unknown presets fail closed even with valid extra skills and an output path', () => {
+  const root = makeFixture();
+  writeFileSync(path.join(root, 'presets.json'), JSON.stringify({
+    chief: { description: 'Guide the work.', skills: ['zeta'] },
+  }));
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+
+  const out = path.join(root, 'out.json');
+  writeFileSync(out, 'previous output');
+  for (const name of ['ghost', 'constructor', '__proto__', '']) {
+    const result = run(['compose', '--preset', name, '--skills', 'alpha', '--json', '--out', out], root);
+    assert.equal(result.code, 1, result.stderr);
+    assert.match(result.stderr, /unknown preset/);
+    assert.equal(result.stdout, '');
+    assert.equal(readFileSync(out, 'utf8'), 'previous output');
+  }
+});
+
+test('catalog --check rejects preset drift and references to unknown skills', () => {
+  const root = makeFixture();
+  const presetsFile = path.join(root, 'presets.json');
+  const presets = { chief: { description: 'Guide the work.', skills: ['alpha'] } };
+  writeFileSync(presetsFile, JSON.stringify(presets));
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+  assert.equal(run(['catalog', '--check'], root).code, 0);
+
+  const catalogFile = path.join(root, 'catalog.json');
+  const catalog = JSON.parse(readFileSync(catalogFile, 'utf8'));
+  catalog.presets.chief.skills = ['ghost'];
+  writeFileSync(catalogFile, JSON.stringify(catalog));
+  const stale = run(['catalog', '--check'], root);
+  assert.equal(stale.code, 1);
+  assert.match(stale.stderr, /presets differ from presets\.json/);
+  const compose = run(['compose', '--preset', 'chief'], root);
+  assert.equal(compose.code, 1);
+  assert.match(compose.stderr, /preset "chief" references unknown skill\(s\): ghost/);
+
+  presets.chief.skills = ['ghost'];
+  writeFileSync(presetsFile, JSON.stringify(presets));
+  const broken = run(['catalog', '--check'], root);
+  assert.equal(broken.code, 1);
+  assert.match(broken.stderr, /preset "chief" references unknown skill\(s\): ghost/);
 });
 
 test('compose fails closed on unknown, duplicate or empty skill lists', () => {
@@ -189,12 +268,13 @@ test('the committed repository catalog is in sync with skills/*/SKILL.md', () =>
   assert.equal(res.code, 0, res.stderr);
 });
 
-test('catalog.json and compose.mjs carry zero private data', () => {
+test('catalog, presets, composer, and composed roles carry zero private data', () => {
   const banned = [
     ['misty', 'step'].join('-'),
     ['misty', 'step'].join(''),
     ['super', 'cortex'].join(''),
     ['perse', 'phone'].join(''),
+    ['seren', 'ity'].join(''),
     ['kay', 'lee'].join(''),
     ['phae', 'drus'].join(''),
     ['over', 'mind'].join(''),
@@ -204,9 +284,17 @@ test('catalog.json and compose.mjs carry zero private data', () => {
     ['business', 'ops'].join(':'),
   ];
   const email = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/i;
-  for (const rel of ['catalog.json', 'scripts/compose.mjs']) {
-    const text = readFileSync(path.join(REPO, rel), 'utf8').toLowerCase();
-    for (const term of banned) assert.ok(!text.includes(term), `${rel} contains a banned private term`);
-    assert.ok(!email.test(text), `${rel} contains an email address`);
+  const publicInputs = ['catalog.json', 'presets.json', 'scripts/compose.mjs'];
+  const texts = publicInputs.map((rel) => [rel, readFileSync(path.join(REPO, rel), 'utf8')]);
+  const { presets } = JSON.parse(texts[0][1]);
+  for (const name of Object.keys(presets)) {
+    const result = run(['compose', '--preset', name, '--json'], REPO);
+    assert.equal(result.code, 0, result.stderr);
+    texts.push([name, result.stdout]);
+  }
+  for (const [source, content] of texts) {
+    const text = content.toLowerCase();
+    for (const term of banned) assert.ok(!text.includes(term), `${source} contains a banned private term`);
+    assert.ok(!email.test(text), `${source} contains an email address`);
   }
 });

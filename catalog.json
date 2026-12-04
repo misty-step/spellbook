@@ -37,8 +37,8 @@
       "name": "design",
       "description": "Visual and interaction craft: DESIGN.md Active Folio parity with exact-or-absent copy and screenshot-recorded third-party widgets, brief inference and craft exemplars, tactile feedback, purposeful motion, accessible interaction states, Calm Editorial Evidence, and deterministic checks.",
       "path": "skills/design/SKILL.md",
-      "sha256": "8c9ff4a8cb0a353e84815b7e68c8072a0aa9e7280153dec4609f8e3c652a9db0",
-      "bytes": 7031,
+      "sha256": "958c95953ea8f1bdbd7232b4b20bff08bcb6bf6bfcec8b8714bc0bd3ad5c6a9d",
+      "bytes": 7333,
       "category": "design"
     },
     {
@@ -101,8 +101,8 @@
       "name": "present",
       "description": "Show, don't tell: hand back multi-step, long-running, or overnight work as a reader-first visual catch-up — Reader-First Medium Ladder, self-contained interactive HTML briefings (replacing narrated retro videos) for catch-ups, night-shift summaries, and release briefings, 5-Beat Catch-Up Frame (Look at this · What differs · Pay attention to · Why · Needs you), and Execution Route Maps for agent behavior.",
       "path": "skills/present/SKILL.md",
-      "sha256": "5fd2b48ef2f61caca1de56f6c9b9e7ed1acb2078a815f4ebe18bc9bb0647ba22",
-      "bytes": 4839,
+      "sha256": "4f54b617ff88d030b85edd1ecaad917480058367e9014285bc95c13c28a96647",
+      "bytes": 4881,
       "category": "communication"
     },
     {
@@ -117,8 +117,8 @@
       "name": "prototype",
       "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
       "path": "skills/prototype/SKILL.md",
-      "sha256": "30def86c5a5a0794a954b2a046d24c847c7129f316d79892abff73d54d79adc0",
-      "bytes": 8095,
+      "sha256": "775cbb35b8bb964cb5a3477f31082ae49d6256acffe314fb06090eaff575ed2c",
+      "bytes": 8039,
       "category": "design"
     },
     {
@@ -193,5 +193,40 @@
       "bytes": 9714,
       "category": "verification"
     }
-  ]
+  ],
+  "presets": {
+    "chief": {
+      "description": "Dialogue, intent, strategy, taste, and presentation.",
+      "skills": [
+        "misty",
+        "define-product",
+        "design",
+        "present"
+      ]
+    },
+    "orchestrator": {
+      "description": "Execution, verification, evidence, and shipping.",
+      "skills": [
+        "misty",
+        "verify",
+        "release-watch"
+      ]
+    },
+    "ui-builder": {
+      "description": "Design, prototyping, interaction, and motion review.",
+      "skills": [
+        "design",
+        "prototype",
+        "emil-design-eng",
+        "animate",
+        "review-animations"
+      ]
+    },
+    "verifier": {
+      "description": "Independent proof and simplicity review.",
+      "skills": [
+        "verify"
+      ]
+    }
+  }
 }

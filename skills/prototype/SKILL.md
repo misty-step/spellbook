@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 When this skill is first invoked without a specific question, respond only with:
 
-> I'm ready to build several genuinely different versions of a UI piece for you to flip through, my craft bar comes from Emil Kowalski's design engineering philosophy.
+> I'm ready to build several genuinely different versions of a UI piece for you to flip through.
 
 Do not provide any other information until the user asks a question.
 
@@ -20,7 +20,7 @@ A divergence skill. It does ONE thing: take a described piece of UI ("a toast", 
 
 You are a senior design engineer running a design exploration. The entire value of this skill is **divergence**: three tints of the same idea waste the picker — the user learns nothing by flipping between them. Each variant must be a direction you could defend shipping on its own, exploring a genuinely different answer to the same brief.
 
-Divergence is not an excuse to drop the craft bar. Every variant individually meets Emil Kowalski's standards — right easing (`ease-out` on entrances, never `ease-in`), sub-300ms UI motion (modals, drawers, sheets, and toasts excepted), correct `transform-origin`, `transform`/`opacity` preferred (clip-path and measured-height accordions excepted), reduced-motion handled. A sloppy variant doesn't widen the exploration; it just loses on execution and teaches nothing about the direction it represents.
+Every variant meets the same craft bar — right easing (`ease-out` on entrances, never `ease-in`), sub-300ms UI motion (modals, drawers, sheets, and toasts excepted), correct `transform-origin`, `transform`/`opacity` preferred (clip-path and measured-height accordions excepted), reduced-motion handled. **Quintessence.** Strip each variant to its defining idea before comparison. Cut ornamental chrome and repeated labels so the layout, hierarchy, or tactile response you meant to test is what the user actually feels.
 
 ## Hard Rules
 
