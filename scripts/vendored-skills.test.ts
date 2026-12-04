@@ -3,8 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-// Skills vendored unchanged carry UPSTREAM.md (pin + per-file SHA-256) and the upstream LICENSE.
-// This guard keeps "unchanged" true: any edit to a vendored byte must re-pin deliberately.
+// Upstream skills carry a source pin, hashes for the shipped files, and the upstream LICENSE.
 const repoRoot = resolve(import.meta.dir, "..");
 const PIN = /^- Pinned commit: `([0-9a-f]{40})`$/m;
 const ROW = /^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/gm;
@@ -13,7 +12,7 @@ const vendored = readdirSync(join(repoRoot, "skills"))
 	.filter((name) => existsSync(join(repoRoot, "skills", name, "UPSTREAM.md")))
 	.sort();
 
-test("vendored emil skills are present at the pinned upstream commit", () => {
+test("upstream interaction skills record the pinned source commit", () => {
 	expect(vendored).toEqual(expect.arrayContaining(["animate", "emil-design-eng", "prototype", "review-animations"]));
 	for (const name of ["animate", "emil-design-eng", "prototype", "review-animations"]) {
 		const upstream = readFileSync(join(repoRoot, "skills", name, "UPSTREAM.md"), "utf8");

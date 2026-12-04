@@ -1,0 +1,232 @@
+{
+  "schema": "spellbook.catalog/v1",
+  "skills": [
+    {
+      "name": "animate",
+      "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
+      "path": "skills/animate/SKILL.md",
+      "sha256": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
+      "bytes": 12122,
+      "category": "design"
+    },
+    {
+      "name": "be-delusional",
+      "description": "On explicit request, challenge the current design from first principles for a deliberate redesign, performance sweep, or overnight deep pass without expanding scope or weakening proof.",
+      "path": "skills/be-delusional/SKILL.md",
+      "sha256": "33b3e415d8724e4450140cdc8c2b92b254da9d7d13b8a9c7a191539c2a282559",
+      "bytes": 1972,
+      "category": "method"
+    },
+    {
+      "name": "council",
+      "description": "Use for consequential design decisions that benefit from three independent model families planning, one coordinator synthesizing, and the same sessions reviewing the implemented diff.",
+      "path": "skills/council/SKILL.md",
+      "sha256": "386ff65b58ac8f8a4043e7cee67f3df5cd0ac7485ce06d74d5c940decff80f6c",
+      "bytes": 1949,
+      "category": "method"
+    },
+    {
+      "name": "define-product",
+      "description": "Bootstrap, author, or reconcile a repository's present-tense PRODUCT.md Active Folio contract — greenfield or legacy, with #depth, agents as first-class users, an explicit fold-in / resurrect / start-fresh scope decision, capability-only stories that name third-party flow owners, and zero template bureaucracy.",
+      "path": "skills/define-product/SKILL.md",
+      "sha256": "335e5d87293a94f6f59c1dd2d5a8fa4ae3dfa012a8204ca74eec40ad580cfa5d",
+      "bytes": 5706,
+      "category": "method"
+    },
+    {
+      "name": "design",
+      "description": "Visual and interaction craft: DESIGN.md Active Folio parity with exact-or-absent copy and screenshot-recorded third-party widgets, brief inference and craft exemplars, tactile feedback, purposeful motion, accessible interaction states, Calm Editorial Evidence, and deterministic checks.",
+      "path": "skills/design/SKILL.md",
+      "sha256": "958c95953ea8f1bdbd7232b4b20bff08bcb6bf6bfcec8b8714bc0bd3ad5c6a9d",
+      "bytes": 7333,
+      "category": "design"
+    },
+    {
+      "name": "design-exploration",
+      "description": "Run high-signal design explorations: problem-first framing, genuinely distinct structural and typographic directions instead of costume themes, zero narrator copy, locked canonical assets, a headed visual pre-critique gate before human eyes, a three-config blind Design Arena whenever new visual design is introduced (new product UI surfaces, redesigns, visual-system changes) with durable owner verdicts fed back into taste and skills, and compact Bitter-Lesson briefs and rubrics.",
+      "path": "skills/design-exploration/SKILL.md",
+      "sha256": "489358d97c3960bfcc5476d2a72aa3f548d18504060f43ac72aa54b93f537c86",
+      "bytes": 8534,
+      "category": "design"
+    },
+    {
+      "name": "emil-design-eng",
+      "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
+      "path": "skills/emil-design-eng/SKILL.md",
+      "sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6",
+      "bytes": 28257,
+      "category": "design"
+    },
+    {
+      "name": "eval-engineering",
+      "description": "Use when designing, auditing or operating evals for in-app AI features, for cold agents driving tools and apps on a human's behalf, or for factory agents, harnesses, skills, verifiers and design or copywriting loops: before writing a grader or rubric, before trusting an automated judge's score, before promoting or pruning a skill, rule or scaffold on measured evidence, and whenever an eval suite needs to run continuously across the factory.",
+      "path": "skills/eval-engineering/SKILL.md",
+      "sha256": "e0173dd205d68c2d67353c9ac65eb2a3618f78dab9f4e16ab266cc2c2d892e7b",
+      "bytes": 12506,
+      "category": "verification"
+    },
+    {
+      "name": "foundations",
+      "description": "Baseline project-health standards and deterministic repo audit (misty-check.mjs) for every repository: agents as first-class headless users with full human-action parity, self-describing services with route-generated /llms.txt and /openapi.json, searchable logs, wall-clock time as a diagnostic signal, Unix scope discipline, capability-only stories with exact-or-absent copy, behavior-only tests and region-scoped rendered proof, and production observability, error and CSP capture, and auto-triage readiness as a default on anything deployed.",
+      "path": "skills/foundations/SKILL.md",
+      "sha256": "9fa5dd4fe3e09f9b7b57463479aa127830bc2f1bf0d63aba0178e7292d7e619e",
+      "bytes": 13837,
+      "category": "method"
+    },
+    {
+      "name": "harness-experiments",
+      "description": "Run ordinary dispatches as single-variable harness experiments: treat every rule, skill, prompt section and orchestration layer as a falsifiable hypothesis, tag real runs as ablation arms in a secret-free ledger (never ablating safety, secrets, isolation or independent verification), read phase-level wall-clock time against diff size on every run, keep slices small and deep-reasoning seats on decomposition, cap unattended repair passes, close every substantive owner taste or workflow critique as a tracked harness-exp-NNN record (trigger, one concrete skill, schema or gate mutation, a measurable next-run check, and a kept, reverted or pending outcome), and periodically graduate recurring friction into deterministic code while deleting scaffolding the ledger shows has stopped earning its place.",
+      "path": "skills/harness-experiments/SKILL.md",
+      "sha256": "117b1aa02f6ccd39fbb95d0bc78d7a49200b1c9bd6ec74d7f0fb64c5e589786f",
+      "bytes": 16657,
+      "category": "reflection"
+    },
+    {
+      "name": "misty",
+      "description": "Core software-factory method: Active Folio-to-code reconciliation, information-hiding decomposition, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline craft, cross-family two-axis verification, and autonomous delivery.",
+      "path": "skills/misty/SKILL.md",
+      "sha256": "8a90a4349c9c4a7afe73496afdb5df4234e5bdac77d9afd3362611bc1f93259f",
+      "bytes": 6307,
+      "category": "method"
+    },
+    {
+      "name": "pre-design-research",
+      "description": "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: a fold-in / resurrect / start-fresh verdict backed by a shown search of existing and archived tools, two to four concrete reference implementations with the mechanism that makes each work, an agent-first headless contract sketched before any interface, and a one-page tradeoff and falsification brief with wall-clock and complexity budgets and a named real-path proof.",
+      "path": "skills/pre-design-research/SKILL.md",
+      "sha256": "326c4feae61a74e7cb975fc01f74f5bd1300862fc6f72707f33ec7e497747a32",
+      "bytes": 9257,
+      "category": "research"
+    },
+    {
+      "name": "present",
+      "description": "Show, don't tell: hand back multi-step, long-running, or overnight work as a reader-first visual catch-up — Reader-First Medium Ladder, self-contained interactive HTML briefings (replacing narrated retro videos) for catch-ups, night-shift summaries, and release briefings, 5-Beat Catch-Up Frame (Look at this · What differs · Pay attention to · Why · Needs you), and Execution Route Maps for agent behavior.",
+      "path": "skills/present/SKILL.md",
+      "sha256": "4f54b617ff88d030b85edd1ecaad917480058367e9014285bc95c13c28a96647",
+      "bytes": 4881,
+      "category": "communication"
+    },
+    {
+      "name": "project-anatomy",
+      "description": "Generate an on-demand, timestamped, self-contained interactive HTML snapshot of a repository's real current anatomy — system map, module depth and state ownership, live routes, endpoints and hooks, Active Folio versus reality, and recent evolution — derived from the checked-out revision instead of hand-maintained architecture prose, and archived as a dated milestone to compare across time.",
+      "path": "skills/project-anatomy/SKILL.md",
+      "sha256": "bc7f651519bfcd77877ac06042dd4fe6e8ff0630f7ea4b1b3a70efc655466d72",
+      "bytes": 3502,
+      "category": "communication"
+    },
+    {
+      "name": "prototype",
+      "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
+      "path": "skills/prototype/SKILL.md",
+      "sha256": "775cbb35b8bb964cb5a3477f31082ae49d6256acffe314fb06090eaff575ed2c",
+      "bytes": 8039,
+      "category": "design"
+    },
+    {
+      "name": "reflect",
+      "description": "Five compounding maintenance loops run on a cadence by a cold reader: session reflection into skill and rule pruning, verification health checks without tautological tests, a Day-1 entropy audit that deletes duplicate implementations, shallow wrappers and dead shims, learning extraction into atomic active-recall items for the human operator, and harness ablation that proves empirically which skills, rules and design packs earn their place.",
+      "path": "skills/reflect/SKILL.md",
+      "sha256": "70d107065008514734a0b473d830454ab1b6698a46fcc6974ac9cf021ea6d41e",
+      "bytes": 5841,
+      "category": "reflection"
+    },
+    {
+      "name": "release-watch",
+      "description": "Verify a merged change through deployment, live build identity, and one real user journey.",
+      "path": "skills/release-watch/SKILL.md",
+      "sha256": "13e16786c201fad325a5ec1f7243499c76c6625bb27dcb446796cfcd1c26d6a8",
+      "bytes": 1490,
+      "category": "verification"
+    },
+    {
+      "name": "research",
+      "description": "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note.",
+      "path": "skills/research/SKILL.md",
+      "sha256": "be85e2c599cb77d5e8b7f0b014ddf68d789a616ab58af565d9e53ff446328a7e",
+      "bytes": 3725,
+      "category": "research"
+    },
+    {
+      "name": "resolve-merge-conflicts",
+      "description": "Resolve Git merge conflicts by extracting only unresolved paths, conflict hunks, and compact diffs with scripts/extract_conflict_context.py.",
+      "path": "skills/resolve-merge-conflicts/SKILL.md",
+      "sha256": "61b6aba5897c0f35a622444e5832b9cc10a34e6b8a40d694d74a659d877213f7",
+      "bytes": 928,
+      "category": "git"
+    },
+    {
+      "name": "review-animations",
+      "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+      "path": "skills/review-animations/SKILL.md",
+      "sha256": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
+      "bytes": 8309,
+      "category": "design"
+    },
+    {
+      "name": "security-audit",
+      "description": "Evidence-backed security review of a trust boundary or vulnerability claim.",
+      "path": "skills/security-audit/SKILL.md",
+      "sha256": "f73e6c8778cd9fa5687421088d67d4223a73db3026336cda0ffe1aa7200aa956",
+      "bytes": 911,
+      "category": "verification"
+    },
+    {
+      "name": "session-retro",
+      "description": "Use right after a significant agent session, a run that needed operator corrections, or a slice that shipped late or wrong: read the transcript as untrusted data, look through seven environment lenses (automated checks, navigation, review versus implementation, global steering, tool economy, no-ops, information access), keep only findings that survive a six-month durability and routing filter, and hand back Accepted, Rejected and Backlog buckets with every behavioral fix paired to an eval case.",
+      "path": "skills/session-retro/SKILL.md",
+      "sha256": "6a13c4c099edf8a4ef985ef423006d14fb081eb8771cc01f7938127451b70689",
+      "bytes": 8840,
+      "category": "reflection"
+    },
+    {
+      "name": "trace-mining",
+      "description": "Continuously mine session transcripts, human corrections, friction logs and agent traces for recurring failures and flows; triage by leverage; graduate each recurring pattern into the smallest durable artifact (a deterministic check, a sharper skill rule with its why, or a pruned workflow); and measure whether it stops recurring.",
+      "path": "skills/trace-mining/SKILL.md",
+      "sha256": "0f1d409c1ea26c2d6edc35f7c2d982f57bd6fdf401f185e2d6dc1c2b20f81a2b",
+      "bytes": 4169,
+      "category": "reflection"
+    },
+    {
+      "name": "verify",
+      "description": "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes.",
+      "path": "skills/verify/SKILL.md",
+      "sha256": "524c754f9f955e414f1cd276d03cf1e0cc4845f49e3c0170c57a332e5397a2a1",
+      "bytes": 9714,
+      "category": "verification"
+    }
+  ],
+  "presets": {
+    "chief": {
+      "description": "Dialogue, intent, strategy, taste, and presentation.",
+      "skills": [
+        "misty",
+        "define-product",
+        "design",
+        "present"
+      ]
+    },
+    "orchestrator": {
+      "description": "Execution, verification, evidence, and shipping.",
+      "skills": [
+        "misty",
+        "verify",
+        "release-watch"
+      ]
+    },
+    "ui-builder": {
+      "description": "Design, prototyping, interaction, and motion review.",
+      "skills": [
+        "design",
+        "prototype",
+        "emil-design-eng",
+        "animate",
+        "review-animations"
+      ]
+    },
+    "verifier": {
+      "description": "Independent proof and simplicity review.",
+      "skills": [
+        "verify"
+      ]
+    }
+  }
+}

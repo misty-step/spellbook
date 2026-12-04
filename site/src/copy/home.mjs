@@ -1,26 +1,38 @@
 // Single copy home for the spellbook.mistystep.io home page.
-// Dynamic counts, verbatim core rules, and skill listings are read from the repository by src/lib/home.mjs.
+// Counts, core rules, and the catalog are read from the repository by src/lib/home.mjs.
 
 export const home = {
   title: 'spellbook',
   nav: [
     { label: 'Skills', href: '#skills' },
+    { label: 'Catalog', href: '#catalog' },
     { label: 'Core', href: '#core' },
     { label: 'misty-check', href: '#check' },
     { label: 'Philosophy', href: '/philosophy/' },
     { label: 'Search', href: '/search/' },
   ],
   navCta: { label: 'Install', href: '#install' },
-  hero: (facts) => ({
-    headline: 'Craft and philosophy for coding agents.',
-    sub: `Models keep getting better; procedures rot. Spellbook keeps only what compounds: present-tense intent in an Active Folio (PRODUCT.md, plus DESIGN.md for UI), ${facts.coreRules} always-on rules, ${facts.skills} short skills that say what and why, and scripts for anything a machine can check. Portable across harnesses. Formerly mistystack.`,
-    primary: { label: `Browse all ${facts.skillCount} skills`, href: '#skills' },
-    secondary: { label: 'Install', href: '#install' },
-    proof: `Active Folio · ${facts.skillCount} skills · ${facts.coreCount} standing rules · 0 external companion packs · MIT licensed`,
-  }),
+  hero: {
+    headline: 'Compose the craft your agent needs.',
+    sub: 'Spellbook is a library of portable skills for coding agents. Start with a role preset or pick the skills your task calls for.',
+    primary: { label: 'Browse skills', href: '#skills' },
+    secondary: { label: 'Quintessence', href: '#quintessence' },
+  },
+  catalog: {
+    title: 'Role presets',
+    example: 'node scripts/compose.mjs compose --preset ui-builder --json',
+    source: { label: 'catalog.json', href: '/catalog.json' },
+  },
+  quintessence: {
+    title: 'Quintessence',
+    definition: 'The purest, most concentrated essence of something.',
+    body: 'Strip redundant cards, pill badges, decorative borders, and filler copy. Let precise alignment and clear hierarchy guide the eye. Give every action a tactile response.',
+    source: { label: 'Read the design skill', href: '/library/skills/design/#craft-exemplars' },
+  },
   skills: (facts) => ({
-    title: `${facts.Skills} skills. What and why only.`,
-    intro: 'Every skill stays brief enough to read in seconds. Click any card to inspect its verbatim Markdown and deterministic companion script.',
+    title: `${facts.Skills} composable skills.`,
+    intro: 'Each skill has a focused job. Read it on its own or pass its name to the composer.',
+    library: { label: 'Filter the library', href: '/library/' },
   }),
   core: (facts) => ({
     title: `${facts.CoreRules} rules. Every session.`,

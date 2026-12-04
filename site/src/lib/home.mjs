@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { home } from '../copy/home.mjs';
 import { release, repoRoot, repositoryUrl } from './release.mjs';
 import { auditRepo, formatScorecard } from '../../../skills/foundations/scripts/misty-check.mjs';
@@ -48,8 +50,10 @@ function factsOf({ lines, skillDocs }) {
 export const countFacts = (graph) => factsOf(inventory(graph));
 
 function build(graph) {
-  const { core, lines, skillDocs } = inventory(graph);
-  const facts = factsOf({ lines, skillDocs });
+  const contents = inventory(graph);
+  const { core, lines } = contents;
+  const facts = factsOf(contents);
+  const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'catalog.json'), 'utf8'));
 
   // Run misty-check against this repository at build time for a real, honest preview.
   const audit = auditRepo(repoRoot);
@@ -66,20 +70,13 @@ function build(graph) {
     title: home.title,
     nav: home.nav,
     navCta: home.navCta,
-    hero: home.hero(facts),
+    hero: home.hero,
     sections: {
+      catalog: { ...home.catalog, presets: Object.entries(catalog.presets) },
+      quintessence: home.quintessence,
       skills: {
         ...home.skills(facts),
-        items: skillDocs.map((doc, idx) => ({
-          index: String(idx + 1).padStart(2, '0'),
-          name: doc.skill.name,
-          title: doc.title,
-          description: doc.skill.description,
-          url: doc.url,
-          id: doc.id,
-          words: doc.skill.words,
-          script: doc.skill.script,
-        })),
+        groups: Object.entries(Object.groupBy(catalog.skills, (skill) => skill.category)),
       },
       core: {
         ...home.core(facts),

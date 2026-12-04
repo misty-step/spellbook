@@ -251,6 +251,8 @@ async function main() {
     for (const link of links) checkLink(link.value, `/${file}`, link.label);
   }
   required('index.html');
+  const catalog = required('catalog.json');
+  expect(catalog?.equals(await readFile(path.join(root, 'catalog.json'))), 'catalog.json: shipped bytes must match the repository catalog');
   required('library/index.html');
   required('library/core/index.html');
   required('library/misty/index.html');

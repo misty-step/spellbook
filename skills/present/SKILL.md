@@ -21,7 +21,7 @@ Narrated slideshow retro videos are retired. A narrated video holds the reader t
 
 - **Real data, drawn live** — interactive SVG or Canvas charts, timelines, sparklines, pass/fail matrices, and architecture or state diagrams built from the run's actual numbers, with detail on hover and focus; never a decorative or invented figure.
 - **Real verification evidence** — embedded playable `.mp4` or `.webm` walkthroughs of what actually shipped and side-by-side before/after screenshots, each beside the claim it proves. Video survives as evidence inside the briefing, never as the briefing.
-- **Calm editorial craft** — use type-led hierarchy, purposeful whitespace, hairline structure, and one focal idea per screen. Group the headline, evidence and next action so they read together at `390px` and `1440px` in both themes. Give controls crisp keyboard focus and immediate feedback.
+- **Quintessence** — give each screen one focal idea and group the headline, proof, and next action so they read together at `390px` and `1440px` in both themes. Cut filler, badges, and nested panels that compete with the evidence. Use type and whitespace to carry hierarchy. Give controls crisp keyboard focus and immediate feedback.
 - **Opens anywhere, breaks nowhere** — zero external CDN dependencies (styles, scripts, fonts, and media travel with the page), and safe on an opaque origin such as a `sandbox="allow-scripts"` frame or a local file: `<button type="button">` handlers instead of `<form>` submits, no reliance on storage, cookies, or cross-origin requests, and `0` CSP violations or console errors when opened in a headed browser.
 
 ## 5-Beat Catch-Up Frame

@@ -1,92 +1,52 @@
-/*
-  The home page on the brand tokens: hero, clickable 7-skill grid, always-on core,
-  deterministic misty-check preview, harness install tabs, and philosophy callout.
-  Every value uses a brand token, a ratio of one, or a structural length.
-*/
-
-.hero { display: grid; justify-items: start; gap: var(--space-lg); padding-block-start: var(--space-section); }
-.hero > h1 { max-inline-size: 13em; }
-.hero-sub { max-inline-size: 38em; font-size: clamp(var(--body-size), 2vw, calc(var(--body-size) * 1.2)); color: var(--muted); }
-.hero-proof { color: var(--muted); font: var(--type-mono); font-size: var(--label-size); letter-spacing: var(--mono-tracking); }
+.hero {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+  padding-block-start: var(--space-section);
+}
+.hero-copy { display: grid; justify-items: start; gap: var(--space-lg); min-inline-size: 0; }
+.hero-copy h1 { max-inline-size: 13em; }
+.hero-copy .actions { column-gap: var(--space-md); }
+.hero-sub { max-inline-size: 33em; color: var(--muted); font-size: clamp(var(--body-size), 2vw, calc(var(--body-size) * 1.2)); }
 
 .home-section { display: grid; gap: var(--space-lg); padding-block-start: var(--space-section); }
-.section-head { display: grid; align-content: start; gap: var(--space-md); max-inline-size: 42em; }
+.section-head { display: grid; align-content: start; gap: var(--space-md); min-inline-size: 0; max-inline-size: 42em; }
 .home-section h2 { font-size: clamp(calc(var(--heading-size) * 0.625), 5vw, var(--heading-size)); }
 .section-intro { max-inline-size: 40em; color: var(--muted); }
 @media (min-width: 1021px) {
   .home-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
   .home-split > .section-head { padding-inline-end: var(--space-lg); }
+  .hero.home-split { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 }
 
-/* The 7 lean skills: core method anchor across the top, then a symmetrical 3x2 grid of 6 specialist skills. */
-.skill-grid {
+.compose-panel { display: grid; gap: var(--space-sm); min-inline-size: 0; }
+.compose-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-md); }
+.compose-head h2 { font: var(--type-title); }
+.role-list { border-block: 1px solid var(--border); }
+.role-row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-md);
+  grid-template-columns: minmax(8rem, 1fr) 3fr;
+  gap: var(--space-xs) var(--space-md);
+  padding-block: var(--space-sm);
 }
-@media (min-width: 960px) {
-  .skill-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .skill-grid > .skill-card:first-child {
-    grid-column: 1 / -1;
-  }
+.role-row + .role-row { border-block-start: 1px solid var(--border); }
+.role-row dd, .compose-note { color: var(--muted); }
+.compose-panel code { font: var(--type-mono); }
+.compose-panel > .compose-example { white-space: pre-wrap; overflow-wrap: anywhere; }
+.compose-note { font: var(--type-label); }
+
+.principle { border-block-start: 1px solid var(--border); margin-block-start: var(--space-section); }
+.principle-definition { font: var(--type-title); letter-spacing: var(--title-tracking); }
+
+.skill-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.skill-group { border-block-start: 1px solid var(--border); padding-block-start: var(--space-sm); }
+.skill-group h3 { font: var(--type-label); color: var(--muted); text-transform: capitalize; }
+.skill-group ul { margin-block-start: var(--space-xs); }
+.skill-group a { display: inline-flex; align-items: center; min-block-size: 44px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .role-row { grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-sm); }
+  .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.skill-card {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: var(--space-sm);
-  min-inline-size: 0;
-  transition: border-color 140ms ease;
-}
-.skill-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
-}
-.skill-index {
-  color: var(--muted);
-  font: var(--type-mono);
-  font-size: var(--label-size);
-  letter-spacing: var(--mono-tracking);
-}
-.skill-script-tag {
-  text-decoration: none;
-  font: var(--type-mono);
-  font-size: var(--label-size);
-}
-.skill-card-title {
-  font: var(--type-title);
-  letter-spacing: var(--title-tracking);
-}
-.skill-card-title a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.skill-card-desc {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-.skill-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin-block-start: var(--space-xs);
-  padding-block-start: var(--space-sm);
-  border-block-start: 1px solid var(--border);
-  font: var(--type-label);
-  letter-spacing: var(--label-tracking);
-}
-.skill-path {
-  color: var(--muted);
-  font: var(--type-mono);
-  font-size: var(--label-size);
-  overflow-wrap: anywhere;
-}
-.skill-read { flex: none; }
 
 /* The always-on core & misty-check terminal preview. */
 .core-figure { display: grid; gap: var(--space-sm); min-inline-size: 0; }
@@ -105,16 +65,7 @@
 .home-close { justify-items: start; gap: var(--space-md); padding-block-start: var(--space-section); border-block-start: 1px solid var(--border); margin-block-start: var(--space-section); }
 .home-close > h2 { max-inline-size: 18em; }
 
-@media (hover: hover) and (pointer: fine) {
-  .skill-card:hover { border-color: var(--muted); }
-  .skill-card-title a:hover { color: var(--primary); }
-}
-
 @media (max-width: 700px) {
   .hero, .home-section { padding-block-start: var(--space-xl); }
-  .home-close { margin-block-start: var(--space-xl); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-card { transition: none; }
+  .principle, .home-close { margin-block-start: var(--space-xl); }
 }

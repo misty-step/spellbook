@@ -15,6 +15,8 @@ Before any markup, write down in a few lines who uses this surface, the one job 
 
 ## Craft exemplars
 
+**Quintessence** is the purest, most concentrated essence of something. Strip redundant cards, pill badges, decorative borders, and filler copy until every element helps someone read, decide, or act. Simple ≠ plain. Give what remains precise alignment, unmistakable hierarchy, and tactile feedback.
+
 Choose a reference for the job and name what the surface borrows from it.
 
 - **Tactile command surface.** Put the primary action and current state in the first scan. Keep the keyboard path short and give pointer and key presses immediate, visible feedback. A command palette opens instantly, moves selection crisply, and keeps checking or pending feedback in place.
