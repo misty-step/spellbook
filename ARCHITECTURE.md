@@ -28,6 +28,7 @@ lists what was actually run.
 | pi adapter | `package.json` (`pi` key), `adapters/pi/core.ts` | Skills plus an extension that appends the core to the system prompt. |
 | Antigravity adapter | `.antigravity-plugin/plugin.json`, `.agents/skills.json`, `.agents/rules.json` | Skills plus the `rules/` directory, which carries the core. |
 | Vendored skills | `vendor/pocock.lock.json`, `vendor/warp.lock.json`, `scripts/skill-locks.mjs`, `scripts/sync-skills.ts` | Upstream skill bytes pinned by commit and SHA-256. |
+| Catalog and compose | `catalog.json`, `scripts/compose.mjs` | Generated skill index pinned by SHA-256; `compose` resolves skills against it and fails closed on unknown names or digest drift. `fast` runs `catalog --check`. |
 | Checks | `scripts/check` → `scripts/verify` → `scripts/check-runner.ts`, `scripts/verify-plugin.ts` | One gate entry point with `doctor`, `fast`, `verify`, and the older `plugin`/`all` selections. |
 | Site | `site/` (Astro, Pagefind, Cloudflare Worker) | Public handbook, library and skill finder at `spellbook.mistystep.io` (legacy `stack.mistystep.io` redirects). |
 | Release | `.github/workflows/{landmark-release,ci,site-deploy}.yml`, `.landmark.yml`, `scripts/stamp-version.ts`, `scripts/protected-release-check.ts` | A manually dispatched train: notes, CI, tag, `verified` cursor, deploy. |
@@ -203,7 +204,7 @@ by selection (`scripts/verify:28-50`).
 The closure classes are listed below (`scripts/check-runner.ts:73-109`):
 
 - **`non-exec`:** `AGENTS.md`, `.gitignore`, `LICENSE` and similar files.
-- **`shared`:** `scripts/`, `.github/`, `.githooks/`, `package.json` and the
+- **`shared`:** `scripts/`, `.github/`, `.githooks/`, `package.json`, `catalog.json` and the
   gitleaks config.
 - **plugin and site:** `skills/**/*.md`, `rules/core.md`, `vendor/` and `CHANGELOG.md`.
 - **plugin only:** non-Markdown skill files, `adapters/`, the manifests and `assets/`.

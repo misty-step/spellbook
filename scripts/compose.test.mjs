@@ -1,0 +1,212 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { buildCatalog, checkCatalog, parseFrontmatter } from './compose.mjs';
+
+const SCRIPT = fileURLToPath(new URL('./compose.mjs', import.meta.url));
+const REPO = path.resolve(path.dirname(SCRIPT), '..');
+const created = [];
+
+after(() => {
+  for (const dir of created) rmSync(dir, { recursive: true, force: true });
+});
+
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+const SKILLS = {
+  zeta: '---\nname: zeta\ndescription: "Last skill, with a quoted: colon and \\"escapes\\"."\ncategory: Design\n---\n\n# Zeta\n\nZeta body.\n',
+  alpha: "---\nname: alpha\ndescription: 'Single-quoted, it''s fine.'\nmetadata:\n  category: research\n---\n# Alpha\n\nAlpha body.\n",
+  mid: '---\nname: mid\ndescription: Plain unquoted scalar — with a dash\n---\n\n# Mid\n\nMid body.\n',
+};
+
+function makeFixture(skills = SKILLS) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'spellbook-compose-test-'));
+  created.push(dir);
+  for (const [name, content] of Object.entries(skills)) {
+    mkdirSync(path.join(dir, 'skills', name), { recursive: true });
+    writeFileSync(path.join(dir, 'skills', name, 'SKILL.md'), content);
+  }
+  return dir;
+}
+
+function run(args, root) {
+  const res = spawnSync(process.execPath, [SCRIPT, ...args, ...(root ? ['--root', root] : [])], { encoding: 'utf8' });
+  return { code: res.status, stdout: res.stdout, stderr: res.stderr };
+}
+
+function writeSkill(root, name, content) {
+  mkdirSync(path.join(root, 'skills', name), { recursive: true });
+  writeFileSync(path.join(root, 'skills', name, 'SKILL.md'), content);
+}
+
+test('frontmatter parser handles quoted, unquoted and nested scalars', () => {
+  assert.deepEqual(parseFrontmatter(SKILLS.zeta).data, {
+    name: 'zeta',
+    description: 'Last skill, with a quoted: colon and "escapes".',
+    category: 'Design',
+  });
+  assert.equal(parseFrontmatter(SKILLS.alpha).data.description, "Single-quoted, it's fine.");
+  assert.deepEqual(parseFrontmatter(SKILLS.alpha).data.metadata, { category: 'research' });
+  assert.equal(parseFrontmatter(SKILLS.mid).data.description, 'Plain unquoted scalar — with a dash');
+  assert.equal(parseFrontmatter(SKILLS.mid).body, '\n# Mid\n\nMid body.\n');
+});
+
+test('catalog --write is deterministic, sorted by name, and hashes raw bytes', () => {
+  const root = makeFixture();
+  const first = run(['catalog', '--write'], root);
+  assert.equal(first.code, 0, first.stderr);
+  const bytes1 = readFileSync(path.join(root, 'catalog.json'));
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+  const bytes2 = readFileSync(path.join(root, 'catalog.json'));
+  assert.deepEqual(bytes1, bytes2);
+  const text = bytes1.toString('utf8');
+  assert.ok(text.endsWith('}\n'));
+  assert.equal(text, `${JSON.stringify(JSON.parse(text), null, 2)}\n`);
+
+  const catalog = JSON.parse(text);
+  assert.equal(catalog.schema, 'spellbook.catalog/v1');
+  assert.deepEqual(catalog.skills.map((s) => s.name), ['alpha', 'mid', 'zeta']);
+  for (const entry of catalog.skills) {
+    const raw = readFileSync(path.join(root, entry.path));
+    assert.deepEqual(Object.keys(entry), ['name', 'description', 'path', 'sha256', 'bytes', 'category']);
+    assert.equal(entry.path, `skills/${entry.name}/SKILL.md`);
+    assert.equal(entry.sha256, sha(raw));
+    assert.equal(entry.bytes, raw.length);
+  }
+  assert.deepEqual(catalog.skills.map((s) => s.category), ['research', 'general', 'design']);
+  assert.deepEqual(buildCatalog(root), catalog);
+});
+
+test('catalog --check passes in sync and detects modified, added and removed skills', () => {
+  const root = makeFixture();
+  const missing = run(['catalog', '--check'], root);
+  assert.equal(missing.code, 1);
+  assert.match(missing.stderr, /catalog\.json is missing/);
+
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+  const ok = run(['catalog', '--check'], root);
+  assert.equal(ok.code, 0, ok.stderr);
+  assert.match(ok.stdout, /PASS/);
+
+  writeFileSync(path.join(root, 'skills/mid/SKILL.md'), `${SKILLS.mid}One more byte.\n`);
+  const modified = run(['catalog', '--check'], root);
+  assert.equal(modified.code, 1);
+  assert.match(modified.stderr, /changed: skills\/mid\/SKILL\.md/);
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+
+  writeSkill(root, 'beta', '---\nname: beta\ndescription: Added later.\n---\n# Beta\n');
+  const added = run(['catalog', '--check'], root);
+  assert.equal(added.code, 1);
+  assert.match(added.stderr, /added: skills\/beta\/SKILL\.md/);
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+
+  rmSync(path.join(root, 'skills/alpha'), { recursive: true });
+  const removed = run(['catalog', '--check'], root);
+  assert.equal(removed.code, 1);
+  assert.match(removed.stderr, /removed: skills\/alpha\/SKILL\.md/);
+  assert.equal(checkCatalog(root).ok, false);
+});
+
+test('compose emits a verified manifest with skills in requested order', () => {
+  const root = makeFixture();
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+  const catalogBytes = readFileSync(path.join(root, 'catalog.json'));
+
+  const res = run(['compose', '--skills', 'zeta,alpha', '--json'], root);
+  assert.equal(res.code, 0, res.stderr);
+  const manifest = JSON.parse(res.stdout);
+  assert.equal(manifest.schema, 'spellbook.compose/v1');
+  assert.equal(manifest.catalog_sha256, sha(catalogBytes));
+  assert.deepEqual(manifest.skills.map((s) => s.name), ['zeta', 'alpha']);
+  for (const entry of manifest.skills) {
+    const raw = readFileSync(path.join(root, entry.path));
+    assert.equal(entry.sha256, sha(raw));
+    assert.equal(entry.bytes, raw.length);
+  }
+  assert.deepEqual(manifest.skills.map((s) => s.category), ['design', 'research']);
+  const md = manifest.prompt_markdown;
+  assert.ok(md.indexOf('## Skill: zeta') < md.indexOf('## Skill: alpha'));
+  assert.ok(md.indexOf('Zeta body.') < md.indexOf('Alpha body.'));
+  assert.ok(!md.includes('description:'), 'frontmatter must not leak into prompt bodies');
+  assert.ok(!md.includes('Mid body.'));
+
+  const plain = run(['compose', '--skills', 'zeta,alpha'], root);
+  assert.equal(plain.code, 0);
+  assert.equal(plain.stdout, md);
+
+  const out = path.join(root, 'out.json');
+  assert.equal(run(['compose', '--skills', 'zeta,alpha', '--json', '--out', out], root).code, 0);
+  assert.deepEqual(JSON.parse(readFileSync(out, 'utf8')), manifest);
+});
+
+test('compose fails closed on unknown, duplicate or empty skill lists', () => {
+  const root = makeFixture();
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+
+  const unknown = run(['compose', '--skills', 'alpha,ghost'], root);
+  assert.notEqual(unknown.code, 0);
+  assert.match(unknown.stderr, /unknown skill\(s\).*ghost/);
+  assert.equal(unknown.stdout, '');
+
+  const dup = run(['compose', '--skills', 'alpha,alpha'], root);
+  assert.notEqual(dup.code, 0);
+  assert.match(dup.stderr, /more than once/);
+
+  for (const spec of ['', ' ', 'alpha,,mid']) {
+    const empty = run(['compose', '--skills', spec], root);
+    assert.notEqual(empty.code, 0, `accepted ${JSON.stringify(spec)}`);
+  }
+  assert.notEqual(run(['compose'], root).code, 0);
+});
+
+test('compose fails closed when a skill digest does not match the catalog', () => {
+  const root = makeFixture();
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+  writeFileSync(path.join(root, 'skills/alpha/SKILL.md'), SKILLS.alpha.replace('Alpha body.', 'Alpha b0dy.'));
+  const res = run(['compose', '--skills', 'mid,alpha', '--json'], root);
+  assert.notEqual(res.code, 0);
+  assert.match(res.stderr, /skill alpha: digest mismatch/);
+  assert.equal(res.stdout, '');
+
+  const tamperedCatalog = makeFixture();
+  assert.equal(run(['catalog', '--write'], tamperedCatalog).code, 0);
+  const file = path.join(tamperedCatalog, 'catalog.json');
+  const catalog = JSON.parse(readFileSync(file, 'utf8'));
+  catalog.skills[0].sha256 = '0'.repeat(64);
+  writeFileSync(file, `${JSON.stringify(catalog, null, 2)}\n`);
+  const forged = run(['compose', '--skills', 'alpha'], tamperedCatalog);
+  assert.notEqual(forged.code, 0);
+  assert.match(forged.stderr, /digest mismatch/);
+});
+
+test('the committed repository catalog is in sync with skills/*/SKILL.md', () => {
+  const res = run(['catalog', '--check'], REPO);
+  assert.equal(res.code, 0, res.stderr);
+});
+
+test('catalog.json and compose.mjs carry zero private data', () => {
+  const banned = [
+    ['misty', 'step'].join('-'),
+    ['misty', 'step'].join(''),
+    ['super', 'cortex'].join(''),
+    ['perse', 'phone'].join(''),
+    ['kay', 'lee'].join(''),
+    ['phae', 'drus'].join(''),
+    ['over', 'mind'].join(''),
+    ['sc', 'ry'].join(''),
+    ['r', '90'].join(''),
+    ['day', 'book'].join(''),
+    ['business', 'ops'].join(':'),
+  ];
+  const email = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/i;
+  for (const rel of ['catalog.json', 'scripts/compose.mjs']) {
+    const text = readFileSync(path.join(REPO, rel), 'utf8').toLowerCase();
+    for (const term of banned) assert.ok(!text.includes(term), `${rel} contains a banned private term`);
+    assert.ok(!email.test(text), `${rel} contains an email address`);
+  }
+});
