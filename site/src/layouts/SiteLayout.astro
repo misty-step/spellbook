@@ -1,10 +1,13 @@
 ---
 import '@misty-step/brand/brand.css';
 import '@misty-step/brand/spine.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/identity.css';
 import '../styles/site.css';
 import { HTML_ATTRS } from '@misty-step/brand/attrs';
 import { MARK_SVG } from '@misty-step/brand/mark';
-import { icon } from '@misty-step/brand/spine';
 import faviconSvg from '@misty-step/brand/identity/icons/favicon.svg?url';
 import favicon32 from '@misty-step/brand/identity/icons/favicon-32.png?url';
 import appIcon from '@misty-step/brand/identity/icons/app-180-ink.png?url';
@@ -14,31 +17,26 @@ import { canonical, release, repositoryUrl } from '../lib/release.mjs';
 import { getGraph } from '../lib/content.mjs';
 import { countFacts } from '../lib/home.mjs';
 const facts = countFacts(await getGraph());
-const links = [
-  { href: '/library/', label: 'Skills' },
-  { href: '/library/core/', label: 'Core' },
-  { href: '/tools/misty-check/', label: 'misty-check' },
-  { href: '/philosophy/', label: 'Philosophy' },
-  { href: '/search/', label: 'Search' },
-];
 const {
   title,
   description = `Active Folio method: ${facts.coreRules} always-on rules, ${facts.skills} lean skills, and deterministic scripts for coding agents.`,
   section = 'About',
   path = Astro.url.pathname,
   noindex = false,
-  nav = links,
-  navCta = { href: '/#install', label: 'Install' },
 } = Astro.props;
-const more = [
-  { href: '/#install', label: 'Install' },
-  { href: '/find/', label: 'Find a skill' },
+const nav = [
+  { href: '/library/', label: 'Library' },
+  { href: '/#presets', label: 'Presets' },
+  { href: '/catalog.json', label: 'Catalog' },
   { href: repositoryUrl, label: 'GitHub' },
 ];
 const footer = [
   { href: 'https://mistystep.io', label: 'Misty Step' },
   { href: repositoryUrl, label: 'GitHub' },
-  ...links,
+  { href: '/library/', label: 'Library' },
+  { href: '/library/core/', label: 'Core' },
+  { href: '/philosophy/', label: 'Philosophy' },
+  { href: '/search/', label: 'Search' },
   { href: '/find/', label: 'Find a skill' },
 ];
 const selected = (href) => (href !== '/' && !href.startsWith('/#') && path.startsWith(href) ? 'page' : undefined);
@@ -49,11 +47,12 @@ const masthead = `<a class="ms-lockup" href="/" aria-label="spellbook home">${MA
 const url = new URL(path, canonical);
 ---
 <!doctype html>
-<html lang="en" {...HTML_ATTRS}>
+<html lang="en" {...HTML_ATTRS} data-theme="auto">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4F5F6" />
     <script is:inline src="/error-beacon.js"></script>
     <script is:inline src="/theme-init.js"></script>
     <title>{fullTitle}</title>
@@ -82,19 +81,28 @@ const url = new URL(path, canonical);
       <div class="frame masthead-bar">
         <Fragment set:html={masthead} />
         <nav class="masthead-links" aria-label="Primary">
-          {nav.map((link) => <a href={link.href} aria-current={selected(link.href)}>{link.label}</a>)}
+          {nav.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer" aria-current={selected(link.href)}>{link.label}</a>)}
         </nav>
         <div class="masthead-actions">
-          <button class="sp-ghost sp-icon-only" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><Fragment set:html={icon('moon')} /></button>
-          <a class="sp-button masthead-cta" href={navCta.href}>{navCta.label}</a>
           <details class="nav-menu">
             <summary class="sp-secondary">Menu</summary>
             <nav aria-label="Menu">
               <ul role="list">
-                {[...links, ...more].map((link) => <li><a href={link.href} aria-current={selected(link.href)}>{link.label}</a></li>)}
+                {nav.map((link) => <li><a href={link.href} target="_blank" rel="noopener noreferrer" aria-current={selected(link.href)}>{link.label}</a></li>)}
               </ul>
             </nav>
           </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme is Auto (system). Switch to Light.">
+            <svg data-theme-icon="auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none" />
+            </svg>
+            <svg data-theme-icon="light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
+            </svg>
+            <svg data-theme-icon="dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.9 13.2A9 9 0 1 1 10.8 3.1a7.1 7.1 0 0 0 10.1 10.1Z" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>

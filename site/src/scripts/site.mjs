@@ -1,7 +1,5 @@
-import { startBrand } from '@misty-step/brand/runtime';
 import { wire } from '@misty-step/brand/spine';
 
-startBrand();
 wire();
 
 const copyStatus = document.querySelector('[data-copy-status]');
@@ -23,6 +21,7 @@ for (const disclosure of document.querySelectorAll('.nav-menu, .browse-mobile, .
     const link = event.target.closest('a');
     if (!link) return;
     disclosure.open = false;
+    if (link.target === '_blank') return;
     const destination = new URL(link.href);
     if (destination.pathname === location.pathname && destination.hash) {
       const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
