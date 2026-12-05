@@ -26,7 +26,11 @@ Choose a reference for the job and name what the surface borrows from it.
 
 ### Product heroes and site chrome
 
-- **A hero you can use.** Give a landing-page hero `min-height: 100svh`, a bold brand color plane, and a working product demonstration as its focal point. Pair real inputs and outputs with a short headline and brief supporting copy. Use press feedback and a visible confirmation when an action succeeds.
+- **Blind evocations before shipping.** Run at least two genuinely distinct blind evocations (Tweaked Twins) for new or redesigned visuals, including heroes. A dedicated taste model can produce one. Follow the three-arm Design Arena where required, and record the owner's blind pick with `arena.mjs verdict` before promoting the winner to production.
+- **One family, distinct apps.** Share house typography, color logic, and interaction patterns across the suite. Give each app its own companion logo and visual character.
+- **Art-directed heroes.** Give the opening hero `min-height: 100svh` and lead with bespoke art, generated imagery, an immersive scene built with Three.js, WebGL, or Canvas, or a kinetic visual metaphor. Use a taste model for art direction when helpful. Keep plain screenshots and flat code boxes out of the lead. When a live demo earns the focal point, use real inputs and outputs, press feedback, and visible success confirmation.
+- **Scroll-revealing masthead.** Keep the masthead quiet over the full-bleed hero so the visual can run edge to edge. Transition to a crisp bar with a hairline border as the reader scrolls past the hero.
+- **Ruthless hero copy.** Use one sharp human promise and one unmistakable call to action. Cut engineering jargon such as "Lock integrity" and internal subsystem labels.
 - **Theme at a glance.** Use one `36×36px` icon button that cycles Auto, Light, and Dark. Show the current choice with a half-circle, sun, or moon, update the accessible label, and respect reduced motion when swapping icons.
 - **Brand restraint.** Carry identity through the same color, type, and interaction choices across the surface. Keep public copy to the words readers need to understand or act. Leave internal prompt terminology in the working materials.
 
