@@ -1,0 +1,190 @@
+{
+  "schema": "mirari.gallery/v1",
+  "screens": [
+    {
+      "id": "home",
+      "title": "Home and skill composer",
+      "route": "/",
+      "promise": "foundations/constraints/public-website",
+      "viewport_desktop": {
+        "path": "gallery/screens/home-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "34203c8f8939389832bbcb20c0c51ebadb828e82b246ae987441950e65956b79"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/home-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "a79385cb624f75366b7bd807056b31bf70cc874e045f2f668bc8c6b60907a88e"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    },
+    {
+      "id": "home-dark",
+      "title": "Home and composer in dark theme",
+      "route": "/",
+      "promise": "foundations/constraints/brand-alignment",
+      "viewport_desktop": {
+        "path": "gallery/screens/home-dark-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "c5f37e2a32578ccd459abe74cded7f8f36046322084e3fd22cf7f63efb01fb7d"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/home-dark-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "bed2cae659493d4e3c3cdc80cc273bddf55f9f7e5b162a7845244c7062968a74"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    },
+    {
+      "id": "library",
+      "title": "Skill library and category filter",
+      "route": "/library/",
+      "promise": "foundations/stories/living-visual-gallery",
+      "viewport_desktop": {
+        "path": "gallery/screens/library-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "2c2e006b468771ffc0b9ec8742b5612973a6c966925f6989305169cc1b0e530c"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/library-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "4126e2ec9c456f4b8a2fae936b6a1d0c1836cd10e85268021cadd632f448e319"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    },
+    {
+      "id": "skill-foundations",
+      "title": "Foundations skill reader",
+      "route": "/library/skills/foundations/",
+      "promise": "foundations/stories/living-visual-gallery",
+      "viewport_desktop": {
+        "path": "gallery/screens/skill-foundations-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "b11e2bcaac5656255f9f1d7fe10d01849229a32c42dc2ffcc32a07bb893689b1"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/skill-foundations-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "dc90573043aa8d9b4e70dfb7a2e3dce83952f480f920e22ad9326481afb54beb"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    },
+    {
+      "id": "tool-misty-check",
+      "title": "Deterministic misty-check auditor",
+      "route": "/tools/misty-check/",
+      "promise": "foundations/constraints/headless-agent-cli",
+      "viewport_desktop": {
+        "path": "gallery/screens/tool-misty-check-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "1d73054e247c53a5b584b20d8bf344db8e860fd86818db0dcd3bba5aa693185e"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/tool-misty-check-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "316919b74fe702ab52210d24755a6a60cf4572636dec47e3fbd3566b80928788"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    },
+    {
+      "id": "philosophy",
+      "title": "Philosophy and lineage",
+      "route": "/philosophy/",
+      "promise": "foundations/constraints/brand-alignment",
+      "viewport_desktop": {
+        "path": "gallery/screens/philosophy-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "b58e1616cb3a664af7e800b2ad4946d1b3694a925c20ee911a3ad81628d3aca6"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/philosophy-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "6a579a5e595291b85ad0f65d75f3253a3b2fe3e0210fa01559315e07064e90fa"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    }
+  ],
+  "stories": [
+    {
+      "id": "browse-and-compose-spellbook",
+      "title": "Browse and compose skills on desktop and phone",
+      "promise": "foundations/invariants/video-walkthrough-proof",
+      "video": {
+        "path_or_url": "gallery/walkthrough.mp4",
+        "media_type": "video/mp4",
+        "duration_sec": 14.67,
+        "sha256": "9c415b760e0a80371dd4946534b81df66303ac8fe7b92f100e972dbb0bffd83b"
+      },
+      "poster": "gallery/walkthrough-poster.png",
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T06:39:13Z",
+      "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
+    }
+  ]
+}
