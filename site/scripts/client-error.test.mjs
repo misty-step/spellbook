@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { handleClientError } from '../src/lib/client-error.mjs';
+import { handleClientError, parseSentryDsn, reportSentryError } from '../src/lib/client-error.mjs';
 
-const context = (lines) => ({ service: 'mistystack-site', release: 'abc1234', log: (line) => lines.push(JSON.parse(line)) });
+const context = (lines, extra = {}) => ({ service: 'spellbook', release: 'abc1234', log: (line) => lines.push(JSON.parse(line)), ...extra });
 const post = (body, headers = {}) => new Request('https://stack.example/api/client-error', {
   method: 'POST',
   headers: { 'user-agent': 'test-agent', ...headers },
@@ -25,7 +25,7 @@ test('beacon logs one structured line with release identity and strips query str
   assert.equal(response.status, 204);
   assert.deepEqual(lines, [{
     event: 'client_error',
-    service: 'mistystack-site',
+    service: 'spellbook',
     release: 'abc1234',
     kind: 'securitypolicyviolation',
     path: '/find/',
@@ -74,4 +74,60 @@ test('beacon honors the rate limiter and stays open when the limiter is absent o
   const admitted = { CLIENT_ERROR_LIMITER: { limit: async () => ({ success: true }) } };
   assert.equal((await handleClientError(post({ kind: 'unhandledrejection', message: 'boom' }), admitted, context(lines))).status, 204);
   assert.equal(lines.length, 2);
+});
+
+test('optional SENTRY_DSN forwards sanitized envelopes via waitUntil and no-ops when unset or invalid', async () => {
+  for (const invalid of [undefined, '', '   ', 'http://pub@o1.ingest.sentry.io/42', 'https://o1.ingest.sentry.io/42', 'https://pub@o1.ingest.sentry.io/', 'https://pub@o1.ingest.sentry.io/42?x=1', 'not-a-url']) {
+    assert.equal(parseSentryDsn(invalid), null, String(invalid));
+    assert.equal(reportSentryError({ SENTRY_DSN: invalid }, { kind: 'error', message: 'x' }), null);
+  }
+
+  const parsed = parseSentryDsn('https://pubKey123@o450.ingest.us.sentry.io/987654');
+  assert.deepEqual(parsed, {
+    endpoint: 'https://o450.ingest.us.sentry.io/api/987654/envelope/',
+    auth: 'Sentry sentry_version=7, sentry_client=spellbook-worker/1.0, sentry_key=pubKey123',
+    projectId: '987654',
+  });
+  const prefixed = parseSentryDsn('https://pubKey123@sentry.example.com/sub/path/42');
+  assert.equal(prefixed.endpoint, 'https://sentry.example.com/sub/path/api/42/envelope/');
+
+  const sent = [];
+  const waited = [];
+  const ctx = { waitUntil: (promise) => waited.push(promise) };
+  const lines = [];
+  const dsn = 'https://pubKey123@o450.ingest.us.sentry.io/987654';
+  const response = await handleClientError(post({
+    kind: 'securitypolicyviolation',
+    path: '/library/?token=secret#frag',
+    directive: 'script-src',
+    blocked: 'https://cdn.example/evil.js?key=123',
+  }), { SENTRY_DSN: dsn, ENVIRONMENT: 'not-an-allowlisted-env-secret' }, context(lines, {
+    ctx,
+    send: async (url, init) => { sent.push({ url, init }); return new Response('{}', { status: 200 }); },
+  }));
+  assert.equal(response.status, 204);
+  assert.equal(waited.length, 1);
+  await Promise.all(waited);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, 'https://o450.ingest.us.sentry.io/api/987654/envelope/');
+  assert.equal(sent[0].init.headers['Content-Type'], 'application/x-sentry-envelope');
+  assert.equal(sent[0].init.headers['X-Sentry-Auth'], parsed.auth);
+  const [envHead, itemHead, payloadText] = sent[0].init.body.trim().split('\n');
+  assert.equal(JSON.parse(itemHead).type, 'event');
+  const payload = JSON.parse(payloadText);
+  assert.equal(JSON.parse(envHead).event_id, payload.event_id);
+  assert.equal(payload.environment, 'production');
+  assert.equal(payload.release, 'abc1234');
+  assert.equal(payload.request.url, '/library/');
+  assert.equal(payload.extra.blocked, 'https://cdn.example/evil.js');
+  assert.ok(!sent[0].init.body.includes('secret') && !sent[0].init.body.includes('key=123') && !sent[0].init.body.includes(dsn));
+
+  // Upstream Sentry network errors never break the 204 beacon response.
+  const failingWait = [];
+  const failRes = await handleClientError(post({ kind: 'error', message: 'boom' }), { SENTRY_DSN: dsn }, context(lines, {
+    ctx: { waitUntil: (p) => failingWait.push(p) },
+    send: async () => { throw new Error('sentry unreachable'); },
+  }));
+  assert.equal(failRes.status, 204);
+  await Promise.all(failingWait);
 });

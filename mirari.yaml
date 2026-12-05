@@ -1,0 +1,7 @@
+version: 1
+cross_family: optional
+packages:
+  - name: foundations
+    repo: https://github.com/misty-step/mirari.git
+    ref: ce2d2e18bb35e2a5c279fa6cc25d45e25117feb7
+    subdir: foundations

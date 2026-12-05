@@ -28,7 +28,7 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
       <SkillMetadata {document} />
       <div class="source-provenance" data-pagefind-ignore>
         <p><code class="sp-code-inline">{document.id}</code></p>
-        <a class="sp-link" href={document.source.blobUrl}>Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`${repositoryUrl}/edit/master/${encodePath(document.id)}`}>Edit on GitHub</a> · <a class="sp-link" href={`/source/${encodePath(document.id)}`}>Raw Markdown</a>
+        <a class="sp-link" href={document.source.blobUrl} target="_blank" rel="noopener noreferrer">Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`${repositoryUrl}/edit/master/${encodePath(document.id)}`} target="_blank" rel="noopener noreferrer">Edit on GitHub</a> · <a class="sp-link" href={`/source/${encodePath(document.id)}`}>Raw Markdown</a>
       </div>
       {hasToc && <details class="docs-disclosure toc-mobile" data-pagefind-ignore><summary>On this page</summary><DocNavigation {document} {graph} toc /></details>}
       <div class="doc-body prose" set:html={document.html} />
