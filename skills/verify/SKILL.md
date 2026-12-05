@@ -1,9 +1,17 @@
 ---
 name: verify
-description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
+description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: the D-192 hard FAIL gate for end-user execution, blocking functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
 ---
 
 # Verify
+
+## 1. End-User Execution on the Real Running Program (D-192)
+
+The standing owner ruling of 2026-12-05 requires the Verifier to use the real running program as an end user would, on every pass.
+
+- **UI apps.** Open the real running or deployed app in a real headed browser. Click and type through the changed journey as a user would. Inspect the rendered pixels and media for broken images, raw JSON dumps, blank screens, overflow and visual craft.
+- **CLIs, APIs and daemons.** Invoke the real compiled, installed or deployed command or endpoint through its normal user-facing interface and observe the outcome.
+- **Hard gate.** Shell checks, unit tests, `/healthz`, `curl` probes, dev fixtures such as `REQUIRE_ACCESS=false`, and static sidecar proof proxies are helpers. They are never adequate or sufficient. If the report stops at those checks, mocked fixtures or sidecar summaries, or otherwise lacks real end-user execution, record a blocking finding and return `VERDICT: FAIL`. Both passing verdicts require this proof.
 
 ## The primitive
 
@@ -36,9 +44,9 @@ Run the change the way its users meet it, as the primitive requires. `FAIL` is r
 1. An acceptance criterion is not met.
 2. A regression on a normal path, or on a failure mode inside the stated failure model.
 3. A security, secret, data or isolation leak.
-4. Proof that is missing, fabricated or does not reproduce.
+4. Proof that is missing, fabricated or does not reproduce, including missing D-192 execution.
 
-Every blocking finding carries its reproduction — exact command or steps, expected versus observed — and names the intent or failure-model line it violates. No reproduction, no block.
+Every blocking finding carries its reproduction — exact command or steps, expected versus observed — and names the intent or failure-model line it violates. For missing proof, name the required journey and the step that was skipped or could not run.
 
 **Scope rendered checks; claim only what ran.** A visual or copy check names its region — a selector or pixel box — and keeps the footer and page chrome inside it, because a crop that ends above the footer cannot see a duplicated or missing legal line. It reads text inside embedded third-party panels as well (iframes, shadow roots, vendor components): a builder can pass a copy rule by moving the forbidden sentence into a widget's localization subtitle. Map each acceptance criterion to the check that exercised it; a criterion no check touched is reported unverified, and claiming it real-path verified is proof that does not reproduce (class 4). Tests that assert UI prose sentences rather than behavior and wiring are Axis 2 tautologies.
 
@@ -52,11 +60,11 @@ Apply the axis to the review itself: before asking for a guard or a test, name t
 
 ## Convergence cap
 
-Safety takes precedence over the cap: a real security, secret, data or isolation leak blocks at every pass — pass 1, pass 2 and pass 3 onward — whether the change introduced it or it was already there. Failure-model scope does not narrow it either: a real leak may cite this safety rule directly as the line it violates, even when the written failure model omitted that boundary. Nothing below narrows that rule.
+Safety takes precedence over the cap: a real security, secret, data or isolation leak blocks at every pass — pass 1, pass 2 and pass 3 onward — whether the change introduced it or it was already there. Failure-model scope does not narrow it either: a real leak may cite this safety rule directly as the line it violates, even when the written failure model omitted that boundary. D-192 also blocks at every pass. Nothing below narrows either rule.
 
 - **Pass 1** — full review on both axes; any of the four `FAIL` classes may block.
 - **Pass 2** — confirms the pass-1 blockers are closed and that the fixes neither regressed nor bloated. New blockers only for a leak, or where a fix introduced a blocker.
-- **Pass 3 onward** — blocks only on a reproduced catastrophe: a real security, secret, data or isolation leak; loss or corruption of real data; or core user behavior completely broken or unusable. A minor or cosmetic mismatch — label punctuation, wording, a narrower edge case — goes to `PASS_WITH_MINOR_FINDINGS` or a follow-up Spark, never another blocking pass.
+- **Pass 3 onward** — beyond D-192, blocks only on a reproduced catastrophe: a real security, secret, data or isolation leak; loss or corruption of real data; or core user behavior completely broken or unusable. A minor or cosmetic mismatch — label punctuation, wording, a narrower edge case — goes to `PASS_WITH_MINOR_FINDINGS` or a follow-up Spark, never another blocking pass.
 
 At every pass, an edge case outside the failure model is never blocking. If the failure model itself looks wrong, that is a question about intent for the human operator, raised as a Spark — not a patch loop.
 
@@ -78,7 +86,7 @@ Depth: deeper | neutral | shallower — <why, with file references>
 
 ## Findings
 ### Blocking
-- <claim> — repro: <steps> — expected / observed — violates: <intent or failure-model line>
+- <claim> — repro: <steps> — expected / observed — violates: <intent, failure-model line or standing rule>
 ### Follow-up Sparks / Minor
 - <claim> — <smallest fix, preferably a deletion>
 ```

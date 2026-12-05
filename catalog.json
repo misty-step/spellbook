@@ -187,10 +187,10 @@
     },
     {
       "name": "verify",
-      "description": "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: blocking real-path functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes.",
+      "description": "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: the D-192 hard FAIL gate for end-user execution, blocking functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "524c754f9f955e414f1cd276d03cf1e0cc4845f49e3c0170c57a332e5397a2a1",
-      "bytes": 9714,
+      "sha256": "b91f52ae4edcd7ab275d5e4804c0ad319fe8d8c2495b9977af532bf4f35755d6",
+      "bytes": 10946,
       "category": "verification"
     }
   ],
