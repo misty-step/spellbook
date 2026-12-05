@@ -11,10 +11,10 @@ waivers:
     approved_by: misty-step
     review_by: 2027-01-31
   - intent_id: foundations/stories/living-visual-gallery
-    reason: "Core 5 screens (/, /library/, /library/skills/foundations/, /tools/misty-check/, /philosophy/ plus dark home) covered at 1440x900 and 390x844; secondary /search/, /find/, and remaining /tools/* queued for next gallery pass."
+    reason: "Core 5 routes (6 screen entries: / light+dark, /library/, /library/skills/foundations/, /tools/misty-check/, /philosophy/) captured at 1440x900 and 390x844 at 65cf523; secondary /search/, /find/, /install/, and remaining /tools/* and doc routes queued for next gallery pass."
     approved_by: misty-step
     review_by: 2027-01-31
   - intent_id: foundations/invariants/video-walkthrough-proof
-    reason: "14.7s H.264 desktop+phone composer & browse walkthrough verified in gallery/walkthrough.mp4; search/finder video queued for next pass."
+    reason: "14.8s H.264 (+faststart) desktop+phone composer & browse walkthrough verified in gallery/walkthrough.mp4 at 65cf523; secondary /search/, /find/, and /install/ walkthroughs queued for next pass."
     approved_by: misty-step
     review_by: 2027-01-31
