@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { batchesFor, closenessFor, MAX_BATCHES, MAX_REQUEST_BYTES, rankSkills } from '../src/lib/skill-search.mjs';
 import { handleFind } from '../src/lib/find-api.mjs';
+import { resultAnchor } from '../src/scripts/find.mjs';
 
 const skill = (id) => ({ id: `test:${id}`, name: id, description: `Help with ${id}`, core: `The procedure for ${id}.`, source: { pack: 'test', pin: 'a'.repeat(40), repository: 'https://github.com/test/skills', path: `skills/${id}/SKILL.md` }, invoke: { skill: `/skill:${id}`, install: null }, url: `/library/skills/${id}/` });
 const answer = (level) => ({ type: 'score', probabilities: Object.fromEntries(Array.from({ length: 5 }, (_, i) => [String(i), i === level ? 1 : 0])), score: level, confidence: 1 });
@@ -116,4 +117,23 @@ test('parallel scoring never exceeds six pending provider requests and preserves
   assert.equal(result.scored, skills.length);
   assert.equal(new Set(result.results.map(result => result.id)).size, skills.length);
   assert.equal(result.degraded, false);
+});
+
+test('skill-finder result anchors open external GitHub URLs in a new tab with noopener noreferrer', async () => {
+  const base = 'https://spellbook.mistystep.io/find/';
+  const create = (tag) => ({ tag });
+  const index = JSON.parse(await readFile(new URL('../.generated/skill-index.json', import.meta.url), 'utf8'));
+  for (const indexed of index.skills) {
+    const anchor = resultAnchor(indexed.name, indexed.url, base, create);
+    assert.ok(anchor, `expected anchor for ${indexed.id}`);
+    assert.match(anchor.href, /^https:\/\/github\.com\//);
+    assert.equal(anchor.target, '_blank');
+    assert.equal(anchor.rel, 'noopener noreferrer');
+    assert.equal(anchor.textContent, indexed.name);
+  }
+  const local = resultAnchor('foundations', '/library/skills/foundations/', base, create);
+  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/foundations/');
+  assert.equal(local.target, undefined);
+  assert.equal(local.rel, undefined);
+  assert.equal(resultAnchor('unsafe', 'javascript:alert(1)', base, create), null);
 });

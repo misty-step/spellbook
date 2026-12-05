@@ -3,7 +3,30 @@
 // the older request, so a late reply can never overwrite the page.
 import { setInvalid } from '@misty-step/brand/spine';
 
-const form = document.querySelector('[data-find-form]');
+const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : null);
+
+export function resultAnchor(name, value, base = location.href, create = (tag) => document.createElement(tag)) {
+  const raw = text(value);
+  if (!raw) return null;
+  try {
+    const origin = new URL(base).origin;
+    const url = new URL(raw, base);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    const link = create('a');
+    link.href = url.href;
+    if (url.origin !== origin) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    link.textContent = name;
+    return link;
+  } catch {
+    return null;
+  }
+}
+
+const form = typeof document !== 'undefined' ? document.querySelector('[data-find-form]') : null;
+if (form) {
 const field = form.elements.namedItem('q');
 const status = document.querySelector('[data-find-status]');
 const elapsed = document.querySelector('[data-find-elapsed]');
@@ -35,7 +58,6 @@ const causes = new Map([
   ['rate_limiter_unavailable', 'The skill finder’s rate limit is unavailable.'],
 ]);
 
-const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : null);
 const finite = (value) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
 const record = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : null);
 const count = (value) => value.toLocaleString('en-US');
@@ -55,17 +77,6 @@ const resets = new WeakMap();
 function parse(raw) {
   try {
     return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
-function safeHref(value) {
-  const raw = text(value);
-  if (!raw) return null;
-  try {
-    const url = new URL(raw, location.href);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
   } catch {
     return null;
   }
@@ -219,16 +230,10 @@ function page() {
 function entry(result) {
   const item = clone('result');
   const name = text(result.name) ?? text(result.id) ?? '';
-  const href = safeHref(result.url);
+  const link = resultAnchor(name, result.url);
   const title = slot(item, 'name');
-  if (href) {
-    const link = document.createElement('a');
-    link.href = href;
-    link.textContent = name;
-    title.append(link);
-  } else {
-    title.textContent = name;
-  }
+  if (link) title.append(link);
+  else title.textContent = name;
 
   const closeness = finite(result.closeness);
   slot(item, 'percent').textContent = closeness === null ? 'Not scored' : `${Math.round(closeness * 100)}%`;
@@ -313,4 +318,5 @@ const initial = new URLSearchParams(location.search).get('q');
 if (initial?.trim()) {
   field.value = initial;
   form.requestSubmit();
+}
 }
