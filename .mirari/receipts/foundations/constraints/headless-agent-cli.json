@@ -1,10 +1,10 @@
 {
-  "schema": "mirari.receipt/v1",
+  "schema": "mirari.receipt/v2",
   "unit": "foundations/constraints/headless-agent-cli",
   "tier": "property",
-  "verdict": "pass",
+  "verdict": "fail",
   "unit_blob": "8e6f3fbb8cde2e48ec505a1b00d2cd4e2f33f910",
-  "covers_hash": "ede01c8e8c9c2dc77b0237e82af488ed21c06f47da5c7f23e1eeae2d22b41e4f",
+  "covers_hash": "a91e0d91d2729b31f51fd354b4458bb7ae3c44399a5a7fa65aa35d7e48f85c86",
   "ground": {
     ".agents": "22320c4204bc6185eb1d442e2b6708a5cf1a15fb",
     ".chimera": "fca806b717bd54be7e0a1acc088221020accad4b",
@@ -29,10 +29,10 @@
     "SPEC.md": "d2ee9942d63de2051dd38ff4456d3f55c15de44f",
     "assets": "e172b085571fe2ba8cf04084778723373264bf10",
     "catalog.json": "44f9bb0c52e23b6f875ea54b3121010d28e026fd",
-    "docs": "f30e189bede1ade6153abdbc489884314f9e9eac",
-    "gallery": "2f8e012ceefa7c7b6f0c9fd3e2d79cf14f2ce86e",
+    "docs": "f1d5f71ec25a3691d2f8b473f8b05e65fd53b7c6",
+    "gallery": "f965b568c574d74183bef3002d3dec67b562cb41",
     "intent": "b8f0825f57ef420239fa1645f652af148ac99b4f",
-    "mirari.yaml": "c001f645a7738ac5909ff49d4867214ca2b40edd",
+    "mirari.yaml": "f0bd5854e307c54c1ca5f55efb1bc93c7398c9d3",
     "package.json": "8803398c2f979b71e74506bd34e4210e451e9fee",
     "presets.json": "12a615bfc9eaf375ddf4a7311470b0dac18d0b7e",
     "rules": "b27fe5c70d2d7ef5385d3b6a8958dfeb66cda34b",
@@ -40,11 +40,12 @@
     "site": "58499d73ad3c9346cf20bd5e0b2e73729ce8e675",
     "skills": "ba28a8a5f2b24a6ae6edb50f4931376fbcb7c88b"
   },
-  "commit": "556bfc70afb1f34bce0331e9d9bc387063b87efd",
-  "recorded_at": "2026-12-05T06:40:47Z",
+  "commit": "f1477c4508a7ff72cb900039fcfcffd67f80e566",
+  "recorded_at": "2026-12-05T06:59:58Z",
   "evidence": {
     "catalog": "catalog.json",
-    "cli": "scripts/compose.mjs",
-    "suite": "scripts/compose.test.mjs"
+    "cli": "scripts/compose.mjs (spellbook catalog --json + compose --json, non-interactive exit codes 0/1/2)",
+    "suite": "scripts/compose.test.mjs",
+    "waived_gap": "site/src/pages/search/index.astro (browser-only Pagefind full-text search; waived in mirari.yaml until 2027-01-31)"
   }
 }
