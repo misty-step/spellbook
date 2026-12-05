@@ -40,6 +40,11 @@ const footer = [
   { href: '/find/', label: 'Find a skill' },
 ];
 const selected = (href) => (href !== '/' && !href.startsWith('/#') && path.startsWith(href) ? 'page' : undefined);
+const externalLinkAttrs = (href) => (
+  href.startsWith('https://') || href.startsWith('http://')
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : {}
+);
 const fullTitle = title === 'spellbook' ? title : `${title} | spellbook`;
 // @misty-step/brand 0.3.0 locks lockup() to "Misty Step" and "mistystack"; compose the same
 // .ms-lockup markup from its mark until the brand package names spellbook.
@@ -81,14 +86,14 @@ const url = new URL(path, canonical);
       <div class="frame masthead-bar">
         <Fragment set:html={masthead} />
         <nav class="masthead-links" aria-label="Primary">
-          {nav.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer" aria-current={selected(link.href)}>{link.label}</a>)}
+          {nav.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)} aria-current={selected(link.href)}>{link.label}</a>)}
         </nav>
         <div class="masthead-actions">
           <details class="nav-menu">
             <summary class="sp-secondary">Menu</summary>
             <nav aria-label="Menu">
               <ul role="list">
-                {nav.map((link) => <li><a href={link.href} target="_blank" rel="noopener noreferrer" aria-current={selected(link.href)}>{link.label}</a></li>)}
+                {nav.map((link) => <li><a href={link.href} {...externalLinkAttrs(link.href)} aria-current={selected(link.href)}>{link.label}</a></li>)}
               </ul>
             </nav>
           </details>
@@ -110,8 +115,8 @@ const url = new URL(path, canonical);
     <footer class="site-foot" data-pagefind-ignore>
       <div class="frame site-foot-grid">
         <p class="site-foot-line">{home.footer.line}</p>
-        <nav class="site-foot-links" aria-label="Footer">{footer.map((link) => <a href={link.href}>{link.label}</a>)}</nav>
-        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`}><code>{release.commit.slice(0, 7)}</code></a> · Method package <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href="/release.json">Release record</a></p>
+        <nav class="site-foot-links" aria-label="Footer">{footer.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)}>{link.label}</a>)}</nav>
+        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Method package <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href="/release.json">Release record</a></p>
       </div>
     </footer>
     <script>import '../scripts/site.mjs';</script>
