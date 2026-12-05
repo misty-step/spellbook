@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Spellbook — Engineering method, executable.</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/sibling-assets/preview.css">
+  <script src="/sibling-assets/preview.js" defer></script>
+  <script src="/error-beacon.js" defer></script>
+</head>
+<body>
+  <section class="hero" id="top" aria-labelledby="headline">
+    <div class="frame hero-frame">
+      <header class="masthead">
+        <a class="brand" href="#top">
+          <svg width="30" height="32" viewBox="0 0 30 32" fill="none" aria-hidden="true">
+            <path d="M2 5l13 4 13-4v19l-13 4-13-4zM15 9v19M5 10l6 2m-6 3 6 2m8 2 6-2m-6 7 6-2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M20 2 10 30" class="signal" stroke-width="2.5"/>
+          </svg>
+          <span>Spellbook</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="#skills">Skills</a>
+          <a href="#foundations">Foundations</a>
+          <a class="nav-github" href="https://github.com/misty-step/spellbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+        <button id="theme" class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 15.4A8.4 8.4 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"/></svg>
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        </button>
+      </header>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="headline">Engineering<br>method, <em>executable.</em></h1>
+          <p>Give coding agents a repeatable way to design, build, and verify.</p>
+          <div class="install">
+            <div class="install-line"><span aria-hidden="true">$</span> <code id="command">npx skills add misty-step/spellbook</code></div>
+            <button type="button" id="copy">Copy command</button>
+            <span class="sr-only" id="copy-status" role="status"></span>
+          </div>
+        </div>
+
+        <section class="catalog" id="skills" aria-labelledby="catalog-title">
+          <div class="catalog-head">
+            <h2 id="catalog-title">Skill catalog</h2>
+            <output id="skill-count" aria-live="polite"></output>
+          </div>
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+            <input id="skill-search" type="search" placeholder="Find a skill…" aria-label="Find a skill">
+          </label>
+          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+          <div id="results" class="results" tabindex="0" role="region" aria-label="Matching skills"></div>
+          <a class="catalog-foot" href="/library/">Browse library <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+
+      <div class="rails" aria-hidden="true">
+        <div class="rail-track">
+          <div class="rail-set"><span>design <i></i></span><span>prototype <i></i></span><span>verify <i></i></span><span>reflect <i></i></span></div>
+          <div class="rail-set"><span>design <i></i></span><span>prototype <i></i></span><span>verify <i></i></span><span>reflect <i></i></span></div>
+        </div>
+      </div>
+      <a class="hero-foot" href="#foundations"><span>Foundations contract</span><span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <main>
+    <section class="foundation frame" id="foundations" aria-labelledby="foundation-title">
+      <div class="foundation-intro">
+        <h2 id="foundation-title">The contract<br>every skill runs on.</h2>
+        <p>Seven checks for taking a change from brief to live verification.</p>
+        <a class="outline" href="https://github.com/misty-step/spellbook/tree/master/skills/foundations" target="_blank" rel="noopener noreferrer">Read Foundations ↗</a>
+      </div>
+      <div class="contract">
+        <div class="checks" role="tablist" aria-label="Foundations checks">
+          <button type="button" role="tab" id="brief" aria-controls="check-panel" aria-selected="true">Brief</button>
+          <button type="button" role="tab" id="plan" aria-controls="check-panel" aria-selected="false" tabindex="-1">Plan</button>
+          <button type="button" role="tab" id="diff" aria-controls="check-panel" aria-selected="false" tabindex="-1">Diff</button>
+          <button type="button" role="tab" id="tests" aria-controls="check-panel" aria-selected="false" tabindex="-1">Tests</button>
+          <button type="button" role="tab" id="types" aria-controls="check-panel" aria-selected="false" tabindex="-1">Types</button>
+          <button type="button" role="tab" id="lint" aria-controls="check-panel" aria-selected="false" tabindex="-1">Lint</button>
+          <button type="button" role="tab" id="verify" aria-controls="check-panel" aria-selected="false" tabindex="-1">Verify</button>
+        </div>
+        <div class="check-panel" id="check-panel" role="tabpanel" aria-labelledby="brief" tabindex="0">
+          <span id="check-index" class="check-index">01 / 07</span>
+          <h3 id="check-title">Brief</h3>
+          <p id="check-description">Write one sentence in the thread that says what will change and why.</p>
+        </div>
+      </div>
+    </section>
+    <div class="studio">
+      <img src="/sibling-assets/studio.jpg" width="1536" height="819" alt="A timber chair in a concrete studio overlooking a colonnade" loading="lazy">
+    </div>
+  </main>
+
+  <footer class="footer" id="siblings">
+    <div class="poster">
+      <div class="frame poster-content">
+        <p>One book.<br><em>Every practice.</em></p>
+        <svg class="poster-mark" viewBox="0 0 300 290" fill="none" aria-hidden="true">
+          <path d="m12 53 138 43 138-43v161l-138 43L12 214zm138 43v161M34 94l91 28m-91 8 91 28m-91 8 91 28m50-35 91-28m-91 64 91-28m-91 64 91-28" stroke="currentColor" stroke-width="2"/>
+          <path d="M203 15 97 275" stroke="#4d8dff" stroke-width="8"/>
+        </svg>
+      </div>
+    </div>
+    <div class="frame footer-inner">
+      <a class="bookmark" href="#top">Back to top ↑</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top">Spellbook</a>
+          <p>Portable skills for coding agents.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Spellbook links">
+          <h2>Spellbook</h2>
+          <a href="#skills">Skill catalog</a>
+          <a href="#foundations">Foundations</a>
+          <a href="https://github.com/misty-step/spellbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+        <nav class="directory" aria-labelledby="directory-title">
+          <h2 id="directory-title">Misty Step siblings</h2>
+          <div class="directory-grid">
+            <a href="https://mistystep.io/" target="_blank" rel="noopener noreferrer">Misty Step <span>↗</span></a>
+            <a href="https://scry.mistystep.io/" target="_blank" rel="noopener noreferrer">Scry <span>↗</span></a>
+            <a href="https://verdict.mistystep.io/" target="_blank" rel="noopener noreferrer">Verdict <span>↗</span></a>
+            <a href="https://evoke.mistystep.io/" target="_blank" rel="noopener noreferrer">Evoke <span>↗</span></a>
+            <a href="https://mirari.mistystep.io/" target="_blank" rel="noopener noreferrer">Mirari <span>↗</span></a>
+            <a href="https://overmind.mistystep.io/" target="_blank" rel="noopener noreferrer">Overmind <span>↗</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Misty Step</span>
+        <svg width="57" height="32" viewBox="0 0 66 44" fill="none" aria-label="Misty Step mark" role="img"><path d="M5 39V9H17V25H29V9H41V25H53V9H61V39" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
