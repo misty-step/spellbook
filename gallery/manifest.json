@@ -104,7 +104,8 @@
         "DESIGN.md",
         "PRODUCT.md",
         "catalog.json",
-        "presets.json"
+        "presets.json",
+        "skills/foundations/SKILL.md"
       ],
       "captured_at": "2026-12-05T06:39:13Z",
       "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
@@ -131,7 +132,9 @@
         "DESIGN.md",
         "PRODUCT.md",
         "catalog.json",
-        "presets.json"
+        "presets.json",
+        "skills/foundations/scripts/misty-check.mjs",
+        "skills/foundations/scripts/misty-check-observability.mjs"
       ],
       "captured_at": "2026-12-05T06:39:13Z",
       "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
@@ -158,7 +161,8 @@
         "DESIGN.md",
         "PRODUCT.md",
         "catalog.json",
-        "presets.json"
+        "presets.json",
+        "docs/philosophy.md"
       ],
       "captured_at": "2026-12-05T06:39:13Z",
       "commit": "80d755fb7330322da5b4a1fb3bcd515e899a4bb5"
