@@ -1,53 +1,26 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HeadlineText from '../components/HeadlineText.astro';
+import SkillComposer from '../components/SkillComposer.astro';
 import { getGraph } from '../lib/content.mjs';
 import { getHome } from '../lib/home.mjs';
 import '../styles/home.css';
 const graph = await getGraph();
 const page = getHome(graph);
-const { hero, sections: { catalog, quintessence, skills, core, check, install, philosophy } } = page;
+const { hero, sections: { catalog, skills, core, check, install, philosophy } } = page;
 ---
-<SiteLayout title={page.title} description={hero.sub} nav={page.nav} navCta={page.navCta}>
-  <div class="frame">
-    <div class="hero home-split">
+<SiteLayout title={page.title} description={hero.sub}>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="frame hero-grid">
       <div class="hero-copy">
-        <h1><HeadlineText text={hero.headline} /></h1>
+        <h1 id="home-title"><span>{hero.headline[0]}</span>{' '}<span><HeadlineText text={hero.headline[1]} /></span></h1>
         <p class="hero-sub">{hero.sub}</p>
-        <div class="actions">
-          <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
-          <a class="sp-link" href={hero.secondary.href}>{hero.secondary.label}</a>
-        </div>
+        <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
       </div>
-      <section class="compose-panel" id="catalog">
-        <div class="compose-head">
-          <h2>{catalog.title}</h2>
-          <a class="sp-link" href={catalog.source.href}><code>{catalog.source.label}</code></a>
-        </div>
-        <dl class="role-list">
-          {catalog.presets.map(([name, preset]) => (
-            <div class="role-row">
-              <dt><code>{name}</code></dt>
-              <dd>{preset.description}</dd>
-            </div>
-          ))}
-        </dl>
-        <pre class="sp-code compose-example" tabindex="0" aria-label="Compose a prompt from a role preset"><code>{catalog.example}</code></pre>
-        <p class="compose-note">Add skills with <code>--skills</code>. The JSON manifest records the exact SHA-256 of every skill file read in <code>file_hashes</code>.</p>
-      </section>
+      <div class="hero-stage" id="catalog"><SkillComposer catalog={catalog} /></div>
     </div>
-
-    <section class="home-section home-split principle" id="quintessence">
-      <div class="section-head">
-        <h2>{quintessence.title}</h2>
-        <p class="principle-definition">{quintessence.definition}</p>
-      </div>
-      <div class="section-head">
-        <p class="section-intro">{quintessence.body}</p>
-        <div class="actions"><a class="sp-link" href={quintessence.source.href}>{quintessence.source.label}</a></div>
-      </div>
-    </section>
-
+  </section>
+  <div class="frame">
     <section class="home-section" id="skills">
       <div class="section-head">
         <h2><HeadlineText text={skills.title} /></h2>
@@ -74,7 +47,7 @@ const { hero, sections: { catalog, quintessence, skills, core, check, install, p
       </div>
       <figure class="core-figure">
         <pre class="sp-code core-code" tabindex="0"><code>{core.lines.join('\n')}</code></pre>
-        <figcaption>{core.caption} <a class="sp-link" href={core.source.href}>{core.source.label}</a> at <a class="sp-link" href={core.commitUrl}><code>{core.commit}</code></a>.</figcaption>
+        <figcaption>{core.caption} <a class="sp-link" href={core.commitUrl} target="_blank" rel="noopener noreferrer">{core.source.label} at <code>{core.commit}</code></a>.</figcaption>
       </figure>
     </section>
 
@@ -122,7 +95,7 @@ const { hero, sections: { catalog, quintessence, skills, core, check, install, p
       <p class="section-intro">{philosophy.body}</p>
       <div class="actions">
         <a class="sp-button" href={philosophy.primary.href}>{philosophy.primary.label}</a>
-        <a class="sp-secondary" href={philosophy.secondary.href}>{philosophy.secondary.label}</a>
+        <a class="sp-secondary" href={philosophy.secondary.href} target="_blank" rel="noopener noreferrer">{philosophy.secondary.label}</a>
       </div>
     </section>
   </div>

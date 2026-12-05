@@ -3,31 +3,10 @@
 
 export const home = {
   title: 'spellbook',
-  nav: [
-    { label: 'Skills', href: '#skills' },
-    { label: 'Catalog', href: '#catalog' },
-    { label: 'Core', href: '#core' },
-    { label: 'misty-check', href: '#check' },
-    { label: 'Philosophy', href: '/philosophy/' },
-    { label: 'Search', href: '/search/' },
-  ],
-  navCta: { label: 'Install', href: '#install' },
   hero: {
-    headline: 'Compose the craft your agent needs.',
-    sub: 'Spellbook is a library of portable skills for coding agents. Start with a role preset or pick the skills your task calls for.',
-    primary: { label: 'Browse skills', href: '#skills' },
-    secondary: { label: 'Quintessence', href: '#quintessence' },
-  },
-  catalog: {
-    title: 'Role presets',
-    example: 'node scripts/compose.mjs compose --preset ui-builder --json',
-    source: { label: 'catalog.json', href: '/catalog.json' },
-  },
-  quintessence: {
-    title: 'Quintessence',
-    definition: 'The purest, most concentrated essence of something.',
-    body: 'Strip redundant cards, pill badges, decorative borders, and filler copy. Let precise alignment and clear hierarchy guide the eye. Give every action a tactile response.',
-    source: { label: 'Read the design skill', href: '/library/skills/design/#craft-exemplars' },
+    headline: ['Give agents', 'a craft.'],
+    sub: 'Portable skills for coding agents. Start with a role, then make it yours.',
+    primary: { label: 'Install Spellbook', href: '#install' },
   },
   skills: (facts) => ({
     title: `${facts.Skills} composable skills.`,
@@ -36,12 +15,12 @@ export const home = {
   }),
   core: (facts) => ({
     title: `${facts.CoreRules} rules. Every session.`,
-    intro: 'Loaded on session start and kept under twenty lines. Active Folio-to-reconciler default (greenfield or legacy), real evidence, information-hiding strategic design with explicit state machines, real-path verification, clear autonomy boundaries, and one cold-reader recap.',
+    intro: 'A short set of standing instructions for every coding session.',
     caption: 'Verbatim always-on standing rules from',
   }),
   check: {
     title: 'Code beats prose.',
-    intro: 'Spend inference once, then run a deterministic script. misty-check.mjs audits any repository in under a second using Node built-ins only — checking PRODUCT.md / DESIGN.md presence with an advisory Active Folio summary, lightweight surface-class detection, structural layout thresholds (.misty-check.allow), production observability on anything deployed, baseline hygiene, and crisp text or --json output.',
+    intro: 'Run a quick repository health check for project docs, local tests, and deployment basics.',
     primary: { label: 'Read misty-check.mjs', href: '/tools/misty-check/' },
     secondary: { label: 'Foundations skill', href: '/library/skills/foundations/' },
   },
@@ -52,6 +31,12 @@ export const home = {
     copied: 'Copied',
     copyFailed: 'Select the command to copy',
     tabs: [
+      {
+        id: 'cli',
+        name: 'Composer CLI',
+        lines: ['npm install --global github:misty-step/spellbook'],
+        note: 'Installs the spellbook command with the catalog, presets, and skill files.',
+      },
       {
         id: 'any',
         name: 'Any harness',
@@ -80,7 +65,7 @@ export const home = {
   }),
   philosophy: {
     title: 'Why, before how.',
-    body: 'Why durable intent beats ticket backlogs, why a few small skills beat forty playbooks, and why scripts beat prose: the bitter lesson applied to agent method. Kept in docs/philosophy.md for human readers and never auto-loaded into agent prompts.',
+    body: 'The thinking behind portable skills, short rules, and reusable checks.',
     primary: { label: 'Read the philosophy', href: '/philosophy/' },
     secondary: { label: 'Browse on GitHub', href: 'https://github.com/misty-step/spellbook' },
   },

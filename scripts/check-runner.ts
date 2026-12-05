@@ -52,7 +52,9 @@ const SHARED_EXACT = new Set([
 const SITE_ROOT_DOCS = new Set([
 	"ATTRIBUTION.md",
 	"CONTRIBUTING.md",
+	"DESIGN.md",
 	"FOUNDATIONS.md",
+	"PRODUCT.md",
 	"README.md",
 	"SPEC.md",
 ]);

@@ -24,6 +24,12 @@ Choose a reference for the job and name what the surface borrows from it.
 - **Purposeful whitespace.** Group related details tightly and leave breathing room around each decision. Align headings, text, and media to give the reader a clear path. Borrow an editorial grid when it gives real content a comfortable measure.
 - **Legible evidence.** Lead with the human verdict and real proof. Format the few fields that matter and place supporting logs and identifiers in progressive disclosure.
 
+### Product heroes and site chrome
+
+- **A hero you can use.** Give a landing-page hero `min-height: 100svh`, a bold brand color plane, and a working product demonstration as its focal point. Pair real inputs and outputs with a short headline and brief supporting copy. Use press feedback and a visible confirmation when an action succeeds.
+- **Theme at a glance.** Use one `36×36px` icon button that cycles Auto, Light, and Dark. Show the current choice with a half-circle, sun, or moon, update the accessible label, and respect reduced motion when swapping icons.
+- **Brand restraint.** Carry identity through the same color, type, and interaction choices across the surface. Keep public copy to the words readers need to understand or act. Leave internal prompt terminology in the working materials.
+
 ## Motion and interaction
 
 Give frequent interactions immediate feedback and use movement to explain changes in state. Aim for `120–280ms` ease-out transitions, with a shorter press response when it helps. Use `transform` and `opacity` for movement and name the properties explicitly. Anchor popovers to their triggers and let transitions retarget mid-flight. Show loading or checking immediately in the space the result will occupy, with a clear busy state and protection against duplicate submission. Honor `prefers-reduced-motion` with an equivalent state change that minimizes movement.

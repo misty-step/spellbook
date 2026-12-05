@@ -1,8 +1,8 @@
 /*
   spellbook.mistystep.io on the Misty Step identity, @misty-step/brand 0.3.0.
 
-  brand.css owns the tokens, the three faces, the plain-element defaults, the
-  lockup and the headline's Indigo full stop. spine.css owns the components:
+  identity.css supplies the reader's M2 · C1 colors and faces. brand.css
+  supplies the plain-element defaults and the lockup. spine.css owns the components:
   links, buttons, fields, tags, cards, panels, tabs, code, tables, closeness
   meters, ranked results and empty states. This file is the site's own layout
   on those tokens: the frame, masthead and footer, page heads and tool splits,
@@ -35,18 +35,40 @@ html:not([data-js]) :is([data-theme-toggle], .copy) { display: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
 .script-actions { margin-block-start: var(--space-md); }
 
-/* ---- Masthead: the lockup, the primary links, the theme toggle, one action and the folded menu ---- */
+/* ---- Masthead ---- */
 
-.masthead { position: relative; border-block-end: 1px solid var(--border); }
-.masthead-bar { display: flex; align-items: center; gap: var(--space-sm) var(--space-xl); min-block-size: 72px; padding-block: var(--space-sm); }
+body { --masthead-size: 72px; }
+.masthead { position: relative; z-index: 2; border-block-end: 1px solid var(--border); background: var(--canvas); }
+.masthead-bar { display: flex; align-items: center; gap: var(--space-sm) var(--space-xl); min-block-size: calc(var(--masthead-size) - 1px); padding-block: var(--space-sm); }
 .masthead-bar > .ms-lockup { min-block-size: 44px; }
-.masthead-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); font: var(--type-label); letter-spacing: var(--label-tracking); }
+.masthead-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin-inline-start: auto; font: var(--type-label); letter-spacing: var(--label-tracking); }
 .masthead-links a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); text-decoration: none; }
 :is(.masthead-links, .nav-menu) a[aria-current="page"] {
   text-decoration-line: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 0.5em;
 }
-.masthead-actions { display: flex; align-items: center; gap: var(--space-sm); margin-inline-start: auto; }
-.masthead [data-theme-toggle][aria-pressed="true"] { border-color: var(--border); background: var(--surface); color: var(--ink); }
+.masthead-actions { display: flex; align-items: center; gap: var(--space-md); }
+.theme-toggle {
+  display: grid; place-items: center; flex: none; inline-size: 36px; block-size: 36px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-control);
+  color: var(--ink); background: var(--surface); cursor: pointer;
+  transition: transform 120ms var(--ease-out);
+}
+.theme-toggle:active { transform: scale(0.96); }
+.theme-toggle svg {
+  grid-area: 1 / 1; pointer-events: none; opacity: 0; transform: rotate(-35deg);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+[data-theme="auto"] [data-theme-icon="auto"],
+[data-theme="light"] [data-theme-icon="light"],
+[data-theme="dark"] [data-theme-icon="dark"] { opacity: 1; transform: rotate(0); }
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { border-color: var(--primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle:active, .theme-toggle svg { transform: none; }
+  .theme-toggle, .theme-toggle svg { transition: none; }
+}
 
 .nav-menu { display: none; }
 .nav-menu > summary { list-style: none; }
@@ -60,13 +82,12 @@ html:not([data-js]) :is([data-theme-toggle], .copy) { display: none; }
 .nav-menu a { display: flex; align-items: center; min-block-size: 52px; color: var(--ink); text-decoration: none; }
 .nav-menu a[aria-current="page"] { font-weight: var(--label-weight); text-underline-offset: 0.35em; }
 
-@media (max-width: 1020px) {
+@media (max-width: 700px) {
+  body { --masthead-size: 64px; }
   .masthead-bar { gap: var(--space-sm) var(--space-md); }
   .masthead-links { display: none; }
+  .masthead-actions { margin-inline-start: auto; }
   .nav-menu { display: block; }
-}
-@media (max-width: 480px) {
-  .masthead-cta { display: none; }
 }
 
 /* ---- Footer ---- */

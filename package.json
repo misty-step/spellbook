@@ -2,6 +2,9 @@
   "name": "@misty-step/spellbook",
   "version": "0.5.11",
   "description": "Spellbook: portable agent craft and philosophy for coding agents.",
+  "bin": {
+    "spellbook": "./scripts/compose.mjs"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

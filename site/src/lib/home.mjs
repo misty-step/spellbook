@@ -68,12 +68,9 @@ function build(graph) {
 
   return {
     title: home.title,
-    nav: home.nav,
-    navCta: home.navCta,
     hero: home.hero,
     sections: {
-      catalog: { ...home.catalog, presets: Object.entries(catalog.presets) },
-      quintessence: home.quintessence,
+      catalog,
       skills: {
         ...home.skills(facts),
         groups: Object.entries(Object.groupBy(catalog.skills, (skill) => skill.category)),

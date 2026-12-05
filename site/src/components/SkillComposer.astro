@@ -1,0 +1,67 @@
+---
+import { icon } from '@misty-step/brand/spine';
+import { previewComposition } from '../lib/composer.mjs';
+
+const { catalog } = Astro.props;
+const presets = Object.entries(catalog.presets);
+const [initialRole, initialPreset] = presets[0];
+const initialSkills = new Set(initialPreset.skills);
+const skills = new Map(catalog.skills.map((skill) => [skill.name, skill]));
+const preview = previewComposition(initialRole, initialPreset.skills, initialSkills, skills);
+---
+<skill-composer class="composer" id="presets" aria-labelledby="composer-title">
+  <div class="composer-inputs">
+    <h2 id="composer-title">Skill composer</h2>
+    <div class="composer-roles">
+      <h3 id="role-label" class="composer-label">Role preset</h3>
+      <div class="preset-picker" role="group" aria-labelledby="role-label" data-preset-index="0">
+        <span class="preset-indicator" aria-hidden="true"></span>
+        {presets.map(([role, preset]) => (
+          <button type="button" disabled data-preset={role} data-skills={preset.skills.join(',')} data-description={preset.description} aria-pressed={role === initialRole}>{role}</button>
+        ))}
+      </div>
+      <p class="preset-description" data-preset-description>{initialPreset.description}</p>
+    </div>
+    <div class="composer-skills">
+      <div class="composer-line">
+        <h3 class="composer-label" id="skills-label">Skills</h3>
+        <details class="skill-picker">
+          <summary>Browse all {catalog.skills.length} <span aria-hidden="true">+</span></summary>
+          <div class="skill-options" role="group" aria-label="All skills">
+            {catalog.skills.map(({ name, path, sha256 }) => (
+              <button type="button" disabled data-skill={name} data-path={path} data-sha256={sha256} aria-pressed={initialSkills.has(name)}>{name}</button>
+            ))}
+          </div>
+        </details>
+      </div>
+      <div class="active-skills" data-active-skills role="group" aria-labelledby="skills-label">
+        {initialPreset.skills.map((name) => <button type="button" disabled data-skill={name} aria-pressed="true">{name}</button>)}
+      </div>
+    </div>
+  </div>
+  <div class="composer-output">
+    <div class="composer-line">
+      <h3 class="composer-label" id="command-label">Command</h3>
+      <button class="composer-copy" type="button" disabled data-copy-command>
+        <span class="copy-icon" aria-hidden="true">
+          <Fragment set:html={icon('copy')} />
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 12 5 5L20 6" pathLength="1" />
+          </svg>
+        </span>
+        <span data-copy-label>Copy Command</span>
+      </button>
+    </div>
+    <pre class="composer-command" aria-labelledby="command-label" tabindex="0"><code data-command>{preview.command}</code></pre>
+    <div class="manifest">
+      <div class="composer-line">
+        <h3 class="composer-label" id="manifest-label">file_hashes</h3>
+        <span class="manifest-count" data-manifest-count>SHA-256 · {preview.count} files</span>
+      </div>
+      <pre class="manifest-preview" aria-labelledby="manifest-label" tabindex="0"><code data-manifest>{preview.hashes}</code></pre>
+    </div>
+    <span class="sp-sr" role="status" data-composer-status></span>
+  </div>
+  <noscript><p class="composer-no-js">Enable JavaScript to change the selection and copy the command.</p></noscript>
+</skill-composer>
+<script>import '../scripts/composer.mjs';</script>
