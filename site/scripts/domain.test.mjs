@@ -42,6 +42,7 @@ async function assertHealth(response, method = 'GET') {
   if (method === 'HEAD') return assert.equal(text, '');
   const body = JSON.parse(text);
   assert.equal(body.status, 'ok');
+  assert.equal(body.service, 'spellbook');
   assert.equal(body.environment, 'production');
   assert.match(body.release, /^[0-9a-f]{40}$/);
   return body;
@@ -89,6 +90,9 @@ function suite(label, load) {
     assert.match(text, /^Auth: none\b/m);
     assert.match(text, /^OpenAPI: https:\/\/spellbook\.mistystep\.io\/openapi\.json$/m);
     assert.match(text, /^## Quickstart$/m);
+    assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/index\.md$/m);
+    assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/catalog\.json$/m);
+    assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/release\.json$/m);
     assert.match(text, /^curl -s -X POST https:\/\/spellbook\.mistystep\.io\/api\/find /m);
     for (const path of ['/healthz', '/api/health', '/api/find', '/api/client-error', '/llms.txt', '/openapi.json', '/api/']) {
       assert.ok(text.includes(` ${SPELLBOOK}${path}: `), `llms.txt lists ${path}`);
@@ -185,6 +189,42 @@ function suite(label, load) {
 }
 
 suite('source Worker', async () => createWorker({ index, version: '0.5.11' }));
+
+test('source Worker: uncaught exceptions log worker_error and forward to Sentry when SENTRY_DSN is set', async () => {
+  const sent = [];
+  const waited = [];
+  const worker = createWorker({
+    index,
+    version: '0.5.11',
+    sendSentry: async (url, init) => { sent.push({ url, init }); return new Response('{}', { status: 200 }); },
+  });
+  const explodingAssets = { fetch: async () => { throw new Error('asset store boom'); } };
+  const original = console.error;
+  const logs = [];
+  console.error = (line) => logs.push(JSON.parse(line));
+  try {
+    await assert.rejects(
+      () => worker.fetch(
+        new Request(`${SPELLBOOK}/library/`),
+        { ASSETS: explodingAssets, ENVIRONMENT: 'production', SENTRY_DSN: 'https://pubKey99@o1.ingest.sentry.io/77' },
+        { waitUntil: (p) => waited.push(p) },
+      ),
+      /asset store boom/,
+    );
+  } finally {
+    console.error = original;
+  }
+  await Promise.all(waited);
+  assert.equal(logs.length, 1);
+  assert.equal(logs[0].event, 'worker_error');
+  assert.equal(logs[0].service, 'spellbook');
+  assert.equal(sent.length, 1);
+  const payload = JSON.parse(sent[0].init.body.trim().split('\n')[2]);
+  assert.equal(payload.tags.service, 'spellbook');
+  assert.equal(payload.tags.kind, 'worker_error');
+  assert.equal(payload.release, SHA);
+  assert.equal(payload.exception.values[0].value, 'asset store boom');
+});
 
 const bundle = new URL('../dist/.worker/index.js', import.meta.url);
 if (existsSync(bundle)) suite('bundled Worker', async () => (await import(pathToFileURL(bundle.pathname).href)).default);

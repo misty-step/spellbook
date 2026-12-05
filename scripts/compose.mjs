@@ -60,8 +60,9 @@ const SKILL_PATH_RE = /^skills\/[^/\\]+\/SKILL\.md$/;
 const CATEGORY_RE = /^[a-z0-9][a-z0-9-]*$/;
 
 const USAGE = `Usage:
-  node scripts/compose.mjs catalog --write [--root <dir>]
-  node scripts/compose.mjs catalog --check [--root <dir>]
+  node scripts/compose.mjs catalog --json [--out <file>] [--root <dir>]
+  node scripts/compose.mjs catalog --write [--json] [--root <dir>]
+  node scripts/compose.mjs catalog --check [--json] [--root <dir>]
   node scripts/compose.mjs compose --preset <name> [--skills <a,b,...>] [--json] [--out <file>] [--root <dir>]
   node scripts/compose.mjs compose --skills <a,b,...> [--json] [--out <file>] [--root <dir>]
 
@@ -366,20 +367,39 @@ export function main(argv, io = { stdout: process.stdout, stderr: process.stderr
     }
     const root = path.resolve(opts.root ?? io.env[ROOT_ENV] ?? defaultRoot());
     if (opts.command === 'catalog') {
-      if (opts.write === opts.check) throw new UsageError('catalog requires exactly one of --write or --check');
-      if (opts.preset !== undefined || opts.skills !== undefined || opts.json || opts.out !== undefined) throw new UsageError('catalog accepts only --write, --check and --root');
+      if (opts.write && opts.check) throw new UsageError('catalog accepts at most one of --write or --check');
+      if (opts.preset !== undefined || opts.skills !== undefined) throw new UsageError('catalog does not accept --preset or --skills');
+      if ((opts.write || opts.check) && opts.out !== undefined) throw new UsageError('catalog --write and --check do not accept --out');
       if (opts.write) {
         const catalog = writeCatalog(root);
-        io.stdout.write(`wrote ${CATALOG_FILE}: ${catalog.skills.length} skills\n`);
+        io.stdout.write(opts.json
+          ? serialize({ schema: 'spellbook.catalog-write/v1', ok: true, file: CATALOG_FILE, skills: catalog.skills.length })
+          : `wrote ${CATALOG_FILE}: ${catalog.skills.length} skills\n`);
         return 0;
       }
-      const result = checkCatalog(root);
-      if (!result.ok) {
-        io.stderr.write(`FAIL ${CATALOG_FILE} is stale:\n${result.problems.map((p) => `  - ${p}`).join('\n')}\n`);
-        io.stderr.write('Regenerate with: node scripts/compose.mjs catalog --write\n');
-        return 1;
+      if (opts.check) {
+        const result = checkCatalog(root);
+        if (opts.json) {
+          io.stdout.write(serialize({ schema: 'spellbook.catalog-check/v1', ok: result.ok, problems: result.problems }));
+          return result.ok ? 0 : 1;
+        }
+        if (!result.ok) {
+          io.stderr.write(`FAIL ${CATALOG_FILE} is stale:\n${result.problems.map((p) => `  - ${p}`).join('\n')}\n`);
+          io.stderr.write('Regenerate with: node scripts/compose.mjs catalog --write\n');
+          return 1;
+        }
+        io.stdout.write(`PASS ${CATALOG_FILE} in sync with skills and presets\n`);
+        return 0;
       }
-      io.stdout.write(`PASS ${CATALOG_FILE} in sync with skills and presets\n`);
+      if (!opts.json) throw new UsageError('catalog requires --write, --check, or --json');
+      const { catalog } = loadCatalog(root);
+      const output = serialize(catalog);
+      if (opts.out !== undefined) {
+        writeFileSync(path.resolve(opts.out), output);
+        io.stderr.write(`wrote ${opts.out}\n`);
+      } else {
+        io.stdout.write(output);
+      }
       return 0;
     }
     if (opts.command === 'compose') {

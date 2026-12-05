@@ -266,6 +266,13 @@ test('compose fails closed when a skill digest does not match the catalog', () =
 test('the committed repository catalog is in sync with skills/*/SKILL.md', () => {
   const res = run(['catalog', '--check'], REPO);
   assert.equal(res.code, 0, res.stderr);
+  const checkJson = run(['catalog', '--check', '--json'], REPO);
+  assert.equal(checkJson.code, 0, checkJson.stderr);
+  assert.deepEqual(JSON.parse(checkJson.stdout), { schema: 'spellbook.catalog-check/v1', ok: true, problems: [] });
+  const listJson = run(['catalog', '--json'], REPO);
+  assert.equal(listJson.code, 0, listJson.stderr);
+  assert.equal(JSON.parse(listJson.stdout).schema, 'spellbook.catalog/v1');
+  assert.equal(run(['catalog'], REPO).code, 2);
 });
 
 test('catalog, presets, composer, and composed roles carry zero private data', () => {

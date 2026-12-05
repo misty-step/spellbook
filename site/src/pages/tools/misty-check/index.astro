@@ -29,7 +29,7 @@ const sampleOutput = formatScorecard({ ...audit, target: './spellbook' });
       </header>
       <div class="source-provenance" data-pagefind-ignore>
         <p><code class="sp-code-inline">{tool.path}</code></p>
-        <a class="sp-link" href={blobUrl(tool.path)}>Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`/source/${encodePath(tool.path)}`}>Raw script</a> · <a class="sp-link" href="/library/skills/foundations/">Foundations skill</a>
+        <a class="sp-link" href={blobUrl(tool.path)} target="_blank" rel="noopener noreferrer">Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`/source/${encodePath(tool.path)}`}>Raw script</a> · <a class="sp-link" href="/library/skills/foundations/">Foundations skill</a>
       </div>
       <div class="doc-body prose">
         <h2 id="usage">Usage</h2>

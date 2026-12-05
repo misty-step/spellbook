@@ -5,5 +5,5 @@ import { version } from '../../package.json';
 const worker = createWorker({ index, version });
 
 export default {
-  fetch: (request, env) => worker.fetch(request, env),
+  fetch: (request, env, ctx) => worker.fetch(request, env, ctx),
 };

@@ -253,6 +253,10 @@ function decorateHtml(doc, graph) {
     if (node.tagName === 'a' && typeof properties.href === 'string') {
       properties.href = resolveTarget(doc, properties.href, node, graph);
       if (!properties.className?.includes('heading-anchor')) addClass(node, 'sp-link');
+      if (/^https?:\/\//i.test(properties.href) && !properties.href.startsWith(`${release.canonical}/`) && properties.href !== release.canonical) {
+        properties.target = '_blank';
+        properties.rel = 'noopener noreferrer';
+      }
     }
     if (node.tagName === 'img' && typeof properties.src === 'string') {
       properties.src = resolveTarget(doc, properties.src, node, graph, true);

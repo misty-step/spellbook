@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { HEALTH_PATHS, handleHealth, healthBody, healthEnvironment, releaseIdentifier } from '../src/lib/health.mjs';
 
 const SHA = '3a171bcead3225a5a9b8500cda6657eb9dbde94f';
-const identity = { service: 'mistystack-site', revision: SHA, version: '0.5.11', skills: 15 };
+const identity = { service: 'spellbook', revision: SHA, version: '0.5.11', skills: 15 };
 const request = (path, method = 'GET') => new Request(`https://stack.example${path}`, { method });
 const FIXTURE_PASSWORD = 'ghp_SuperSecretToken123';
 const CREDENTIAL_URL = new URL('https://github.com/misty-step/spellbook.git');
@@ -32,7 +32,7 @@ test('/healthz and /api/health share one contract for GET and HEAD', async () =>
     assert.deepEqual(body, {
       status: 'ok',
       ok: true,
-      service: 'mistystack-site',
+      service: 'spellbook',
       environment: 'production',
       release: SHA,
       revision: SHA,
@@ -89,7 +89,7 @@ test('malformed revision and token-like environment are never reflected', async 
       await assertContract(handleHealth(request(path, 'HEAD'), env, { ...identity, revision: CREDENTIAL_URL.href }), 'HEAD');
     }
   }
-  const unidentified = healthBody({}, { service: 'mistystack-site', revision: CREDENTIAL_URL.href, version: CREDENTIAL_URL.href });
+  const unidentified = healthBody({}, { service: 'spellbook', revision: CREDENTIAL_URL.href, version: CREDENTIAL_URL.href });
   assert.equal(unidentified.release, 'unknown');
   assert.ok(!JSON.stringify(unidentified).includes('ghp_'));
 });
@@ -112,7 +112,7 @@ test('bundled Worker serves the contract on both routes', { skip: !existsSync(bu
     const text = await response.clone().text();
     const body = await assertContract(response, 'GET');
     assert.equal(body.status, 'ok');
-    assert.equal(body.service, 'mistystack-site');
+    assert.equal(body.service, 'spellbook');
     assert.equal(body.environment, 'production');
     assert.match(body.release, /^[0-9a-f]{40}$/);
     assert.equal(body.revision, body.release);

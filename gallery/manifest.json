@@ -1,0 +1,194 @@
+{
+  "schema": "mirari.gallery/v1",
+  "screens": [
+    {
+      "id": "home",
+      "title": "Home and skill composer",
+      "route": "/",
+      "promise": "foundations/constraints/public-website",
+      "viewport_desktop": {
+        "path": "gallery/screens/home-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "df29543dc107b862c2e3f24976ff6de7e35c5414e889fe28a09cfc352d49d40c"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/home-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "9b52ebac2980299d5ab127ccd2c872d32b330e836ce66f671cffcaef7e29ced7"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    },
+    {
+      "id": "home-dark",
+      "title": "Home and composer in dark theme",
+      "route": "/",
+      "promise": "foundations/constraints/brand-alignment",
+      "viewport_desktop": {
+        "path": "gallery/screens/home-dark-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "fbccd2167f79466be7fa76cbd498ddd74b67d652f79f7b1512dae2c96e2c976e"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/home-dark-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "fa041025e71599edd263a1e21c11a3d2c11fd4e1a939d8dbe3773be1fb00f199"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    },
+    {
+      "id": "library",
+      "title": "Skill library and category filter",
+      "route": "/library/",
+      "promise": "foundations/stories/living-visual-gallery",
+      "viewport_desktop": {
+        "path": "gallery/screens/library-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "bc13622abd1a825492884110a61cc69d06a18658761f14e5ac932f68f0eab309"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/library-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "8db1e2ac07a781401dd11dccb7a2015d70d7ae455e124bd2f7f9e08976554c85"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    },
+    {
+      "id": "skill-foundations",
+      "title": "Foundations skill reader",
+      "route": "/library/skills/foundations/",
+      "promise": "foundations/stories/living-visual-gallery",
+      "viewport_desktop": {
+        "path": "gallery/screens/skill-foundations-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "d121b14b4a337ba189250d9757d3a1bd1cf0a0c06e6bf8e4eecb2c39f5a397ec"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/skill-foundations-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "530f8113fff1dc4c357d26bbc073b84a2134f3d7171652e6908f8af2adc1e9b3"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json",
+        "skills/foundations/SKILL.md"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    },
+    {
+      "id": "tool-misty-check",
+      "title": "Deterministic misty-check auditor",
+      "route": "/tools/misty-check/",
+      "promise": "foundations/constraints/headless-agent-cli",
+      "viewport_desktop": {
+        "path": "gallery/screens/tool-misty-check-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "7c82ee5f5ff8eb05642ce763bf83bfebb2002714310d41f6ac48f076f7d8861d"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/tool-misty-check-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "ad8f2f28e7cc663b538c94939ecd24c5af3ec121943ab0303fc8ad17ff9d73a2"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json",
+        "skills/foundations/scripts/misty-check.mjs",
+        "skills/foundations/scripts/misty-check-observability.mjs"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    },
+    {
+      "id": "philosophy",
+      "title": "Philosophy and lineage",
+      "route": "/philosophy/",
+      "promise": "foundations/constraints/brand-alignment",
+      "viewport_desktop": {
+        "path": "gallery/screens/philosophy-desktop.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "e64dec1858edd501355ac16737a19967a04cb55f2623ee8651470f2873aa27ee"
+      },
+      "viewport_mobile": {
+        "path": "gallery/screens/philosophy-phone.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "ebac8c48ec18c1f68e95de9e1e764a72329efd4741f8e2112450530db8741f31"
+      },
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json",
+        "docs/philosophy.md"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    }
+  ],
+  "stories": [
+    {
+      "id": "browse-and-compose-spellbook",
+      "title": "Browse and compose skills on desktop and phone",
+      "promise": "foundations/invariants/video-walkthrough-proof",
+      "video": {
+        "path_or_url": "gallery/walkthrough.mp4",
+        "media_type": "video/mp4",
+        "duration_sec": 14.79,
+        "sha256": "12d8e4db169929a2fca562ff8d6eef74954c93651205bb6ef6cb0fa794d2bf46"
+      },
+      "poster": "gallery/walkthrough-poster.png",
+      "covers": [
+        "site",
+        "DESIGN.md",
+        "PRODUCT.md",
+        "catalog.json",
+        "presets.json"
+      ],
+      "captured_at": "2026-12-05T08:05:45Z",
+      "commit": "65cf523a50e844a1f4d6e509ad6abef35986242e"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "mirari.packages.lock/v1",
+  "packages": [
+    {
+      "name": "foundations",
+      "source": "https://github.com/misty-step/mirari.git",
+      "ref": "ce2d2e18bb35e2a5c279fa6cc25d45e25117feb7",
+      "subdir": "foundations",
+      "files": [
+        {
+          "path": "constraints/brand-alignment.md",
+          "sha256": "b09d2bae9d5cc35bde4b6f308caeac6743304e7f9fdfe8b7a5a4354852903db2"
+        },
+        {
+          "path": "constraints/headless-agent-cli.md",
+          "sha256": "293be23324f8fe0447a479820c63b0cebbc59a06c40149852b96d0b679cada53"
+        },
+        {
+          "path": "constraints/public-website.md",
+          "sha256": "6827bb71b60dec1279cb33fe81ab23654147961ac52499b4ae2780b789c9ab03"
+        },
+        {
+          "path": "invariants/health-and-observability.md",
+          "sha256": "92f0b6fa475d3179312a830b90067fef37360c46713722e62be2c68747935bac"
+        },
+        {
+          "path": "invariants/secret-hygiene.md",
+          "sha256": "fb24df7c46819919669ad80611e313dad6b206e5a55c04b8636dcf3328e657de"
+        },
+        {
+          "path": "invariants/video-walkthrough-proof.md",
+          "sha256": "ada549f5fc0f73b1bd438635b94b8ca4e5498344ab4768a63e4ba99ad54dc422"
+        },
+        {
+          "path": "overview.md",
+          "sha256": "66c174d0be121e5fd42dfd455f4e2dbb9ae1a2f885c0643a81d092587e48f22a"
+        },
+        {
+          "path": "stories/living-visual-gallery.md",
+          "sha256": "108f00c7ca9859586e7aa6dfdbc0e7f29e6f2db301585bb6c1f0454426b6fc2f"
+        }
+      ]
+    }
+  ]
+}

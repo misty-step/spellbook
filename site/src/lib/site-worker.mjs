@@ -1,13 +1,13 @@
 // The site Worker: one route table drives dispatch, /llms.txt and /openapi.json, so the
 // discovery docs are generated from the router and cannot drift from what it serves.
-import { handleClientError } from './client-error.mjs';
+import { handleClientError, reportSentryError } from './client-error.mjs';
 import { discoveryResponse, llmsText, openapiDocument } from './discovery.mjs';
 import { handleFind } from './find-api.mjs';
 import { HEALTH_PATHS, handleHealth } from './health.mjs';
 import { legacyRedirect } from './hosts.mjs';
 import { MAX_QUERY_LENGTH } from './skill-search.mjs';
 
-const SERVICE = 'mistystack-site';
+const SERVICE = 'spellbook';
 const NAME = 'Spellbook';
 const SUMMARY = 'Portable agent craft and philosophy for coding agents: the Spellbook core rules, skills in Agent Skills format, a method handbook, and a semantic skill finder.';
 const JSON_TYPE = 'application/json';
@@ -137,23 +137,25 @@ export function siteRoutes(context) {
         },
       },
       responses: { 204: { description: 'Accepted' }, 400: { description: 'Invalid report' }, 403: { description: 'Cross-origin request' }, 405: { description: 'Method not allowed' }, 429: LIMITED },
-      handle: (request, env) => handleClientError(request, env, { service: SERVICE, release: context.index.revision }),
+      handle: (request, env, ctx) => handleClientError(request, env, { service: SERVICE, release: context.index.revision, ctx, send: context.sendSentry }),
     },
   ];
 }
 
 const QUICKSTART = [
   'curl -s {origin}/healthz',
+  'curl -s {origin}/index.md',
+  'curl -s {origin}/catalog.json',
+  'curl -s {origin}/release.json',
   `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"review a pull request for security issues"}'`,
   'curl -s {origin}/content-index.json',
-  'curl -s {origin}/catalog.json',
   'curl -s {origin}/source/skills/foundations/SKILL.md',
 ];
 
 const NOTES = [
-  'Content: every page is static HTML; every document has its raw Markdown at /source/<repository path> and is listed in /content-index.json.',
-  'Composition: /catalog.json lists role presets and skill SHA-256 digests. Run node scripts/compose.mjs compose --preset ui-builder --json from the repository to verify and record the skill bytes read.',
-  'Errors: JSON bodies carry a machine-readable "reason"; 429 responses carry Retry-After.',
+  'Home twin: {origin}/index.md serves the Markdown twin of the home page; every document has its raw Markdown at /source/<repository path> and is listed in /content-index.json.',
+  'Catalog & release: {origin}/catalog.json lists role presets and skill SHA-256 digests; {origin}/release.json reports the deployed Git commit and package version. Run node scripts/compose.mjs compose --preset ui-builder --json from the repository to verify and record the skill bytes read.',
+  'Errors: JSON bodies carry a machine-readable "reason"; 429 responses carry Retry-After. Optional SENTRY_DSN Worker secret forwards server and same-origin client/CSP errors without loosening CSP.',
   'Legacy host: stack.mistystep.io permanently redirects to this host (301 for GET and HEAD, 308 otherwise; path and query kept); only /healthz and /api/health answer there directly.',
   'Source: https://github.com/misty-step/spellbook',
 ];
@@ -174,13 +176,16 @@ async function documents(request, env) {
 
 const wantsHTML = (request) => /\btext\/html\b/i.test(request.headers.get('accept') ?? '');
 
-export function createWorker({ index, version }) {
-  const context = { index, identity: { service: SERVICE, revision: index.revision, version, skills: index.skills.length } };
+export function createWorker({ index, version, sendSentry = fetch }) {
+  const context = { index, sendSentry, identity: { service: SERVICE, revision: index.revision, version, skills: index.skills.length } };
   const routes = siteRoutes(context);
   const byPath = new Map(routes.flatMap((route) => [route.path, ...(route.aliases ?? [])].map((path) => [path, route])));
   const described = routes.map(({ path, methods, summary }) => ({ path, methods, summary }));
   context.openapi = (request) => openapiDocument(routes, { origin: new URL(request.url).origin, title: NAME, version, description: SUMMARY });
-  context.llms = async (request, env) => llmsText(routes, { origin: new URL(request.url).origin, name: NAME, summary: SUMMARY, notes: NOTES, quickstart: QUICKSTART, documents: await documents(request, env) });
+  context.llms = async (request, env) => {
+    const origin = new URL(request.url).origin;
+    return llmsText(routes, { origin, name: NAME, summary: SUMMARY, notes: NOTES.map((note) => note.replaceAll('{origin}', origin)), quickstart: QUICKSTART, documents: await documents(request, env) });
+  };
   context.apiRoot = (request) => {
     if (request.method !== 'GET' && request.method !== 'HEAD') return discoveryResponse(request, null, 'json');
     if (wantsHTML(request)) return new Response(null, { status: 302, headers: { Location: '/find/', 'Cache-Control': 'no-store', Vary: 'Accept' } });
@@ -191,14 +196,14 @@ export function createWorker({ index, version }) {
     return response;
   };
 
-  function route(request, env) {
+  function route(request, env, ctx) {
     const { pathname } = new URL(request.url);
     // Health answers on every host so existing probes on the legacy host never break.
-    if (HEALTH_PATHS.includes(pathname)) return byPath.get(pathname).handle(request, env);
+    if (HEALTH_PATHS.includes(pathname)) return byPath.get(pathname).handle(request, env, ctx);
     const redirect = legacyRedirect(request);
     if (redirect) return redirect;
     const match = byPath.get(pathname);
-    if (match) return match.handle(request, env);
+    if (match) return match.handle(request, env, ctx);
     if (pathname.startsWith('/api/')) {
       return new Response(JSON.stringify({ degraded: true, reason: 'not_found', results: [] }), {
         status: 404,
@@ -210,18 +215,20 @@ export function createWorker({ index, version }) {
 
   return {
     routes,
-    async fetch(request, env) {
+    async fetch(request, env, ctx) {
       try {
-        return await route(request, env);
+        return await route(request, env, ctx);
       } catch (error) {
-        // One structured line with release identity, then fail loudly: the platform records the exception.
+        const path = new URL(request.url).pathname;
+        // One structured line with release identity, optional Sentry forward, then fail loudly.
         console.error(JSON.stringify({
           event: 'worker_error',
           service: SERVICE,
           release: index.revision,
-          path: new URL(request.url).pathname,
+          path,
           message: String(error?.message ?? error).slice(0, 300),
         }));
+        reportSentryError(env, { service: SERVICE, release: index.revision, kind: 'worker_error', path, method: request.method, error }, ctx, sendSentry);
         throw error;
       }
     },

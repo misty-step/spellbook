@@ -105,7 +105,7 @@ praetor, pii-gate), and Powder is archived. Eight read-only audits then covered
      contract. Scry's other retained QA, evidence and history files are
      labelled as history and are not in conflict.
    - Workstation paths appear in Waymark, Tangle (a local checkout) and
-     Liminal (`/home/exedev/shots`).
+     Liminal (`<home>/shots`).
 6. **Setup is executable or it is missing.** Outside Scry, every sampled
    repository assumes its toolchains are already installed. `.env.pass` files
    are incomplete: Linejam's names one secret while its deploy guide needs
