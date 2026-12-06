@@ -50,6 +50,14 @@
       "category": "design"
     },
     {
+      "name": "design-extract",
+      "description": "Extract a visual system from a URL, screenshot, video or design artifact. Measure rendered evidence, write numeric craft rules, rebuild the signature in a live Taste Canvas, pixel-audit both viewports and prove transfer to a new component.",
+      "path": "skills/design-extract/SKILL.md",
+      "sha256": "290b9654f594cd0f6b70d90e48f2cf8f1d9fec83e756697cdca0aa6931b980a6",
+      "bytes": 5359,
+      "category": "design"
+    },
+    {
       "name": "emil-design-eng",
       "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
       "path": "skills/emil-design-eng/SKILL.md",

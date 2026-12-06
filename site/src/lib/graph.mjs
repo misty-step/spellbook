@@ -27,6 +27,7 @@ const SKILL_ORDER = [
   'research',
   'design',
   'design-exploration',
+  'design-extract',
   'prototype',
   'emil-design-eng',
   'animate',

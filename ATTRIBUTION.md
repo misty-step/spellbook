@@ -30,6 +30,7 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 
 | Upstream revision | Material adapted here | Licence |
 | --- | --- | --- |
+| [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) | Inspired the visual-reference-to-canvas workflow in `design-extract`. Spellbook implements its own measurement tool, viewer and pixel-audit workflow. | MIT, Ibelick |
 | [pstack at `c742dd6`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) | Not installed. Its mode, principles and playbooks informed `misty`, `skills/misty/principles.md`, agent-design, setup, verification, design, ship-loop, research and test-audit. | MIT, Lauren Tan |
 | [mattpocock/skills@59db609eb1e18aaf59b63284d0e52255aff0c63c](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c) | Shaping, research, domain-language and agent-writing methods from `grill-me`, `grilling`, `grill-with-docs`, `to-spec`, `to-tickets`, `domain-modeling`, `writing-for-agents`, `research` and `pr`. | MIT, Matt Pocock |
 | [mattpocock/skills, revision and files in the Pocock lock](vendor/pocock.lock.json) | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `to-questionnaire` and `retro`, vendored unchanged and routed by `misty` ([ADR 0024](docs/decisions/0024-pocock-shaping-skills.md), narrowed by [ADR 0028](docs/decisions/0028-spec-drives-the-application.md)). | MIT, Matt Pocock |

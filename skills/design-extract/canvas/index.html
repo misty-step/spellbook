@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-viewer-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tide tables · Taste Canvas</title>
+  <style id="taste-tokens">
+    :root {
+      --taste-ground: #f2ecdc;
+      --taste-surface: #e8dfca;
+      --taste-ink: #173a35;
+      --taste-ink-soft: #415b50;
+      --taste-line: rgb(23 58 53 / 24%);
+      --taste-accent: #a63e2f;
+      --taste-display: Georgia, serif;
+      --taste-sans: Arial, sans-serif;
+      --taste-mono: "Courier New", monospace;
+      --taste-radius: 2px;
+      --taste-ease: cubic-bezier(.2, .75, .3, 1);
+    }
+  </style>
+  <style>
+    :root {
+      color-scheme: light;
+      --viewer-ground: #f7f6f2;
+      --viewer-ink: #222820;
+      --viewer-muted: #545950;
+      --viewer-line: #d3d4ca;
+      --viewer-surface: #fffefa;
+    }
+    :root[data-viewer-theme="dark"] {
+      color-scheme: dark;
+      --viewer-ground: #20231f;
+      --viewer-ink: #f4f3eb;
+      --viewer-muted: #bfc2b8;
+      --viewer-line: #51564e;
+      --viewer-surface: #2b2f29;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--viewer-ground); color: var(--viewer-ink); font: 15px/1.5 system-ui, sans-serif; }
+    header, main { padding-inline: clamp(16px, 5vw, 72px); }
+    header { border-bottom: 1px solid var(--viewer-line); }
+    .toolbar {
+      max-width: 1280px; margin: auto; min-height: 60px; padding-block: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+    }
+    .toolbar strong { font-family: Georgia, serif; font-size: 19px; font-weight: normal; }
+    .tools, .zoom-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .tools { gap: 8px; }
+    .tools button, dialog button {
+      background: var(--viewer-surface); color: var(--viewer-ink); border: 1px solid var(--viewer-line);
+      border-radius: 4px; min-height: 36px; min-width: 34px; padding: 4px 8px; font: inherit; font-size: 13px;
+      cursor: pointer;
+    }
+    .tools button:hover, .tools button[aria-pressed="true"], dialog button:hover { border-color: var(--viewer-muted); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: .48; cursor: default; }
+    button[aria-busy="true"] { cursor: progress; }
+    button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    main { padding-bottom: 48px; }
+    .brief {
+      display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: 16px 40px;
+      max-width: 1280px; margin: 0 auto; padding-block: clamp(24px, 5vw, 64px) 24px;
+      border-bottom: 1px solid var(--viewer-line);
+    }
+    h1 { margin: 0; font: normal clamp(46px, 6vw, 84px)/.95 Georgia, serif; letter-spacing: -.06em; }
+    h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    .rules summary { font-weight: 650; cursor: pointer; }
+    .rules ul { margin: 8px 0 0; padding-inline-start: 16px; color: var(--viewer-muted); }
+    .rules li + li { margin-top: 4px; }
+    #workspace { max-width: 1280px; margin: 0 auto; overflow: auto; }
+    #pieces { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; padding-top: 20px; }
+    .piece { grid-column: span 4; margin: 0; min-width: 0; display: flex; flex-direction: column; }
+    .piece.wide { grid-column: span 8; }
+    .piece figcaption { margin: 0 0 8px; font-weight: 600; font-size: 13px; }
+    .specimen { flex: 1; display: block; min-width: 0; }
+    dialog {
+      width: min(440px, calc(100% - 32px)); padding: 20px; color: var(--viewer-ink);
+      background: var(--viewer-surface); border: 1px solid var(--viewer-line);
+    }
+    dialog textarea { display: block; width: 100%; margin-block: 8px; font: 13px/1.5 monospace; }
+    @media (max-width: 840px) {
+      .piece, .piece.wide { grid-column: span 6; }
+      .piece.wide { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .brief, #pieces { display: block; }
+      .rules { margin-top: 16px; }
+      .piece + .piece { margin-top: 20px; }
+    }
+  </style>
+  <script defer src="canvas.js"></script>
+</head>
+<body>
+  <header>
+    <div class="toolbar">
+      <strong>Taste Canvas</strong>
+      <div class="tools" aria-label="Canvas controls">
+        <button id="theme" type="button" aria-pressed="false">Dark viewer</button>
+        <div class="zoom-tools" role="group" aria-label="Zoom">
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="fit" type="button" aria-label="Fit to width" aria-pressed="true">Fit</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <button id="copy" type="button">Copy tokens</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="brief">
+      <h1>Tide tables</h1>
+      <details class="rules" open>
+        <summary>Sauce rules</summary>
+        <ul>
+          <li>Give the plot 62% of the signature at desktop width. Stack it below the reading under 600px.</li>
+          <li>Set the reading in Georgia 400 at 68/64px with −0.07em tracking. Keep units at 12/16px.</li>
+          <li>Grid at 25% intervals with 1px rules at 24% ink. Shade under the trace at 9% rust.</li>
+          <li>Use rust for readings, traces and focus rings. Give the disclosure a 2px radius.</li>
+          <li>Move the press down 1px over 160ms with cubic-bezier(.2, .75, .3, 1).</li>
+          <li>Draw through the first 80% of a 4s linear loop. Show the full trace with reduced motion.</li>
+        </ul>
+      </details>
+    </div>
+    <div id="workspace"><div id="pieces"></div></div>
+  </main>
+
+  <dialog id="tokens-dialog" aria-labelledby="tokens-heading">
+    <h2 id="tokens-heading"><label for="token-text">Copy these tokens</label></h2>
+    <textarea id="token-text" rows="12" readonly></textarea>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+
+  <template id="piece-styles">
+    <style>
+      :host {
+        background: var(--taste-ground); color: var(--taste-ink); color-scheme: light;
+        border: 1px solid var(--taste-line); padding: clamp(16px, 2.5vw, 24px);
+        font: 400 14px/1.5 var(--taste-sans);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      h3, p, ul { margin: 0; }
+      .mono { font: 400 12px/16px var(--taste-mono); }
+      .ink-soft { color: var(--taste-ink-soft); }
+      button, summary { cursor: pointer; }
+      button:focus-visible, summary:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    </style>
+  </template>
+
+  <template id="signature" data-piece="Signature moment · Tide reading" data-wide>
+    <style>
+      article { display: grid; grid-template-columns: 38fr 62fr; align-items: end; min-height: 240px; }
+      .station { padding: 0 16px 12px 0; }
+      h3 { font: 400 30px/1 var(--taste-display); letter-spacing: -.045em; margin: 8px 0 24px; }
+      .reading { color: var(--taste-accent); font: 400 68px/64px var(--taste-display); letter-spacing: -.07em; white-space: nowrap; }
+      .reading span { letter-spacing: 0; }
+      .plot {
+        border-left: 1px solid var(--taste-line); border-bottom: 1px solid var(--taste-line);
+        background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--taste-line) calc(25% - 1px) 25%);
+      }
+      svg { display: block; width: 100%; height: auto; color: var(--taste-accent); }
+      footer { display: flex; justify-content: space-between; margin-top: 8px; }
+      @media (width < 600px) {
+        article { display: block; min-height: 0; }
+        .station { padding-bottom: 20px; }
+      }
+    </style>
+    <article>
+      <div class="station">
+        <p class="mono ink-soft">14 JUN · 08:42 UTC</p>
+        <h3>North Jetty</h3>
+        <p class="reading">2.84 <span class="mono">m</span></p>
+      </div>
+      <div>
+        <div class="plot">
+          <svg viewBox="0 0 320 148" role="img" aria-label="Tide rises to 2.84 metres at 08:42 UTC and falls towards noon">
+            <path d="M0 123C26 119 35 108 57 87S98 34 130 29 164 30 190 44 227 91 259 108 301 121 320 128V148H0Z" fill="currentColor" fill-opacity=".09"/>
+            <path d="M0 123C26 119 35 108 57 87S98 34 130 29 164 30 190 44 227 91 259 108 301 121 320 128" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <path d="M145 27V148" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 5"/>
+            <circle cx="145" cy="27.5" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <footer class="mono ink-soft"><span>06:00</span><span>09:00</span><span>12:00</span></footer>
+      </div>
+    </article>
+  </template>
+
+  <template id="palette" data-piece="Palette · Desktop pixel share">
+    <style>
+      .strip { display: flex; height: 52px; border: 1px solid var(--taste-line); }
+      .strip span { flex: var(--share) 0 0; background: var(--swatch); }
+      ul { padding: 12px 0 0; list-style: none; }
+      li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--taste-line); }
+      li:last-child { border-bottom: 0; }
+    </style>
+    <div class="strip" aria-hidden="true">
+      <span style="--share: 91.65; --swatch: var(--taste-ground)"></span>
+      <span style="--share: 4.51; --swatch: #ebdccc"></span>
+      <span style="--share: 2.22; --swatch: var(--taste-surface)"></span>
+      <span style="--share: .15; --swatch: var(--taste-ink)"></span>
+      <span style="--share: .12; --swatch: var(--taste-accent)"></span>
+      <span style="--share: 1.36; --swatch: var(--taste-ink-soft)"></span>
+    </div>
+    <ul class="mono">
+      <li><span>Ground</span><span>#F2ECDC · 91.65%</span></li>
+      <li><span>Plot fill</span><span>#EBDCCC · 4.51%</span></li>
+      <li><span>Surface</span><span>#E8DFCA · 2.22%</span></li>
+      <li><span>Ink</span><span>#173A35 · 0.15%</span></li>
+      <li><span>Accent</span><span>#A63E2F · 0.12%</span></li>
+      <li><span>Other pixels</span><span>1.36%</span></li>
+    </ul>
+  </template>
+
+  <template id="fonts" data-piece="Font specimen">
+    <style>
+      p + p { margin-top: 12px; }
+      .display { font: 400 28px/1 var(--taste-display); letter-spacing: -.045em; }
+      .charset { font-size: 16px; }
+      small { display: block; font: 400 12px/16px var(--taste-mono); }
+    </style>
+    <p class="display"><small class="ink-soft">Georgia · 400</small>Aa Qq 0123456789</p>
+    <p class="charset"><small class="ink-soft">Arial · 400</small>Aa Bb Cc Dd Ee Ff Gg Hh 0123456789</p>
+    <p class="mono"><small class="ink-soft">Courier New · 400</small>Aa Bb Cc Dd Ee Ff Gg Hh 0123456789</p>
+  </template>
+
+  <template id="type-scale" data-piece="Type scale">
+    <style>
+      dl, dd { margin: 0; }
+      dt:not(:first-child) { margin-top: 12px; }
+      .reading { font: 400 68px/64px var(--taste-display); letter-spacing: -.07em; }
+      .title { font: 400 52px/54px var(--taste-display); letter-spacing: -.06em; }
+      .station { font: 400 30px/30px var(--taste-display); letter-spacing: -.045em; }
+    </style>
+    <dl>
+      <dt class="mono ink-soft">Reading · 400 · 68/64px · −.07em</dt>
+      <dd class="reading">0.68</dd>
+      <dt class="mono ink-soft">Title · 400 · 52/54px · −.06em</dt>
+      <dd class="title">Daily table</dd>
+      <dt class="mono ink-soft">Station · 400 · 30/30px · −.045em</dt>
+      <dd class="station">Outer Sound</dd>
+      <dt class="mono ink-soft">Time · 400 · 12/16px · 0</dt>
+      <dd class="mono">15 JUN · 05:18 UTC</dd>
+    </dl>
+  </template>
+
+  <template id="control" data-piece="Interactive states · Table disclosure">
+    <style>
+      details {
+        border: 1px solid var(--taste-line); border-radius: var(--taste-radius); background: var(--taste-surface);
+        box-shadow: 0 1px 3px rgb(23 58 53 / 10%); margin-bottom: 12px;
+      }
+      details p { padding: 0 8px 8px; }
+      .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      summary, .state {
+        color: var(--taste-ink); border-radius: var(--taste-radius); padding: 8px;
+        transition: background-color 160ms var(--taste-ease), transform 160ms var(--taste-ease);
+      }
+      summary:hover, .hover { background: var(--taste-ground); }
+      .focus { outline: 2px solid var(--taste-accent); outline-offset: 1px; }
+      summary:active, .active { transform: translateY(1px); }
+      .state { border: 1px solid var(--taste-line); background: var(--taste-surface); text-align: center; }
+      .state.hover { background: var(--taste-ground); }
+      @media (prefers-reduced-motion: reduce) { summary { transition: none; } }
+    </style>
+    <details>
+      <summary>Read table</summary>
+      <p class="mono">Low · 05:18 · 0.68 m</p>
+    </details>
+    <div class="states mono">
+      <span class="state hover">Hover</span><span class="state focus">Focus</span><span class="state active">Press</span>
+    </div>
+  </template>
+
+  <template id="motion" data-piece="Motion loop · Chart trace">
+    <style>
+      svg { display: block; width: 100%; height: 74px; color: var(--taste-accent); overflow: visible; }
+      .trace { stroke-dasharray: 1; animation: trace 4s linear infinite; }
+      @keyframes trace { 0% { stroke-dashoffset: 1; } 80%, 100% { stroke-dashoffset: 0; } }
+      :host([data-paused]) .trace { animation-play-state: paused; }
+      button { margin-top: 8px; border: 1px solid var(--taste-line); padding: 4px 8px; color: inherit; background: var(--taste-surface); }
+      @media (prefers-reduced-motion: reduce) {
+        .trace { animation: none; }
+        button { display: none; }
+      }
+    </style>
+    <svg viewBox="0 0 220 54" role="img" aria-label="Tide trace through a fall and rise">
+      <path d="M0 40H220" stroke="var(--taste-line)"/>
+      <path class="trace" pathLength="1" d="M0 10C46 10 54 48 106 48S171 10 220 10" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <button class="mono" data-toggle-motion type="button">Pause loop</button>
+  </template>
+
+  <template id="application" data-piece="Novel application · Launch window" data-wide>
+    <style>
+      article { display: grid; grid-template-columns: 38fr 62fr; gap: 16px; align-items: end; }
+      h3 { font: 400 30px/1 var(--taste-display); letter-spacing: -.045em; margin: 4px 0 0; }
+      .time { color: var(--taste-accent); font: 400 clamp(30px, 5vw, 68px)/.94 var(--taste-display); letter-spacing: -.07em; }
+      .track { display: flex; height: 12px; margin: 8px 0; background: var(--taste-surface); border: 1px solid var(--taste-line); }
+      .track span { margin-inline-start: 25%; width: 50%; background: var(--taste-accent); }
+      footer { display: flex; justify-content: space-between; }
+      @media (width < 600px) { article { grid-template-columns: 1fr; } }
+    </style>
+    <article>
+      <div>
+        <p class="mono ink-soft">15 JUN · NORTH JETTY</p>
+        <h3>Launch window</h3>
+      </div>
+      <div>
+        <p class="time">07:00–09:00</p>
+        <div class="track" aria-hidden="true"><span></span></div>
+        <footer class="mono ink-soft"><span>06:00</span><span>10:00</span></footer>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

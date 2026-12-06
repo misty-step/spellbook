@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Jetty Tide Tables</title>
+  <style>
+    :root {
+      --paper: #f2ecdc;
+      --panel: #e8dfca;
+      --ink: #173a35;
+      --faint: rgb(23 58 53 / 24%);
+      --rust: #a63e2f;
+      --turn: cubic-bezier(.2, .75, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 400 14px/21px Arial, sans-serif; }
+    main { width: min(840px, calc(100% - 32px)); margin: 48px auto; }
+    h1 { font: 400 52px/54px Georgia, serif; letter-spacing: -.06em; margin: 12px 0 24px; }
+    h2 { font: 400 30px/30px Georgia, serif; letter-spacing: -.045em; margin: 8px 0 24px; }
+    .mono { font: 400 12px/16px "Courier New", monospace; }
+    .bulletin { border-top: 1px solid var(--faint); padding-top: 16px; }
+    .reading-panel { display: grid; grid-template-columns: 38% 62%; align-items: end; }
+    .station { padding: 0 16px 12px 0; }
+    .reading { color: var(--rust); font: 400 68px/64px Georgia, serif; letter-spacing: -.07em; margin: 0; }
+    .unit { letter-spacing: 0; }
+    .plot { margin: 0; }
+    .grid {
+      border-left: 1px solid var(--faint); border-bottom: 1px solid var(--faint);
+      background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--faint) calc(25% - 1px) 25%);
+    }
+    svg { display: block; width: 100%; color: var(--rust); }
+    figcaption { display: flex; justify-content: space-between; margin-block: 7px 0; }
+    .trace { stroke-dasharray: 1; animation: trace 4s linear infinite; }
+    @keyframes trace { 0% { stroke-dashoffset: 1; } 80%, 100% { stroke-dashoffset: 0; } }
+    details {
+      margin-top: 28px; background: var(--panel); border: 1px solid var(--faint); border-radius: 2px;
+      box-shadow: 0 1px 3px rgb(23 58 53 / 10%);
+    }
+    summary { cursor: pointer; padding: 7px 12px; transition: background-color 160ms var(--turn), transform 160ms var(--turn); }
+    summary:hover { background: var(--paper); }
+    summary:active { transform: translateY(1px); }
+    summary:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+    details p { padding-inline: 12px; }
+    @media (width < 600px) {
+      main { margin-top: 24px; }
+      .reading-panel { display: block; }
+      .station { padding-bottom: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .trace { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="mono">HARBOR OFFICE · 14 JUN 2026</p>
+    <h1>Tide tables</h1>
+    <section class="bulletin" aria-label="Current tide">
+      <div class="reading-panel" id="reading-panel">
+        <div class="station">
+          <time class="mono" datetime="2026-06-14T08:42:00Z">14 JUN · 08:42 UTC</time>
+          <h2>North Jetty</h2>
+          <p class="reading">2.84 <span class="unit mono">m</span></p>
+        </div>
+        <figure class="plot">
+          <div class="grid">
+            <svg viewBox="0 0 320 148" role="img" aria-label="Tide rises in the morning and falls towards noon">
+              <path d="M0 123C26 119 35 108 57 87S98 34 130 29 164 30 190 44 227 91 259 108 301 121 320 128V148H0Z" fill="currentColor" fill-opacity=".09"/>
+              <path class="trace" pathLength="1" d="M0 123C26 119 35 108 57 87S98 34 130 29 164 30 190 44 227 91 259 108 301 121 320 128" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <path d="M145 27V148" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 5"/>
+              <circle cx="145" cy="27.5" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+          <figcaption class="mono"><span>06:00</span><span>09:00</span><span>12:00</span></figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Read table</summary>
+        <p class="mono">Low · 05:18 · 0.68 m</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
