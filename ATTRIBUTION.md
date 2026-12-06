@@ -25,6 +25,7 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Show, don't tell (`present`: reader-first medium, five-beat catch-up) | Putri Karunia |
 | Deep modules as review counter-pressure (`verify` Axis 2, `reflect` entropy audit) | John Ousterhout, *A Philosophy of Software Design* |
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
+| UI Design Vocabulary taxonomy (`skills/anti-median-gate/ui-design-vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
 
 ## Source map
 

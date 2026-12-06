@@ -13,8 +13,8 @@
       "name": "anti-median-gate",
       "description": "Gate a rendered design before Verdict admission. Screen copy, lint desktop and mobile in Chrome 151, then score both captures against the owner’s ranked examples.",
       "path": "skills/anti-median-gate/SKILL.md",
-      "sha256": "6c5173031d0642dc2864a10553c9de03255b3c352b51ba01993431c8c5de4e64",
-      "bytes": 2767,
+      "sha256": "c003ad93ae24cb3b6313caea9e00a5bc679ed8e0f5a682af0b4251f212fdadda",
+      "bytes": 2931,
       "category": "design"
     },
     {
