@@ -91,6 +91,7 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 		return { kind: "shared" };
 	}
 	if (
+		p === "CONSTITUTION.md" ||
 		p === "CHANGELOG.md" ||
 		p === "rules/core.md" ||
 		(p.startsWith("skills/") && (p.endsWith(".md") || p.endsWith(".mjs") || p.endsWith(".py")))

@@ -1,6 +1,7 @@
 ---
 name: project-anatomy
 description: "Generate an on-demand, timestamped, self-contained interactive HTML snapshot of a repository's real current anatomy — system map, module depth and state ownership, live routes, endpoints and hooks, Active Folio versus reality, and recent evolution — derived from the checked-out revision instead of hand-maintained architecture prose, and archived as a dated milestone to compare across time."
+expires: 2027-01-20
 ---
 
 # Project anatomy

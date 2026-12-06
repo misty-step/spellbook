@@ -1,6 +1,7 @@
 ---
 name: define-product
 description: "Bootstrap, author, or reconcile a repository's present-tense PRODUCT.md Active Folio contract — greenfield or legacy, with #depth, agents as first-class users, an explicit fold-in / resurrect / start-fresh scope decision, capability-only stories that name third-party flow owners, and zero template bureaucracy."
+expires: 2027-01-20
 ---
 
 # Define product

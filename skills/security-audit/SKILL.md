@@ -1,6 +1,7 @@
 ---
 name: security-audit
 description: "Evidence-backed security review of a trust boundary or vulnerability claim."
+expires: 2027-01-20
 ---
 
 # Security audit

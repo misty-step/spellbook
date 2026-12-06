@@ -3,8 +3,9 @@ name: eval-engineering
 description: "Use when designing, auditing or operating evals for in-app AI features, for cold agents driving tools and apps on a human's behalf, or for factory agents, harnesses, skills, verifiers and design or copywriting loops: before writing a grader or rubric, before trusting an automated judge's score, before promoting or pruning a skill, rule or scaffold on measured evidence, and whenever an eval suite needs to run continuously across the factory."
 prevents: "Rubrics invented before anyone read a failure, judges that grade plausible prose instead of what happened, uncalibrated scores trusted as truth, suites that stay green in a broken world, and single noisy rollouts promoted to conclusions."
 owner: Misty Step
-sunset: "2027-06-01"
 source: "Owner-directed, 2026-12-02: frontier agentic evaluation practice (error analysis, trajectory and state grading, judge calibration, mutation testing, pass@k and pass^k reliability, eval-driven development). Authored in this repository; no upstream text copied."
+expires: 2027-01-20
+review_on_model_gen: true
 ---
 
 # Eval engineering

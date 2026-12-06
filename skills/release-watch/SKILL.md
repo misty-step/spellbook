@@ -1,6 +1,7 @@
 ---
 name: release-watch
 description: "Verify a merged change through deployment, live build identity, and one real user journey."
+expires: 2027-01-20
 ---
 
 # Release watch

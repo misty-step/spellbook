@@ -1,6 +1,7 @@
 ---
 name: pre-design-research
 description: "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: a fold-in / resurrect / start-fresh verdict backed by a shown search of existing and archived tools, two to four concrete reference implementations with the mechanism that makes each work, an agent-first headless contract sketched before any interface, and a one-page tradeoff and falsification brief with wall-clock and complexity budgets and a named real-path proof."
+expires: 2027-01-20
 ---
 
 # Pre-design research

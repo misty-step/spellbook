@@ -1,6 +1,8 @@
 ---
 name: trace-mining
 description: "Continuously mine session transcripts, human corrections, friction logs and agent traces for recurring failures and flows; triage by leverage; graduate each recurring pattern into the smallest durable artifact (a deterministic check, a sharper skill rule with its why, or a pruned workflow); and measure whether it stops recurring."
+expires: 2027-01-20
+review_on_model_gen: true
 ---
 
 # Trace mining

@@ -1,6 +1,7 @@
 ---
 name: research
 description: "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note."
+expires: 2027-01-20
 ---
 
 # Research

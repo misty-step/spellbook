@@ -1,6 +1,7 @@
 ---
 name: design
 description: "Visual and interaction craft: DESIGN.md Active Folio parity with exact-or-absent copy and screenshot-recorded third-party widgets, brief inference and craft exemplars, tactile feedback, purposeful motion, accessible interaction states, Calm Editorial Evidence, and deterministic checks."
+expires: 2027-01-20
 ---
 
 # Design

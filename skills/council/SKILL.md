@@ -3,8 +3,9 @@ name: council
 description: "Use for consequential design decisions that benefit from three independent model families planning, one coordinator synthesizing, and the same sessions reviewing the implemented diff."
 prevents: "Shared drafts anchoring every planner to the first answer, and fresh reviewers missing deviations from the agreed plan."
 owner: Misty Step
-sunset: "2027-02-28"
 source: "Owner-approved X bookmark audit, 2026-11-29/30"
+expires: 2027-01-20
+review_on_model_gen: true
 ---
 
 # Council
