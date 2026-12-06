@@ -10,6 +10,14 @@
       "category": "design"
     },
     {
+      "name": "anti-median-gate",
+      "description": "Gate a rendered design before Verdict admission. Screen copy, lint desktop and mobile in Chrome 151, then score both captures against the owner’s ranked examples.",
+      "path": "skills/anti-median-gate/SKILL.md",
+      "sha256": "6c5173031d0642dc2864a10553c9de03255b3c352b51ba01993431c8c5de4e64",
+      "bytes": 2767,
+      "category": "design"
+    },
+    {
       "name": "be-delusional",
       "description": "On explicit request, challenge the current design from first principles for a deliberate redesign, performance sweep, or overnight deep pass without expanding scope or weakening proof.",
       "path": "skills/be-delusional/SKILL.md",

@@ -41,6 +41,7 @@ export const CATEGORY_BY_SKILL = Object.freeze({
   design: 'design',
   'design-exploration': 'design',
   'design-extract': 'design',
+  'anti-median-gate': 'design',
   'emil-design-eng': 'design',
   prototype: 'design',
   'review-animations': 'design',
