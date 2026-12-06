@@ -50,6 +50,14 @@
       "category": "design"
     },
     {
+      "name": "design-extract",
+      "description": "Measure a visual reference, extract its numeric craft rules, and build a live Taste Canvas with Chromium pixel proof. Use for URLs, screenshots, clips, and design artifacts when the visual system needs to transfer to new work.",
+      "path": "skills/design-extract/SKILL.md",
+      "sha256": "ac389e41403d043348084183eff92251d9147033d81f0254fc4db9b2171ed7ad",
+      "bytes": 3915,
+      "category": "design"
+    },
+    {
       "name": "emil-design-eng",
       "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
       "path": "skills/emil-design-eng/SKILL.md",

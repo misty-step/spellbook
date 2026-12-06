@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tide Station reading</title>
+  <style>
+    :root {
+      --station-paper: #f3efe3;
+      --station-wash: #e7e0cd;
+      --station-ink: #193733;
+      --station-line: rgb(25 55 51 / 25%);
+      --station-red: #a63e26;
+      --station-curve: cubic-bezier(.2, .75, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--station-paper); color: var(--station-ink); font: 15px/1.5 Arial, sans-serif; }
+    main { max-width: 1220px; margin: auto; padding: 48px clamp(20px, 4vw, 54px); }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+    h1 { font: 400 clamp(44px, 7vw, 92px)/.95 Georgia, serif; letter-spacing: -.055em; margin: 0; }
+    header span, h2, figcaption, button { font: 400 12px/1.4 "Courier New", monospace; letter-spacing: .045em; }
+    .reading { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 54px); border-top: 1px solid var(--station-line); padding-top: 14px; margin-top: 24px; }
+    h2 { font-weight: 700; margin: 0 0 8px; }
+    figure { margin: 0; color: var(--station-red); }
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    line { stroke: var(--station-line); }
+    figcaption { display: flex; justify-content: space-between; color: #48635a; }
+    .site-report { min-height: 100px; background: var(--station-wash); border-radius: 2px; padding: 12px; box-shadow: 0 1px 3px rgb(25 55 51 / 12%); }
+    button { border: 1px solid var(--station-line); border-radius: 2px; background: transparent; padding: 8px; color: var(--station-ink); transition: transform 180ms var(--station-curve); }
+    button:active { transform: translateY(2px); }
+    button:focus-visible { outline: 1px solid var(--station-red); outline-offset: 2px; }
+    .marker { animation: traverse 1200ms var(--station-curve) infinite alternate paused; }
+    @keyframes traverse { to { transform: translateX(30px); } }
+    @media (max-width: 650px) { .reading { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Tide Station</h1><span>47° 36′ N · 122° 20′ W</span></header>
+    <div class="reading" id="reading">
+      <section>
+        <h2>Harbor tide · 12 October</h2>
+        <figure>
+          <svg viewBox="0 0 450 140" role="img" aria-label="Two harbor tide peaks">
+            <line x1="0" x2="450" y1="24" y2="24"/>
+            <line x1="0" x2="450" y1="68" y2="68"/>
+            <line x1="0" x2="450" y1="112" y2="112"/>
+            <path d="M0 94C50 94 68 24 113 24S178 110 226 110 294 45 337 45 400 93 450 93" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <circle class="marker" cx="113" cy="24" r="4" fill="currentColor"/>
+          </svg>
+          <figcaption><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></figcaption>
+        </figure>
+      </section>
+      <section class="site-report">
+        <h2>Harbor readings</h2>
+        <p>High water at 06:12. Low water at 12:31.</p>
+        <button type="button" style="border-color: rgba(25, 55, 51, .25)">Read station log</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

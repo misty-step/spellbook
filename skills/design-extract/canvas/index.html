@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Taste Canvas · Tide Station</title>
+  <style id="taste-tokens">
+    :root {
+      --taste-ground: #f3efe3;
+      --taste-surface: #e7e0cd;
+      --taste-ink: #193733;
+      --taste-ink-soft: #48635a;
+      --taste-line: rgb(25 55 51 / 25%);
+      --taste-accent: #a63e26;
+      --taste-display: Georgia, serif;
+      --taste-sans: Arial, sans-serif;
+      --taste-mono: "Courier New", monospace;
+      --taste-radius: 2px;
+      --taste-ease: cubic-bezier(.2, .75, .3, 1);
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eae8e2; color: #242824; font: 14px/1.5 system-ui, sans-serif; }
+    .toolbar { max-width: 1220px; margin: auto; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+    .toolbar h1 { font: 26px/1.1 Georgia, serif; margin: 0 auto 0 0; }
+    @media (max-width: 650px) { .toolbar h1 { width: 100%; } .controls button, .controls select { padding-inline: 8px; } }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select { font: inherit; color: inherit; background: #f8f6f1; border: 1px solid #a6a8a0; border-radius: 4px; padding: 8px 12px; min-height: 36px; }
+    button { cursor: pointer; }
+    button:hover, select:hover { background: white; }
+    button:active { background: #d7dad0; }
+    button:disabled { opacity: .65; }
+    button[aria-busy="true"] { cursor: progress; }
+    :focus-visible { outline: 2px solid #245e50; outline-offset: 3px; }
+    #status { position: fixed; z-index: 1; bottom: 12px; right: 12px; margin: 0; background: #242824; color: white; border-radius: 4px; padding: 8px 12px; }
+    #status:empty { padding: 0; }
+    main { max-width: 1220px; margin: auto; padding: 0 clamp(12px, 4vw, 48px) 48px; }
+  </style>
+  <script defer src="./canvas.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Taste Canvas</h1>
+    <div class="controls">
+      <button id="theme" type="button" aria-pressed="false">Dark canvas</button>
+      <select id="zoom" aria-label="Zoom">
+        <option value="fit">Fit to width</option>
+        <option value=".75">75%</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+      </select>
+      <button id="copy" type="button">Copy tokens</button>
+    </div>
+    <p id="status" role="status"></p>
+  </header>
+
+  <main><taste-canvas></taste-canvas></main>
+
+  <template id="taste-sheet">
+    <style>
+      :host { display: block; overflow: auto; }
+      *, *::before, *::after { box-sizing: border-box; }
+      .sheet {
+        background: var(--taste-ground);
+        color: var(--taste-ink);
+        font: 15px/1.5 var(--taste-sans);
+        padding: clamp(20px, 4vw, 54px);
+      }
+      .sheet[data-theme="dark"] {
+        --taste-ground: #172e2b;
+        --taste-surface: #233e36;
+        --taste-ink: #f3efe3;
+        --taste-ink-soft: #c2cec1;
+        --taste-line: rgb(243 239 227 / 26%);
+        --taste-accent: #ff977e;
+      }
+      h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+      .heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .heading h2, .specimen, .display {
+        font: 400 clamp(44px, 7vw, 92px)/.95 var(--taste-display);
+        letter-spacing: -.055em;
+      }
+      .label, .coordinate, .axis, .legend, dt, .data, .action {
+        font: 400 12px/1.4 var(--taste-mono);
+        letter-spacing: .045em;
+      }
+      .coordinate, dt, .legend, .axis { color: var(--taste-ink-soft); }
+      .lead {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        column-gap: clamp(20px, 4vw, 54px);
+        margin-top: 24px;
+        border-top: 1px solid var(--taste-line);
+        padding-top: 16px;
+      }
+      .label { font-weight: 700; }
+      .rules { background: var(--taste-surface); border-radius: var(--taste-radius); box-shadow: 0 1px 3px rgb(25 55 51 / 12%); padding: 12px; }
+      .rule-list { padding-left: 2ch; margin-top: 8px; max-width: 38ch; }
+      .rule-list li { padding-left: .5ch; margin-bottom: 8px; }
+      .rule-list li::marker { color: var(--taste-accent); font-family: var(--taste-mono); }
+      .chart { margin-top: 8px; color: var(--taste-accent); }
+      .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+      .chart line { stroke: var(--taste-line); }
+      .axis { display: flex; justify-content: space-between; padding-top: 4px; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 24px; }
+      .piece { min-width: 0; border-top: 1px solid var(--taste-line); padding: 12px 0 20px; }
+      .piece > :nth-child(2) { margin-top: 8px; }
+      .palette { display: flex; min-height: 20px; border: 1px solid var(--taste-line); }
+      .palette span { flex-basis: 0; min-width: 0; }
+      .legend { padding: 0; margin-top: 8px; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+      .specimen { font-size: clamp(42px, 6vw, 70px); margin-bottom: 8px; }
+      .scale { display: grid; gap: 8px; }
+      .scale div { display: grid; grid-template-columns: 9ch minmax(0, 1fr); align-items: baseline; gap: 8px; }
+      .scale div:first-child { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .scale small { display: block; color: var(--taste-ink-soft); font: 11px/1.5 var(--taste-mono); letter-spacing: 0; }
+      .states { display: flex; flex-wrap: wrap; gap: 8px; }
+      .action {
+        cursor: pointer; color: var(--taste-ink); background: transparent; padding: 8px;
+        min-height: 36px; border: 1px solid var(--taste-line); border-radius: var(--taste-radius);
+        transition: background-color 180ms var(--taste-ease), transform 180ms var(--taste-ease);
+      }
+      .action:hover, .action[data-state="hover"] { background: var(--taste-surface); }
+      .action:focus-visible, .action[data-state="focus"] { outline: 1px solid var(--taste-accent); outline-offset: 2px; }
+      .action:active, .action[data-state="active"] { background: var(--taste-surface); transform: translateY(2px); }
+      .motion-track { display: flex; align-items: center; gap: 12px; }
+      .motion-track .rail { flex: 1; height: 1px; background: var(--taste-line); position: relative; }
+      .motion-track .rail::after {
+        content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px;
+        border-radius: 50%; background: var(--taste-accent);
+      }
+      .motion-track[data-playing="true"] .rail::after { animation: traverse 1200ms var(--taste-ease) infinite alternate; }
+      @keyframes traverse { to { transform: translateX(30px); } }
+      .transfer { background: var(--taste-surface); border-radius: var(--taste-radius); padding: 12px; }
+      .transfer summary { cursor: pointer; padding: 4px; }
+      .transfer p { padding: 4px; }
+      .transfer .data { float: right; color: var(--taste-accent); }
+      :focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 2px; }
+      @media (max-width: 650px) {
+        .lead, .grid { grid-template-columns: minmax(0, 1fr); }
+        .lead { row-gap: 24px; }
+        .grid { margin-top: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .action { transition: none; }
+        .motion-track[data-playing="true"] .rail::after { animation: none; transform: translateX(30px); }
+      }
+    </style>
+    <article class="sheet">
+      <header class="heading">
+        <h2>Tide Station</h2>
+        <span class="coordinate">47° 36′ N · 122° 20′ W</span>
+      </header>
+
+      <div class="lead">
+        <section>
+          <h3 class="label">Signature moment · Tide trace</h3>
+          <figure class="chart">
+            <svg viewBox="0 0 450 140" role="img" aria-label="Two tide peaks, with the first peak marked">
+              <g vector-effect="non-scaling-stroke">
+                <line x1="0" x2="450" y1="24" y2="24"/>
+                <line x1="0" x2="450" y1="68" y2="68"/>
+                <line x1="0" x2="450" y1="112" y2="112"/>
+              </g>
+              <path d="M0 94C50 94 68 24 113 24S178 110 226 110 294 45 337 45 400 93 450 93" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <circle cx="113" cy="24" r="4" fill="currentColor"/>
+            </svg>
+            <figcaption class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="rules">
+          <h3 class="label">Sauce rules</h3>
+          <ol class="rule-list">
+            <li>Give the trace 3/5 of the grid above 650px and the whole row at 650px.</li>
+            <li>Set the serif display at 92px max with .95 line-height and −.055em tracking.</li>
+            <li>Set coordinates and axis ticks in 12px mono with .045em tracking.</li>
+            <li>Use 1px dividers at 25% ink opacity. Keep the red trace at 2px.</li>
+            <li>Ease a 2px button press over 180ms with cubic-bezier(.2, .75, .3, 1).</li>
+            <li>Move the marker 30px over 1200ms each way with the same easing.</li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="grid">
+        <section class="piece">
+          <h3 class="label">Palette · Desktop reference area share</h3>
+          <div class="palette" aria-hidden="true"></div>
+          <ul class="legend">
+            <li data-color="#f3efe3" data-share="90.49">Ground</li>
+            <li data-color="#e7e0cd" data-share="7.59">Surface</li>
+            <li data-color="#193733" data-share="0.50">Ink</li>
+            <li data-color="#a63e26" data-share="0.06">Accent</li>
+            <li data-share="1.35">Other</li>
+          </ul>
+        </section>
+        <section class="piece">
+          <h3 class="label">Font specimen</h3>
+          <p class="specimen">High water</p>
+          <p>Georgia · Arial · Courier New</p>
+        </section>
+        <section class="piece">
+          <h3 class="label">Type scale</h3>
+          <dl class="scale">
+            <div><dt>Display</dt><dd class="display">High water <small>400 · 44–92px / .95 · −.055em</small></dd></div>
+            <div><dt>Body</dt><dd>Next reading at 06:12 <small>400 · 15px / 1.5 · normal</small></dd></div>
+            <div><dt>Data</dt><dd class="data">06:12 · 3.4 M <small>400 · 12px / 1.4 · .045em</small></dd></div>
+          </dl>
+        </section>
+        <section class="piece">
+          <h3 class="label">Interactive states</h3>
+          <div class="states">
+            <button type="button" class="action">Rest</button>
+            <button type="button" class="action" data-state="hover">Hover</button>
+            <button type="button" class="action" data-state="focus">Focus</button>
+            <button type="button" class="action" data-state="active">Active</button>
+          </div>
+        </section>
+        <section class="piece">
+          <h3 class="label">Motion loop</h3>
+          <div class="motion-track">
+            <button type="button" class="action" aria-pressed="false" id="motion">Play loop</button>
+            <span class="rail" aria-hidden="true"></span>
+          </div>
+        </section>
+        <section class="piece">
+          <h3 class="label">Novel application · Access window</h3>
+          <details class="transfer">
+            <summary>North causeway <span class="data">06:12</span></summary>
+            <p>Crossing opens for 42 minutes after low water.</p>
+          </details>
+        </section>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
