@@ -28,6 +28,7 @@ const SKILL_ORDER = [
   'design',
   'design-exploration',
   'design-extract',
+  'anti-median-gate',
   'prototype',
   'emil-design-eng',
   'animate',
