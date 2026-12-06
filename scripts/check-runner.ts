@@ -55,7 +55,6 @@ const SITE_ROOT_DOCS = new Set([
 	"CONTRIBUTING.md",
 	"DESIGN.md",
 	"FOUNDATIONS.md",
-	"PRODUCT.md",
 	"README.md",
 	"SPEC.md",
 ]);
@@ -79,7 +78,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** Map a repo-relative path to its execution surface closure, or unmapped to fail closed. */
 export function classifyRepoPath(repoPath: string): ClosureClass {
 	const p = repoPath.replace(/\\/g, "/").replace(/^\.\//, "");
-	if (NON_EXEC_EXACT.has(p) || p.startsWith(".mirari/") || /^skills\/[^/]+\/LICENSE$/.test(p)) {
+	if (NON_EXEC_EXACT.has(p) || /^skills\/[^/]+\/LICENSE$/.test(p)) {
 		return { kind: "non-exec" };
 	}
 	if (
@@ -106,7 +105,7 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 	) {
 		return { kind: "surfaces", surfaces: ["plugin"] };
 	}
-	if (SITE_ROOT_DOCS.has(p) || p.startsWith("site/") || p.startsWith("docs/") || p.startsWith("intent/") || p.startsWith("gallery/")) {
+	if (SITE_ROOT_DOCS.has(p) || p.startsWith("site/") || p.startsWith("docs/") || p.startsWith("intent/")) {
 		return { kind: "surfaces", surfaces: ["site"] };
 	}
 	return { kind: "unmapped" };

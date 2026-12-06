@@ -113,7 +113,7 @@ Spellbook was published as Mistystack until the November 2026 rename; `github.co
 
 ### Understand and adopt
 
-- The home composer lets a visitor select a role, edit its skills, copy a reproducible CLI command, and preview the manifest's exact skill digests. [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) describe the reader's current product and visual intent.
+- The home composer lets a visitor select a role, edit its skills, copy a reproducible CLI command, and preview the manifest's exact skill digests. [Intent](intent/overview.md) and [DESIGN.md](DESIGN.md) describe the reader's current product and visual intent.
 - A visitor can understand what Spellbook is, which observed failures it addresses, how `core → misty → relevant method → outside proof` fits together, and how native adapters connect to that same tree without prior repository knowledge.
 - The visitor can choose a destination harness and reach its canonical install, refresh, core-loading, rigor and proof instructions; commands come strictly from that harness's maintained reference.
 - Integration status distinguishes an available native adapter, a universal-install runtime brief, existing private consumption and missing public setup/loading evidence instead of inventing commands or borrowing another harness's pass.

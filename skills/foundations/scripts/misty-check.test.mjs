@@ -174,6 +174,10 @@ test('Active Folio check is presence-based and accepts arbitrary custom section 
   });
   assert.match(formatScorecard(complete), /Active Folio: complete — Active Folio present/);
 
+  const v2 = auditRepo(makeFixture({ 'intent/overview.md': 'Product intent.', 'DESIGN.md': 'Visual intent.' }));
+  assert.equal(v2.activeFolio.status, 'complete');
+  assert.match(v2.activeFolio.advisory, /intent\/overview\.md/);
+
   const productOnly = makeFixture({
     'PRODUCT.md': 'Headless CLI tool: exits 0 on valid input and 1 on schema mismatch.\n',
   });
