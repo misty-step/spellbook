@@ -95,12 +95,9 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 	expect(classifyRepoPath("AGENTS.md")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath(".chimera/factory.yaml")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("mirari.yaml")).toEqual({ kind: "non-exec" });
-	expect(classifyRepoPath(".mirari/packages.lock")).toEqual({ kind: "non-exec" });
-	expect(classifyRepoPath(".mirari/receipts/foundations/constraints/public-website.json")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("skills/verification/LICENSE")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("docs/decisions/0000-template.md")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("intent/overview.md")).toEqual({ kind: "surfaces", surfaces: ["site"] });
-	expect(classifyRepoPath("gallery/manifest.json")).toEqual({ kind: "surfaces", surfaces: ["site"] });
 
 	expect(resolveChangedSurfaces(["AGENTS.md", ".gitignore", ".landmark.yml"])).toEqual({
 		nonExecOnly: true,

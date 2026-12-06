@@ -8,7 +8,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
 
 ## The idea
 
-- **Intent outlives code.** Each repository keeps an **Active Folio** — `PRODUCT.md` (observable outcomes, domain terms, non-goals; no implementation lock-in), plus `DESIGN.md` for UI — as living present-tense truth while git owns history. Change the Folio first, reconcile code against it, and prove it complete with a clean-room rebuild from the Folio alone.
+- **Intent outlives code.** Spellbook uses Mirari v2. [Intent](intent/overview.md) records observable outcomes and boundaries, and [DESIGN.md](DESIGN.md) records visual intent. Change intent first, reconcile the implementation against it, and use Proof from the running artifact to show that it delivers those outcomes.
 - **Say only what is unique.** Universal and surface-class baselines (Web App, Native/Desktop, CLI/Service, Evidence/Artifact) live in Spellbook, so a repository's Folio states only what makes that product itself.
 - **Proof beats assertion.** Done means verified on the real running artifact, checked by a verifier from a different model family on two axes — real-path proof and simplicity — never mocks, summaries, or green CI alone.
 - **Scripts beat prose.** When a check repeats, it becomes code, not another paragraph.

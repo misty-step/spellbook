@@ -188,13 +188,14 @@ function stripHashComments(text) {
 }
 
 function checkProductDoc(rootReal) {
-  const product = readSafeFile(rootReal, 'PRODUCT.md');
-  if (product && !product.empty) {
+  for (const label of ['intent/overview.md', 'PRODUCT.md']) {
+    const product = readSafeFile(rootReal, label);
+    if (!product || product.empty) continue;
     return {
       id: 'product-doc',
-      label: 'PRODUCT.md',
+      label,
       status: 'pass',
-      detail: `Found PRODUCT.md (${product.lines} lines · Active Folio)`,
+      detail: `Found ${label} (${product.lines} lines · Active Folio)`,
     };
   }
   const legacySpec = readSafeFile(rootReal, 'SPEC.md');
@@ -240,7 +241,7 @@ function summarizeActiveFolio(productCheck, designCheck) {
       status: 'complete',
       product,
       design,
-      advisory: 'Active Folio present (PRODUCT.md + DESIGN.md); custom section structures accepted.',
+      advisory: `Active Folio present (${productCheck.label} + DESIGN.md); custom section structures accepted.`,
     };
   }
   if (product) {
@@ -248,7 +249,7 @@ function summarizeActiveFolio(productCheck, designCheck) {
       status: 'partial',
       product,
       design,
-      advisory: 'PRODUCT.md present; add DESIGN.md for UI projects (summary is advisory; design-doc still counts under --strict).',
+      advisory: `${productCheck.label} present; add DESIGN.md for UI projects (summary is advisory; design-doc still counts under --strict).`,
     };
   }
   if (design) {
