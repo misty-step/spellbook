@@ -1,6 +1,8 @@
 ---
 name: verify
 description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: the D-192 hard FAIL gate for end-user execution, blocking functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
+expires: 2027-01-20
+review_on_model_gen: true
 ---
 
 # Verify

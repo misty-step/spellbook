@@ -1,6 +1,8 @@
 ---
 name: reflect
 description: "Five compounding maintenance loops run on a cadence by a cold reader: session reflection into skill and rule pruning, verification health checks without tautological tests, a Day-1 entropy audit that deletes duplicate implementations, shallow wrappers and dead shims, learning extraction into atomic active-recall items for the human operator, and harness ablation that proves empirically which skills, rules and design packs earn their place."
+expires: 2027-01-20
+review_on_model_gen: true
 ---
 
 # Reflect

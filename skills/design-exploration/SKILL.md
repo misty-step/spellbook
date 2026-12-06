@@ -1,6 +1,8 @@
 ---
 name: design-exploration
 description: "Run high-signal design explorations: problem-first framing, genuinely distinct structural and typographic directions instead of costume themes, zero narrator copy, locked canonical assets, a headed visual pre-critique gate before human eyes, a three-config blind Design Arena whenever new visual design is introduced (new product UI surfaces, redesigns, visual-system changes) with durable owner verdicts fed back into taste and skills, and compact Bitter-Lesson briefs and rubrics."
+expires: 2027-01-20
+review_on_model_gen: true
 ---
 
 # Design exploration

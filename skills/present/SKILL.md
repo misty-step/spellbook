@@ -1,6 +1,7 @@
 ---
 name: present
 description: "Show, don't tell: hand back multi-step, long-running, or overnight work as a reader-first visual catch-up — Reader-First Medium Ladder, self-contained interactive HTML briefings (replacing narrated retro videos) for catch-ups, night-shift summaries, and release briefings, 5-Beat Catch-Up Frame (Look at this · What differs · Pay attention to · Why · Needs you), and Execution Route Maps for agent behavior."
+expires: 2027-01-20
 ---
 
 # Present

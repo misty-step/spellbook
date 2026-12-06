@@ -1,6 +1,7 @@
 ---
 name: resolve-merge-conflicts
 description: "Resolve Git merge conflicts by extracting only unresolved paths, conflict hunks, and compact diffs with scripts/extract_conflict_context.py."
+expires: 2027-01-20
 ---
 
 # Resolve merge conflicts

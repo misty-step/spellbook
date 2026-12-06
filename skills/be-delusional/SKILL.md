@@ -3,9 +3,9 @@ name: be-delusional
 description: "On explicit request, challenge the current design from first principles for a deliberate redesign, performance sweep, or overnight deep pass without expanding scope or weakening proof."
 prevents: "Polishing an accidental design instead of removing its bottleneck, or trading incrementalism for an unproved rewrite."
 owner: Misty Step
-sunset: "2027-02-28"
 source: "Owner-approved X bookmark audit, 2026-11-29/30"
 disable-model-invocation: true
+expires: 2027-01-20
 ---
 
 # Ambition Crank
