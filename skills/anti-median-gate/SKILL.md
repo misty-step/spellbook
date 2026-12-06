@@ -24,6 +24,8 @@ Domains are `mistystep`, `starving-plumbers` and `generic` (default). Local HTML
 
 Open `desktop.png` (1440×900) and `mobile.png` (390×844) side by side with Phaedrus’s actual Top-8 Loved and Bottom-8 Hated renders from Verdict and the candidate project’s `taste/owner-taste.md`. Locate references including `overmind-c01`, `scry-polish-s06`, `upkeep-cc-u01` and `slop.cc` in the owner’s records. Read their recorded ranks. Missing captures, rankings or taste notes block scoring.
 
+Builders and critics share the craft terms and texture references in [`ui-design-vocabulary.md`](ui-design-vocabulary.md). Name each decision or defect with them.
+
 Give a fresh multimodal critic the brief and this evidence. Hide builder identity. For each viewport score four axes from 1–10, citing a visible detail and its nearest loved and hated counterparts by ID.
 
 - **Originality vs AI Median** — what compositional choice belongs to this project?
