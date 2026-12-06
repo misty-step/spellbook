@@ -99,10 +99,10 @@
     },
     {
       "name": "present",
-      "description": "Show, don't tell: hand back multi-step, long-running, or overnight work as a reader-first visual catch-up — Reader-First Medium Ladder, self-contained interactive HTML briefings (replacing narrated retro videos) for catch-ups, night-shift summaries, and release briefings, 5-Beat Catch-Up Frame (Look at this · What differs · Pay attention to · Why · Needs you), and Execution Route Maps for agent behavior.",
+      "description": "Present work with the Reader-First Medium Ladder, the Empathy for the Reader & Progressive Disclosure Law for briefings, dossiers, council reports, and catch-ups, self-contained interactive HTML, the 5-Beat Catch-Up Frame, and Execution Route Maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "50ce9f46ce3bb2a80743561be1fc9f80cee5c69c911e9321945ae5de82fc4eac",
-      "bytes": 4901,
+      "sha256": "8728d297d8b062b89e16682d4288738022d3ac58bad7039991bb984dc4fe721b",
+      "bytes": 3926,
       "category": "communication"
     },
     {
