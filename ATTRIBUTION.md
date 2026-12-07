@@ -12,6 +12,7 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 
 | Idea | Credit |
 | --- | --- |
+| Runtime context maps and single-variable harness comparisons | Microsoft AgentOpt and FreeHand methodologies |
 | Information hiding (*On the Criteria To Be Used in Decomposing Systems into Modules*, 1972) | David Parnas |
 | Deep modules (*A Philosophy of Software Design*) | John Ousterhout |
 | Evidence before confidence (`pstack`) | Lauren Tan |

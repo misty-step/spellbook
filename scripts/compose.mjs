@@ -32,6 +32,9 @@ export const ROOT_ENV = 'SPELLBOOK_ROOT';
 export const CATEGORY_BY_SKILL = Object.freeze({
   'be-delusional': 'method',
   council: 'method',
+  'context-designer': 'method',
+  'experiment-designer': 'verification',
+  'verdict-synthesis': 'design',
   'define-product': 'method',
   foundations: 'method',
   misty: 'method',

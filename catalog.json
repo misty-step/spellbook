@@ -26,6 +26,14 @@
       "category": "method"
     },
     {
+      "name": "context-designer",
+      "description": "Use before dispatch to compose a minimal execution context from task-specific tools, research, examples, skills and credentials.",
+      "path": "skills/context-designer/SKILL.md",
+      "sha256": "7f25b6d7437441cbe36514e4db26784d4924a0d13e66d7c2d0ce1b8b241a97f8",
+      "bytes": 1667,
+      "category": "method"
+    },
+    {
       "name": "council",
       "description": "Use for consequential design decisions that benefit from three independent model families planning, one coordinator synthesizing, and the same sessions reviewing the implemented diff.",
       "path": "skills/council/SKILL.md",
@@ -79,6 +87,14 @@
       "path": "skills/eval-engineering/SKILL.md",
       "sha256": "712fc64cdd593208ef58db94d23bb6db9b9978f384abe4f22749512e6e7eb61b",
       "bytes": 12531,
+      "category": "verification"
+    },
+    {
+      "name": "experiment-designer",
+      "description": "Design a paired, single-variable Twincast experiment and preserve the evidence needed to keep or retire a harness choice.",
+      "path": "skills/experiment-designer/SKILL.md",
+      "sha256": "a257b3f312059a1dc7260c33741481fdc1746acf3e399aa98fa3d6bb17da641e",
+      "bytes": 1795,
       "category": "verification"
     },
     {
@@ -200,6 +216,14 @@
       "sha256": "79cf7984ee300953990b278597cb0b9a3e5bb60a405bde1c07660a04172a6f2f",
       "bytes": 4215,
       "category": "reflection"
+    },
+    {
+      "name": "verdict-synthesis",
+      "description": "Run a blind Verdict deck, interpret human preferences alongside agent screening, and carry the evidence into a shipped revision.",
+      "path": "skills/verdict-synthesis/SKILL.md",
+      "sha256": "294cf6bc2ae3c9c8eecedfd8d84f655415a00f18a28ff49c3f62a7b3b21cda26",
+      "bytes": 1901,
+      "category": "design"
     },
     {
       "name": "verify",
