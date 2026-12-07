@@ -7,6 +7,8 @@ review_on_model_gen: true
 
 # Verdict synthesis
 
+**Anti-Mode-Collapse Structural Law.** One Verdict candidate = one completely isolated Boat sandbox × one distinct frontier model family × one radically distinct creative territory. Enforce all three across the deck before screening. Never let one agent in one context window generate multiple candidates for the same deck. Give candidate agents zero visibility into sibling prompts, workspaces, and outputs.
+
 **Build the deck.** Use `kind: ranking` for visual or interactive HTML comparisons and `kind: text` for written alternatives. Assign every candidate a unique blind two-word codename. Give each card an accurate `Live Code` or `Visual Concept` badge and an `Open Live ↗` link to the real hosted artifact. Include a short video walkthrough for interactive flows. Keep arm identities out of links, recordings and card metadata. Store the key separately.
 
 **Screen before human review.** The recorded calibration for `claude-fable-5-2` was 81.2% agreement with the founder on held-out decks. Check agreement again when the judge or deck domain changes. Run the calibrated judge blind. Open every hosted artifact in headed Chrome, inspect the actual pixels at desktop and mobile widths, and exercise the advertised flow. Fix presentation defects before collecting votes. Keep judge scores hidden from human raters.
