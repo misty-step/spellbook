@@ -2,6 +2,14 @@
   "schema": "spellbook.catalog/v1",
   "skills": [
     {
+      "name": "ai-budget-guard",
+      "description": "Apply hard spend limits, emergency shutdown, cache-first generation, and realtime limits when building or reviewing paid AI features.",
+      "path": "skills/ai-budget-guard/SKILL.md",
+      "sha256": "62313d7f95c4dbe2f3422d114bcb8f3d61f728714b5a1cdd6c09977e960405ff",
+      "bytes": 4550,
+      "category": "verification"
+    },
+    {
       "name": "animate",
       "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
       "path": "skills/animate/SKILL.md",

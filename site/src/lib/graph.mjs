@@ -48,6 +48,7 @@ const SKILL_ORDER = [
   'eval-engineering',
   'define-product',
   'security-audit',
+  'ai-budget-guard',
   'release-watch',
   'resolve-merge-conflicts',
 ];
