@@ -5,3 +5,5 @@ Spellbook distributes portable skills and role presets for coding agents. The st
 The home composer previews the exact SHA-256 digests for the selected skill files. The CLI owns verification against local bytes and emits the composed Markdown or JSON manifest.
 
 Design extraction turns a visual reference into measured evidence and a portable Taste Canvas. Builders can compare the reconstructed signature and a new application against the source before carrying its rules into a product or Design Arena deck.
+
+Operators can compose a context for one dispatch, compare two dispatch conditions in Twincast, and carry blind Verdict findings into a shipped revision and the next run's examples.
