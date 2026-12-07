@@ -29,8 +29,8 @@
       "name": "context-designer",
       "description": "Use before dispatch to compose a minimal execution context from task-specific tools, research, examples, skills and credentials.",
       "path": "skills/context-designer/SKILL.md",
-      "sha256": "7f25b6d7437441cbe36514e4db26784d4924a0d13e66d7c2d0ce1b8b241a97f8",
-      "bytes": 1667,
+      "sha256": "68eadd1a1a84cc0a16decf0721ae756fb10720c99d84fc24b719a528c7344f48",
+      "bytes": 2210,
       "category": "method"
     },
     {
@@ -221,8 +221,8 @@
       "name": "verdict-synthesis",
       "description": "Run a blind Verdict deck, interpret human preferences alongside agent screening, and carry the evidence into a shipped revision.",
       "path": "skills/verdict-synthesis/SKILL.md",
-      "sha256": "294cf6bc2ae3c9c8eecedfd8d84f655415a00f18a28ff49c3f62a7b3b21cda26",
-      "bytes": 1901,
+      "sha256": "945a3f7b30591b0a0285ff0fa3202ffe077020c1fd1a5a0e7f4e006b14888db8",
+      "bytes": 2313,
       "category": "design"
     },
     {
