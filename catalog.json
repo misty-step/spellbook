@@ -11,10 +11,10 @@
     },
     {
       "name": "anti-median-gate",
-      "description": "Gate a rendered design before Verdict admission. Screen copy, lint desktop and mobile in Chrome 151, then score both captures against the owner’s ranked examples.",
+      "description": "Gate UI before Verdict admission and production merge with cold cross-family browser and vision proof. Calibrate Verdict candidates against ranked owner examples.",
       "path": "skills/anti-median-gate/SKILL.md",
-      "sha256": "c003ad93ae24cb3b6313caea9e00a5bc679ed8e0f5a682af0b4251f212fdadda",
-      "bytes": 2931,
+      "sha256": "fd3e7c01bd09dc949b67cdc4c6b5fd9912db8bee3bbd64162741acfc5421a592",
+      "bytes": 3249,
       "category": "design"
     },
     {
@@ -59,10 +59,10 @@
     },
     {
       "name": "design-exploration",
-      "description": "Run high-signal design explorations: problem-first framing, genuinely distinct structural and typographic directions instead of costume themes, zero narrator copy, locked canonical assets, a headed visual pre-critique gate before human eyes, a three-config blind Design Arena whenever new visual design is introduced (new product UI surfaces, redesigns, visual-system changes) with durable owner verdicts fed back into taste and skills, and compact Bitter-Lesson briefs and rubrics.",
+      "description": "Run distinct design directions through the canonical frontier agent runner, locked assets, cold visual admission and a three-arm blind Design Arena.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "0dbe7b237e46f2656b3823f32c946bbfccc500ec055c31ac2fa98bd6fa9b85ba",
-      "bytes": 8810,
+      "sha256": "e904fbb53cf8c03bf832a528c665a715a5b3eb75b84dd1e2c8b4ea877d805347",
+      "bytes": 6212,
       "category": "design"
     },
     {
@@ -227,10 +227,10 @@
     },
     {
       "name": "verify",
-      "description": "Cold cross-family verification of stated intent with risk tiers, real-path execution, semantic UI review, authenticated production smoke, and a separate simplicity grade.",
+      "description": "Verify intent on the real user path with cold cross-family review, a blocking multimodal UI gate, authenticated production smoke, and a simplicity grade.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "1ae8ab5a337ae66a0a0dd7eb5642931f426f1164031ee5cc36faa73e05fb08da",
-      "bytes": 9739,
+      "sha256": "286a7639f2adabe31745de6faf453ffe5e667d60e3507f87a9ce34f07eb7e89e",
+      "bytes": 8352,
       "category": "verification"
     }
   ],
