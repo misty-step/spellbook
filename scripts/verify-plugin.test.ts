@@ -45,11 +45,11 @@ function makeFixture() {
 	return { root, put };
 }
 
-test("current lean repository passes strict plugin lint with 34 skills", () => {
+test("current lean repository passes strict plugin lint with 35 skills", () => {
 	const report = lintPlugin(repoRoot, true);
 	expect(report.errors).toEqual([]);
 	expect(report.warnings).toEqual([]);
-	expect(report.skillCount).toBe(34);
+	expect(report.skillCount).toBe(35);
 });
 
 test("rejects personal names, external companion packs, oversized core, and broken links", () => {
@@ -70,6 +70,12 @@ test("rejects personal names, external companion packs, oversized core, and brok
 	expect(report.errors.some((e) => e.includes("personal names"))).toBe(true);
 	expect(report.errors.some((e) => e.includes("missing reference"))).toBe(true);
 	expect(report.errors.some((e) => e.includes("only the local mistystack plugin"))).toBe(true);
+});
+
+test("an email autolink in a vendored licence is not a relative link, while a missing file with @ in its name still is", () => {
+	const { root, put } = makeFixture();
+	put("skills/misty/LICENSE.md", "The MIT License\n\nCopyright (c) 2026 Example, LLC <opensource@example.com>\n\nSee [mark](logo@2x.png).\n");
+	expect(lintPlugin(root, true).errors).toEqual(["skills/misty/LICENSE.md: missing reference skills/misty/logo@2x.png"]);
 });
 
 test("rejects the show-don't-tell credit holder's name inside a portable skill", () => {

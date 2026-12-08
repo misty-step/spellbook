@@ -39,7 +39,8 @@ function markdownLinks(text: string) {
 	const links = new Set<string>();
 	Bun.markdown.render(text, {
 		link: (children, { href }) => {
-			links.add(href);
+			// An email autolink (`<name@host>`) arrives without its mailto: scheme; it is not a repository path.
+			if (!(href.includes("@") && text.includes(`<${href}>`))) links.add(href);
 			return children;
 		},
 		image: (_children, { src }) => {

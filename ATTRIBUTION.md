@@ -44,6 +44,7 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | [pbakaus/impeccable@5adaee704634e9031ec8943721c4ffa1a3c22221](https://github.com/pbakaus/impeccable/tree/5adaee704634e9031ec8943721c4ffa1a3c22221) | Critique, polish and audit references rewritten in `skills/design/`; modified by Misty Step for its review contract and reduced scope. No upstream executable is bundled. | Apache-2.0, Paul Bakaus |
 | [emilkowalski/skills@64eb3deb9a5fbfa041faf783e0bc3fd635872e9c](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c) | Interaction design-engineering ideas from `emil-design-eng`, `animate`, `review-animations` (`STANDARDS.md`) and `gestures` — animate-or-not by frequency, sub-300ms durations, strong ease-out and never ease-in for UI, no `scale(0)`, origin-aware popovers, press feedback, interruptible transitions and velocity-based gestures — adapted as `slop-check.mjs` heuristics and design guidance (2026-11-28). No upstream text or code copied. | MIT, Emil Kowalski |
 | [emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf) | `prototype` (`SKILL.md`, `PICKER.md`), `emil-design-eng` (`SKILL.md`), `animate` (`SKILL.md`, `RECIPES.md`) and `review-animations` (`SKILL.md`, `STANDARDS.md`), vendored into `skills/` (2026-12-03). Spellbook adapts `prototype/SKILL.md` for Quintessence and keeps the remaining upstream skill files verbatim. Each directory carries the upstream `LICENSE` and an `UPSTREAM.md` with the pin, source path and shipped file hashes. The prototype record also gives the original upstream digest. `scripts/vendored-skills.test.ts` fails on any drift. `design` and `design-exploration` route to them. | MIT, Emil Kowalski |
+| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | `socratic-tutor` (`SKILL.md`), vendored unchanged into `skills/` (2026-12-08). The directory carries the upstream `LICENSE.md` and an [`UPSTREAM.md`](skills/socratic-tutor/UPSTREAM.md) with the pin, source path and SHA-256 of both shipped files; `scripts/vendored-skills.test.ts` fails on any drift. | MIT, Jane Street Group, LLC |
 | [pbakaus/impeccable@2fc5e1459efbbf06d92c7306517c286bf12490cf](https://github.com/pbakaus/impeccable/tree/2fc5e1459efbbf06d92c7306517c286bf12490cf) | Craft-floor heuristics from `reference/craft-floor.md` (one-sided accent bars, nested cards, gradient text, hard offset shadows, zero-offset glows, eyebrow labels, glyphs as icons, undesigned browser surfaces) and surface modes from `SKILL.md`, adapted as `slop-check.mjs` heuristics and design guidance (2026-11-28). No upstream text or executable copied. | Apache-2.0, Paul Bakaus |
 | [Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill) | Brief inference before any page (what is sold, who uses it, the one main action, the real material), real assets and icons over drawn lookalikes, and rendered-page verification at fixed viewports, restated in `skills/design/SKILL.md` (2026-11-28). No upstream text, assets or scripts copied. | MIT, Leonxlnx |
 | [vercel-labs/agent-skills@5a37a6329fbad3666c3207392a6a7c0110e92efb](https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines) (snapshot of [vercel-labs/web-interface-guidelines@434b7f9](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md)) | Accessibility, focus-visible, form, layout-shift, animation and content-handling guidelines, restated in the complete-states section of `skills/design/SKILL.md` and encoded as the `focus-outline`, `img-size`, `transition-all` and `reduced-motion` checks (2026-11-28). No upstream text copied. | MIT (web-interface-guidelines), Vercel |
@@ -256,6 +257,32 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2026 Emil Kowalski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Jane Street
+
+```text
+The MIT License
+
+Copyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

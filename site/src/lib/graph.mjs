@@ -39,6 +39,7 @@ const SKILL_ORDER = [
   'verify',
   'present',
   'project-anatomy',
+  'socratic-tutor',
   'session-retro',
   'trace-mining',
   'reflect',
