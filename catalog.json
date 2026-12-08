@@ -61,8 +61,8 @@
       "name": "design-exploration",
       "description": "Run high-signal design explorations: problem-first framing, genuinely distinct structural and typographic directions instead of costume themes, zero narrator copy, locked canonical assets, a headed visual pre-critique gate before human eyes, a three-config blind Design Arena whenever new visual design is introduced (new product UI surfaces, redesigns, visual-system changes) with durable owner verdicts fed back into taste and skills, and compact Bitter-Lesson briefs and rubrics.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "303a2ab936aa4bbd7a3a176772df97c5f284b678f11f60f9639d6296687437a9",
-      "bytes": 8580,
+      "sha256": "0dbe7b237e46f2656b3823f32c946bbfccc500ec055c31ac2fa98bd6fa9b85ba",
+      "bytes": 8810,
       "category": "design"
     },
     {
@@ -149,8 +149,8 @@
       "name": "prototype",
       "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
       "path": "skills/prototype/SKILL.md",
-      "sha256": "775cbb35b8bb964cb5a3477f31082ae49d6256acffe314fb06090eaff575ed2c",
-      "bytes": 8039,
+      "sha256": "b50a82ad96aa4b0317d3bfaac277550dcbb6252f87cd989dbfbd65059a55e9c0",
+      "bytes": 7339,
       "category": "design"
     },
     {
@@ -221,8 +221,8 @@
       "name": "verdict-synthesis",
       "description": "Run a blind Verdict deck, interpret human preferences alongside agent screening, and carry the evidence into a shipped revision.",
       "path": "skills/verdict-synthesis/SKILL.md",
-      "sha256": "945a3f7b30591b0a0285ff0fa3202ffe077020c1fd1a5a0e7f4e006b14888db8",
-      "bytes": 2313,
+      "sha256": "b8425287c7c4b4a5bae9effb540cb23f140207c26b293c53227156c260286762",
+      "bytes": 2833,
       "category": "design"
     },
     {

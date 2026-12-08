@@ -11,9 +11,9 @@ An exploration exists to widen the decision-maker's real options and then narrow
 
 ## Problem-first framing and anti-kitsch direction
 
-Before any pixel, state in two or three sentences who the user is, the job they came to do, the real content, and the one decision the screen must make easy. Directions then differ on the axes that change how the product works and reads: information architecture and density, layout and reading order, type system (families, scale, measure, rhythm), color discipline (how few colors, where the accent lives), and motion that carries meaning (state change, continuity, feedback). Ground each direction in a real craft reference — an editorial grid, a dense instrument panel, a printed timetable, a well-set book — and name what it borrows and why it fits this problem.
+Before any pixel, state in two or three sentences who the user is, the job they came to do, the real content, and the one decision the screen must make easy. Before code or sandbox dispatch, declare a table of candidates and distinct named divergence axes covering layout architecture, density/hierarchy, interaction model, and visual grammar. Each candidate gets a distinct axis. Share an axis only for an intentional one-variable model or effort control on an identical brief. Ground each direction in a real craft reference and give it one focal move that serves the brief.
 
-Give each direction a distinct structure and type system. A command workbench can put commands and immediate feedback around a persistent work area. An instrument panel can use hairline divisions and an accent to make dense readings scannable. A reading surface can use an editorial grid and generous spacing to frame each decision. Give each direction one focal move that serves the brief. **Collapse test** — strip color and imagery and check whether each direction still reads as a distinct wireframe. Build live, switchable variants with the `prototype` skill, and bring their motion through `animate` and `review-animations` before the gate.
+**Collapse test.** Strip color and imagery. Each direction must still read as a distinct wireframe, except for declared controls. Build live HTML with `prototype`, and review motion with `animate` and `review-animations`.
 
 ## Copy that earns its space
 
@@ -34,7 +34,7 @@ No candidate reaches the decision-maker unseen. Render every direction in a head
 - **Real-data fidelity** — does it hold with long names, empty, many and error states?
 - **Distinctness** — does it survive the collapse test against its siblings?
 
-Fix or drop what fails. Present the survivors side by side as the `present` skill describes.
+Fix or drop what fails. Judge interactive web survivors in Verdict’s full-size instant-flip live iframe view. Use `present` for static comparisons.
 
 ## Design Arena when new visual design is introduced
 
@@ -45,12 +45,16 @@ Taste is learned from verdicts, not asserted. One rule decides when that costs t
 
 An arena runs in four steps:
 
-1. **Three configurations.** Dispatch the same brief, fixtures and locked assets to three arms that differ in model, design-skill pack, or both, each labelled `model+pack` (for example the current house pack against a challenger pack, and a second model family on the house pack). Keep everything else identical, so the difference is the configuration.
-2. **Blind slots.** Open the arena with `node skills/design-exploration/scripts/arena.mjs open --brief <id> --config <arm> --config <arm> --config <arm>`; it shuffles the arms into numbered slots and keeps the key in the ledger. Each arm passes the pre-critique gate above. The owner sees slots `1`, `2`, `3` side by side — never model, pack or maker names.
+1. **Three configurations.** Dispatch the same brief, fixtures and locked assets to three isolated Boat sandboxes. Label each arm `model+pack` in the sealed ledger. Use distinct model families and named axes per Verdict’s structural law. Hold the axis fixed within a declared one-variable model or effort control.
+2. **Blind slots.** Open the arena with `node skills/design-exploration/scripts/arena.mjs open --brief <id> --config <arm> --config <arm> --config <arm>`; it shuffles the arms into numbered slots and keeps the key in the ledger. Each arm passes the pre-critique gate above. Map ledger slots to blind two-word codenames. Give the owner the live Verdict deck and **Axes & Tradeoffs** table. Keep model, effort, pack and maker sealed.
 3. **Durable verdicts.** Record the owner's pick, optional full ranking and one-line reason with `arena.mjs verdict --arena <id> --winner <slot> --ranking 2,1,3 --reason "..."` before anyone reveals the key (`arena.mjs reveal`). Verdicts append to `verdicts.jsonl` in a ledger kept somewhere that outlives the session — the product repository or the operator's durable store, never a scratch directory. A verdict recorded after the reveal is kept but marked not blind and never counted.
 4. **Feed it back.** `arena.mjs tally` joins blind verdicts with revealed keys and reports wins and mean rank per arm and per part, so a skill pack's record shows across the models it ran with. Ship the winner. Use recurring verdicts to refine the craft exemplars in `design`. Route future passes toward the arms that keep winning and test the removal of repeat losers through the `reflect` skill’s ablation loop. Add checker rules for reproducible structural failures.
 
-**Composing with harness ablation.** The `reflect` skill's ablation is a two-arm, single-variable delta (control against one treatment) that runs on routine work whether or not that work needs an arena; when the delta touches UI it is recorded as a two-arm arena (`--config control --config minus:<rule>`) in the same ledger. A two-arm ablation never satisfies the three-arm requirement above. When a pass that requires an arena also carries an ablation, fold the delta into the arena instead of running both: the house configuration is the control arm, the single-variable treatment is the second arm and a distinct challenger is the third — one blind pick ships the winner, and the control-against-treatment ranking is the ablation result.
+**Composing with harness ablation.** The `reflect` skill's ablation is a two-arm, single-variable delta (control against one treatment) that runs on routine work whether or not that work needs an arena; when the delta touches UI it is recorded as a two-arm arena (`--config control --config minus:<rule>`) in the same ledger. A two-arm ablation never satisfies the three-arm requirement above. When a pass that requires an arena also carries an ablation, fold the delta into the arena instead of running both: the house configuration is the control arm, the single-variable treatment is the second arm and a distinct challenger is the third. Otherwise record the ablation separately.
+
+**Gemini 4 Neon effort control.** To test craft lift, pair Gemini 4 Neon `high` with `gemini-4-neon-xhigh` (`agy --model gemini-4-neon-xhigh` or OpenRouter `reasoning: { effort: "xhigh" }`). Use the same provider and model family for both arms. Keep the brief, axis, pack, fixtures, locked assets and all other settings identical. Verify both effort settings resolve before dispatch. When an arena is required, use a distinct third challenger and read the effort result from the blind pair.
+
+**Gen 2+.** Use `prototype`’s `riff <winner>` to turn the operator’s survivor traits into fresh crossover and mutation axes. Dispatch exact parent HTML to isolated Boat sandboxes and keep brand marks and invariants locked.
 
 ## Compact briefs and rubrics
 
