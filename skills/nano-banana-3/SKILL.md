@@ -1,9 +1,9 @@
 ---
 name: nano-banana-3
-description: Use Nano Banana 3 to art-direct, generate, and edit UI mockups, editorial imagery, product photography, learning visuals, and storyboard frames.
+description: "Generate and edit earned bespoke visuals with the standalone nano-banana-3 CLI (OpenRouter/Gemini), enforcing D-187 per-arm spend caps, JSONL ledgering, and media craft rules."
 category: design
 owner: Misty Step
-prevents: Unledgered image spend, repeated full-image rerolls, and shipped assets that depend on temporary provider URLs.
+prevents: Unledgered image spend, repeated full-image rerolls, FFmpeg zoompan jitter, and temporary provider URLs.
 source: Misty Step studio brief and Google Gemini API image generation and pricing.
 expires: "2027-01-22"
 review_on_model_gen: true
@@ -11,24 +11,27 @@ review_on_model_gen: true
 
 # Nano Banana 3 studio
 
-## Spend approval and ledger
+Use Nano Banana 3 for earned bespoke visuals per [Foundations lens](../foundations-lens/SKILL.md) (Simple ≠ Plain + Tactile Craft). Never generate decorative filler or share pre-generated image packs across `EXPLORE` design arms.
 
-Use the exact model slug `google/gemini-nano-banana-3`. Plan on ~$0.034–$0.04 per 1K output and ~$0.113 per 4K output. Google lists standard image output at $0.0336 for 1K and $0.113 for 4K. Count input and all requested outputs in the run estimate, using the current rates for the actual call. [Google pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3)
+## Standalone CLI, D-187 spend cap, and ledger
 
-**D-187 #1 requires explicit human authorization for paid calls.** Run every generation, layer pass, edit, upscale, and retry through `overmind imagegen` so each call is ledgered against the approved remaining ImageGen cap. Check the live balance before each call and confirm the ledger receipt before queueing another. Stop if authorization, ledger access, or sufficient balance is missing. Raw provider calls and unledgered fallbacks are prohibited. Use `overmind imagegen --help` for the installed CLI's options.
+Run the standalone workstation CLI `nano-banana-3` (`bin/nano-banana-3`, zero Overmind dependency) targeting `google/gemini-nano-banana-3` via `OPENROUTER_API_KEY` or `GEMINI_API_KEY`. Plan ~$0.034–$0.04 per 1K output and ~$0.113–$0.12 per 4K output. [Google pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3)
 
-## Art direction and iteration
+**D-187 requires explicit human authorization for paid calls.** Check remaining arm balance before generating, pass `--approved` (or `NANO_BANANA_APPROVED=1`) only after human approval, and enforce `--cap` per arm; the CLI appends every call to its JSONL spend ledger and records output SHA-256 hashes (used for 5-Up Deck Diversity verification).
 
-1. Brief the image in concrete terms. Name the subject, its real materials, the visual reference and what to borrow, the viewpoint, the key light and shadow, and the focal point. Specify where type or controls will sit and leave that area quiet. Match the ratio to the slot, such as 16:9 for a pitch frame, 4:5 for a portrait, or 3:2 for an editorial plate. Compose alternate crops when the subject would clip on mobile.
-2. Start at 1K with one composition. Inspect it in context for believable materials, legibility, and a single clear focal point. Reject plastic skin, ornamental glows, stock-photo gestures, garbled text, and texture with no physical cause.
-3. Use `--edit` with the last accepted local image. Name the exact region and change, then specify what to preserve. For example, soften the cast shadow under the bottle while preserving its silhouette, label, camera angle, and crop. Use layered mode when exposed by Overmind to deliver editable foreground, subject, and background, with a flattened preview. Verify alpha edges and layer alignment in the intended composite. Reserve 4K for the approved direction when delivery size warrants it.
+```sh
+nano-banana-3 --balance --arm arm-a --json
+nano-banana-3 --prompt "..." --size 1K --aspect 16:9 --arm arm-a --cap 1.00 --out assets/hero.png --dry-run
+nano-banana-3 --prompt "..." --size 1K --aspect 16:9 --arm arm-a --cap 1.00 --out assets/hero.png --approved
+nano-banana-3 --edit assets/hero.png --prompt "Soften cast shadow; keep silhouette and crop" --out assets/hero-v2.png --approved
+```
 
-## Studio workflows
+Stop if authorization, API key, or sufficient cap balance is missing. Raw unledgered provider calls are prohibited.
 
-- **High-fidelity UI mockups.** Mock up one real task with representative copy, data, and states. Critique hierarchy, task visibility, and mobile fit, then edit the weak region. Translate the approved layout into semantic code with working interactions, and check the rendered result against the mockup.
-- **Editorial illustration and product photography.** Give an illustration one visual metaphor drawn from the subject. For a product shot, anchor shape, color, and materials to approved references and check them at delivery size. Apply official marks and lettering from canonical assets.
-- **App visuals and Scry learning aids.** Draw the comparison, sequence, or mechanism the learner needs to grasp. Check each label and relationship against the source material, and set essential text in the app.
-- **Command Briefings and Reports.** Build a visual plate around one finding or decision, with room for a caption. Use verified figures for quantitative graphics and keep source-backed evidence legible alongside the illustration.
-- **Pitch Video.** Storyboard one frame per narrative beat. Carry forward an approved reference frame and lock camera, subject, palette, and lighting as needed for continuity. Review the contact sheet in sequence before finishing keyframes at delivery resolution.
+## Art direction, iteration, and media craft
 
-Save approved assets in the project's served asset directory and reference them with project-relative paths. Self-host the files and discard temporary provider URLs. Check the actual crop, contrast, alt text, and load at delivery size.
+1. **Brief concretely:** specify subject, physical materials, viewpoint, key light/shadow, focal point, aspect ratio (`16:9`, `4:5`, `3:2`), and quiet regions reserved for type or controls. Compose alternate crops when mobile would clip.
+2. **Start at 1K, then `--edit`:** inspect in context for believable materials, legibility, and one focal point (reject plastic skin, ornamental glows, stock gestures, garbled text). Refine with `--edit` naming the exact region to change and what to preserve; reserve 4K for approved delivery frames.
+3. **Video and narration craft:** when turning keyframes into pitch video or walkthrough motion, **never use raw FFmpeg `zoompan`** (integer rounding causes visible jitter); use smooth Playwright/HTML/Canvas/Remotion or high-FPS sub-pixel compositor pans instead. For any TTS narration mentioning Marin County, pronounce **Marin** as **`muh-RIN` (`/məˈɹɪn/`)**, never `MAR-in` or `MARE-in`.
+
+Self-host approved assets under the project's served directory with project-relative paths, discard temporary URLs, and verify crop, contrast, alt text, and load at delivery size.

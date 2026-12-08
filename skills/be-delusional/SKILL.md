@@ -8,11 +8,11 @@ disable-model-invocation: true
 expires: 2027-01-20
 ---
 
-# Ambition Crank
+# First-principles redesign
 
-Invoke `/be-delusional` (or select this skill explicitly in your harness) when safe, local improvements keep circling the same structural limit. Be radical about means, conservative about obligations.
+Invoke `/be-delusional` (or select this skill explicitly) when local tweaks keep circling the same structural bottleneck. Be radical about means, conservative about obligations, and honor Subtraction-First ([foundations-lens](../foundations-lens/SKILL.md)).
 
-1. **Name the floor.** Pin one user outcome, the contracts and data that must survive, and a repeatable baseline on the real path. Choose a metric: steps for the same user job, comparable latency or throughput, or complexity measured at a named boundary.
-2. **Break an assumption.** Ask “Can we remove 50% of the steps?”, “What would make this 10× simpler or 100× faster?”, or “How would we reconstruct this from first principles?” Treat the numbers as probes, not promises. Sketch the smallest design that does the same job without the assumed layer, round trip or handoff. Prefer deleting or composing focused tools over broadening one tool’s remit.
-3. **Make the bet reversible.** Prototype the highest-leverage change in isolation. For an unattended pass, set the time and retry caps before leaving it to run. Preserve approval, secret, isolation and data gates; stop at the cap or an operator boundary, not after an automatic cutover.
-4. **Prove it or park it.** Compare baseline and candidate on the same workload or user journey, exercise the unchanged contracts and use independent [verification](../verify/SKILL.md) before adoption. Report the measured gain, trade-offs and gaps. Keep the old path if the candidate does not earn the change.
+1. **Name the floor:** Pin one user outcome, the contracts and data that must survive, and a repeatable real-path baseline metric (steps, latency, throughput, or boundary complexity).
+2. **Break an assumption:** Ask "Can we cut 50% of the steps?", "What makes this 10× simpler or 100× faster?", or "How would we build this from scratch today?" Sketch the smallest design without the assumed layer or handoff; prefer deleting or composing focused tools over bloating one tool.
+3. **Make the bet reversible:** Prototype in isolation with explicit time and retry caps before unattended runs. Preserve approval, secret, isolation, and data gates; stop at the cap or an operator gate.
+4. **Prove it or park it:** Benchmark baseline vs. candidate on the same workload, verify unchanged contracts via independent [verify](../verify/SKILL.md), and keep the old path if the candidate does not earn the switch.

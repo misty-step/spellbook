@@ -1,15 +1,14 @@
 ---
 name: experiment-designer
-description: "Design a paired, single-variable Twincast experiment and preserve the evidence needed to keep or retire a harness choice."
+description: "Design a paired, single-variable A/B experiment and preserve the evidence needed to keep or retire a harness, model, or skill choice."
 expires: 2027-01-20
 ---
 
 # Experiment designer
 
-**Register before launch.** In Overmind Twincast, write the hypothesis, arm values, paired run count, stopping rule and minimum worthwhile improvement. Pick the primary outcome and decision threshold. Define how to measure pass rate from cold cross-family verdicts, wall-clock seconds, net LOC (added minus removed), tokens, dollar cost and a blind visual or qualitative rating with fixed anchors. Count failed runs in the denominator.
+Ground every experiment in [foundations-lens](../foundations-lens/SKILL.md) (Subtraction-First / Bitter Lesson) and [eval-engineering](../eval-engineering/SKILL.md).
 
-**Change one thing.** For example, compare `harness_style: standard` with `harness_style: freehand`. Start each pair on the same task and repo commit. Freeze the builder model seat, verifier, inputs, tools and budget except for the declared variable. For a model comparison, change only the builder seat and use a verifier from a family distinct from both builders. Randomize arm order within pairs.
-
-**Seal the comparison.** Assign blind codenames and keep the arm key private. Under D-192, a fresh cross-family verifier receives the artifact, task and fixed rubric. Strip arm labels from evaluator inputs, URLs, metadata and Verdict cards. Lock ratings before unsealing.
-
-**Leave an audit trail.** Write the exact per-run manifest to the Evoke Record at dispatch: `experiment_variable` with its assigned value, `composed_skills`, `composed_tools`, `context_digest` and `research_citations`. Append outcomes and paired differences, including failures and uncertainty. Mark sparse or mixed evidence inconclusive. Nightly Dreaming can use repeated comparisons to prune scaffolding whose removal preserves outcomes within the registered margin.
+- **Register before launch:** Write the hypothesis, arm values, paired run count, stopping rule, and minimum worthwhile improvement before dispatching. Define primary outcomes: cold cross-family pass rate, wall-clock seconds, net LOC (added minus removed), tokens, dollar cost, and anchored blind visual/qualitative ratings. Count failed runs in the denominator.
+- **Change one variable:** Start each pair on the same task and repo commit. Freeze model seat, verifier, inputs, tools, and budget except the single declared variable (e.g., `harness_style: standard` vs. `freehand`). For model comparisons, change only the builder seat and use a verifier from a third model family. Randomize arm order within pairs.
+- **Seal the comparison:** Assign blind codenames and keep the arm key private. Under D-192, give a fresh cross-family verifier only the artifact, task, and fixed rubric; strip arm labels from inputs, URLs, metadata, and review cards, and lock ratings before unsealing.
+- **Leave an audit trail:** Record the per-run manifest at dispatch (`experiment_variable`, `composed_skills`, `composed_tools`, `context_digest`, `research_citations`) in the experiment ledger. Append paired outcomes, failures, and uncertainty; mark sparse or mixed evidence inconclusive. Periodic pruning reviews use accumulated paired runs to delete scaffolding whose removal preserves outcomes within the registered margin.

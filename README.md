@@ -19,6 +19,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
 - [`rules/core.md`](rules/core.md) — six always-on standing rules.
 - [`skills/`](skills/) — portable Agent Skills indexed in the [catalog](catalog.json). See `UPSTREAM.md` alongside each pinned skill for its provenance.
 - Deterministic scripts — [`misty-check.mjs`](skills/foundations/scripts/misty-check.mjs) (a zero-dependency baseline auditor) and [`extract_conflict_context.py`](skills/resolve-merge-conflicts/scripts/extract_conflict_context.py).
+- Standalone workstation CLIs ([`bin/`](bin/)) — zero-dependency Node executables (`nano-banana-3`, `gemini-decision-1`, `voice-distill`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index and curated role presets. Run `node scripts/compose.mjs compose --preset ui-builder --skills verify --json` to append `verify` to the preset and emit the prompt plus exact SHA-256 digests in `file_hashes`. Use `--skills a,b` by itself for an explicit list. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).
 - [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and how `verify` fixes it.
@@ -41,6 +42,26 @@ claude plugin install mistystack@mistystack
 ```
 
 The plugin keeps its original `mistystack@mistystack` identifier: Claude Code keys installs by that name, and renaming it would orphan every existing install.
+
+### Standalone workstation tools (`workstation-v1`)
+
+Install the standalone CLIs (`nano-banana-3`, `gemini-decision-1`, `voice-distill`) onto `PATH` in `workstation-v1` (Node 22+, zero external dependencies):
+
+```sh
+# Option 1: install from this checkout onto global PATH
+npm install -g .    # or: npm link
+
+# Option 2: expose bin/ directly on PATH in workstation-v1
+export PATH="/path/to/spellbook/bin:$PATH"
+```
+
+Verify on `PATH`:
+
+```sh
+nano-banana-3 --balance --arm arm-a --json
+gemini-decision-1 --boundary proof --mode dry-run --json
+voice-distill --transcript - --check-tts --json <<< "Notes from Marin (muh-RIN) County."
+```
 
 Run `misty-check` directly:
 

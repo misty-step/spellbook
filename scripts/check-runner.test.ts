@@ -108,6 +108,7 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 
 	expect(resolveChangedSurfaces(["SPEC.md", "site/src/pages/index.astro"]).surfaces).toEqual(["site"]);
 	expect(resolveChangedSurfaces([".claude-plugin/plugin.json", ".agents/skills.json"]).surfaces).toEqual(["plugin"]);
+	expect(resolveChangedSurfaces(["bin/nano-banana-3", "bin/gemini-decision-1", "bin/voice-distill"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["skills/misty/SKILL.md"]).surfaces).toEqual(["plugin", "site"]);
 	expect(resolveChangedSurfaces(["skills/foundations/scripts/misty-check.mjs"]).surfaces).toEqual(["plugin", "site"]);
 	expect(resolveChangedSurfaces(["scripts/check-runner.ts"]).surfaces).toEqual(["plugin", "site"]);

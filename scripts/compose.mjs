@@ -37,6 +37,7 @@ export const CATEGORY_BY_SKILL = Object.freeze({
   'verdict-synthesis': 'design',
   'define-product': 'method',
   foundations: 'method',
+  'foundations-lens': 'method',
   misty: 'method',
   'pre-design-research': 'research',
   research: 'research',

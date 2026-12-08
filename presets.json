@@ -1,7 +1,7 @@
 {
   "chief": {
     "description": "Dialogue, intent, strategy, taste, and presentation.",
-    "skills": ["misty", "define-product", "design", "present"]
+    "skills": ["misty", "foundations-lens", "define-product", "design", "present"]
   },
   "orchestrator": {
     "description": "Execution, verification, evidence, and shipping.",
@@ -9,10 +9,10 @@
   },
   "ui-builder": {
     "description": "Design, prototyping, interaction, and motion review.",
-    "skills": ["design", "prototype", "emil-design-eng", "animate", "review-animations"]
+    "skills": ["foundations-lens", "design", "prototype", "emil-design-eng", "animate", "review-animations"]
   },
   "verifier": {
     "description": "Independent proof and simplicity review.",
-    "skills": ["verify"]
+    "skills": ["foundations-lens", "verify"]
   }
 }

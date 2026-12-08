@@ -11,26 +11,26 @@
     },
     {
       "name": "anti-median-gate",
-      "description": "Gate UI before Verdict admission and production merge with cold cross-family browser and vision proof. Calibrate Verdict candidates against ranked owner examples.",
+      "description": "Gate UI before human review and production merge with rendered lint, calibrated gemini-decision-1 screening, and cold cross-family human-eyes proof.",
       "path": "skills/anti-median-gate/SKILL.md",
-      "sha256": "fd3e7c01bd09dc949b67cdc4c6b5fd9912db8bee3bbd64162741acfc5421a592",
-      "bytes": 3249,
+      "sha256": "f7eb750189775c7804eaa56ec98de07a56f976e653e809e50c904da3dc96da9a",
+      "bytes": 2753,
       "category": "design"
     },
     {
       "name": "be-delusional",
       "description": "On explicit request, challenge the current design from first principles for a deliberate redesign, performance sweep, or overnight deep pass without expanding scope or weakening proof.",
       "path": "skills/be-delusional/SKILL.md",
-      "sha256": "7ed206f9e48baab8b0c6e52924643adace98e6fb767f076eba86fb5d4ecb27b7",
-      "bytes": 1971,
+      "sha256": "9ff512e288697e6395df1f7129d38745ec0c88c7ca8dc0fc92400223bfb95a92",
+      "bytes": 1676,
       "category": "method"
     },
     {
       "name": "context-designer",
-      "description": "Use before dispatch to compose a minimal execution context from task-specific tools, research, examples, skills and credentials.",
+      "description": "Compose a minimal execution context before dispatch from task-specific tools, research, positive exemplars, skills, and scoped credentials.",
       "path": "skills/context-designer/SKILL.md",
-      "sha256": "68eadd1a1a84cc0a16decf0721ae756fb10720c99d84fc24b719a528c7344f48",
-      "bytes": 2210,
+      "sha256": "d0ea50aa7e368a57ce64dea05fcc8efb3ad9bb4c7385a243b893abd5c633c6dc",
+      "bytes": 2186,
       "category": "method"
     },
     {
@@ -51,26 +51,26 @@
     },
     {
       "name": "design",
-      "description": "Visual and interaction craft: DESIGN.md Active Folio parity with exact-or-absent copy and screenshot-recorded third-party widgets, brief inference and craft exemplars, tactile feedback, purposeful motion, accessible interaction states, Calm Editorial Evidence, and deterministic checks.",
+      "description": "Visual and interaction craft grounded in the Six Foundations: DESIGN.md Active Folio parity, One Thing at a Time, Simple != Plain tactile craft, Signal vs. Noise, accessible states, and deterministic slop checks.",
       "path": "skills/design/SKILL.md",
-      "sha256": "b8e6f55c6a76780de340e4acebe57b5fa080188a12d0c50aca3f518eb1a34b7d",
-      "bytes": 9900,
+      "sha256": "70d786020fffab40b986b58752546bd9a514b6b4030b80afba72d4a61ee78d93",
+      "bytes": 4589,
       "category": "design"
     },
     {
       "name": "design-exploration",
-      "description": "Run distinct design directions through the canonical frontier agent runner, locked assets, cold visual admission and a three-arm blind Design Arena.",
+      "description": "Run distinct design directions in explicit EXPLORE or REFINE mode with isolated sandboxes, 5-Up Deck Diversity checks, cold human-eyes proof, and a blind Design Arena.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "e904fbb53cf8c03bf832a528c665a715a5b3eb75b84dd1e2c8b4ea877d805347",
-      "bytes": 6212,
+      "sha256": "10a66f419b511cd71c2703aedb390c7abce71476a48821085c440a4d52261e12",
+      "bytes": 4356,
       "category": "design"
     },
     {
       "name": "design-extract",
-      "description": "Extract a visual system from a URL, screenshot, video or design artifact. Measure rendered evidence, write numeric craft rules, rebuild the signature in a live Taste Canvas, pixel-audit both viewports and prove transfer to a new component.",
+      "description": "Extract a visual system from a URL, screenshot, video or design artifact: measure rendered evidence, write numeric craft rules, rebuild in a live Taste Canvas, pixel-audit both viewports, and prove transfer.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "290b9654f594cd0f6b70d90e48f2cf8f1d9fec83e756697cdca0aa6931b980a6",
-      "bytes": 5359,
+      "sha256": "d48542ae2af7bc5570f88deb1dc42822931b308a5cad1a1372c83a8ce356681d",
+      "bytes": 2882,
       "category": "design"
     },
     {
@@ -83,26 +83,34 @@
     },
     {
       "name": "eval-engineering",
-      "description": "Use when designing, auditing or operating evals for in-app AI features, for cold agents driving tools and apps on a human's behalf, or for factory agents, harnesses, skills, verifiers and design or copywriting loops: before writing a grader or rubric, before trusting an automated judge's score, before promoting or pruning a skill, rule or scaffold on measured evidence, and whenever an eval suite needs to run continuously across the factory.",
+      "description": "Design, calibrate, and operate evals across product AI, cold agent drivers, and factory harnesses: error analysis before rubrics, binary trajectory/state grading, standalone gemini-decision-1 calibration, mutation testing, paired statistics, and immutable records.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "712fc64cdd593208ef58db94d23bb6db9b9978f384abe4f22749512e6e7eb61b",
-      "bytes": 12531,
+      "sha256": "eb1527f77acd83839b176ce163f91d4de9dcee4a0f8c9e750b954284ebef8a62",
+      "bytes": 5365,
       "category": "verification"
     },
     {
       "name": "experiment-designer",
-      "description": "Design a paired, single-variable Twincast experiment and preserve the evidence needed to keep or retire a harness choice.",
+      "description": "Design a paired, single-variable A/B experiment and preserve the evidence needed to keep or retire a harness, model, or skill choice.",
       "path": "skills/experiment-designer/SKILL.md",
-      "sha256": "a257b3f312059a1dc7260c33741481fdc1746acf3e399aa98fa3d6bb17da641e",
-      "bytes": 1795,
+      "sha256": "1e03e02ea3cf4df11922f8f67902fcb74fa87b23f06b61870f59684bb3f2d8c5",
+      "bytes": 1805,
       "category": "verification"
     },
     {
       "name": "foundations",
-      "description": "Baseline project-health standards and deterministic repo audit (misty-check.mjs) for every repository: agents as first-class headless users with full human-action parity, self-describing services with route-generated /llms.txt and /openapi.json, searchable logs, wall-clock time as a diagnostic signal, Unix scope discipline, capability-only stories with exact-or-absent copy, behavior-only tests and region-scoped rendered proof, and production observability, error and CSP capture, and auto-triage readiness as a default on anything deployed.",
+      "description": "Baseline project-health standards and deterministic repo audit (misty-check.mjs): Active Folio, headless agent parity, self-describing /llms.txt and /openapi.json, searchable logs, wall-clock diagnostics, observability, deep layout guards, and Six Foundations alignment.",
       "path": "skills/foundations/SKILL.md",
-      "sha256": "360f277eadfcb0f32a5958ac1b23c04f73811aa0cc0d9fb87af7a3ff14a93994",
-      "bytes": 14341,
+      "sha256": "24763184e335c6cc02750b16cf166bb6d09d0c48622ce953a0f5e6f289109901",
+      "bytes": 6054,
+      "category": "method"
+    },
+    {
+      "name": "foundations-lens",
+      "description": "Six Foundations craft and evaluation lens: One Thing at a Time, Signal vs. Noise (four-question law), Simple != Plain + Tactile Craft, Subtraction-First / Bitter Lesson, Real Human-Eyes Proof, and Sci-Fi Capabilities as non-exhaustive seeds.",
+      "path": "skills/foundations-lens/SKILL.md",
+      "sha256": "ac5b6e00dc82f3ac429456bb05a7f98f84147f73996a4e57179abcce59ee5219",
+      "bytes": 2300,
       "category": "method"
     },
     {
@@ -115,42 +123,42 @@
     },
     {
       "name": "harness-experiments",
-      "description": "Run ordinary dispatches as single-variable harness experiments: treat every rule, skill, prompt section and orchestration layer as a falsifiable hypothesis, tag real runs as ablation arms in a secret-free ledger (never ablating safety, secrets, isolation or independent verification), read phase-level wall-clock time against diff size on every run, keep slices small and deep-reasoning seats on decomposition, cap unattended repair passes, close every substantive owner taste or workflow critique as a tracked harness-exp-NNN record (trigger, one concrete skill, schema or gate mutation, a measurable next-run check, and a kept, reverted or pending outcome), and periodically graduate recurring friction into deterministic code while deleting scaffolding the ledger shows has stopped earning its place.",
+      "description": "Run ordinary dispatches as single-variable harness experiments: treat rules, skills, and orchestration layers as falsifiable hypotheses, measure phase wall-clock vs. diff size, keep slices small, cap repair passes, track operator critiques as harness-exp-NNN mutations, and prune scaffolding that stops earning its keep.",
       "path": "skills/harness-experiments/SKILL.md",
-      "sha256": "188cace5c8a2fa6ab21bcb0760358bc6f37ae967fa2e41461b5b1d80e15e3406",
-      "bytes": 17069,
+      "sha256": "bc7a52b8527000b1083b243d02ac8db8787b72ec15d7fbb2db55554791fe3744",
+      "bytes": 5404,
       "category": "reflection"
     },
     {
       "name": "misty",
-      "description": "Core software-factory method: Active Folio-to-code reconciliation, information-hiding decomposition, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline craft, cross-family two-axis verification, and autonomous delivery.",
+      "description": "Core software-factory method: Active Folio-to-code reconciliation, Six Foundations craft, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline craft, and cross-family verification.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "332fe77fae06f0c3d779bb47d547109b4dde839c4a8781bdf0c20d5acb34a634",
-      "bytes": 6233,
+      "sha256": "6d0edf0d09a6c365af3890448e2a1b4cb52a5c9bea2c417248216c46ba2148ab",
+      "bytes": 3271,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
-      "description": "Use Nano Banana 3 to art-direct, generate, and edit UI mockups, editorial imagery, product photography, learning visuals, and storyboard frames.",
+      "description": "Generate and edit earned bespoke visuals with the standalone nano-banana-3 CLI (OpenRouter/Gemini), enforcing D-187 per-arm spend caps, JSONL ledgering, and media craft rules.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "2577d4c412da659f94c9c23d1977a6e79134f9ef9bd61c8905a453c76e05855a",
-      "bytes": 4175,
+      "sha256": "edd6b6e85ac40550a33c28b603ffc54c8ef3d60a4d9de1b9e686675d017bc5fd",
+      "bytes": 3174,
       "category": "design"
     },
     {
       "name": "pre-design-research",
-      "description": "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: a fold-in / resurrect / start-fresh verdict backed by a shown search of existing and archived tools, two to four concrete reference implementations with the mechanism that makes each work, an agent-first headless contract sketched before any interface, and a one-page tradeoff and falsification brief with wall-clock and complexity budgets and a named real-path proof.",
+      "description": "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: fold-in / resurrect / start-fresh verdict with shown search, concrete reference implementations, agent-first headless contract, and a one-page tradeoff and falsification brief.",
       "path": "skills/pre-design-research/SKILL.md",
-      "sha256": "38c9a0d045bcd3ff5f86458351c517fabc217edc25bd39989b4bf15083aa2086",
-      "bytes": 9709,
+      "sha256": "c603e94cfa26fe824d7a3c9aac31dff2dad562adeed0ac96fc3a8ea54c16ddd4",
+      "bytes": 4160,
       "category": "research"
     },
     {
       "name": "present",
-      "description": "Present work with the Reader-First Medium Ladder, the Empathy for the Reader & Progressive Disclosure Law for briefings, dossiers, council reports, and catch-ups, self-contained interactive HTML, the 5-Beat Catch-Up Frame, and Execution Route Maps.",
+      "description": "Present work using the Reader-First Medium Ladder, One Thing at a Time progressive disclosure, self-contained interactive HTML briefings, Media Craft rules (Marin pronunciation, zero FFmpeg zoompan), and standalone voice-distill.",
       "path": "skills/present/SKILL.md",
-      "sha256": "8728d297d8b062b89e16682d4288738022d3ac58bad7039991bb984dc4fe721b",
-      "bytes": 3926,
+      "sha256": "305904563e134d21931d097bd3cf3dd56f243432c51ee75994c4b7513bb4cc97",
+      "bytes": 3285,
       "category": "communication"
     },
     {
@@ -171,10 +179,10 @@
     },
     {
       "name": "reflect",
-      "description": "Five compounding maintenance loops run on a cadence by a cold reader: session reflection into skill and rule pruning, verification health checks without tautological tests, a Day-1 entropy audit that deletes duplicate implementations, shallow wrappers and dead shims, learning extraction into atomic active-recall items for the human operator, and harness ablation that proves empirically which skills, rules and design packs earn their place.",
+      "description": "Five compounding maintenance loops run on a cadence by a cold reader: skill/rule pruning, verification health, day-one entropy audit, learning extraction, and empirical harness ablation.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "bfd801d7b494993d70975b74dd64b9c45eac62a40132492fb8b3c4b23ccb4fe1",
-      "bytes": 5887,
+      "sha256": "d0aee77ffd5a4be543b4fb29756a570c5e795a1f070dc890770e5e1a13c601d0",
+      "bytes": 2413,
       "category": "reflection"
     },
     {
@@ -219,10 +227,10 @@
     },
     {
       "name": "sci-fi-capabilities-codex",
-      "description": "Brainstorm product and architecture options by composing decision models, image generation, streaming vision, visual references, formal models, headed proof and frontier reasoning. Verify the decisive capability before committing.",
+      "description": "Non-exhaustive brainstorming seeds for decision models, Nano Banana 3 image generation, streaming vision, visual extraction, formal verification, and headed proof — always paired with live web discovery.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "cde173d2be368334d7e3115d0b0a59caedf06594579315c0174f240ebe9f2291",
-      "bytes": 8368,
+      "sha256": "b6256e5e4649618fc4162cb835c695c60ff00816f17deb7d0975a41dcdbdca7e",
+      "bytes": 4964,
       "category": "research"
     },
     {
@@ -235,34 +243,34 @@
     },
     {
       "name": "session-retro",
-      "description": "Use right after a significant agent session, a run that needed operator corrections, or a slice that shipped late or wrong: read the transcript as untrusted data, look through seven environment lenses (automated checks, navigation, review versus implementation, global steering, tool economy, no-ops, information access), keep only findings that survive a six-month durability and routing filter, and hand back Accepted, Rejected and Backlog buckets with every behavioral fix paired to an eval case.",
+      "description": "Run after a significant session or operator correction: read the transcript as untrusted data, apply seven ordered environment lenses, filter for six-month durability, and hand back Accepted, Rejected, and Backlog buckets with eval cases.",
       "path": "skills/session-retro/SKILL.md",
-      "sha256": "3b079e5a9bfbcd78ef8cc4c92ec8d81a88310a4213eb61923e5d848b11173f90",
-      "bytes": 8865,
+      "sha256": "4e86e32f0d1fd2735cdc51fa8a91fe4cca5fd869688ad12d1fd61e8650af56dd",
+      "bytes": 4281,
       "category": "reflection"
     },
     {
       "name": "trace-mining",
-      "description": "Continuously mine session transcripts, human corrections, friction logs and agent traces for recurring failures and flows; triage by leverage; graduate each recurring pattern into the smallest durable artifact (a deterministic check, a sharper skill rule with its why, or a pruned workflow); and measure whether it stops recurring.",
+      "description": "Mine session transcripts, operator corrections, friction logs, and agent traces for recurring failures; triage by leverage; graduate patterns into deterministic checks, sharper rules, or deletions; and verify non-recurrence.",
       "path": "skills/trace-mining/SKILL.md",
-      "sha256": "79cf7984ee300953990b278597cb0b9a3e5bb60a405bde1c07660a04172a6f2f",
-      "bytes": 4215,
+      "sha256": "d86a801ca85d012bef73c20316af41141384a07105c2db24ecf191c4502d67a1",
+      "bytes": 2368,
       "category": "reflection"
     },
     {
       "name": "verdict-synthesis",
-      "description": "Run a blind Verdict deck, interpret human preferences alongside agent screening, and carry the evidence into a shipped revision.",
+      "description": "Run a blind comparison deck with 5-Up Deck Diversity enforcement, interpret human preferences alongside cold screening, and carry the winner into a shipped revision.",
       "path": "skills/verdict-synthesis/SKILL.md",
-      "sha256": "b8425287c7c4b4a5bae9effb540cb23f140207c26b293c53227156c260286762",
-      "bytes": 2833,
+      "sha256": "95f4c05d7d100da914caa508a61a9c4ec790b4c3dadedf89b30a00fe4e3042f1",
+      "bytes": 2566,
       "category": "design"
     },
     {
       "name": "verify",
-      "description": "Verify intent on the real user path with cold cross-family review, a blocking multimodal UI gate, authenticated production smoke, and a simplicity grade.",
+      "description": "Verify intent on the real user path with Six Foundations checks, cold cross-family human-eyes proof, calibrated gemini-decision-1 screening, authenticated production smoke, and a simplicity grade.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "286a7639f2adabe31745de6faf453ffe5e667d60e3507f87a9ce34f07eb7e89e",
-      "bytes": 8352,
+      "sha256": "3e26f2579141f9f972d6f93fde8c583c6189d6c1145e0fac806120dde26107f7",
+      "bytes": 6227,
       "category": "verification"
     }
   ],
@@ -271,6 +279,7 @@
       "description": "Dialogue, intent, strategy, taste, and presentation.",
       "skills": [
         "misty",
+        "foundations-lens",
         "define-product",
         "design",
         "present"
@@ -287,6 +296,7 @@
     "ui-builder": {
       "description": "Design, prototyping, interaction, and motion review.",
       "skills": [
+        "foundations-lens",
         "design",
         "prototype",
         "emil-design-eng",
@@ -297,6 +307,7 @@
     "verifier": {
       "description": "Independent proof and simplicity review.",
       "skills": [
+        "foundations-lens",
         "verify"
       ]
     }
