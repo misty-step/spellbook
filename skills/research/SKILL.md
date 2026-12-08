@@ -1,55 +1,38 @@
 ---
 name: research
-description: "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note."
-expires: 2027-01-20
+description: "Survey primary sources before locking product intent, architecture, dependencies, or visual references: Quick vs Deep modes, Sci-Fi Capability seeds paired with live web discovery, honest option comparisons, and cited research notes."
+expires: 2027-01-22
 ---
 
 # Research
 
-The first plausible design is an anchor, not an answer. Looking costs minutes; rebuilding a subsystem built on the wrong idea costs weeks, and model memory of an ecosystem is always a little stale. Before writing a Folio section that locks a capability, an architecture or protocol choice, a new subsystem, a dependency, or the references behind a visual direction, survey what already exists and how it fails. Skip it for small, reversible changes — research is a lever for one-way doors, not a ritual. Whether to build at all, and the headless contract and budgets a design must meet, are settled by the checkpoint the `pre-design-research` skill describes; this skill is how its surveys are run.
+Model memory is stale and the first plausible design anchors poorly. Before locking a capability, architecture, storage format, dependency, or visual direction in `PRODUCT.md` or `DESIGN.md`, survey what already exists and how it fails. Skip for small, reversible edits. (`pre-design-research` owns whether to build and the headless contract; this skill owns how to investigate.)
 
-## Phase 0. Brainstorm with both skills
+## Phase 0. Non-exhaustive seeds + live discovery
 
-Load the [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) and [Research depth](../research-depth/SKILL.md) before choosing search directions. Use the Codex to sketch a composition against the simplest baseline. Pick the one technical assumption that could change the recommendation and follow it with Research depth. Keep the options comparison below and size the evidence chain to the research mode.
+Apply [Six Foundations](../foundations-lens/SKILL.md): pair [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) (non-exhaustive seeds only) with live open-web discovery and [Research depth](../research-depth/SKILL.md) to stress-test the single technical assumption most likely to flip the recommendation.
 
 ## Two modes
 
-- **Quick** — one sitting, minutes. For reversible choices and library picks: the current primitives and tools, three approaches, a recommendation.
-- **Deep** — hours, for one-way doors: storage layout, wire formats, auth, public interfaces, anything that migrates data. Read the source of the strongest reference implementations, their issue trackers and postmortems, and run a throwaway spike that tries to falsify the riskiest assumption before the design depends on it.
+- **Quick** (minutes, one sitting): reversible choices and library picks — current primitives, three options, clear recommendation.
+- **Deep** (hours): one-way doors (storage layout, wire formats, auth, migrations, public interfaces) — read primary source code, issue trackers, and postmortems, and run a throwaway spike to falsify the riskiest assumption.
 
-State the mode up front and stop when the decision is clear, not when the sources run out.
+State the mode up front and stop as soon as the decision is clear.
 
-## Sources
+## Primary sources and honest comparison
 
-Prefer primary material and cite it precisely:
+Cite primary sources at exact versions/revisions: official docs and specs, working open-source implementation files (not READMEs), production postmortems and long-lived issues, and this repository's live behavior. Treat blog posts, benchmarks, and recall as unverified leads until confirmed.
 
-- Official documentation and specifications at the version you will actually run.
-- Source code of exemplary open-source implementations — the files that do the work, not the README.
-- Postmortems, incident write-ups and long-lived issues: how the approach fails in production is worth more than how it is pitched.
-- This repository's own history, Active Folio and running behavior.
-
-Blog posts, benchmarks and model recall are leads to verify, never evidence alone. Mark anything you could not check as unverified.
-
-## Compare honestly
-
-Lay out at least three genuinely different approaches — always including an existing tool or service and the smallest thing that could work — and judge each on:
-
-- **Simplicity and depth** — how much capability hides behind how small an interface.
-- **Operational burden** — what must run, be upgraded or be watched, and by whom.
-- **Failure modes** — how it breaks, how you would know, and how it recovers.
-- **Fit** — with the Active Folio, the likely-to-change decisions and the system's real operating contract.
-- **Reversibility** — what it costs to back out in six months.
-
-Steelman each option before rejecting it, and name the evidence that would change the recommendation.
+Compare **at least three genuinely distinct approaches** — always including an existing tool/service and the smallest viable option — on **simplicity and module depth**, **operational burden**, **failure and recovery modes**, **fit with product intent**, and **six-month reversibility**. Steelman each option before rejecting it and state what evidence would change your mind.
 
 ## Research note
 
-Hand back one short note beside the decision it feeds (the brief, the pull request, the design review), not a living document:
+Hand back one short cited note beside the PR or review (only resulting product intent moves into `PRODUCT.md` / `DESIGN.md`):
 
-1. **Question** — the decision this research informs, and the mode.
-2. **Options** — a small table: approach · exemplar or source · strength · failure mode.
-3. **Recommendation** — and the strongest rejected alternative, with why.
-4. **Riskiest assumption** — and how it was falsified, or how it will be.
-5. **Sources** — every claim linked to a URL at a revision or a `path:line`; unverified items marked.
+1. **Question & mode** — the decision informed and Quick vs. Deep.
+2. **Options table** — approach · primary source · strength · failure mode.
+3. **Recommendation** — and strongest rejected option with why.
+4. **Riskiest assumption** — how it was (or will be) falsified.
+5. **Sources** — URLs at exact revisions or `path:line`; unverified claims marked explicitly.
 
-Only the resulting intent moves into the Active Folio. Visual directions continue from these references as the `design-exploration` skill describes.
+Visual directions continue from these references into the `design-exploration` skill.

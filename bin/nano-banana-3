@@ -1,0 +1,440 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * Standalone Nano Banana 3 image generation & edit CLI (OpenRouter / Gemini API).
+ * Zero external dependencies — enforces D-187 spend authorization, per-arm spend caps,
+ * and append-only JSONL ledgering.
+ */
+
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const SCHEMA = 'spellbook.nano-banana-3/v1';
+const DEFAULT_MODEL = 'google/gemini-nano-banana-3';
+const DEFAULT_CAP_USD = 1.0;
+const COST_BY_SIZE = Object.freeze({ '1K': 0.04, '2K': 0.08, '4K': 0.113 });
+const MIME_BY_EXT = Object.freeze({
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+});
+
+const USAGE = `Usage:
+  nano-banana-3 --prompt <text> --out <file> [options]
+  nano-banana-3 --balance [--arm <id>] [--cap-usd <usd>] [--ledger <file>] [--json]
+
+Options:
+  --prompt <text>         Concrete art-direction or edit prompt (required unless --balance)
+  --out <file>            Output image path (default: nano-banana-3.png)
+  --edit <image>          Local input image to edit while preserving composition
+  --size <1K|2K|4K>       Resolution tier (default: 1K; est $0.04 / $0.08 / $0.113)
+  --aspect <ratio>        Aspect ratio such as 16:9, 4:5, 3:2, 1:1 (default: 16:9)
+  --arm <id>              Isolated arm/workspace ID for cap tracking (default: $NANO_BANANA_ARM or "default")
+  --cap-usd <number>      Per-arm spend ceiling in USD (default: $NANO_BANANA_CAP_USD or 1.00)
+  --ledger <file>         Append-only JSONL ledger path (default: ~/.local/state/spellbook/nano-banana-3-ledger.jsonl)
+  --provider <mode>       auto | openrouter | gemini (default: auto)
+  --model <slug>          Model slug (default: $NANO_BANANA_MODEL or ${DEFAULT_MODEL})
+  --authorized            Confirm explicit D-187 human spend approval (or set NANO_BANANA_AUTHORIZED=1)
+  --balance               Inspect per-arm spend and remaining cap without calling any API
+  --dry-run               Validate inputs, estimate cost, and check cap without network calls
+  --json                  Emit machine-readable JSON
+  -h, --help              Show this help
+
+Environment:
+  OPENROUTER_API_KEY      Used when --provider is openrouter (or auto when set)
+  GEMINI_API_KEY          Used when --provider is gemini (or auto fallback)
+  NANO_BANANA_AUTHORIZED  Set to "1" or "true" to satisfy D-187 spend authorization
+
+Exit codes: 0 ok, 1 blocked (missing D-187 approval, cap exceeded, API/ledger error), 2 usage error.`;
+
+class UsageError extends Error {}
+
+function defaultLedgerPath() {
+  return process.env.NANO_BANANA_LEDGER || path.join(os.homedir(), '.local', 'state', 'spellbook', 'nano-banana-3-ledger.jsonl');
+}
+
+function parseArgs(argv) {
+  const opts = {
+    prompt: undefined,
+    out: undefined,
+    edit: undefined,
+    size: '1K',
+    aspect: '16:9',
+    arm: process.env.NANO_BANANA_ARM || 'default',
+    capUsd: process.env.NANO_BANANA_CAP_USD ? Number(process.env.NANO_BANANA_CAP_USD) : DEFAULT_CAP_USD,
+    ledger: defaultLedgerPath(),
+    provider: 'auto',
+    model: process.env.NANO_BANANA_MODEL || DEFAULT_MODEL,
+    authorized: /^(1|true|yes)$/i.test(process.env.NANO_BANANA_AUTHORIZED || ''),
+    balance: false,
+    dryRun: false,
+    json: false,
+    help: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    let arg = argv[i];
+    let inline;
+    const eq = arg.indexOf('=');
+    if (arg.startsWith('--') && eq !== -1) {
+      inline = arg.slice(eq + 1);
+      arg = arg.slice(0, eq);
+    }
+    const take = () => {
+      if (inline !== undefined) return inline;
+      const next = argv[++i];
+      if (next === undefined || next.startsWith('--')) throw new UsageError(`${arg} requires a value`);
+      return next;
+    };
+    switch (arg) {
+      case '--prompt': opts.prompt = take(); break;
+      case '--out': opts.out = take(); break;
+      case '--edit': opts.edit = take(); break;
+      case '--size': opts.size = take().toUpperCase(); break;
+      case '--aspect': opts.aspect = take(); break;
+      case '--arm': opts.arm = take(); break;
+      case '--cap-usd': opts.capUsd = Number(take()); break;
+      case '--ledger': opts.ledger = take(); break;
+      case '--provider': opts.provider = take().toLowerCase(); break;
+      case '--model': opts.model = take(); break;
+      case '--authorized': opts.authorized = true; break;
+      case '--balance': opts.balance = true; break;
+      case '--dry-run': opts.dryRun = true; break;
+      case '--json': opts.json = true; break;
+      case '-h':
+      case '--help': opts.help = true; break;
+      default: throw new UsageError(`unknown argument: ${argv[i]}`);
+    }
+  }
+  return opts;
+}
+
+function roundUsd(n) {
+  return Math.round(n * 1_000_000) / 1_000_000;
+}
+
+function readArmSpend(ledgerFile, arm) {
+  if (!fs.existsSync(ledgerFile)) return { spentUsd: 0, entries: 0 };
+  const raw = fs.readFileSync(ledgerFile, 'utf8');
+  let spentUsd = 0;
+  let entries = 0;
+  const lines = raw.split(/\r?\n/);
+  for (let idx = 0; idx < lines.length; idx++) {
+    const line = lines[idx].trim();
+    if (!line) continue;
+    let row;
+    try {
+      row = JSON.parse(line);
+    } catch {
+      throw new Error(`corrupted ledger line ${idx + 1} in ${ledgerFile}; refusing to proceed fail-open`);
+    }
+    if (row.arm !== arm) continue;
+    if (row.status === 'ok' || row.status === 'charged') {
+      const cost = Number(row.actual_cost_usd ?? row.estimated_cost_usd ?? 0);
+      if (!Number.isFinite(cost) || cost < 0) {
+        throw new Error(`invalid cost on ledger line ${idx + 1} in ${ledgerFile}`);
+      }
+      spentUsd = roundUsd(spentUsd + cost);
+      entries += 1;
+    }
+  }
+  return { spentUsd, entries };
+}
+
+function appendLedger(ledgerFile, entry) {
+  fs.mkdirSync(path.dirname(path.resolve(ledgerFile)), { recursive: true });
+  fs.appendFileSync(ledgerFile, `${JSON.stringify(entry)}\n`, 'utf8');
+}
+
+function resolveProvider(requested) {
+  if (requested === 'openrouter') return { provider: 'openrouter', key: process.env.OPENROUTER_API_KEY };
+  if (requested === 'gemini') return { provider: 'gemini', key: process.env.GEMINI_API_KEY };
+  if (requested === 'auto') {
+    if (process.env.OPENROUTER_API_KEY) return { provider: 'openrouter', key: process.env.OPENROUTER_API_KEY };
+    if (process.env.GEMINI_API_KEY) return { provider: 'gemini', key: process.env.GEMINI_API_KEY };
+    return { provider: 'openrouter', key: undefined };
+  }
+  throw new UsageError(`invalid --provider "${requested}": expected auto, openrouter, or gemini`);
+}
+
+function readEditImage(editPath) {
+  const full = path.resolve(editPath);
+  if (!fs.existsSync(full)) throw new Error(`edit input not found: ${editPath}`);
+  const ext = path.extname(full).toLowerCase();
+  const mime = MIME_BY_EXT[ext] || 'image/png';
+  const b64 = fs.readFileSync(full).toString('base64');
+  return { mime, b64, dataUri: `data:${mime};base64,${b64}` };
+}
+
+function extractBase64FromDataUri(uri) {
+  const match = /^data:image\/[a-z0-9.+-]+;base64,([A-Za-z0-9+/=\s]+)$/i.exec(uri || '');
+  return match ? match[1].replace(/\s+/g, '') : null;
+}
+
+async function generateViaOpenRouter({ key, model, prompt, aspect, size, editImage }) {
+  const content = [];
+  if (editImage) content.push({ type: 'image_url', image_url: { url: editImage.dataUri } });
+  content.push({ type: 'text', text: prompt });
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+      'X-Title': 'spellbook-nano-banana-3',
+    },
+    body: JSON.stringify({
+      model,
+      modalities: ['image', 'text'],
+      image_config: { aspect_ratio: aspect, image_size: size },
+      messages: [{ role: 'user', content }],
+    }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+  const message = body?.choices?.[0]?.message || {};
+  const candidates = [
+    ...(Array.isArray(message.images) ? message.images : []),
+    ...(Array.isArray(message.content) ? message.content : []),
+  ];
+  let b64 = null;
+  for (const item of candidates) {
+    if (item?.b64_json) { b64 = item.b64_json; break; }
+    const uri = item?.image_url?.url || item?.url;
+    const parsed = extractBase64FromDataUri(uri);
+    if (parsed) { b64 = parsed; break; }
+  }
+  if (!b64 && typeof message.content === 'string') {
+    const inline = /data:image\/[a-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)/i.exec(message.content);
+    if (inline) b64 = inline[1];
+  }
+  if (!b64) throw new Error('OpenRouter response contained no image bytes');
+  const actualCost = Number(body?.usage?.cost);
+  return {
+    bytes: Buffer.from(b64, 'base64'),
+    actualCostUsd: Number.isFinite(actualCost) && actualCost >= 0 ? roundUsd(actualCost) : undefined,
+  };
+}
+
+async function generateViaGemini({ key, model, prompt, aspect, size, editImage }) {
+  const modelId = model.replace(/^google\//, '');
+  const parts = [];
+  if (editImage) parts.push({ inlineData: { mimeType: editImage.mime, data: editImage.b64 } });
+  parts.push({ text: prompt });
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: {
+        responseModalities: ['IMAGE', 'TEXT'],
+        imageConfig: { aspectRatio: aspect, imageSize: size },
+      },
+    }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+  const respParts = body?.candidates?.[0]?.content?.parts || [];
+  const imgPart = respParts.find((part) => part?.inlineData?.data);
+  if (!imgPart) throw new Error('Gemini response contained no inline image data');
+  return { bytes: Buffer.from(imgPart.inlineData.data, 'base64'), actualCostUsd: undefined };
+}
+
+function emit(payload, humanLines, json, stream = process.stdout) {
+  if (json) stream.write(`${JSON.stringify(payload, null, 2)}\n`);
+  else stream.write(`${humanLines.join('\n')}\n`);
+}
+
+async function main(argv) {
+  let opts;
+  try {
+    opts = parseArgs(argv);
+    if (opts.help || argv.length === 0) {
+      (opts.help ? process.stdout : process.stderr).write(`${USAGE}\n`);
+      return opts.help ? 0 : 2;
+    }
+    if (!Number.isFinite(opts.capUsd) || opts.capUsd <= 0) {
+      throw new UsageError('--cap-usd must be a positive number');
+    }
+    if (!/^[a-zA-Z0-9._-]+$/.test(opts.arm)) {
+      throw new UsageError(`invalid --arm "${opts.arm}": use letters, digits, ".", "_", or "-"`);
+    }
+    if (!Object.hasOwn(COST_BY_SIZE, opts.size)) {
+      throw new UsageError(`invalid --size "${opts.size}": expected 1K, 2K, or 4K`);
+    }
+    if (!/^\d+:\d+$/.test(opts.aspect)) {
+      throw new UsageError(`invalid --aspect "${opts.aspect}": expected W:H such as 16:9`);
+    }
+
+    const { spentUsd, entries } = readArmSpend(opts.ledger, opts.arm);
+    const remainingUsd = roundUsd(Math.max(0, opts.capUsd - spentUsd));
+
+    if (opts.balance) {
+      const payload = {
+        schema: SCHEMA,
+        action: 'balance',
+        ok: true,
+        arm: opts.arm,
+        ledger: opts.ledger,
+        entries,
+        cap_usd: roundUsd(opts.capUsd),
+        spent_usd: spentUsd,
+        remaining_usd: remainingUsd,
+      };
+      emit(payload, [
+        `arm: ${opts.arm} · spent: $${spentUsd.toFixed(4)} / $${opts.capUsd.toFixed(4)} · remaining: $${remainingUsd.toFixed(4)} (${entries} receipt(s))`,
+      ], opts.json);
+      return 0;
+    }
+
+    if (!opts.prompt || !opts.prompt.trim()) throw new UsageError('--prompt is required');
+    const outPath = opts.out || 'nano-banana-3.png';
+    const estimatedCostUsd = COST_BY_SIZE[opts.size];
+    const mode = opts.edit ? 'edit' : 'generate';
+    const editImage = opts.edit ? readEditImage(opts.edit) : null;
+    const providerInfo = resolveProvider(opts.provider);
+    const projectedSpent = roundUsd(spentUsd + estimatedCostUsd);
+    const withinCap = projectedSpent <= roundUsd(opts.capUsd) + 1e-9;
+
+    if (!withinCap) {
+      const payload = {
+        schema: SCHEMA,
+        action: opts.dryRun ? 'dry-run' : mode,
+        ok: false,
+        error: 'cap_exceeded',
+        arm: opts.arm,
+        spent_usd: spentUsd,
+        estimated_cost_usd: estimatedCostUsd,
+        cap_usd: roundUsd(opts.capUsd),
+        remaining_usd: remainingUsd,
+      };
+      emit(payload, [
+        `BLOCKED (D-187 cap_exceeded): arm "${opts.arm}" spent $${spentUsd.toFixed(4)} + est $${estimatedCostUsd.toFixed(4)} exceeds cap $${opts.capUsd.toFixed(4)}`,
+      ], opts.json, opts.json ? process.stdout : process.stderr);
+      return 1;
+    }
+
+    if (opts.dryRun) {
+      const payload = {
+        schema: SCHEMA,
+        action: 'dry-run',
+        ok: true,
+        mode,
+        arm: opts.arm,
+        provider: providerInfo.provider,
+        api_key_present: Boolean(providerInfo.key),
+        authorized: opts.authorized,
+        model: opts.model,
+        size: opts.size,
+        aspect: opts.aspect,
+        out: outPath,
+        edit: opts.edit || null,
+        estimated_cost_usd: estimatedCostUsd,
+        spent_usd: spentUsd,
+        cap_usd: roundUsd(opts.capUsd),
+        remaining_after_usd: roundUsd(opts.capUsd - projectedSpent),
+        ledger: opts.ledger,
+      };
+      emit(payload, [
+        `DRY-RUN OK: ${mode} ${opts.size} (${opts.aspect}) via ${providerInfo.provider} (${opts.model})`,
+        `arm: ${opts.arm} · est: $${estimatedCostUsd.toFixed(4)} · remaining after: $${payload.remaining_after_usd.toFixed(4)} / $${opts.capUsd.toFixed(4)}`,
+      ], opts.json);
+      return 0;
+    }
+
+    if (!opts.authorized) {
+      const payload = {
+        schema: SCHEMA,
+        action: mode,
+        ok: false,
+        error: 'authorization_required',
+        message: 'D-187 requires explicit human spend authorization: pass --authorized or set NANO_BANANA_AUTHORIZED=1',
+      };
+      emit(payload, [`BLOCKED (D-187): ${payload.message}`], opts.json, opts.json ? process.stdout : process.stderr);
+      return 1;
+    }
+
+    if (!providerInfo.key) {
+      const envName = providerInfo.provider === 'gemini' ? 'GEMINI_API_KEY' : 'OPENROUTER_API_KEY';
+      throw new Error(`missing ${envName} for provider "${providerInfo.provider}"`);
+    }
+
+    const ts = new Date().toISOString();
+    let result;
+    try {
+      const callArgs = { key: providerInfo.key, model: opts.model, prompt: opts.prompt, aspect: opts.aspect, size: opts.size, editImage };
+      result = providerInfo.provider === 'gemini' ? await generateViaGemini(callArgs) : await generateViaOpenRouter(callArgs);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      appendLedger(opts.ledger, {
+        ts,
+        arm: opts.arm,
+        provider: providerInfo.provider,
+        model: opts.model,
+        mode,
+        size: opts.size,
+        aspect: opts.aspect,
+        estimated_cost_usd: estimatedCostUsd,
+        actual_cost_usd: 0,
+        cap_usd: roundUsd(opts.capUsd),
+        status: 'error',
+        error: msg,
+      });
+      throw err;
+    }
+
+    const resolvedOut = path.resolve(outPath);
+    fs.mkdirSync(path.dirname(resolvedOut), { recursive: true });
+    fs.writeFileSync(resolvedOut, result.bytes);
+    const sha256 = crypto.createHash('sha256').update(result.bytes).digest('hex');
+    const actualCostUsd = result.actualCostUsd ?? estimatedCostUsd;
+    const spentAfter = roundUsd(spentUsd + actualCostUsd);
+    const remainingAfter = roundUsd(Math.max(0, opts.capUsd - spentAfter));
+    const receipt = {
+      ts,
+      arm: opts.arm,
+      provider: providerInfo.provider,
+      model: opts.model,
+      mode,
+      size: opts.size,
+      aspect: opts.aspect,
+      estimated_cost_usd: estimatedCostUsd,
+      actual_cost_usd: actualCostUsd,
+      cap_usd: roundUsd(opts.capUsd),
+      spent_after_usd: spentAfter,
+      remaining_after_usd: remainingAfter,
+      out: outPath,
+      bytes: result.bytes.length,
+      sha256,
+      status: 'ok',
+    };
+    appendLedger(opts.ledger, receipt);
+
+    const payload = { schema: SCHEMA, ok: true, ...receipt };
+    emit(payload, [
+      `Wrote ${outPath} (${result.bytes.length} bytes · sha256:${sha256.slice(0, 12)})`,
+      `Ledger receipt appended (${opts.arm}): $${actualCostUsd.toFixed(4)} spent · $${remainingAfter.toFixed(4)} remaining`,
+    ], opts.json);
+    return 0;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (err instanceof UsageError) {
+      process.stderr.write(`error: ${message}\n\n${USAGE}\n`);
+      return 2;
+    }
+    if (opts?.json) {
+      process.stdout.write(`${JSON.stringify({ schema: SCHEMA, ok: false, error: message }, null, 2)}\n`);
+    } else {
+      process.stderr.write(`error: ${message}\n`);
+    }
+    return 1;
+  }
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
+}
+
+module.exports = { main, parseArgs, readArmSpend, COST_BY_SIZE, SCHEMA };

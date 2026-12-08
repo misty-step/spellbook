@@ -84,6 +84,7 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 	if (
 		SHARED_EXACT.has(p) ||
 		p.startsWith("scripts/") ||
+		p.startsWith("bin/") ||
 		p.startsWith(".github/") ||
 		p.startsWith(".githooks/")
 	) {
@@ -381,7 +382,7 @@ async function runFast(root: string, args: string[]): Promise<number> {
 		["node", "--test", "skills/foundations/scripts/misty-check.test.mjs"],
 		["node", "--test", "skills/design/scripts/slop-check.test.mjs", "skills/design-exploration/scripts/arena.test.mjs"],
 		["node", "--test", "skills/design-extract/test/measure.test.mjs"],
-		["node", "--test", "scripts/compose.test.mjs"],
+		["node", "--test", "scripts/compose.test.mjs", "bin/tools.test.mjs"],
 		["node", "scripts/compose.mjs", "catalog", "--check"],
 		...SHELL_SCRIPTS.map((script) => ["sh", "-n", script]),
 		[process.execPath, "scripts/stamp-version.ts", "--check"],

@@ -1,0 +1,428 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * Standalone calibrated decision-model evaluator CLI (google/gemini-decision-1).
+ * Evaluates plain-English yes/no invariants across dispatch, design, and proof boundaries
+ * with dual-threshold PASS / ESCALATE / FAIL routing in dry-run, mock, or live mode.
+ */
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const SCHEMA = 'spellbook.gemini-decision-1/v1';
+const DEFAULT_MODEL = 'google/gemini-decision-1';
+const DEFAULT_PASS_THRESHOLD = 0.8;
+const DEFAULT_FAIL_THRESHOLD = 0.2;
+
+const BOUNDARY_INVARIANTS = Object.freeze({
+  dispatch: [
+    { id: 'single_clear_goal', question: 'Does the dispatch brief name one clear user job and observable outcome without vague filler?' },
+    { id: 'real_inputs_complete', question: 'Are all required real assets, fixtures, and constraints present with no missing inputs?' },
+    { id: 'isolated_minimal_scope', question: 'Is this run isolated from sibling arms (zero shared EXPLORE image packs) and free of unnecessary scaffolding?' },
+  ],
+  design: [
+    { id: 'one_thing_at_a_time', question: 'Does each visible screen keep one clear primary focus without cluttering prior context?' },
+    { id: 'signal_over_noise', question: 'Does every visible label, badge, and section pass the 4-question Signal vs. Noise test with zero AI slop?' },
+    { id: 'simple_tactile_craft', question: 'Does the interface pair simple UX with cohesive typography, consistent drawn icons, and earned visuals?' },
+    { id: 'no_hard_rejects', question: 'Is the surface free of uppercase hero eyebrows, decorative left-border stripes, redrawn logos, raw internal IDs, and unrendered tokens?' },
+  ],
+  proof: [
+    { id: 'real_viewports_verified', question: 'Does the evidence show the real running app at both desktop (1440x900) and mobile (390x844) with zero horizontal overflow?' },
+    { id: 'real_flows_exercised', question: 'Did a cold cross-family walkthrough exercise real controls, all modal close paths (X, backdrop, Escape), route wordmark stability, and unmuted media?' },
+    { id: 'media_and_copy_clean', question: 'Are camera motion and TTS narration clean (zero raw FFmpeg zoompan jitter; Marin County pronounced muh-RIN) and copy free of rubric leaks or raw IDs?' },
+    { id: 'evidence_backs_verdict', question: 'Does observed rendered evidence back every pass claim without relying on mocks, summaries, or DOM booleans alone?' },
+  ],
+});
+
+const MIME_BY_EXT = Object.freeze({
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+});
+
+const USAGE = `Usage:
+  gemini-decision-1 --boundary <dispatch|design|proof> [options]
+
+Options:
+  --boundary <name>       Required boundary: dispatch | design | proof
+  --mode <mode>           live | dry-run | mock (default: live)
+  --input <file>          Evidence file (text, image, or video; repeatable)
+  --text <string>         Inline text evidence or brief
+  --question <text>       Plain-English yes/no invariant to append (repeatable)
+  --questions-file <file> JSON array or newline-delimited yes/no invariants
+  --replace-defaults      Evaluate only custom questions instead of boundary defaults
+  --pass-threshold <0..1> Minimum P(yes) for PASS (default: ${DEFAULT_PASS_THRESHOLD})
+  --fail-threshold <0..1> Maximum P(yes) for FAIL (default: ${DEFAULT_FAIL_THRESHOLD}; mid-band escalates)
+  --mock-probs <spec>     Mock mode probabilities: float, CSV floats, or JSON map by invariant ID
+  --provider <mode>       auto | gemini | openrouter (default: auto)
+  --model <slug>          Model slug (default: $GEMINI_DECISION_MODEL or ${DEFAULT_MODEL})
+  --json                  Emit machine-readable JSON
+  -h, --help              Show this help
+
+Exit codes:
+  0  PASS (all invariants >= pass-threshold) or valid dry-run
+  1  FAIL (any invariant <= fail-threshold) or runtime/API error
+  2  Usage error
+  3  ESCALATE (no FAIL, at least one mid-band invariant requires cold human-eyes inspection)`;
+
+class UsageError extends Error {}
+
+function parseArgs(argv) {
+  const opts = {
+    boundary: undefined,
+    mode: 'live',
+    inputs: [],
+    text: undefined,
+    questions: [],
+    questionsFile: undefined,
+    replaceDefaults: false,
+    passThreshold: DEFAULT_PASS_THRESHOLD,
+    failThreshold: DEFAULT_FAIL_THRESHOLD,
+    mockProbs: undefined,
+    provider: 'auto',
+    model: process.env.GEMINI_DECISION_MODEL || DEFAULT_MODEL,
+    json: false,
+    help: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    let arg = argv[i];
+    let inline;
+    const eq = arg.indexOf('=');
+    if (arg.startsWith('--') && eq !== -1) {
+      inline = arg.slice(eq + 1);
+      arg = arg.slice(0, eq);
+    }
+    const take = () => {
+      if (inline !== undefined) return inline;
+      const next = argv[++i];
+      if (next === undefined || next.startsWith('--')) throw new UsageError(`${arg} requires a value`);
+      return next;
+    };
+    switch (arg) {
+      case '--boundary': opts.boundary = take().toLowerCase(); break;
+      case '--mode': opts.mode = take().toLowerCase(); break;
+      case '--input': opts.inputs.push(take()); break;
+      case '--text': opts.text = take(); break;
+      case '--question': opts.questions.push(take()); break;
+      case '--questions-file': opts.questionsFile = take(); break;
+      case '--replace-defaults': opts.replaceDefaults = true; break;
+      case '--pass-threshold': opts.passThreshold = Number(take()); break;
+      case '--fail-threshold': opts.failThreshold = Number(take()); break;
+      case '--mock-probs': opts.mockProbs = take(); break;
+      case '--provider': opts.provider = take().toLowerCase(); break;
+      case '--model': opts.model = take(); break;
+      case '--json': opts.json = true; break;
+      case '-h':
+      case '--help': opts.help = true; break;
+      default: throw new UsageError(`unknown argument: ${argv[i]}`);
+    }
+  }
+  return opts;
+}
+
+function loadQuestions(opts) {
+  const list = opts.replaceDefaults ? [] : BOUNDARY_INVARIANTS[opts.boundary].map((q) => ({ ...q }));
+  let customIdx = 1;
+  if (opts.questionsFile) {
+    const raw = fs.readFileSync(path.resolve(opts.questionsFile), 'utf8').trim();
+    if (raw.startsWith('[')) {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new UsageError('--questions-file JSON must be an array');
+      for (const item of parsed) {
+        if (typeof item === 'string' && item.trim()) {
+          list.push({ id: `custom_${customIdx++}`, question: item.trim() });
+        } else if (item && typeof item.question === 'string' && item.question.trim()) {
+          list.push({ id: String(item.id || `custom_${customIdx++}`), question: item.question.trim() });
+        }
+      }
+    } else {
+      for (const line of raw.split(/\r?\n/)) {
+        const clean = line.trim();
+        if (clean && !clean.startsWith('#')) list.push({ id: `custom_${customIdx++}`, question: clean });
+      }
+    }
+  }
+  for (const q of opts.questions) {
+    if (q.trim()) list.push({ id: `custom_${customIdx++}`, question: q.trim() });
+  }
+  if (list.length === 0) throw new UsageError('at least one yes/no invariant is required');
+  return list;
+}
+
+function inspectInputs(paths) {
+  return paths.map((p) => {
+    const full = path.resolve(p);
+    if (!fs.existsSync(full)) throw new Error(`input file not found: ${p}`);
+    const stat = fs.statSync(full);
+    if (!stat.isFile()) throw new Error(`input is not a file: ${p}`);
+    const ext = path.extname(full).toLowerCase();
+    const mime = MIME_BY_EXT[ext] || 'text/plain';
+    const media = Boolean(MIME_BY_EXT[ext]);
+    return { path: p, full, bytes: stat.size, mime, media };
+  });
+}
+
+function classify(prob, passT, failT) {
+  if (!Number.isFinite(prob)) return 'ESCALATE';
+  if (prob >= passT) return 'PASS';
+  if (prob <= failT) return 'FAIL';
+  return 'ESCALATE';
+}
+
+function aggregateDecision(results) {
+  if (results.some((r) => r.decision === 'FAIL')) return 'FAIL';
+  if (results.some((r) => r.decision === 'ESCALATE')) return 'ESCALATE';
+  return 'PASS';
+}
+
+function parseMockProbabilities(spec, invariants, hasEvidence) {
+  if (spec === undefined) {
+    return invariants.map(() => (hasEvidence ? 0.92 : 0.5));
+  }
+  const trimmed = spec.trim();
+  if (trimmed.startsWith('{')) {
+    const map = JSON.parse(trimmed);
+    return invariants.map((inv) => (Object.hasOwn(map, inv.id) ? Number(map[inv.id]) : 0.5));
+  }
+  if (trimmed.includes(',')) {
+    const nums = trimmed.split(',').map((s) => Number(s.trim()));
+    if (nums.some((n) => !Number.isFinite(n) || n < 0 || n > 1)) {
+      throw new UsageError('--mock-probs floats must be between 0 and 1');
+    }
+    return invariants.map((_, idx) => (idx < nums.length ? nums[idx] : nums[nums.length - 1]));
+  }
+  const single = Number(trimmed);
+  if (!Number.isFinite(single) || single < 0 || single > 1) {
+    throw new UsageError('--mock-probs must be a float 0..1, comma-separated floats, or a JSON map');
+  }
+  return invariants.map(() => single);
+}
+
+function resolveProvider(requested) {
+  if (requested === 'gemini') return { provider: 'gemini', key: process.env.GEMINI_API_KEY };
+  if (requested === 'openrouter') return { provider: 'openrouter', key: process.env.OPENROUTER_API_KEY };
+  if (requested === 'auto') {
+    if (process.env.GEMINI_API_KEY) return { provider: 'gemini', key: process.env.GEMINI_API_KEY };
+    if (process.env.OPENROUTER_API_KEY) return { provider: 'openrouter', key: process.env.OPENROUTER_API_KEY };
+    return { provider: 'gemini', key: undefined };
+  }
+  throw new UsageError(`invalid --provider "${requested}": expected auto, gemini, or openrouter`);
+}
+
+function buildEvaluationPrompt(boundary, invariants) {
+  const lines = [
+    `You are a strict, calibrated binary decision evaluator at the "${boundary}" quality boundary.`,
+    'Inspect only the supplied evidence. Return strict JSON with zero markdown fences:',
+    '{"decisions":[{"id":"<id>","answer":"yes"|"no","probability_yes":0.0,"reason":"<brief observed evidence>"}]}',
+    'Score every invariant below independently. Use probability_yes near 0.5 when evidence is missing or ambiguous.',
+    '',
+    'Invariants:',
+    ...invariants.map((inv, i) => `${i + 1}. [${inv.id}] ${inv.question}`),
+  ];
+  return lines.join('\n');
+}
+
+function parseModelJson(raw) {
+  const stripped = String(raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const parsed = JSON.parse(stripped);
+  const items = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.decisions) ? parsed.decisions : null;
+  if (!items) throw new Error('model response JSON missing "decisions" array');
+  return new Map(items.map((item) => [String(item.id), item]));
+}
+
+async function evaluateLive({ provider, key, model, boundary, invariants, inspected, text }) {
+  const prompt = buildEvaluationPrompt(boundary, invariants);
+  let rawText;
+  if (provider === 'gemini') {
+    const modelId = model.replace(/^google\//, '');
+    const parts = [];
+    for (const file of inspected) {
+      if (file.media) {
+        parts.push({ inlineData: { mimeType: file.mime, data: fs.readFileSync(file.full).toString('base64') } });
+      } else {
+        parts.push({ text: `--- File: ${file.path} ---\n${fs.readFileSync(file.full, 'utf8')}` });
+      }
+    }
+    if (text) parts.push({ text: `--- Inline Context ---\n${text}` });
+    parts.push({ text: prompt });
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ parts }],
+        generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    rawText = (body?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+  } else {
+    const content = [];
+    for (const file of inspected) {
+      if (file.media && file.mime.startsWith('image/')) {
+        const b64 = fs.readFileSync(file.full).toString('base64');
+        content.push({ type: 'image_url', image_url: { url: `data:${file.mime};base64,${b64}` } });
+      } else if (file.media) {
+        throw new Error(`OpenRouter route does not accept raw video "${file.path}"; use --provider gemini for video inputs`);
+      } else {
+        content.push({ type: 'text', text: `--- File: ${file.path} ---\n${fs.readFileSync(file.full, 'utf8')}` });
+      }
+    }
+    if (text) content.push({ type: 'text', text: `--- Inline Context ---\n${text}` });
+    content.push({ type: 'text', text: prompt });
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'X-Title': 'spellbook-gemini-decision-1',
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0,
+        response_format: { type: 'json_object' },
+        messages: [{ role: 'user', content }],
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    rawText = body?.choices?.[0]?.message?.content || '';
+  }
+  return parseModelJson(rawText);
+}
+
+async function main(argv) {
+  let opts;
+  try {
+    opts = parseArgs(argv);
+    if (opts.help || argv.length === 0) {
+      (opts.help ? process.stdout : process.stderr).write(`${USAGE}\n`);
+      return opts.help ? 0 : 2;
+    }
+    if (!opts.boundary || !Object.hasOwn(BOUNDARY_INVARIANTS, opts.boundary)) {
+      throw new UsageError(`--boundary must be one of: ${Object.keys(BOUNDARY_INVARIANTS).join(', ')}`);
+    }
+    if (!['live', 'dry-run', 'mock'].includes(opts.mode)) {
+      throw new UsageError(`invalid --mode "${opts.mode}": expected live, dry-run, or mock`);
+    }
+    if (!Number.isFinite(opts.passThreshold) || !Number.isFinite(opts.failThreshold)
+      || opts.failThreshold < 0 || opts.passThreshold > 1 || opts.failThreshold >= opts.passThreshold) {
+      throw new UsageError('thresholds must satisfy 0 <= --fail-threshold < --pass-threshold <= 1');
+    }
+
+    const invariants = loadQuestions(opts);
+    const inspected = inspectInputs(opts.inputs);
+    const hasEvidence = inspected.length > 0 || Boolean(opts.text && opts.text.trim());
+    const providerInfo = resolveProvider(opts.provider);
+
+    if (opts.mode === 'dry-run') {
+      const payload = {
+        schema: SCHEMA,
+        mode: 'dry-run',
+        ok: true,
+        boundary: opts.boundary,
+        provider: providerInfo.provider,
+        api_key_present: Boolean(providerInfo.key),
+        model: opts.model,
+        thresholds: { pass: opts.passThreshold, fail: opts.failThreshold },
+        inputs: inspected.map(({ path: p, bytes, mime, media }) => ({ path: p, bytes, mime, media })),
+        has_inline_text: Boolean(opts.text && opts.text.trim()),
+        invariants,
+      };
+      if (opts.json) process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+      else {
+        process.stdout.write(`DRY-RUN boundary=${opts.boundary} model=${opts.model} (${providerInfo.provider}) · ${invariants.length} invariants · ${inspected.length} input(s)\n`);
+        for (const inv of invariants) process.stdout.write(`  - [${inv.id}] ${inv.question}\n`);
+      }
+      return 0;
+    }
+
+    let results;
+    if (opts.mode === 'mock') {
+      const probs = parseMockProbabilities(opts.mockProbs, invariants, hasEvidence);
+      results = invariants.map((inv, i) => {
+        const p = probs[i];
+        const decision = classify(p, opts.passThreshold, opts.failThreshold);
+        return {
+          id: inv.id,
+          question: inv.question,
+          probability_yes: p,
+          decision,
+          reason: hasEvidence ? 'mock calibrated score' : 'no evidence provided; escalated',
+        };
+      });
+    } else {
+      if (!hasEvidence) throw new Error('live mode requires at least one --input file or --text context');
+      if (!providerInfo.key) {
+        const envName = providerInfo.provider === 'gemini' ? 'GEMINI_API_KEY' : 'OPENROUTER_API_KEY';
+        throw new Error(`missing ${envName} for live evaluation (or use --mode dry-run / --mode mock)`);
+      }
+      const scored = await evaluateLive({
+        provider: providerInfo.provider,
+        key: providerInfo.key,
+        model: opts.model,
+        boundary: opts.boundary,
+        invariants,
+        inspected,
+        text: opts.text,
+      });
+      results = invariants.map((inv) => {
+        const item = scored.get(inv.id);
+        const prob = item ? Number(item.probability_yes) : Number.NaN;
+        const decision = classify(prob, opts.passThreshold, opts.failThreshold);
+        return {
+          id: inv.id,
+          question: inv.question,
+          probability_yes: Number.isFinite(prob) ? prob : null,
+          decision,
+          reason: item?.reason ? String(item.reason) : 'missing model answer; escalated fail-closed',
+        };
+      });
+    }
+
+    const verdict = aggregateDecision(results);
+    const payload = {
+      schema: SCHEMA,
+      mode: opts.mode,
+      boundary: opts.boundary,
+      model: opts.model,
+      thresholds: { pass: opts.passThreshold, fail: opts.failThreshold },
+      verdict,
+      escalate_to_human_eyes: verdict === 'ESCALATE',
+      results,
+    };
+
+    if (opts.json) {
+      process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+    } else {
+      process.stdout.write(`VERDICT: ${verdict} (boundary=${opts.boundary}, mode=${opts.mode})\n`);
+      for (const r of results) {
+        const p = r.probability_yes === null ? 'n/a' : r.probability_yes.toFixed(2);
+        process.stdout.write(`  [${r.decision}] ${r.id} (p=${p}) — ${r.reason}\n`);
+      }
+    }
+    return verdict === 'PASS' ? 0 : verdict === 'ESCALATE' ? 3 : 1;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (err instanceof UsageError) {
+      process.stderr.write(`error: ${message}\n\n${USAGE}\n`);
+      return 2;
+    }
+    if (opts?.json) {
+      process.stdout.write(`${JSON.stringify({ schema: SCHEMA, ok: false, error: message }, null, 2)}\n`);
+    } else {
+      process.stderr.write(`error: ${message}\n`);
+    }
+    return 1;
+  }
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
+}
+
+module.exports = { main, parseArgs, BOUNDARY_INVARIANTS, classify, aggregateDecision, SCHEMA };

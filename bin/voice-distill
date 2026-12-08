@@ -1,0 +1,332 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * Standalone voice memo distillation CLI (zero external orchestrator dependency).
+ * Transcribes audio (via local whisper or Gemini multimodal API) and distills
+ * raw monologues into gist, decisions, actions, open questions, and TTS pronunciation notes.
+ */
+
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const SCHEMA = 'spellbook.voice-distill/v1';
+const AUDIO_MIME = Object.freeze({
+  '.m4a': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.webm': 'audio/webm',
+  '.flac': 'audio/flac',
+});
+const MARIN_GUIDE = 'Marin County must be pronounced "muh-RIN" (/məˈɹɪn/) in all TTS narration — never "MAR-in" or "MARE-in".';
+
+const USAGE = `Usage:
+  voice-distill --input <file-or-dash> [options]
+
+Options:
+  --input <path|->         Audio file (.m4a/.mp3/.wav/.ogg/.webm/.flac), transcript (.txt/.md), or "-" for stdin
+  --out <file>             Write distilled output to file instead of stdout
+  --mode <mode>            local | live | dry-run (default: local for text, live for audio if API key set)
+  --format <md|json>       Output format (default: md)
+  --json                   Shorthand for --format json
+  --provider <mode>        auto | gemini | openrouter (default: auto)
+  --model <slug>           Model for live mode (default: google/gemini-2.5-flash)
+  --check-pronunciation    Scan for TTS pronunciation hazards (always checks Marin County)
+  --strict-pronunciation   Exit 1 if forbidden MAR-in / MARE-in mispronunciations appear
+  -h, --help               Show this help
+
+Exit codes: 0 ok, 1 runtime/API/pronunciation failure, 2 usage error.`;
+
+class UsageError extends Error {}
+
+function parseArgs(argv) {
+  const opts = {
+    input: undefined,
+    out: undefined,
+    mode: undefined,
+    format: 'md',
+    provider: 'auto',
+    model: process.env.VOICE_DISTILL_MODEL || 'google/gemini-2.5-flash',
+    checkPronunciation: false,
+    strictPronunciation: false,
+    help: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    let arg = argv[i];
+    let inline;
+    const eq = arg.indexOf('=');
+    if (arg.startsWith('--') && eq !== -1) {
+      inline = arg.slice(eq + 1);
+      arg = arg.slice(0, eq);
+    }
+    const take = () => {
+      if (inline !== undefined) return inline;
+      const next = argv[++i];
+      if (next === undefined || next.startsWith('--')) throw new UsageError(`${arg} requires a value`);
+      return next;
+    };
+    switch (arg) {
+      case '--input': opts.input = take(); break;
+      case '--out': opts.out = take(); break;
+      case '--mode': opts.mode = take().toLowerCase(); break;
+      case '--format': opts.format = take().toLowerCase(); break;
+      case '--json': opts.format = 'json'; break;
+      case '--provider': opts.provider = take().toLowerCase(); break;
+      case '--model': opts.model = take(); break;
+      case '--check-pronunciation': opts.checkPronunciation = true; break;
+      case '--strict-pronunciation': opts.checkPronunciation = true; opts.strictPronunciation = true; break;
+      case '-h':
+      case '--help': opts.help = true; break;
+      default: throw new UsageError(`unknown argument: ${argv[i]}`);
+    }
+  }
+  return opts;
+}
+
+function whichTool(name) {
+  const res = spawnSync('which', [name], { encoding: 'utf8' });
+  return res.status === 0 ? res.stdout.trim() : null;
+}
+
+function scanPronunciation(text) {
+  const notes = [];
+  const hazards = [];
+  if (/\bmarin\b/i.test(text)) {
+    notes.push(MARIN_GUIDE);
+  }
+  if (/\b(?:mar-in|mare-in)\b/i.test(text)) {
+    hazards.push('Forbidden Marin County pronunciation hint ("MAR-in" or "MARE-in") detected; replace with "muh-RIN" (/məˈɹɪn/).');
+  }
+  return { notes, hazards };
+}
+
+function distillLocal(rawText) {
+  const cleaned = rawText
+    .replace(/\b(?:um+|uh+|er+|you know|sort of|kind of)\b[,\s]*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const sentences = cleaned
+    .split(/(?<=[.!?])\s+|\r?\n+/)
+    .map((s) => s.replace(/^[-*•]\s*/, '').trim())
+    .filter(Boolean);
+
+  const gist = sentences[0] || 'Empty voice memo.';
+  const decisions = [];
+  const actions = [];
+  const openQuestions = [];
+
+  for (const s of sentences) {
+    if (s.endsWith('?') || /^(?:should|can|do we|what|how|why|when|where|who)\b/i.test(s)) {
+      openQuestions.push(s);
+    } else if (/\b(?:decided|decision|we will|going with|ship|lock|choose|picked|agreed)\b/i.test(s)) {
+      decisions.push(s);
+    } else if (/\b(?:todo|need to|next|follow up|build|fix|check|send|update|remove|delete|add|test|verify)\b/i.test(s)) {
+      actions.push(s);
+    }
+  }
+
+  const pron = scanPronunciation(rawText);
+  return {
+    gist,
+    decisions,
+    actions,
+    open_questions: openQuestions,
+    pronunciation_notes: pron.notes,
+    pronunciation_hazards: pron.hazards,
+  };
+}
+
+function formatMarkdown(result) {
+  const section = (title, items) => (
+    items.length ? `## ${title}\n${items.map((item) => `- ${item}`).join('\n')}` : `## ${title}\n- None`
+  );
+  const parts = [
+    '# Voice Memo Summary',
+    '',
+    `**Gist:** ${result.gist}`,
+    '',
+    section('Decisions', result.decisions),
+    '',
+    section('Action items', result.actions),
+    '',
+    section('Open questions', result.open_questions),
+  ];
+  if (result.pronunciation_notes.length || result.pronunciation_hazards.length) {
+    parts.push('', section('TTS pronunciation notes', [...result.pronunciation_notes, ...result.pronunciation_hazards]));
+  }
+  return `${parts.join('\n')}\n`;
+}
+
+async function distillLive({ provider, key, model, isAudio, audioMime, inputPath, text }) {
+  const instruction = [
+    'Distill this voice memo into strict JSON (no markdown fences):',
+    '{"gist":"<one concise sentence>","decisions":["..."],"actions":["<verb-first action>"],"open_questions":["..."]}',
+    'Apply Signal vs. Noise: strip filler, repetition, and tangents.',
+  ].join('\n');
+
+  let rawResponse;
+  if (provider === 'gemini') {
+    const modelId = model.replace(/^google\//, '');
+    const parts = [];
+    if (isAudio) {
+      parts.push({ inlineData: { mimeType: audioMime, data: fs.readFileSync(inputPath).toString('base64') } });
+    } else {
+      parts.push({ text });
+    }
+    parts.push({ text: instruction });
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ parts }],
+        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' },
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    rawResponse = (body?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+  } else {
+    if (isAudio) throw new Error('OpenRouter text route requires a transcript or --provider gemini for direct audio');
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'X-Title': 'spellbook-voice-distill',
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.1,
+        response_format: { type: 'json_object' },
+        messages: [{ role: 'user', content: `${instruction}\n\nTranscript:\n${text}` }],
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    rawResponse = body?.choices?.[0]?.message?.content || '';
+  }
+
+  const parsed = JSON.parse(rawResponse.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+  const combinedText = [text || '', parsed.gist || '', ...(parsed.decisions || []), ...(parsed.actions || [])].join(' ');
+  const pron = scanPronunciation(combinedText);
+  return {
+    gist: String(parsed.gist || '').trim() || 'No gist extracted.',
+    decisions: Array.isArray(parsed.decisions) ? parsed.decisions.map(String) : [],
+    actions: Array.isArray(parsed.actions) ? parsed.actions.map(String) : [],
+    open_questions: Array.isArray(parsed.open_questions) ? parsed.open_questions.map(String) : [],
+    pronunciation_notes: pron.notes,
+    pronunciation_hazards: pron.hazards,
+  };
+}
+
+function resolveProvider(requested) {
+  if (requested === 'gemini') return { provider: 'gemini', key: process.env.GEMINI_API_KEY };
+  if (requested === 'openrouter') return { provider: 'openrouter', key: process.env.OPENROUTER_API_KEY };
+  if (requested === 'auto') {
+    if (process.env.GEMINI_API_KEY) return { provider: 'gemini', key: process.env.GEMINI_API_KEY };
+    if (process.env.OPENROUTER_API_KEY) return { provider: 'openrouter', key: process.env.OPENROUTER_API_KEY };
+    return { provider: 'gemini', key: undefined };
+  }
+  throw new UsageError(`invalid --provider "${requested}": expected auto, gemini, or openrouter`);
+}
+
+async function main(argv) {
+  let opts;
+  try {
+    opts = parseArgs(argv);
+    if (opts.help || argv.length === 0) {
+      (opts.help ? process.stdout : process.stderr).write(`${USAGE}\n`);
+      return opts.help ? 0 : 2;
+    }
+    if (!opts.input) throw new UsageError('--input <file-or-dash> is required');
+    if (!['md', 'json'].includes(opts.format)) throw new UsageError('--format must be md or json');
+
+    const isStdin = opts.input === '-';
+    const fullPath = isStdin ? null : path.resolve(opts.input);
+    if (!isStdin && (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile())) {
+      throw new Error(`input file not found: ${opts.input}`);
+    }
+    const ext = isStdin ? '.txt' : path.extname(fullPath).toLowerCase();
+    const audioMime = AUDIO_MIME[ext] || null;
+    const isAudio = Boolean(audioMime);
+    const providerInfo = resolveProvider(opts.provider);
+    const mode = opts.mode || (isAudio ? 'live' : 'local');
+    if (!['local', 'live', 'dry-run'].includes(mode)) {
+      throw new UsageError(`invalid --mode "${mode}": expected local, live, or dry-run`);
+    }
+
+    if (mode === 'dry-run') {
+      const plan = {
+        schema: SCHEMA,
+        mode: 'dry-run',
+        ok: true,
+        input: opts.input,
+        input_kind: isAudio ? 'audio' : 'text',
+        mime: audioMime || 'text/plain',
+        provider: providerInfo.provider,
+        api_key_present: Boolean(providerInfo.key),
+        local_tools: {
+          whisper_cli: Boolean(whichTool('whisper-cli')),
+          whisper: Boolean(whichTool('whisper')),
+          ffmpeg: Boolean(whichTool('ffmpeg')),
+        },
+        pronunciation_rule: MARIN_GUIDE,
+      };
+      if (opts.format === 'json') process.stdout.write(`${JSON.stringify(plan, null, 2)}\n`);
+      else process.stdout.write(`DRY-RUN voice-distill: input=${opts.input} (${plan.input_kind}) · provider=${providerInfo.provider} · key=${plan.api_key_present}\n`);
+      return 0;
+    }
+
+    let result;
+    if (mode === 'local') {
+      if (isAudio) {
+        throw new Error('local mode operates on text transcripts (.txt/.md or stdin); use --mode live with GEMINI_API_KEY for direct audio');
+      }
+      const rawText = isStdin ? fs.readFileSync(0, 'utf8') : fs.readFileSync(fullPath, 'utf8');
+      result = distillLocal(rawText);
+    } else {
+      if (!providerInfo.key) {
+        const envName = providerInfo.provider === 'gemini' ? 'GEMINI_API_KEY' : 'OPENROUTER_API_KEY';
+        throw new Error(`missing ${envName} for live distillation (or pass a transcript with --mode local)`);
+      }
+      const text = isAudio ? '' : (isStdin ? fs.readFileSync(0, 'utf8') : fs.readFileSync(fullPath, 'utf8'));
+      result = await distillLive({
+        provider: providerInfo.provider,
+        key: providerInfo.key,
+        model: opts.model,
+        isAudio,
+        audioMime,
+        inputPath: fullPath,
+        text,
+      });
+    }
+
+    const payload = { schema: SCHEMA, ok: result.pronunciation_hazards.length === 0 || !opts.strictPronunciation, mode, ...result };
+    const rendered = opts.format === 'json' ? `${JSON.stringify(payload, null, 2)}\n` : formatMarkdown(result);
+    if (opts.out) fs.writeFileSync(path.resolve(opts.out), rendered, 'utf8');
+    else process.stdout.write(rendered);
+
+    if (opts.strictPronunciation && result.pronunciation_hazards.length > 0) return 1;
+    return 0;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (err instanceof UsageError) {
+      process.stderr.write(`error: ${message}\n\n${USAGE}\n`);
+      return 2;
+    }
+    if (opts?.format === 'json') {
+      process.stdout.write(`${JSON.stringify({ schema: SCHEMA, ok: false, error: message }, null, 2)}\n`);
+    } else {
+      process.stderr.write(`error: ${message}\n`);
+    }
+    return 1;
+  }
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
+}
+
+module.exports = { main, parseArgs, distillLocal, scanPronunciation, SCHEMA };

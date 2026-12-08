@@ -1,33 +1,37 @@
 ---
 name: anti-median-gate
-description: "Gate UI before Verdict admission and production merge with cold cross-family browser and vision proof. Calibrate Verdict candidates against ranked owner examples."
-expires: 2027-01-20
+description: "Gate UI before blind deck admission and production merge with Six Foundations checks, rendered lint, calibrated gemini-decision-1 screening, 5-Up diversity checks, and cold human-eyes vision proof."
+expires: 2027-01-22
 ---
 
 # Anti-median design gate
 
+Apply [Six Foundations](../foundations-lens/SKILL.md) (One Thing at a Time, Signal vs. Noise, Simple ≠ Plain + Tactile Craft, Subtraction-First, Real Human-Eyes Proof) at every stage below.
+
 ## 1. Screen the copy
 
-Give `gemini-4-neon-high` the audience, job and verified product facts. Draft the headline, body and 2–3 word action labels before layout. Use words a customer would say aloud. Remove jargon, agency pitches and sales-bro tropes. Give cold `claude-fable-5-2` only the brief and copy. Have it quote forced lines and explain what rings false. Rewrite and re-screen before building.
+Draft the headline, supporting line, and 2–3 word action labels from the audience, job, and verified facts before layout. Use words a customer would say aloud; cut agency pitches, internal jargon, and sales clichés. Have a cold cross-family model read only the brief and copy, quote forced lines, and explain what rings false. Rewrite and re-screen before building.
 
-## 2. Run rendered lint
+## 2. Run rendered lint and decision screening
 
-From the repository root, use Playwright or Playwright Core with Chrome 151.
+Run rendered Playwright lint with Chrome:
 
 ```sh
 node skills/anti-median-gate/anti-slop-lint.mjs <url-or-file> --domain mistystep --json --screenshot-dir captures
 ```
 
-Choose `mistystep`, `starving-plumbers` or `generic` (default). Local HTML resolves assets from its own directory. Exit 1 blocks for tracked eyebrows, ruled layouts or datelines, banned copy, storefront staff nav, long hero actions, overflow or runtime errors. Footer staff links are allowed. The hero action cap is five words, or four with `--strict`. Fix findings and recapture.
+Choose `mistystep`, `starving-plumbers`, or `generic` (default). Exit 1 blocks on tracked eyebrows, ruled datelines, banned copy, storefront staff nav, long hero actions (`<= 5` words, or `<= 4` with `--strict`), overflow, or runtime errors. Fix findings and recapture.
 
-## 3. Require cold multimodal proof at both gates
+Next, run calibrated binary screening with `gemini-decision-1 --boundary design --input <desktop.png> --input <mobile.png> --json` (`bin/gemini-decision-1`). Auto-reject clear failures and route uncertain mid-band items directly to the cold vision critic below.
 
-Before seeding Verdict and again before production merge, run the [cold multimodal vision critic gate in verify](../verify/SKILL.md#cold-multimodal-vision-critic-gate) on the exact revision under review. A fresh cross-family critic inspects full-page screenshots captured with desktop `1440×900` and mobile `390×844` viewports and drives the complete live flows at both sizes. Apply the four-question audit to every visible element, exercise all three overlay close paths, navigate every route for wordmark and header measurements, and hear video playback and open its direct link. Lint PNGs capture the initial viewport, and clean lint or DOM booleans alone cannot satisfy the gate.
+## 3. Enforce EXPLORE diversity and cold multimodal proof
 
-Any hard auto-reject in `verify` blocks regardless of score, including unapproved drift from the accepted Verdict winner. Record screenshots, walkthrough, route and state coverage, and expected versus observed results. After deploy, require `verify`’s authenticated live-production smoke and semantic reading of the shipped UI for rubric leaks and unrendered template tokens before closing release verification.
+For `EXPLORE` decks, verify the **5-Up Deck Diversity check** from [design-exploration](../design-exploration/SKILL.md) (`>= 4` distinct font families, distinct color worlds, zero shared generated-asset SHA-256s, and a cold 5-up vision audit) before admission.
 
-## 4. Calibrate Verdict admission
+Before seeding a blind comparison deck and again before production merge, run the [cold multimodal vision critic gate in verify](../verify/SKILL.md#cold-multimodal-vision-critic-gate) on the exact revision under review. A fresh cross-family critic inspects full-page desktop (`1440×900`) and mobile (`390×844`) captures and personally drives the live flows at both sizes: applying the 4-question Signal vs. Noise audit, verifying One Thing at a Time focus, testing all three overlay close paths, checking wordmark/header stability across routes, and confirming unmuted audio/video playback with zero raw FFmpeg `zoompan` jitter or mispronounced narration. Clean lint or DOM booleans alone never pass. Any hard auto-reject in `verify` blocks regardless of score.
 
-Give the cold critic the brief and both captures beside the owner’s actual Top-8 Loved and Bottom-8 Hated Verdict renders, their ranks and the project’s `taste/owner-taste.md`. Missing evidence blocks scoring. Hide builder identity. Use the shared [UI design vocabulary and texture references](ui-design-vocabulary.md).
+## 4. Calibrate deck admission
 
-Score each viewport from 1–10 on originality vs AI median, copy naturalness, typography and spatial restraint, and emotional resonance. For each axis cite a visible detail and its nearest loved and hated counterparts by ID. Take the lower viewport mean without rounding. Seed Verdict only with clean lint, passing cold proof and at least 8/10. Fix the weakest concrete decision after a rejection and repeat the affected stages with fresh lint and both captures.
+Give the cold critic the brief and both viewport captures beside the owner's Top-8 Loved and Bottom-8 Hated renders, their ranks, `taste/owner-taste.md`, and [ui-design-vocabulary.md](ui-design-vocabulary.md). Hide builder identity; missing evidence blocks scoring.
+
+Score each viewport 1–10 on originality vs. AI median, copy naturalness, typography and spatial restraint, and emotional resonance, citing a visible detail and nearest loved/hated reference ID per axis. Take the lower viewport mean without rounding; admit only with clean lint, passing cold proof, and `>= 8/10`. After rejection, fix the weakest concrete decision and repeat affected stages with fresh captures.
