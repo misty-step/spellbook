@@ -1,33 +1,29 @@
 ---
 name: verify
-description: "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: the D-192 hard FAIL gate for end-user execution, blocking functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes."
+description: "Cold cross-family verification of stated intent with risk tiers, real-path execution, semantic UI review, authenticated production smoke, and a separate simplicity grade."
 expires: 2027-01-20
 review_on_model_gen: true
 ---
 
 # Verify
 
-## 1. End-User Execution on the Real Running Program (D-192)
+## Risk tiers and required evidence (D-192)
 
-The standing owner ruling of 2026-12-05 requires the Verifier to use the real running program as an end user would, on every pass.
+Choose and record the highest tier triggered by the diff and failure model. Reassess it when scope or risk changes.
 
-- **UI apps.** Open the real running or deployed app in a real headed browser. Click and type through the changed journey as a user would. Inspect the rendered pixels and media for broken images, raw JSON dumps, blank screens, overflow and visual craft.
-- **CLIs, APIs and daemons.** Invoke the real compiled, installed or deployed command or endpoint through its normal user-facing interface and observe the outcome.
-- **Hard gate.** Shell checks, unit tests, `/healthz`, `curl` probes, dev fixtures such as `REQUIRE_ACCESS=false`, and static sidecar proof proxies are helpers. They are never adequate or sufficient. If the report stops at those checks, mocked fixtures or sidecar summaries, or otherwise lacks real end-user execution, record a blocking finding and return `VERDICT: FAIL`. Both passing verdicts require this proof.
+- **Lite** applies to docs, intent, copy-only changes and pure refactors. Audit the diff and run relevant schema and test checks. For shipped copy, read it in its rendered context and record the walkthrough and screenshots. Exercise any runtime path the refactor touches through its normal interface.
+- **Standard** applies to scoped product features and UI slices. Walk through the changed journey on the real running app. For UI, use headed Chrome at `1440×900` and `390×844`, verify `0px` horizontal overflow, record a walkthrough video, and capture and inspect screenshots at both sizes. For CLIs, APIs and daemons, use the actual installed or deployed interface. Perform semantic UI review where applicable and verify the live release after deploy.
+- **Adversarial + Live + Quint** applies to auth, billing, production deploy or Wrangler config, AI agent guardrails or prompt injection, and schema or D1 migrations. Add applicable defensive checks for prompt injection resistance, authorization enforcement and fail-closed configuration. State and check formal Quint invariants for the affected safety properties. Verify the live release with authenticated smoke checks for protected routes.
+
+**Semantic UI review.** The cold cross-family Verifier reads the actual rendered explanations, answers, links and copy against the user's task, then inspects desktop and mobile captures as a skeptical end user. Look for leaked prompt or grading rubric text, off-topic answers or links, broken brand marks, placeholder copy and awkward layouts. DOM assertions and unit tests support this judgment. Passing either alone is insufficient.
+
+**Production smoke after every deploy, at every tier.** Request the real production URL using a service token or authenticated session when Access-gated. Assert that the live `/healthz` reports readiness and the expected deployed `release` or `build_sha` from the deploy record. Assert HTTP 200 and expected application responses on the primary routes. Require zero 5xx responses or Access misconfiguration during the smoke, including `access_not_configured`. Record the URL, expected and observed identity, and route results without credentials.
+
+**Hard gate.** Missing required evidence blocks a passing verdict. Pre-merge proof can cover the candidate. Keep release verification pending until the post-deploy smoke runs and passes. Fixtures, auth bypass settings, scripted checks and summaries cannot substitute for required real-path execution or semantic review.
 
 ## The primitive
 
-Verification is one principle: **independent proof, on the real running path, that the change achieves its stated intent.** Everything below serves it. *Independent* means someone other than the Builder — a reviewer from a different model family that reads the intent, the diff and the evidence, never the builder's rationale, and reproduces the proof itself. *Real running path* means the artifact users meet: a headed browser for UI, the real CLI, worker or service for systems — never mocks, summaries or green CI alone. *Stated intent* bounds the review: the acceptance criteria and Active Folio lines this change claims, inside a failure model proportional to how the system actually runs.
-
-The role that does this is the **Verifier**. The name is only the current label for the principle; where an older brief says cold critic or reviewer, read Verifier, and when a name and the principle disagree, the principle wins.
-
-What verification is not: refactoring, tidying, redesign, dependency upgrades and full-project recompilation. Those are real work with their own cadence, and folding them into a slice's review turns proof into an open-ended rewrite. The Verifier grades simplicity and names deletions (Axis 2), but larger structural work routes to a separately scheduled or triggered pass — the `reflect` loops, a recompile, a design arena — never into the blocking gate of the change under review.
-
-**No contrived edge-case ping-pong.** A finding built on input nobody produces — a synthetic combination of flags no caller can pass, exotic parser trivia outside normal real-world usage — is not a defect in the change. It is the review manufacturing work, and every round of it trades a new guard and a new test for nothing a user will ever meet. Exercise the change the way its real users, human and agent, actually run it.
-
-## Why two axes
-
-Review answers two questions, not one: **does the change do what its intent says on the real running path**, and **did it leave the code deeper or more tangled**. A reviewer asked only "can you break it?" is rewarded for every defect it finds and never charged for the code its findings add, so with no stated failure model and no memory of earlier passes it keeps inventing narrower hypotheticals, and the builder keeps bolting on guards and tests that mirror the implementation. This skill keeps the independence and removes the gradient that turns review into armor.
+The Verifier independently reproduces proof of stated intent from the acceptance criteria, Active Folio, diff and evidence. Use a reviewer from a different model family and withhold the builder's rationale. Scope checks to the real operating contract and route refactoring, redesign and recompilation to their own passes.
 
 ## Before reviewing
 
@@ -39,9 +35,7 @@ Write down three things; a verdict without them is not a verdict.
 
 ## Axis 1 — Real-path proof (blocking)
 
-**Cue the action: “Prove it empirically.”** “Verify” alone can elicit a plausible summary; “be empirical” asks the agent to exercise the real path and report what it observed against what it expected. Measure the difference by counting claims backed by a reproducible run, not by how confidently the agent reports success.
-
-Run the change the way its users meet it, as the primitive requires. `FAIL` is reserved for four things:
+Exercise the path users take and compare expected with observed behavior. Four classes of finding block:
 
 1. An acceptance criterion is not met.
 2. A regression on a normal path, or on a failure mode inside the stated failure model.
@@ -62,7 +56,7 @@ Apply the axis to the review itself: before asking for a guard or a test, name t
 
 ## Convergence cap
 
-Safety takes precedence over the cap: a real security, secret, data or isolation leak blocks at every pass — pass 1, pass 2 and pass 3 onward — whether the change introduced it or it was already there. Failure-model scope does not narrow it either: a real leak may cite this safety rule directly as the line it violates, even when the written failure model omitted that boundary. D-192 also blocks at every pass. Nothing below narrows either rule.
+Safety takes precedence over the cap: a real security, secret, data or isolation leak blocks at every pass — pass 1, pass 2 and pass 3 onward — whether the change introduced it or it was already there. Failure-model scope does not narrow it either: a real leak may cite this safety rule directly as the line it violates, even when the written failure model omitted that boundary. Missing required evidence under D-192 also blocks at every pass. Nothing below narrows either rule.
 
 - **Pass 1** — full review on both axes; any of the four `FAIL` classes may block.
 - **Pass 2** — confirms the pass-1 blockers are closed and that the fixes neither regressed nor bloated. New blockers only for a leak, or where a fix introduced a blocker.
@@ -77,7 +71,7 @@ The first line is exactly one of three values; the rest follows this shape.
 ```
 VERDICT: PASS | PASS_WITH_MINOR_FINDINGS | FAIL
 Intent: <one-line stated intent>
-Pass: <n> · Failure model: <one line>
+Pass: <n> · Tier: <risk tier and trigger> · Failure model: <one line>
 
 ## Axis 1 — Observed on the real path
 <what ran, exact commands or steps, what was seen>
