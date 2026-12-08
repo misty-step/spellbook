@@ -1,36 +1,33 @@
 ---
 name: anti-median-gate
-description: "Gate a rendered design before Verdict admission. Screen copy, lint desktop and mobile in Chrome 151, then score both captures against the owner’s ranked examples."
+description: "Gate UI before Verdict admission and production merge with cold cross-family browser and vision proof. Calibrate Verdict candidates against ranked owner examples."
 expires: 2027-01-20
 ---
 
-# Phaedrus-calibrated anti-median design gate
+# Anti-median design gate
 
-## 1. Write the copy first
+## 1. Screen the copy
 
-Give `gemini-4-neon-high` the audience, job and verified product facts. Draft the headline, body and 2–3 word action labels before layout. Use words a customer would say aloud. Remove jargon, agency pitches and sales-bro tropes. Give cold `claude-fable-5-2` just the brief and copy. Have it quote each forced line and say what rings false. Rewrite and re-screen before building.
+Give `gemini-4-neon-high` the audience, job and verified product facts. Draft the headline, body and 2–3 word action labels before layout. Use words a customer would say aloud. Remove jargon, agency pitches and sales-bro tropes. Give cold `claude-fable-5-2` only the brief and copy. Have it quote forced lines and explain what rings false. Rewrite and re-screen before building.
 
-## 2. Lint the rendered candidate
+## 2. Run rendered lint
 
-Run from the repository root with Playwright or Playwright Core and Chrome 151 installed. Choose the storefront’s domain explicitly.
+From the repository root, use Playwright or Playwright Core with Chrome 151.
 
 ```sh
 node skills/anti-median-gate/anti-slop-lint.mjs <url-or-file> --domain mistystep --json --screenshot-dir captures
 ```
 
-Domains are `mistystep`, `starving-plumbers` and `generic` (default). Local HTML resolves assets from its own directory. Exit 1 blocks admission for tracked uppercase eyebrows, ruled newspaper layouts or datelines, banned visible copy, storefront staff navigation, hero actions over five words, horizontal overflow or runtime errors. Footer staff routes are allowed. Use `--strict` to cap hero actions at four words. Fix every finding and recapture both sizes.
+Choose `mistystep`, `starving-plumbers` or `generic` (default). Local HTML resolves assets from its own directory. Exit 1 blocks for tracked eyebrows, ruled layouts or datelines, banned copy, storefront staff nav, long hero actions, overflow or runtime errors. Footer staff links are allowed. The hero action cap is five words, or four with `--strict`. Fix findings and recapture.
 
-## 3. Calibrate the visual decision
+## 3. Require cold multimodal proof at both gates
 
-Open `desktop.png` (1440×900) and `mobile.png` (390×844) side by side with Phaedrus’s actual Top-8 Loved and Bottom-8 Hated renders from Verdict and the candidate project’s `taste/owner-taste.md`. Locate references including `overmind-c01`, `scry-polish-s06`, `upkeep-cc-u01` and `slop.cc` in the owner’s records. Read their recorded ranks. Missing captures, rankings or taste notes block scoring.
+Before seeding Verdict and again before production merge, run the [cold multimodal vision critic gate in verify](../verify/SKILL.md#cold-multimodal-vision-critic-gate) on the exact revision under review. A fresh cross-family critic inspects full-page screenshots captured with desktop `1440×900` and mobile `390×844` viewports and drives the complete live flows at both sizes. Apply the four-question audit to every visible element, exercise all three overlay close paths, navigate every route for wordmark and header measurements, and hear video playback and open its direct link. Lint PNGs capture the initial viewport, and clean lint or DOM booleans alone cannot satisfy the gate.
 
-Builders and critics share the craft terms and texture references in [`ui-design-vocabulary.md`](ui-design-vocabulary.md). Name each decision or defect with them.
+Any hard auto-reject in `verify` blocks regardless of score, including unapproved drift from the accepted Verdict winner. Record screenshots, walkthrough, route and state coverage, and expected versus observed results. After deploy, require `verify`’s authenticated live-production smoke and semantic reading of the shipped UI for rubric leaks and unrendered template tokens before closing release verification.
 
-Give a fresh multimodal critic the brief and this evidence. Hide builder identity. For each viewport score four axes from 1–10, citing a visible detail and its nearest loved and hated counterparts by ID.
+## 4. Calibrate Verdict admission
 
-- **Originality vs AI Median** — what compositional choice belongs to this project?
-- **Copy Naturalness** — which line sounds like the customer or breaks that voice?
-- **Typography & Spatial Restraint** — where do scale, wrapping and space direct attention?
-- **Emotional Resonance** — which moment produces the feeling the owner values?
+Give the cold critic the brief and both captures beside the owner’s actual Top-8 Loved and Bottom-8 Hated Verdict renders, their ranks and the project’s `taste/owner-taste.md`. Missing evidence blocks scoring. Hide builder identity. Use the shared [UI design vocabulary and texture references](ui-design-vocabulary.md).
 
-Average the four axes per viewport. Take the lower mean without rounding. Below 8/10, reject the candidate, change the weakest concrete decision and repeat from the affected stage, including fresh lint and captures. Admit to `verdict.mistystep.io` only with clean lint, both PNGs and a calibrated score of at least 8/10.
+Score each viewport from 1–10 on originality vs AI median, copy naturalness, typography and spatial restraint, and emotional resonance. For each axis cite a visible detail and its nearest loved and hated counterparts by ID. Take the lower viewport mean without rounding. Seed Verdict only with clean lint, passing cold proof and at least 8/10. Fix the weakest concrete decision after a rejection and repeat the affected stages with fresh lint and both captures.
