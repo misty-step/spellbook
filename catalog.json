@@ -106,6 +106,14 @@
       "category": "method"
     },
     {
+      "name": "gemini-frontend-design",
+      "description": "Use when designing or redesigning websites and web apps with tailored layouts, typography, custom imagery, and motion.",
+      "path": "skills/gemini-frontend-design/SKILL.md",
+      "sha256": "ccab8e99791e132c07ecd460fb35c43580f0331f86ea4cdc0f3be9da2cdcb066",
+      "bytes": 16381,
+      "category": "design"
+    },
+    {
       "name": "harness-experiments",
       "description": "Run ordinary dispatches as single-variable harness experiments: treat every rule, skill, prompt section and orchestration layer as a falsifiable hypothesis, tag real runs as ablation arms in a secret-free ledger (never ablating safety, secrets, isolation or independent verification), read phase-level wall-clock time against diff size on every run, keep slices small and deep-reasoning seats on decomposition, cap unattended repair passes, close every substantive owner taste or workflow critique as a tracked harness-exp-NNN record (trigger, one concrete skill, schema or gate mutation, a measurable next-run check, and a kept, reverted or pending outcome), and periodically graduate recurring friction into deterministic code while deleting scaffolding the ledger shows has stopped earning its place.",
       "path": "skills/harness-experiments/SKILL.md",
@@ -120,6 +128,14 @@
       "sha256": "332fe77fae06f0c3d779bb47d547109b4dde839c4a8781bdf0c20d5acb34a634",
       "bytes": 6233,
       "category": "method"
+    },
+    {
+      "name": "nano-banana-3",
+      "description": "Use Nano Banana 3 to art-direct, generate, and edit UI mockups, editorial imagery, product photography, learning visuals, and storyboard frames.",
+      "path": "skills/nano-banana-3/SKILL.md",
+      "sha256": "2577d4c412da659f94c9c23d1977a6e79134f9ef9bd61c8905a453c76e05855a",
+      "bytes": 4175,
+      "category": "design"
     },
     {
       "name": "pre-design-research",
