@@ -26,7 +26,7 @@ for (const name of vendored) {
 		const upstream = readFileSync(join(dir, "UPSTREAM.md"), "utf8");
 		expect(PIN.test(upstream)).toBe(true);
 		expect(readFileSync(join(dir, "LICENSE"), "utf8")).toMatch(
-			/^(?:MIT License\n\nCopyright \(c\) | *Apache License\n +Version 2\.0, January 2004\n)/,
+			/^(?:(?:The )?MIT License\n\nCopyright \(c\) | *Apache License\n +Version 2\.0, January 2004\n)/,
 		);
 
 		const pinned = new Map([...upstream.matchAll(ROW)].map(([, file, sha]) => [file, sha]));
