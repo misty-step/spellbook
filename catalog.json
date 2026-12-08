@@ -101,16 +101,16 @@
       "name": "foundations",
       "description": "Baseline project-health standards and deterministic repo audit (misty-check.mjs) for every repository: agents as first-class headless users with full human-action parity, self-describing services with route-generated /llms.txt and /openapi.json, searchable logs, wall-clock time as a diagnostic signal, Unix scope discipline, capability-only stories with exact-or-absent copy, behavior-only tests and region-scoped rendered proof, and production observability, error and CSP capture, and auto-triage readiness as a default on anything deployed.",
       "path": "skills/foundations/SKILL.md",
-      "sha256": "ef7217bb8b02ab8f8c3d36486b307c2815238d5b05fd1f66aca93f0d2544f7b5",
-      "bytes": 13857,
+      "sha256": "360f277eadfcb0f32a5958ac1b23c04f73811aa0cc0d9fb87af7a3ff14a93994",
+      "bytes": 14341,
       "category": "method"
     },
     {
       "name": "harness-experiments",
       "description": "Run ordinary dispatches as single-variable harness experiments: treat every rule, skill, prompt section and orchestration layer as a falsifiable hypothesis, tag real runs as ablation arms in a secret-free ledger (never ablating safety, secrets, isolation or independent verification), read phase-level wall-clock time against diff size on every run, keep slices small and deep-reasoning seats on decomposition, cap unattended repair passes, close every substantive owner taste or workflow critique as a tracked harness-exp-NNN record (trigger, one concrete skill, schema or gate mutation, a measurable next-run check, and a kept, reverted or pending outcome), and periodically graduate recurring friction into deterministic code while deleting scaffolding the ledger shows has stopped earning its place.",
       "path": "skills/harness-experiments/SKILL.md",
-      "sha256": "1f61cd6b7431093a38c225c11bf8ee8dd0429f8e200314396de6ad124b80df86",
-      "bytes": 16703,
+      "sha256": "188cace5c8a2fa6ab21bcb0760358bc6f37ae967fa2e41461b5b1d80e15e3406",
+      "bytes": 17069,
       "category": "reflection"
     },
     {
@@ -227,10 +227,10 @@
     },
     {
       "name": "verify",
-      "description": "Principle-first Verifier for cross-family review — independent real-path proof that a change achieves its stated intent: the D-192 hard FAIL gate for end-user execution, blocking functional and safety proof, a non-blocking simplicity and anti-bloat counter-pressure, a failure model scoped to the system's real operating contract with no contrived edge-case ping-pong, region-scoped rendered checks that never claim what they did not exercise, disproportionate wall-clock time reported as a signal, a hard two-pass convergence cap, a fixed PASS / PASS_WITH_MINOR_FINDINGS / FAIL verdict format, and refactoring, redesign and recompilation routed to their own scheduled passes.",
+      "description": "Cold cross-family verification of stated intent with risk tiers, real-path execution, semantic UI review, authenticated production smoke, and a separate simplicity grade.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "953540c1a77f2be3e1ef4bd55710b17f155843289e91e6ebeb21d824cd418a50",
-      "bytes": 10992,
+      "sha256": "1ae8ab5a337ae66a0a0dd7eb5642931f426f1164031ee5cc36faa73e05fb08da",
+      "bytes": 9739,
       "category": "verification"
     }
   ],

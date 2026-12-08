@@ -48,6 +48,8 @@ State each piece of the harness as a claim that could be wrong — "this rule ra
 
 Log every run to the experiment ledger described below: append-only, kept beside the method and outside every agent's always-on context, and secret-free by construction — identifiers, counts, durations and verdicts, never prompts, tokens, credentials, environment dumps or customer data.
 
+**Full 6-model × multi-effort science matrix.** For the full seat comparison, cross Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2 Astra, Gemini 4 Neon and Gemini 4 Carbon with `low`, `medium`, `high` and `xhigh`. Log each cell's actual model and effort. Mark unavailable cells explicitly. Compare models at fixed effort and efforts at fixed model.
+
 ## 2. Wall-clock time as a primary diagnostic signal
 
 A green check says the work is correct. The clock says whether the system that produced it is healthy, and it is the cheapest instrument in the harness: it is already running. Read it on every run, even when every test passes — especially then.
@@ -167,7 +169,7 @@ Change: <the commit or pull request that applied it>
 - **Green means done.** A passing run whose durations nobody read.
 - **Monolith slices.** Thousands of lines in one dispatch, then surprise at the pass rate.
 - **Pass six.** Unbounded repair on diminishing-return edge cases instead of a clean park.
-- **Model tables in prose.** Named models hardcoded into rules, stale within a quarter.
+- **Permanent seat rules from one matrix.** Re-run comparisons when model generations change.
 - **A leaky ledger.** Prompts, tokens or customer data in a file meant to be read widely.
 - **A write-only ledger.** Rows appended forever, nothing ever graduated or deleted.
 - **Critique without a record.** A taste correction fixed on one surface, acknowledged in chat, and repeated by the next run.
