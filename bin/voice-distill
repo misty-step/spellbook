@@ -1,0 +1,147 @@
+#!/usr/bin/env node
+'use strict';
+
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const DEFAULT_MODEL = process.env.VOICE_DISTILL_MODEL || 'google/gemini-2.5-flash';
+const USAGE = `Usage:
+  voice-distill --transcript <file|-> [options]
+  voice-distill --audio <file> [options]
+
+Options:
+  --transcript <file|->   Raw transcript file (or "-" for stdin)
+  --audio <file>          Audio memo (.m4a/.mp3/.wav/.ogg/.webm) to transcribe via local whisper or API
+  --mode <local|live|dry-run>  Distillation mode (default: local offline extractor)
+  --check-tts             Guard TTS scripts for Marin pronunciation (muh-RIN /məˈɹɪn/)
+  --model <slug>          Model slug for --mode live (default: ${DEFAULT_MODEL})
+  --out <file>            Write Markdown (or JSON with --json) to file
+  --json                  Emit structured JSON
+  -h, --help              Show help
+
+Exit codes: 0 ok, 1 runtime/transcription/TTS-warning error, 2 usage error.`;
+
+function parseArgs(argv) {
+  const o = { mode: 'local', checkTts: false, model: DEFAULT_MODEL, json: false, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const next = () => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw Object.assign(new Error(`${a} requires a value`), { code: 2 }); return v; };
+    if (a === '-h' || a === '--help') o.help = true;
+    else if (a === '--json') o.json = true;
+    else if (a === '--check-tts') o.checkTts = true;
+    else if (a === '--transcript') o.transcript = next();
+    else if (a === '--audio') o.audio = next();
+    else if (a === '--mode') o.mode = next().toLowerCase();
+    else if (a === '--model') o.model = next();
+    else if (a === '--out') o.out = next();
+    else throw Object.assign(new Error(`unknown argument: ${a}`), { code: 2 });
+  }
+  if (!['local', 'live', 'dry-run'].includes(o.mode)) throw Object.assign(new Error('--mode must be local, live, or dry-run'), { code: 2 });
+  return o;
+}
+
+function transcribeAudio(audioPath) {
+  if (!fs.existsSync(audioPath)) throw Object.assign(new Error(`audio file not found: ${audioPath}`), { code: 1 });
+  for (const bin of ['whisper-cli', 'whisper']) {
+    const probe = spawnSync('which', [bin], { encoding: 'utf8' });
+    if (probe.status !== 0) continue;
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'voice-distill-'));
+    try {
+      const args = bin === 'whisper-cli' ? ['-f', audioPath, '-otxt', '-of', path.join(tmp, 'out')] : [audioPath, '--output_format', 'txt', '--output_dir', tmp];
+      const res = spawnSync(bin, args, { encoding: 'utf8' });
+      if (res.status !== 0) throw new Error(`${bin} failed: ${res.stderr.trim()}`);
+      const txt = fs.readdirSync(tmp).find((f) => f.endsWith('.txt'));
+      if (!txt) throw new Error(`${bin} produced no transcript file`);
+      return { text: fs.readFileSync(path.join(tmp, txt), 'utf8').trim(), transcriber: bin };
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  }
+  throw Object.assign(new Error('no local whisper CLI found on PATH; install whisper/whisper-cli or pass --transcript <file>'), { code: 1 });
+}
+
+function distillLocal(text) {
+  const sentences = text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  const actions = [], decisions = [], questions = [], notes = [];
+  for (const s of sentences) {
+    if (s.endsWith('?')) questions.push(s);
+    else if (/\b(?:todo|action|need to|should|must|will|ship|fix|build|send|check|verify)\b/i.test(s)) actions.push(s);
+    else if (/\b(?:decide|decided|pick|choose|lock|drop|cut|kill|delete|keep)\b/i.test(s)) decisions.push(s);
+    else notes.push(s);
+  }
+  return {
+    headline: (sentences[0] || 'Voice memo').slice(0, 96),
+    summary: sentences.slice(0, 2).join(' '),
+    decisions, actions, questions,
+    notes: notes.slice(0, 5),
+  };
+}
+
+async function distillLive(text, model) {
+  const key = process.env.OPENROUTER_API_KEY;
+  if (!key) throw Object.assign(new Error('--mode live requires OPENROUTER_API_KEY (or use default --mode local)'), { code: 1 });
+  const res = await fetch(process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model, response_format: { type: 'json_object' },
+      messages: [{ role: 'user', content: `Distill this raw voice memo into strict JSON {"headline":"...","summary":"...","decisions":[...],"actions":[...],"questions":[...],"notes":[...]}.\n\n${text}` }],
+    }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+  return JSON.parse(body?.choices?.[0]?.message?.content || '{}');
+}
+
+function checkTtsPronunciation(text) {
+  const warnings = [];
+  if (/\bmarin\b/i.test(text) && !/muh-?rin/i.test(text)) {
+    warnings.push('TTS pronunciation guard: found "Marin" without phonetic guide — pronounce Marin County as muh-RIN (/məˈɹɪn/), NEVER MAR-in or MARE-in.');
+  }
+  return warnings;
+}
+
+function formatMarkdown(d, ttsWarnings) {
+  const sec = (title, items) => items.length ? `\n## ${title}\n${items.map((x) => `- ${x}`).join('\n')}\n` : '';
+  return `# ${d.headline}\n\n${d.summary}\n${sec('Decisions', d.decisions)}${sec('Actions', d.actions)}${sec('Open questions', d.questions)}${sec('Notes', d.notes)}${sec('TTS pronunciation guards', ttsWarnings)}`.trim() + '\n';
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) return process.stdout.write(`${USAGE}\n`);
+  if (!opts.transcript && !opts.audio) throw Object.assign(new Error('provide --transcript <file|-> or --audio <file>'), { code: 2 });
+  if (opts.transcript && opts.audio) throw Object.assign(new Error('pass either --transcript or --audio, not both'), { code: 2 });
+
+  if (opts.mode === 'dry-run') {
+    const plan = { schema: 'spellbook.voice-distill/v1', mode: 'dry-run', source: opts.audio || opts.transcript, kind: opts.audio ? 'audio' : 'transcript', check_tts: opts.checkTts, model: opts.model };
+    process.stdout.write(opts.json ? `${JSON.stringify(plan, null, 2)}\n` : `DRY RUN source=${plan.source} kind=${plan.kind} check_tts=${plan.check_tts}\n`);
+    return;
+  }
+
+  let rawText, transcriber = null;
+  if (opts.audio) {
+    ({ text: rawText, transcriber } = transcribeAudio(opts.audio));
+  } else if (opts.transcript === '-') {
+    rawText = fs.readFileSync(0, 'utf8').trim();
+  } else {
+    if (!fs.existsSync(opts.transcript)) throw Object.assign(new Error(`transcript not found: ${opts.transcript}`), { code: 1 });
+    rawText = fs.readFileSync(opts.transcript, 'utf8').trim();
+  }
+
+  const distilled = opts.mode === 'live' ? await distillLive(rawText, opts.model) : distillLocal(rawText);
+  const ttsWarnings = opts.checkTts ? checkTtsPronunciation(rawText) : [];
+  const payload = { schema: 'spellbook.voice-distill/v1', mode: opts.mode, transcriber, ...distilled, tts_warnings: ttsWarnings };
+  const rendered = opts.json ? `${JSON.stringify(payload, null, 2)}\n` : formatMarkdown(distilled, ttsWarnings);
+  if (opts.out) {
+    fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
+    fs.writeFileSync(opts.out, rendered, 'utf8');
+  } else {
+    process.stdout.write(rendered);
+  }
+  if (ttsWarnings.length > 0) process.exitCode = 1;
+}
+
+main().catch((err) => {
+  process.stderr.write(`error: ${err instanceof Error ? err.message : String(err)}\n`);
+  process.exitCode = err?.code === 2 ? 2 : 1;
+});

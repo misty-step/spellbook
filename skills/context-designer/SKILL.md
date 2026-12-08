@@ -1,19 +1,21 @@
 ---
 name: context-designer
-description: "Use before dispatch to compose a minimal execution context from task-specific tools, research, examples, skills and credentials."
+description: "Compose a minimal execution context before dispatch from task-specific tools, research, positive exemplars, skills, and scoped credentials."
 expires: 2027-01-20
 ---
 
 # Context designer
 
-## Phase 0 — Sharpen the Axe
+## Pre-dispatch research
 
-Before implementation, run `overmind query` across internal traces, supercortex and business memory within the task's D-177 isolation boundary. Run `overmind research` against the open web and GitHub OSS using public search terms. Write `research_brief.md` with a citation for each finding and the decision it informs. Keep internal citations inside the authorized context.
+Before implementation, search internal traces, shared project memory (within domain isolation boundaries), and the open web / GitHub OSS using public terms. Write `research_brief.md` citing each finding and the decision it informs, keeping internal citations inside the authorized boundary.
 
 ## Compose for this dispatch
 
-**Anti-Mode-Collapse Structural Law.** For a Verdict deck, dispatch each candidate to its own completely isolated Boat sandbox and fresh agent context, with a frontier model family and a creative territory radically distinct from the other candidates’ territories. Use each model family only once per deck. Never let one agent in one context window generate multiple candidates for the same deck. Give each agent only the shared brief and its own assignment and materials, with zero visibility into sibling prompts, workspaces, or outputs.
+Follow [foundations-lens](../foundations-lens/SKILL.md) and explicit `EXPLORE` vs. `REFINE` isolation rules from [design-exploration](../design-exploration/SKILL.md):
 
-1. Set up the environment and tools first. Give the run working paths and tested entry points. Choose `gh` for repository evidence, Chrome for rendered behavior or Quint for state exploration when the task calls for them. Attach only domain-matched skills and credentials. UI and verifier runs get zero deploy credentials.
-2. Stage positive examples. For visual work, put real PNGs on local disk, pair founder selections from `high-bitrate-dump` and `juice-1` with their reasons, and cite human-made benchmarks found on the web. Point to a specific decision each example illustrates. Delete subjective phrase bans. Gate only observable properties such as 0px horizontal overflow, WCAG contrast, working media, zero broken links and zero console errors.
-3. Write the FreeHand-style runtime map last. In about 200 words, describe the outcome, available tools and what each can inspect or change, paths to the brief and exemplars, and how to demonstrate completion. A strong model can choose its route from that map.
+- **Strict arm isolation:** For blind comparison decks, dispatch each candidate to its own isolated sandbox and fresh context with a distinct frontier model family and creative territory (never reuse a family in one deck or generate sibling candidates in one context window). Give each arm only the shared brief and its own materials, with zero visibility into siblings.
+- **EXPLORE vs. REFINE mounts:** In `EXPLORE` mode, lock ONLY the verbatim canonical brand mark and truthful product facts — never mount shared pre-generated image packs or lock typography/palette across arms (each arm generates bespoke visuals via standalone `nano-banana-3` or Canvas). In `REFINE` mode, mount the approved parent artifact and locked tokens.
+- **Minimal tools & credentials:** Attach only tested domain-matched tools (`gh`, headed Chrome, Quint, standalone workstation CLIs) and least-privilege credentials; UI and verifier runs receive zero deploy credentials.
+- **Positive examples & observable gates:** Stage real local PNG exemplars with crisp narrative briefs explaining why each choice works, plus web benchmarks. Replace subjective phrase bans with observable gates (`0px` overflow, WCAG contrast, working media, zero broken links, zero console errors).
+- **Short runtime map (~200 words):** State the goal, available tools and boundaries, paths to briefs/exemplars, and how to prove completion — then let the frontier model choose its route.

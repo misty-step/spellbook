@@ -1,0 +1,188 @@
+#!/usr/bin/env node
+'use strict';
+
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const RATES_USD = Object.freeze({ '1K': 0.04, '2K': 0.075, '4K': 0.12 });
+const DEFAULT_MODEL = process.env.NANO_BANANA_MODEL || 'google/gemini-nano-banana-3';
+const DEFAULT_LEDGER = process.env.NANO_BANANA_LEDGER || path.join(os.homedir(), '.local/state/spellbook/nano-banana-3.jsonl');
+const USAGE = `Usage:
+  nano-banana-3 --prompt <text> --out <file> [options]
+  nano-banana-3 --balance [--arm <id>] [--cap <usd>] [--ledger <file>] [--json]
+
+Options:
+  --prompt <text>       Image generation or edit instruction
+  --out <file>          Output image path (required unless --balance)
+  --edit <file>         Source image for targeted edit pass
+  --size <1K|2K|4K>     Output resolution tier (default: 1K)
+  --aspect <ratio>      Aspect ratio, e.g. 16:9, 4:5, 3:2, 1:1 (default: 16:9)
+  --model <slug>        Model slug (default: ${DEFAULT_MODEL})
+  --provider <mode>     auto | openrouter | gemini (default: auto)
+  --arm <id>            Arm ID for per-arm spend cap (default: $SPELLBOOK_ARM_ID or "default")
+  --cap <usd>           D-187 per-arm spend cap in USD (default: $NANO_BANANA_CAP_USD or 1.00)
+  --ledger <file>       Append-only JSONL spend ledger path
+  --approved            Confirm explicit D-187 human spend approval (or NANO_BANANA_APPROVED=1)
+  --dry-run             Estimate cost, check cap, and print plan without calling any API
+  --balance             Report spent, cap, and remaining balance for --arm
+  --json                Emit structured JSON
+  -h, --help            Show help
+
+Exit codes: 0 ok, 1 policy/cap/provider error, 2 usage error.`;
+
+function parseArgs(argv) {
+  const o = {
+    size: '1K', aspect: '16:9', model: DEFAULT_MODEL, provider: 'auto',
+    arm: process.env.SPELLBOOK_ARM_ID || 'default',
+    cap: Number(process.env.NANO_BANANA_CAP_USD ?? 1.0),
+    ledger: DEFAULT_LEDGER,
+    approved: process.env.NANO_BANANA_APPROVED === '1',
+    dryRun: false, balance: false, json: false, help: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const next = () => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw Object.assign(new Error(`${a} requires a value`), { code: 2 }); return v; };
+    if (a === '-h' || a === '--help') o.help = true;
+    else if (a === '--dry-run') o.dryRun = true;
+    else if (a === '--balance') o.balance = true;
+    else if (a === '--approved') o.approved = true;
+    else if (a === '--json') o.json = true;
+    else if (a === '--prompt') o.prompt = next();
+    else if (a === '--out') o.out = next();
+    else if (a === '--edit') o.edit = next();
+    else if (a === '--size') o.size = next().toUpperCase();
+    else if (a === '--aspect') o.aspect = next();
+    else if (a === '--model') o.model = next();
+    else if (a === '--provider') o.provider = next().toLowerCase();
+    else if (a === '--arm') o.arm = next();
+    else if (a === '--cap') o.cap = Number(next());
+    else if (a === '--ledger') o.ledger = next();
+    else throw Object.assign(new Error(`unknown argument: ${a}`), { code: 2 });
+  }
+  if (!Number.isFinite(o.cap) || o.cap < 0) throw Object.assign(new Error('--cap must be a non-negative number'), { code: 2 });
+  if (!Object.hasOwn(RATES_USD, o.size)) throw Object.assign(new Error(`--size must be one of ${Object.keys(RATES_USD).join(', ')}`), { code: 2 });
+  if (!['auto', 'openrouter', 'gemini'].includes(o.provider)) throw Object.assign(new Error('--provider must be auto, openrouter, or gemini'), { code: 2 });
+  return o;
+}
+
+function readLedgerSpent(ledgerPath, arm) {
+  if (!fs.existsSync(ledgerPath)) return { spent: 0, entries: 0 };
+  let spent = 0, entries = 0;
+  for (const line of fs.readFileSync(ledgerPath, 'utf8').split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    try {
+      const row = JSON.parse(line);
+      if (row.arm === arm && row.status === 'ok' && Number.isFinite(row.estimated_usd)) { spent += row.estimated_usd; entries++; }
+    } catch { /* ignore malformed historical line */ }
+  }
+  return { spent: Number(spent.toFixed(6)), entries };
+}
+
+function appendLedger(ledgerPath, row) {
+  fs.mkdirSync(path.dirname(ledgerPath), { recursive: true });
+  fs.appendFileSync(ledgerPath, `${JSON.stringify(row)}\n`, 'utf8');
+}
+
+function resolveProvider(requested) {
+  const hasOr = Boolean(process.env.OPENROUTER_API_KEY);
+  const hasGm = Boolean(process.env.GEMINI_API_KEY);
+  if (requested === 'openrouter') return hasOr ? 'openrouter' : null;
+  if (requested === 'gemini') return hasGm ? 'gemini' : null;
+  return hasOr ? 'openrouter' : hasGm ? 'gemini' : null;
+}
+
+function mimeFor(file) {
+  const ext = path.extname(file).toLowerCase();
+  return ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png';
+}
+
+async function generateLive(opts, provider) {
+  const editData = opts.edit ? { mime: mimeFor(opts.edit), b64: fs.readFileSync(opts.edit).toString('base64') } : null;
+  if (provider === 'openrouter') {
+    const content = [{ type: 'text', text: opts.prompt }];
+    if (editData) content.push({ type: 'image_url', image_url: { url: `data:${editData.mime};base64,${editData.b64}` } });
+    const res = await fetch(process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: opts.model, modalities: ['image', 'text'], image_config: { aspect_ratio: opts.aspect, image_size: opts.size }, messages: [{ role: 'user', content }] }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    const url = body?.choices?.[0]?.message?.images?.[0]?.image_url?.url || body?.choices?.[0]?.message?.images?.[0]?.url;
+    const match = typeof url === 'string' && /^data:image\/[^;]+;base64,(.+)$/.exec(url);
+    if (!match) throw new Error('OpenRouter response did not contain an inline base64 image');
+    return Buffer.from(match[1], 'base64');
+  }
+  const geminiModel = opts.model.replace(/^google\//, '');
+  const parts = [{ text: `${opts.prompt}\nAspect ratio: ${opts.aspect}. Resolution tier: ${opts.size}.` }];
+  if (editData) parts.push({ inlineData: { mimeType: editData.mime, data: editData.b64 } });
+  const endpoint = `${process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta'}/models/${encodeURIComponent(geminiModel)}:generateContent`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE'] } }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+  const imgPart = (body?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
+  if (!imgPart) throw new Error('Gemini API response did not contain inline image data');
+  return Buffer.from(imgPart.inlineData.data, 'base64');
+}
+
+function emit(opts, obj, text) {
+  process.stdout.write(opts.json ? `${JSON.stringify(obj, null, 2)}\n` : `${text}\n`);
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) return process.stdout.write(`${USAGE}\n`);
+  const { spent, entries } = readLedgerSpent(opts.ledger, opts.arm);
+  const remaining = Number(Math.max(0, opts.cap - spent).toFixed(6));
+  if (opts.balance) {
+    return emit(opts, { schema: 'spellbook.nano-banana-3.balance/v1', arm: opts.arm, spent_usd: spent, cap_usd: opts.cap, remaining_usd: remaining, entries, ledger: opts.ledger },
+      `arm=${opts.arm} spent=$${spent.toFixed(4)} cap=$${opts.cap.toFixed(4)} remaining=$${remaining.toFixed(4)} entries=${entries}`);
+  }
+  if (!opts.prompt || !opts.out) throw Object.assign(new Error('--prompt and --out are required (or pass --balance)'), { code: 2 });
+  if (opts.edit && !fs.existsSync(opts.edit)) throw Object.assign(new Error(`--edit file not found: ${opts.edit}`), { code: 1 });
+  const estimated = RATES_USD[opts.size];
+  const projected = Number((spent + estimated).toFixed(6));
+  if (projected > opts.cap) {
+    const err = { ok: false, error: 'cap_exceeded', arm: opts.arm, spent_usd: spent, estimated_usd: estimated, projected_usd: projected, cap_usd: opts.cap };
+    if (opts.json) process.stdout.write(`${JSON.stringify(err, null, 2)}\n`);
+    else process.stderr.write(`error: D-187 per-arm cap exceeded for "${opts.arm}" ($${projected.toFixed(4)} > $${opts.cap.toFixed(4)})\n`);
+    process.exitCode = 1;
+    return;
+  }
+  const provider = resolveProvider(opts.provider);
+  if (opts.dryRun) {
+    return emit(opts, {
+      schema: 'spellbook.nano-banana-3.plan/v1', status: 'dry_run', arm: opts.arm, mode: opts.edit ? 'edit' : 'generate',
+      model: opts.model, provider: provider || 'unconfigured', size: opts.size, aspect: opts.aspect,
+      estimated_usd: estimated, spent_usd: spent, remaining_after_usd: Number((opts.cap - projected).toFixed(6)),
+      approved: opts.approved, out: path.resolve(opts.out), ledger: opts.ledger,
+    }, `DRY RUN arm=${opts.arm} model=${opts.model} size=${opts.size} est=$${estimated.toFixed(4)} remaining_after=$${(opts.cap - projected).toFixed(4)}`);
+  }
+  if (!opts.approved) throw Object.assign(new Error('D-187 human spend approval required: pass --approved or set NANO_BANANA_APPROVED=1'), { code: 1 });
+  if (!provider) throw Object.assign(new Error('missing API key: set OPENROUTER_API_KEY or GEMINI_API_KEY'), { code: 1 });
+
+  const bytes = await generateLive(opts, provider);
+  const outPath = path.resolve(opts.out);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, bytes);
+  const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+  const row = {
+    ts: new Date().toISOString(), tool: 'nano-banana-3', arm: opts.arm, provider, model: opts.model,
+    mode: opts.edit ? 'edit' : 'generate', size: opts.size, aspect: opts.aspect,
+    estimated_usd: estimated, bytes: bytes.length, sha256, out: outPath, status: 'ok',
+  };
+  appendLedger(opts.ledger, row);
+  emit(opts, { schema: 'spellbook.nano-banana-3.result/v1', ...row, remaining_usd: Number((opts.cap - projected).toFixed(6)) },
+    `OK ${outPath} (${bytes.length} bytes, sha256=${sha256.slice(0, 12)}, est=$${estimated.toFixed(4)}, arm=${opts.arm})`);
+}
+
+main().catch((err) => {
+  process.stderr.write(`error: ${err instanceof Error ? err.message : String(err)}\n`);
+  process.exitCode = err?.code === 2 ? 2 : 1;
+});

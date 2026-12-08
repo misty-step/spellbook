@@ -6,7 +6,10 @@
     "test": "./scripts/check fast"
   },
   "bin": {
-    "spellbook": "./scripts/compose.mjs"
+    "spellbook": "./scripts/compose.mjs",
+    "nano-banana-3": "./bin/nano-banana-3",
+    "gemini-decision-1": "./bin/gemini-decision-1",
+    "voice-distill": "./bin/voice-distill"
   },
   "license": "MIT",
   "repository": {

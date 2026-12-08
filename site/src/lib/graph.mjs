@@ -23,6 +23,7 @@ const addClass = (node, name) => { node.properties.className = [...(node.propert
 const SKILL_ORDER = [
   'misty',
   'foundations',
+  'foundations-lens',
   'pre-design-research',
   'research',
   'design',
