@@ -221,8 +221,8 @@
       "name": "sci-fi-capabilities-codex",
       "description": "Brainstorm product and architecture options by composing decision models, image generation, streaming vision, visual references, formal models, headed proof and frontier reasoning. Verify the decisive capability before committing.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "1b1f0224dab7de7a4789641bf266e0c629cb3149462339806485a73eece8b0f3",
-      "bytes": 7843,
+      "sha256": "cde173d2be368334d7e3115d0b0a59caedf06594579315c0174f240ebe9f2291",
+      "bytes": 8368,
       "category": "research"
     },
     {

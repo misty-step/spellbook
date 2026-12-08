@@ -9,6 +9,11 @@ expires: "2027-01-22"
 
 Before settling on a product or design, ask which part of the user journey becomes practical if observation, judgment, generation or proof gets cheaper or faster. Sketch one composition and the simplest baseline it would replace. Name each handoff's input and output, the user outcome, the cost and latency ceiling, and the assumption that could kill the idea. Take that one assumption into [Research depth](../research-depth/SKILL.md).
 
+
+## Anti-Overfitting Rule (Non-Exhaustive Seeds, Never a Closed Menu)
+
+Treat this Codex strictly as **non-exhaustive brainstorming seeds** that bridge LLM training cutoffs for capabilities shipped days or months ago. **Always pair it with open-ended live web discovery** (`overmind research` / Exa / primary vendor docs) so you also discover brand-new models, APIs, and primitives that are not listed here yet. Never treat the Codex as a closed menu or force-fit a listed primitive when a simpler or newer tool fits better.
+
 ## Capabilities
 
 ### Decision models
