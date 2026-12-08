@@ -45,8 +45,8 @@
       "name": "define-product",
       "description": "Bootstrap, author, or reconcile a repository's present-tense PRODUCT.md Active Folio contract — greenfield or legacy, with #depth, agents as first-class users, an explicit fold-in / resurrect / start-fresh scope decision, capability-only stories that name third-party flow owners, and zero template bureaucracy.",
       "path": "skills/define-product/SKILL.md",
-      "sha256": "8d1616c120e6eeab4e78776dbaa611e466ab7ac2900aea4e0029908f8c45ca7e",
-      "bytes": 5726,
+      "sha256": "c3726f7370b38864f87407e962dec2ff349b6073f5724169dab321c0afe7246a",
+      "bytes": 6191,
       "category": "method"
     },
     {
@@ -141,8 +141,8 @@
       "name": "pre-design-research",
       "description": "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: a fold-in / resurrect / start-fresh verdict backed by a shown search of existing and archived tools, two to four concrete reference implementations with the mechanism that makes each work, an agent-first headless contract sketched before any interface, and a one-page tradeoff and falsification brief with wall-clock and complexity budgets and a named real-path proof.",
       "path": "skills/pre-design-research/SKILL.md",
-      "sha256": "966c095386871659de817a75bad6bf97d2cbc4e24e3eea0b212c71b61f136ef5",
-      "bytes": 9277,
+      "sha256": "38c9a0d045bcd3ff5f86458351c517fabc217edc25bd39989b4bf15083aa2086",
+      "bytes": 9709,
       "category": "research"
     },
     {
@@ -189,8 +189,16 @@
       "name": "research",
       "description": "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note.",
       "path": "skills/research/SKILL.md",
-      "sha256": "c79935791280f9c61308e20423f3f2afb72aca2de27736f597cddf4e9a2743cc",
-      "bytes": 3745,
+      "sha256": "1f2d8610ec02e3e0dfa53bfb43c226c4c0f28da330caae69fc1156151fac65eb",
+      "bytes": 4206,
+      "category": "research"
+    },
+    {
+      "name": "research-depth",
+      "description": "Push one high-leverage technical question to the frontier through primary sources, reference code, failure modes, benchmarks and edge cases. Use for deep investigations and architectural decisions.",
+      "path": "skills/research-depth/SKILL.md",
+      "sha256": "ad36df3320349ca01d3873203478de7cbc3524e82d3084f0ed74fcec9b438ebd",
+      "bytes": 2465,
       "category": "research"
     },
     {
@@ -208,6 +216,14 @@
       "sha256": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
       "bytes": 8309,
       "category": "design"
+    },
+    {
+      "name": "sci-fi-capabilities-codex",
+      "description": "Brainstorm product and architecture options by composing decision models, image generation, streaming vision, visual references, formal models, headed proof and frontier reasoning. Verify the decisive capability before committing.",
+      "path": "skills/sci-fi-capabilities-codex/SKILL.md",
+      "sha256": "1b1f0224dab7de7a4789641bf266e0c629cb3149462339806485a73eece8b0f3",
+      "bytes": 7843,
+      "category": "research"
     },
     {
       "name": "security-audit",

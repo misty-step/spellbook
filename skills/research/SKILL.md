@@ -8,6 +8,10 @@ expires: 2027-01-20
 
 The first plausible design is an anchor, not an answer. Looking costs minutes; rebuilding a subsystem built on the wrong idea costs weeks, and model memory of an ecosystem is always a little stale. Before writing a Folio section that locks a capability, an architecture or protocol choice, a new subsystem, a dependency, or the references behind a visual direction, survey what already exists and how it fails. Skip it for small, reversible changes — research is a lever for one-way doors, not a ritual. Whether to build at all, and the headless contract and budgets a design must meet, are settled by the checkpoint the `pre-design-research` skill describes; this skill is how its surveys are run.
 
+## Phase 0. Brainstorm with both skills
+
+Load the [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) and [Research depth](../research-depth/SKILL.md) before choosing search directions. Use the Codex to sketch a composition against the simplest baseline. Pick the one technical assumption that could change the recommendation and follow it with Research depth. Keep the options comparison below and size the evidence chain to the research mode.
+
 ## Two modes
 
 - **Quick** — one sitting, minutes. For reversible choices and library picks: the current primitives and tools, three approaches, a recommendation.

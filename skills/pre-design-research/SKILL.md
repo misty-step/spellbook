@@ -10,6 +10,10 @@ expires: 2027-01-20
 
 Run it for a new program, subsystem, command surface or visual direction, sized to the door: minutes for a reversible choice, the full pass for a one-way one, nothing for a small change inside an existing design. It settles *whether and what* to build; the `research` skill owns *how to look*, and its source discipline applies to every survey below.
 
+## Phase 0. Brainstorm with both skills
+
+Load the [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) and [Research depth](../research-depth/SKILL.md) before the scope verdict. Sketch which composition could make the journey cheaper, faster or newly possible. Carry the single assumption that decides whether it fits into the reference survey and the falsification brief. Trace that assumption using Research depth.
+
 ## 1. Fold, resurrect or fresh
 
 Answer this before proposing anything new, and show the search behind the answer.
