@@ -303,7 +303,13 @@ export async function createGraph(entries) {
     const raw = readFileSync(path.join(repoRoot, id), 'utf8');
     const parsed = parseSource(id, raw);
     const ast = markdown.parse(parsed.body);
-    const h1 = ast.children.find((node) => node.type === 'heading' && node.depth === 1);
+    let h1 = ast.children.find((node) => node.type === 'heading' && node.depth === 1);
+    // Agent Skills need no H1. Vendored upstream skills (UPSTREAM.md) keep their bytes, so title them by frontmatter name.
+    const vendored = kind === 'Skills' && existsSync(path.join(repoRoot, path.dirname(id), 'UPSTREAM.md'));
+    if (!h1 && vendored && typeof parsed.data.name === 'string' && parsed.data.name.trim()) {
+      h1 = { type: 'heading', depth: 1, children: [{ type: 'text', value: parsed.data.name.trim() }] };
+      ast.children.unshift(h1);
+    }
     if (!h1) throw new Error(`${id}: a document needs an H1 title`);
     const doc = {
       id,
