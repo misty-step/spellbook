@@ -186,7 +186,14 @@ function loadEvidence(opts) {
   const parts = [];
   if (opts.text) parts.push({ kind: 'text', source: 'inline', text: opts.text });
   for (const src of opts.inputs) {
-    if (src === '-') { parts.push({ kind: 'text', source: 'stdin', text: fs.readFileSync(0, 'utf8') }); continue; }
+    if (src === '-') {
+      const buf = fs.readFileSync(0);
+      if (!isUtf8(buf) || buf.includes(0)) {
+        throw Object.assign(new Error('unsupported binary stdin for text evidence (--input -); pass UTF-8 text/HTML/JSON or still images, or call POST /api/alpha/decisions directly'), { code: 2 });
+      }
+      parts.push({ kind: 'text', source: 'stdin', text: buf.toString('utf8') });
+      continue;
+    }
     const ext = path.extname(src).toLowerCase();
     if (UNSUPPORTED_MEDIA_EXTS.includes(ext)) {
       throw Object.assign(new Error(`unsupported --input media ${src}: gemini-decision-1 loads text and still images (png/jpg/webp) only; send raw audio/video/PDF to POST /api/alpha/decisions directly`), { code: 2 });
