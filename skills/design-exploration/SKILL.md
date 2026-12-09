@@ -15,8 +15,8 @@ Always declare whether a run is **`EXPLORE`** or **`REFINE`** before dispatching
 
 - **`EXPLORE` mode (divergent discovery):**
   - **Zero shared pre-generated image packs across arms.** Every isolated sandbox arm generates its own bespoke visuals (using standalone `nano-banana-3` or live Canvas/SVG/WebGL). Never mount a shared stock or pre-rendered image folder across competing arms.
-  - **Unlock typography, palette, layout, and voice per arm.** Lock ONLY the verbatim canonical brand mark (exact SVG bytes from `brand/BRAND.md`, checked by hash — invented or redrawn logos are prohibited) and truthful product facts. Let each arm choose its own visual world and creative direction.
-  - **Mandatory 5-Up Deck Diversity check** before human review: verify `>= 4` distinct font families across a 5-arm deck (`>= N-1` for smaller decks), distinct color worlds, **zero shared generated-asset SHA-256 hashes** across arms, and a cold 5-up vision audit inspecting all arms side-by-side to reject mode-collapsed duplicates.
+  - **Unlock typography, palette, layout, and voice per arm.** Lock only the verbatim canonical brand mark (exact SVG bytes from `brand/BRAND.md`, checked by hash — invented or redrawn logos are prohibited) and truthful product facts. Let each arm choose its own visual world and creative direction.
+  - **5-Up Deck Diversity check** before human review: verify `>= 4` distinct font families across a 5-arm deck (`>= N-1` for smaller decks), distinct color worlds, **zero shared generated-asset SHA-256 hashes** across arms, and a cold 5-up vision audit inspecting all arms side-by-side to reject mode-collapsed duplicates.
 - **`REFINE` mode (convergent polish / Gen 2+):**
   - Starts from an approved parent HTML artifact or locked `DESIGN.md` visual system (tokens, typography, palette, approved assets).
   - Tightens hierarchy, tactile craft, copy economy, motion, and dual-viewport fidelity without drifting from the accepted direction.
