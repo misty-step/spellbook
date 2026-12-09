@@ -92,4 +92,4 @@ npm --prefix site ci && npm --prefix site run build && npm --prefix site run che
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Vendored upstream skills keep their own `LICENSE` beside them; `skills/remotion-best-practices/` is under the source-available [Remotion License](skills/remotion-best-practices/LICENSE), not MIT.

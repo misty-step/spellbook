@@ -172,6 +172,14 @@ function prepareHeadings(doc) {
     ids.add(id);
   });
   let foundTitle = false;
+  if (!doc.hasH1) {
+    // Titled by frontmatter name: the page header still needs a level-one anchor.
+    let id;
+    do { id = slugger.slug(doc.title); } while (ids.has(id));
+    ids.add(id);
+    doc.headings.push({ id, label: doc.title, depth: 1, sourceLine: 1 });
+    foundTitle = true;
+  }
   visit(doc.hast, 'element', (node) => {
     if (!/^h[1-6]$/.test(node.tagName)) return;
     const label = text(node);
@@ -304,14 +312,18 @@ export async function createGraph(entries) {
     const parsed = parseSource(id, raw);
     const ast = markdown.parse(parsed.body);
     const h1 = ast.children.find((node) => node.type === 'heading' && node.depth === 1);
-    if (!h1) throw new Error(`${id}: a document needs an H1 title`);
+    // Agent Skills requires a frontmatter name, not a body H1, so a skill without one
+    // (an unmodified upstream skill, for instance) is titled by its name.
+    const skillName = kind === 'Skills' && typeof parsed.data?.name === 'string' ? parsed.data.name.trim() : '';
+    if (!h1 && !skillName) throw new Error(`${id}: a document needs an H1 title`);
     const doc = {
       id,
       raw,
       ...parsed,
       ast,
       hast: await toHtml.run(ast),
-      title: text(h1),
+      title: h1 ? text(h1) : skillName,
+      hasH1: Boolean(h1),
       kind,
       url: routeFor(id),
       headings: [],
