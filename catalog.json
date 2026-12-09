@@ -21,8 +21,8 @@
       "name": "anti-median-gate",
       "description": "Gate UI before human review and production merge with rendered lint, calibrated gemini-decision-1 screening, and cold cross-family human-eyes proof.",
       "path": "skills/anti-median-gate/SKILL.md",
-      "sha256": "f7eb750189775c7804eaa56ec98de07a56f976e653e809e50c904da3dc96da9a",
-      "bytes": 2753,
+      "sha256": "0b7df038e998789e88317c540ed1b0bdebc5421075b75e876648ec0d6de4e4ec",
+      "bytes": 2348,
       "category": "design"
     },
     {
@@ -37,7 +37,7 @@
       "name": "context-designer",
       "description": "Compose a minimal execution context before dispatch from task-specific tools, research, positive exemplars, skills, and scoped credentials.",
       "path": "skills/context-designer/SKILL.md",
-      "sha256": "d0ea50aa7e368a57ce64dea05fcc8efb3ad9bb4c7385a243b893abd5c633c6dc",
+      "sha256": "7fdf933fab5f9d57d253e098fe29369dc77ec29f24a064975207abc4e01daaf5",
       "bytes": 2186,
       "category": "method"
     },
@@ -53,8 +53,8 @@
       "name": "define-product",
       "description": "Bootstrap, author, or reconcile a repository's present-tense PRODUCT.md Active Folio contract — greenfield or legacy, with #depth, agents as first-class users, an explicit fold-in / resurrect / start-fresh scope decision, capability-only stories that name third-party flow owners, and zero template bureaucracy.",
       "path": "skills/define-product/SKILL.md",
-      "sha256": "c3726f7370b38864f87407e962dec2ff349b6073f5724169dab321c0afe7246a",
-      "bytes": 6191,
+      "sha256": "bd0dc3db03bd46fe34e4e23c121e8faf70f47415c875eafaa3e24f0d9432103d",
+      "bytes": 5917,
       "category": "method"
     },
     {
@@ -69,8 +69,8 @@
       "name": "design-exploration",
       "description": "Run distinct design directions in explicit EXPLORE or REFINE mode with isolated sandboxes, 5-Up Deck Diversity checks, cold human-eyes proof, and a blind Design Arena.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "10a66f419b511cd71c2703aedb390c7abce71476a48821085c440a4d52261e12",
-      "bytes": 4356,
+      "sha256": "215f3d7057d321e6dd48a806cdcc706aa01fd2c6d2148c9653d0fd412fc6e7c2",
+      "bytes": 4346,
       "category": "design"
     },
     {
@@ -189,8 +189,8 @@
       "name": "pre-design-research",
       "description": "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: fold-in / resurrect / start-fresh verdict with shown search, concrete reference implementations, agent-first headless contract, and a one-page tradeoff and falsification brief.",
       "path": "skills/pre-design-research/SKILL.md",
-      "sha256": "c603e94cfa26fe824d7a3c9aac31dff2dad562adeed0ac96fc3a8ea54c16ddd4",
-      "bytes": 4160,
+      "sha256": "5b427d7cee156da3f25ffc3e900ce287e07de4f7dd0f273e6fcd381b96fe2d2d",
+      "bytes": 3897,
       "category": "research"
     },
     {
@@ -245,8 +245,8 @@
       "name": "research",
       "description": "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note.",
       "path": "skills/research/SKILL.md",
-      "sha256": "1f2d8610ec02e3e0dfa53bfb43c226c4c0f28da330caae69fc1156151fac65eb",
-      "bytes": 4206,
+      "sha256": "ec817a91d642f10c87954e3c766a9ddd28bf27a026515b09f0c45ff5614829fd",
+      "bytes": 3979,
       "category": "research"
     },
     {
@@ -277,8 +277,8 @@
       "name": "sci-fi-capabilities-codex",
       "description": "Non-exhaustive brainstorming seeds for decision models, Nano Banana 3 image generation, streaming vision, visual extraction, formal verification, and headed proof — always paired with live web discovery.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "b6256e5e4649618fc4162cb835c695c60ff00816f17deb7d0975a41dcdbdca7e",
-      "bytes": 4964,
+      "sha256": "89cd0d18b5fef87826b3d2a9302febb7de44e43c53fe0710109f46adef6a22bd",
+      "bytes": 4737,
       "category": "research"
     },
     {

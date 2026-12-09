@@ -9,11 +9,9 @@ expires: "2027-01-22"
 
 Part of the [Foundations lens](../foundations-lens/SKILL.md). Before locking a product or architecture, ask which part of the user journey becomes practical if observation, judgment, generation, or proof gets 10× cheaper or faster. Sketch one composition against the simplest baseline, naming each handoff's input/output, cost/latency ceiling, and the single assumption that could kill the idea — then verify that assumption with [Research depth](../research-depth/SKILL.md).
 
-## Anti-Overfitting Rule (Non-Exhaustive Seeds, Never a Closed Menu)
-
-Treat this Codex strictly as **non-exhaustive brainstorming seeds** bridging training cutoffs for recent capabilities. **Always pair it with open-ended live web discovery** (web search, GitHub, primary vendor docs) so you discover brand-new models, APIs, and primitives not listed here. Never treat this list as a closed checklist or force-fit a listed primitive when a simpler or newer tool fits better.
-
 ## Capability seeds
+
+These are non-exhaustive seeds that bridge training cutoffs. Pair them with live web discovery (web search, GitHub, primary vendor docs) to find newer models, APIs and primitives, and prefer a simpler or newer tool over force-fitting a listed one.
 
 - **Decision models (`bin/gemini-decision-1`):** Run standalone `gemini-decision-1 --boundary dispatch|design|proof` (targeting `google/gemini-decision-1` or `typesafe/jev-1.14`) for closed-ended yes/no invariants with typed probabilities ($0.10/M input tokens for Gemini, $0.042/M for Jev, $0 output tokens). Calibrate pass/fail thresholds on labeled examples and escalate mid-band (`ESCALATE`, exit `3`), missing evidence, or unsupported media to a full cross-family human-eyes agent. [Gemini API](https://aistudio.google.com/docs/decisions-api) · [Jev release](https://typesafe.ai/blog/jev-1-14)
 - **Nano Banana 3 (`bin/nano-banana-3`):** Run standalone `nano-banana-3` (`google/gemini-nano-banana-3` via OpenRouter or Gemini API) with D-187 per-arm spend caps and JSONL ledgering (~$0.034–$0.04 per 1K, ~$0.113 per 4K). Iterate at 1K, refine regions with `--edit`, and follow [Nano Banana 3 studio](../nano-banana-3/SKILL.md). [Google pricing](https://aistudio.google.com/docs/pricing#gemini-nano-banana-3)

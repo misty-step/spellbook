@@ -24,8 +24,6 @@ Choose `mistystep`, `starving-plumbers`, or `generic` (default). Exit `1` blocks
 
 Before human review and again before production merge, run the [cold multimodal vision critic gate](../verify/SKILL.md#cold-multimodal-vision-critic-gate) on the exact revision. You may pre-screen candidates with standalone `gemini-decision-1 --boundary design --input <screenshot>` to catch obvious misses early, but clean lint, DOM booleans, or decision-model scores alone never substitute for a fresh cross-family critic inspecting full-page desktop (`1440×900`) and mobile (`390×844`) captures and driving live flows in a headed browser.
 
-Apply the Signal vs. Noise four-question law, verify all three modal close paths (`X`, backdrop, `Escape`), check route-to-route header/wordmark stability, verify unmuted video playback and direct links, and reject any hard auto-reject in `verify` (including unapproved drift from an accepted winner). After deploy, complete `verify`'s authenticated production smoke before closing release verification.
-
 ## 4. Calibrate review admission
 
 Give the cold critic the brief, both viewport captures, the owner's Top-8 Loved and Bottom-8 Hated exemplars with ranks, `taste/owner-taste.md`, and [ui-design-vocabulary.md](ui-design-vocabulary.md) (builder identity hidden; missing exemplars block scoring). Score each viewport 1–10 on originality vs. AI median, copy naturalness, typography and spatial restraint, and emotional resonance, citing a visible detail and nearest loved/hated IDs per axis. Take the lower viewport mean without rounding; admit only with clean lint, passing cold proof, and `>= 8/10`.

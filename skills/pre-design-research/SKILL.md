@@ -6,11 +6,7 @@ expires: 2027-01-20
 
 # Pre-design research
 
-**The cheapest program is the one you do not write.** Apply the [Foundations lens](../foundations-lens/SKILL.md) (Subtraction-First + Sci-Fi Seeds paired with live web discovery) before locking a new program, subsystem, command surface, or visual direction. Size it to the door (minutes for reversible choices, full pass for one-way doors, skip for minor edits inside an existing design). Use [research](../research/SKILL.md) for source discipline.
-
-## Phase 0. Brainstorm with seeds + live web discovery
-
-Load [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) alongside live web search and [Research depth](../research-depth/SKILL.md). Sketch what composition could make the journey cheaper or newly possible, and carry the single make-or-break assumption into the survey and falsification brief.
+**The cheapest program is the one you do not write.** Apply the [Foundations lens](../foundations-lens/SKILL.md) (Subtraction-First + Sci-Fi Seeds paired with live web discovery) before locking a new program, subsystem, command surface, or visual direction. Size it to the door (minutes for reversible choices, full pass for one-way doors, skip for minor edits inside an existing design). Use [research](../research/SKILL.md) for source discipline and [Research depth](../research-depth/SKILL.md) when one make-or-break assumption decides the verdict.
 
 ## 1. Fold, resurrect, or start fresh
 
