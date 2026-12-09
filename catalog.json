@@ -10,6 +10,14 @@
       "category": "design"
     },
     {
+      "name": "animation-performance",
+      "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
+      "path": "skills/animation-performance/SKILL.md",
+      "sha256": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80",
+      "bytes": 14002,
+      "category": "design"
+    },
+    {
       "name": "anti-median-gate",
       "description": "Gate UI before human review and production merge with rendered lint, calibrated gemini-decision-1 screening, and cold cross-family human-eyes proof.",
       "path": "skills/anti-median-gate/SKILL.md",
@@ -53,8 +61,8 @@
       "name": "design",
       "description": "Visual and interaction craft grounded in the Six Foundations: DESIGN.md Active Folio parity, One Thing at a Time, Simple != Plain tactile craft, Signal vs. Noise, accessible states, and deterministic slop checks.",
       "path": "skills/design/SKILL.md",
-      "sha256": "70d786020fffab40b986b58752546bd9a514b6b4030b80afba72d4a61ee78d93",
-      "bytes": 4589,
+      "sha256": "ee661bb1d43094e3afb69d4dd06500fb69284c26a69ed11765112d260c4750f9",
+      "bytes": 4817,
       "category": "design"
     },
     {
@@ -98,6 +106,14 @@
       "category": "verification"
     },
     {
+      "name": "find-animation-opportunities",
+      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
+      "path": "skills/find-animation-opportunities/SKILL.md",
+      "sha256": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4",
+      "bytes": 9884,
+      "category": "design"
+    },
+    {
       "name": "foundations",
       "description": "Baseline project-health standards and deterministic repo audit (misty-check.mjs): Active Folio, headless agent parity, self-describing /llms.txt and /openapi.json, searchable logs, wall-clock diagnostics, observability, deep layout guards, and Six Foundations alignment.",
       "path": "skills/foundations/SKILL.md",
@@ -128,6 +144,22 @@
       "sha256": "bc7a52b8527000b1083b243d02ac8db8787b72ec15d7fbb2db55554791fe3744",
       "bytes": 5404,
       "category": "reflection"
+    },
+    {
+      "name": "improve-animations",
+      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+      "path": "skills/improve-animations/SKILL.md",
+      "sha256": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6",
+      "bytes": 8666,
+      "category": "design"
+    },
+    {
+      "name": "interrupt-ui",
+      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
+      "path": "skills/interrupt-ui/SKILL.md",
+      "sha256": "bc11d2c366eb7256e2597bce7fdc51a32a06fea3656e68a5c42a28169a833a04",
+      "bytes": 5044,
+      "category": "design"
     },
     {
       "name": "misty",
@@ -192,6 +224,14 @@
       "sha256": "a2a01a9404c2964fc57ec5469447b94b09379834c904d1ad43cac1f6bca936ae",
       "bytes": 1510,
       "category": "verification"
+    },
+    {
+      "name": "remove-animations",
+      "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
+      "path": "skills/remove-animations/SKILL.md",
+      "sha256": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408",
+      "bytes": 11555,
+      "category": "design"
     },
     {
       "name": "research",

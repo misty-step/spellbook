@@ -22,7 +22,7 @@ Before writing markup, state the user, their one job, the real content and asset
 
 ## Motion and interaction
 
-Give frequent interactions immediate feedback and use movement to explain state changes: `120–280ms` ease-out transitions on explicit `transform` and `opacity` properties, anchored popovers, mid-flight retargeting, in-place busy states with duplicate-submit protection, and reduced-motion equivalents. Consult the vendored `emil-design-eng`, `animate`, `review-animations`, and `prototype` skills for component polish, motion builds, motion reviews, and live variants.
+Give frequent interactions immediate feedback and use movement to explain state changes: `120–280ms` ease-out transitions on explicit `transform` and `opacity` properties, anchored popovers, mid-flight retargeting, in-place busy states with duplicate-submit protection, and reduced-motion equivalents. Consult the vendored `emil-design-eng`, `animate`, `review-animations`, and `prototype` skills for component polish, motion builds, motion reviews, and live variants, and `interrupt-ui`, `animation-performance`, `remove-animations`, `find-animation-opportunities`, and `improve-animations` for interruptibility, frame budget, motion subtraction, missing motion, and codebase-wide motion audits.
 
 ## Complete, accessible states
 

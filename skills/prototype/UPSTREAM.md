@@ -1,9 +1,9 @@
 # Upstream: `prototype`
 
-Adapted from [emilkowalski/skills@`f2a50de`](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/prototype) under the MIT licence in [LICENSE](LICENSE). Spellbook adds Quintessence, blind Verdict judging, and crossover rounds, and keeps author credit in `ATTRIBUTION.md`. The upstream author does not endorse Spellbook.
+Adapted from [emilkowalski/skills@`fba220c`](https://github.com/emilkowalski/skills/tree/fba220cc17cf5699e925e6b7eac006c36eed0d00/skills/prototype) under the MIT licence in [LICENSE](LICENSE). Spellbook adds Quintessence, blind Verdict judging, and crossover rounds, and keeps author credit in `ATTRIBUTION.md`. The upstream author does not endorse Spellbook.
 
 - Repository: <https://github.com/emilkowalski/skills>
-- Pinned commit: `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`
+- Pinned commit: `fba220cc17cf5699e925e6b7eac006c36eed0d00`
 - Source path: `skills/prototype/`
 - Upstream `SKILL.md` SHA-256: `30def86c5a5a0794a954b2a046d24c847c7129f316d79892abff73d54d79adc0`
 

@@ -12,11 +12,23 @@ const vendored = readdirSync(join(repoRoot, "skills"))
 	.filter((name) => existsSync(join(repoRoot, "skills", name, "UPSTREAM.md")))
 	.sort();
 
+const EMIL_SKILLS = [
+	"animate",
+	"animation-performance",
+	"emil-design-eng",
+	"find-animation-opportunities",
+	"improve-animations",
+	"interrupt-ui",
+	"prototype",
+	"remove-animations",
+	"review-animations",
+];
+
 test("upstream interaction skills record the pinned source commit", () => {
-	expect(vendored).toEqual(expect.arrayContaining(["animate", "emil-design-eng", "prototype", "review-animations"]));
-	for (const name of ["animate", "emil-design-eng", "prototype", "review-animations"]) {
+	expect(vendored).toEqual(expect.arrayContaining(EMIL_SKILLS));
+	for (const name of EMIL_SKILLS) {
 		const upstream = readFileSync(join(repoRoot, "skills", name, "UPSTREAM.md"), "utf8");
-		expect(PIN.exec(upstream)?.[1]).toBe("f2a50de0df80919bea4a498af1c7d2b38bce5ebf");
+		expect(PIN.exec(upstream)?.[1]).toBe("fba220cc17cf5699e925e6b7eac006c36eed0d00");
 	}
 });
 
