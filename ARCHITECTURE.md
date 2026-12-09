@@ -28,6 +28,7 @@ lists what was actually run.
 | pi adapter | `package.json` (`pi` key), `adapters/pi/core.ts` | Skills plus an extension that appends the core to the system prompt. |
 | Antigravity adapter | `.antigravity-plugin/plugin.json`, `.agents/skills.json`, `.agents/rules.json` | Skills plus the `rules/` directory, which carries the core. |
 | Vendored skills | `vendor/pocock.lock.json`, `vendor/warp.lock.json`, `scripts/skill-locks.mjs`, `scripts/sync-skills.ts` | Upstream skill bytes pinned by commit and SHA-256. |
+| Upstream freshness | `scripts/check-upstream-skills.ts`, `.github/workflows/freshness-watch.yml`, `.github/dependabot.yml` | Read-only weekly audit of every `skills/*/UPSTREAM.md` pin against upstream HEAD and SPDX licence; drift, licence alerts or audit errors keep one `upstream-freshness` issue open. Dependabot groups npm (`/`, `site/`) and Actions updates weekly. Nothing auto-merges. |
 | Catalog and compose | `catalog.json`, `scripts/compose.mjs` | Generated skill index pinned by SHA-256; `compose` resolves skills against it and fails closed on unknown names or digest drift. `fast` runs `catalog --check`. |
 | Checks | `scripts/check` → `scripts/verify` → `scripts/check-runner.ts`, `scripts/verify-plugin.ts` | One gate entry point with `doctor`, `fast`, `verify`, and the older `plugin`/`all` selections. |
 | Site | `site/` (Astro, Pagefind, Cloudflare Worker) | Public handbook, library and skill finder at `spellbook.mistystep.io` (legacy `stack.mistystep.io` redirects). |
