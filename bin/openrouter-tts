@@ -32,7 +32,7 @@ const USAGE = `Usage:
 Options:
   --text <str>            Text to speak
   --text-file <path|->    Read text from a file ("-" for stdin)
-  --out <path>            Output audio file (required unless --dry-run)
+  --out <path>            Output audio file, written buffered after the full response (required unless --dry-run)
   --profile <name>        studio (default): ${TTS_CASCADES.studio.join(' -> ')}
                           realtime: ${TTS_CASCADES.realtime.join(' -> ')}
   --model <slug>          Pin the primary model; the profile cascade still follows unless --fallbacks is given
@@ -45,6 +45,9 @@ Options:
   --dry-run               Print the ordered request plan without calling the API (no key needed)
   --json                  Emit structured JSON
   -h, --help              Show help
+
+Output: audio is buffered and written to --out once the full response arrives; the CLI does not stream chunk-by-chunk,
+even with --profile realtime. Live voice-agent runtimes should stream pcm from POST /api/v1/audio/speech directly.
 
 Fallback: network errors, timeouts, HTTP 400 (provider/format rejection), 404, 408, 429 and 5xx advance to the next
 model; 401/402/403 stop immediately. gpt-audio-mini is banned (fails closed via --model, --fallbacks or env).

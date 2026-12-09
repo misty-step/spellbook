@@ -17,6 +17,8 @@ const DECISION_CASCADES = Object.freeze({
   text: Object.freeze(['typesafe/jev-1.14', 'google/gemini-decision-1', 'liquid/d1.3-ultra', 'openai/gpt-6-luna-decisions']),
   multimodal: Object.freeze(['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni']),
 });
+// Raw media the CLI refuses to read: it loads text and still images only. Send these to POST /api/alpha/decisions directly.
+const UNSUPPORTED_MEDIA_EXTS = Object.freeze(['.mp4', '.mov', '.webm', '.mkv', '.mp3', '.wav', '.m4a', '.ogg', '.flac', '.pdf']);
 const DECISIONS_MODEL_RE = /^[^/]+\/(?:jev-\d|[\w.-]*decisions?(?:$|[-.])|[\w.-]*-decide(?:$|[-.]))/i;
 const BOUNDARIES = Object.freeze({
   dispatch: [
@@ -107,6 +109,8 @@ Options:
                              HTTP 400/404/408/429/5xx and malformed replies, stops on 401/402/403.
                              text: ${DECISION_CASCADES.text.join(' -> ')}
                              multimodal: ${DECISION_CASCADES.multimodal.join(' -> ')}
+                             The CLI loads text and still images (screenshots) only; raw audio/video/PDF --input
+                             (${UNSUPPORTED_MEDIA_EXTS.join(' ')}) exits 2. Call POST /api/alpha/decisions directly for those.
                              Not allowed on calibrated boundaries (thresholds are fitted to one model).
   --fallbacks <csv>          Explicit ordered fallback models (overrides the --cascade list)
   --provider <mode>          auto | openrouter | gemini (default: auto)
@@ -182,8 +186,11 @@ function loadEvidence(opts) {
   if (opts.text) parts.push({ kind: 'text', source: 'inline', text: opts.text });
   for (const src of opts.inputs) {
     if (src === '-') { parts.push({ kind: 'text', source: 'stdin', text: fs.readFileSync(0, 'utf8') }); continue; }
-    if (!fs.existsSync(src)) throw Object.assign(new Error(`input not found: ${src}`), { code: 1 });
     const ext = path.extname(src).toLowerCase();
+    if (UNSUPPORTED_MEDIA_EXTS.includes(ext)) {
+      throw Object.assign(new Error(`unsupported --input media ${src}: gemini-decision-1 loads text and still images (png/jpg/webp) only; send raw audio/video/PDF to POST /api/alpha/decisions directly`), { code: 2 });
+    }
+    if (!fs.existsSync(src)) throw Object.assign(new Error(`input not found: ${src}`), { code: 1 });
     if (['.png', '.jpg', '.jpeg', '.webp'].includes(ext)) {
       const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png';
       parts.push({ kind: 'image', source: src, mime, b64: fs.readFileSync(src).toString('base64') });

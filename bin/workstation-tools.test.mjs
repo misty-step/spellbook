@@ -994,3 +994,48 @@ test('verifier pass 2: TTS redacts a key reflected in content-type; image cascad
     assert.match(res.stderr, /reported cost \$0\.04/);
   });
 });
+
+test('nano-banana-3 --edit cascades over image-input models only and rejects text-only recraft-v2', async () => {
+  const EDIT = ['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'microsoft/mai-image-2.7'];
+  const dir = makeTmp();
+  const ledger = path.join(dir, 'spend.jsonl');
+  const out = path.join(dir, 'edited.png');
+  const src = path.join(dir, 'source.png');
+  fs.writeFileSync(src, Buffer.from('89504e470d0a1a0a', 'hex'));
+  const env = { OPENROUTER_API_KEY: OR_KEY, NANO_BANANA_MODEL: '' };
+  const base = ['--prompt', 'p', '--out', out, '--ledger', ledger, '--edit', src, '--dry-run', '--json'];
+  for (const extra of [[], ['--cascade']]) {
+    const res = await run(NB3, [...base, ...extra], { env });
+    assert.equal(res.status, 0, res.stderr);
+    const plan = JSON.parse(res.stdout);
+    assert.equal(plan.mode, 'edit');
+    assert.deepEqual(plan.cascade, EDIT);
+    assert.ok(!plan.cascade.includes('recraft/recraft-v2'));
+  }
+  for (const extra of [['--model', 'recraft/recraft-v2'], ['--fallbacks', 'black-forest-labs/flux-3-1-image,recraft/recraft-v2']]) {
+    const res = await run(NB3, [...base, ...extra], { env });
+    assert.equal(res.status, 2, `expected exit 2 for ${extra.join(' ')}`);
+    assert.match(res.stderr, /recraft\/recraft-v2 only accepts text input and cannot edit a reference image/);
+    assert.equal(res.stdout, '');
+  }
+  // Text-to-image generation still keeps recraft-v2 in the default cascade.
+  const gen = JSON.parse((await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cascade', '--dry-run', '--json'], { env })).stdout);
+  assert.ok(gen.cascade.includes('recraft/recraft-v2'));
+  assert.deepEqual(require('./nano-banana-3').EDIT_IMAGE_CASCADE, EDIT);
+  assert.match((await run(NB3, ['--help'])).stdout, /recraft\/recraft-v2 is text-to-image only/);
+});
+
+test('gemini-decision-1 fails closed on raw audio/video/PDF --input instead of reading bytes as text', async () => {
+  const dir = makeTmp();
+  for (const name of ['sample.mp4', 'sample.pdf', 'clip.wav', 'TALK.MOV']) {
+    const file = path.join(dir, name);
+    fs.writeFileSync(file, Buffer.from([0x00, 0xff, 0x25, 0x50, 0x44, 0x46]));
+    const res = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--input', file, '--json'], { env: DECISIONS_ENV });
+    assert.equal(res.status, 2, `expected exit 2 for ${name}: ${res.stderr}`);
+    assert.match(res.stderr, /unsupported --input media .*loads text and still images .* only; send raw audio\/video\/PDF to POST \/api\/alpha\/decisions directly/);
+    assert.equal(res.stdout, '');
+  }
+  const ok = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--text', 'scoped brief', '--json'], { env: DECISIONS_ENV });
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match((await run(GD1, ['--help'])).stdout, /loads text and still images \(screenshots\) only/);
+});
