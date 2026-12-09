@@ -36,9 +36,10 @@ Options:
   --aspect <ratio>      Aspect ratio, e.g. 16:9, 4:5, 3:2, 1:1 (default: 16:9)
   --model <slug>        Model slug (default: ${DEFAULT_MODEL})
   --provider <mode>     auto | openrouter | gemini (default: auto)
-  --cascade             Try the OpenRouter fallback cascade in order on any route failure:
+  --cascade             Try the OpenRouter fallback cascade in order on unbilled HTTP 400/404/408/429/5xx failures:
                         ${IMAGE_CASCADE.join(' -> ')}
-                        Without it, OpenRouter network/429/5xx failures still fall back along the same cascade.
+                        Without it, unbilled OpenRouter HTTP 408/429/5xx failures still fall back along the same cascade.
+                        Dropped connections and HTTP 200 without an image stop immediately (D-187: avoid double-billing).
                         With --edit, the cascade is image-input models only:
                         ${EDIT_IMAGE_CASCADE.join(' -> ')}
                         (recraft/recraft-v2 is text-to-image only; --edit with it via --model/--fallbacks exits 2)
