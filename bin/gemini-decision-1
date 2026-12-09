@@ -10,6 +10,13 @@ const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const DECISIONS_TIMEOUT_MS = 60_000;
 // OpenRouter decision models (gemini-decision-1, jev-1.x, *-decision*, *-decide*) only answer on
 // POST /api/alpha/decisions; chat/completions rejects them with HTTP 400. `--api` overrides the guess.
+// Ordered OpenRouter Decisions fallback cascades (supercortex RADAR.md, verified 2026-12-09). Opt-in via --cascade or
+// --fallbacks; without them only --model (default google/gemini-decision-1) is called. Frontier escalation on
+// uncertainty stays the caller's job: ESCALATE verdicts never advance the cascade, only upstream failures do.
+const DECISION_CASCADES = Object.freeze({
+  text: Object.freeze(['typesafe/jev-1.14', 'google/gemini-decision-1', 'liquid/d1.3-ultra', 'openai/gpt-6-luna-decisions']),
+  multimodal: Object.freeze(['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni']),
+});
 const DECISIONS_MODEL_RE = /^[^/]+\/(?:jev-\d|[\w.-]*decisions?(?:$|[-.])|[\w.-]*-decide(?:$|[-.]))/i;
 const BOUNDARIES = Object.freeze({
   dispatch: [
@@ -95,7 +102,13 @@ Options:
                              and an explicit value overrides every invariant's p_good threshold)
   --fail-threshold <0..1>    Probability <= threshold -> NO (default: 0.20; calibrated: per invariant)
   --mock-verdict <v>         pass | fail | escalate for --mode mock (default: pass)
-  --model <slug>             Model slug (default: ${DEFAULT_MODEL})
+  --model <slug>             Model slug (default: ${DEFAULT_MODEL}); with --cascade/--fallbacks it is tried first
+  --cascade <text|multimodal> Ordered OpenRouter fallback cascade (RADAR.md); advances on network errors, timeouts,
+                             HTTP 400/404/408/429/5xx and malformed replies, stops on 401/402/403.
+                             text: ${DECISION_CASCADES.text.join(' -> ')}
+                             multimodal: ${DECISION_CASCADES.multimodal.join(' -> ')}
+                             Not allowed on calibrated boundaries (thresholds are fitted to one model).
+  --fallbacks <csv>          Explicit ordered fallback models (overrides the --cascade list)
   --provider <mode>          auto | openrouter | gemini (default: auto)
   --api <mode>               auto | decisions | chat: OpenRouter endpoint (default: auto,
                              decisions for decision models such as google/gemini-decision-1
@@ -130,7 +143,9 @@ function parseArgs(argv) {
     else if (a === '--claim') o.claim = next();
     else if (a === '--surface') o.surface = next();
     else if (a === '--mock-verdict') o.mockVerdict = next().toLowerCase();
-    else if (a === '--model') o.model = next();
+    else if (a === '--model') { o.model = next(); o.modelSet = true; }
+    else if (a === '--cascade') o.cascade = next().toLowerCase();
+    else if (a === '--fallbacks') o.fallbacks = next().split(',').map((m) => m.trim()).filter(Boolean);
     else if (a === '--provider') o.provider = next().toLowerCase();
     else if (a === '--api') o.api = next().toLowerCase();
     else throw Object.assign(new Error(`unknown argument: ${a}`), { code: 2 });
@@ -199,8 +214,10 @@ function calibratedState(opts, evidence) {
   return [`Stated intent: ${opts.intent}\nTarget surface: ${surface}\nClaimed outcome: ${opts.claim}\nProof bundle text excerpt: ${excerpt || '(none)'}\nAttached: ${images.length} proof screenshot(s) from the bundle.`, ...imageParts];
 }
 
+// Cascade slugs such as liquid/d1.3-ultra or cloudflare/clef-omni carry no "decision" marker in their names.
+const KNOWN_DECISIONS_MODELS = [...new Set(Object.values(DECISION_CASCADES).flat())];
 function isDecisionsModel(model) {
-  return DECISIONS_MODEL_RE.test(model);
+  return DECISIONS_MODEL_RE.test(model) || KNOWN_DECISIONS_MODELS.some((m) => model === m || model.startsWith(`${m}-`));
 }
 
 function resolveProvider(requested, model) {
@@ -226,10 +243,27 @@ function endpointFor(api, model) {
   return null;
 }
 
-function upstreamError(label, status, body, statusText) {
-  const msg = String(body?.error?.message || statusText || '').replace(/\s+/g, ' ').slice(0, 300);
-  return new Error(`${label} HTTP ${status}${msg ? `: ${msg}` : ''}`);
+// Upstream error bodies can echo request headers; never let a key reach stdout or stderr.
+function redact(s) {
+  let out = String(s);
+  for (const k of [process.env.OPENROUTER_API_KEY, process.env.GEMINI_API_KEY]) if (k) out = out.split(k).join('[REDACTED]');
+  return out;
 }
+
+function upstreamError(label, status, body, statusText) {
+  const msg = redact(String(body?.error?.message || statusText || '').replace(/\s+/g, ' ').slice(0, 300));
+  return Object.assign(new Error(`${label} HTTP ${status}${msg ? `: ${msg}` : ''}`), { status });
+}
+
+// Ordered model chain, or null when no cascade was requested (single-model default behaviour).
+function modelChain(opts) {
+  if (!opts.cascade && !opts.fallbacks) return null;
+  const tail = opts.fallbacks || DECISION_CASCADES[opts.cascade];
+  return [...new Set([...(opts.modelSet ? [opts.model] : []), ...tail])];
+}
+
+// Auth and billing failures would repeat on every model; everything else may be route-specific.
+const advancesCascade = (err) => ![401, 402, 403].includes(err?.status);
 
 // OpenRouter Decisions API: evidence goes in `state`, each invariant is a typed `noul` (yes/no)
 // question, and the provider returns a calibrated yes-probability per question with no generated text.
@@ -258,7 +292,7 @@ async function evaluateDecisions(opts, invariants, evidence) {
       signal: AbortSignal.timeout(DECISIONS_TIMEOUT_MS),
     });
   } catch (err) {
-    throw new Error(`OpenRouter Decisions request failed: ${err?.name === 'TimeoutError' ? `timed out after ${DECISIONS_TIMEOUT_MS}ms` : err?.message || err}`);
+    throw new Error(redact(`OpenRouter Decisions request failed: ${err?.name === 'TimeoutError' ? `timed out after ${DECISIONS_TIMEOUT_MS}ms` : err?.message || err}`));
   }
   const body = await res.json().catch(() => null);
   const latencyMs = Date.now() - started;
@@ -304,7 +338,7 @@ async function evaluateLive(opts, invariants, evidence, provider) {
       body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } }),
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    if (!res.ok) throw Object.assign(new Error(redact(`Gemini API HTTP ${res.status}: ${body?.error?.message || res.statusText}`)), { status: res.status });
     rawText = body?.candidates?.[0]?.content?.parts?.[0]?.text || '';
   } else {
     const content = [{ type: 'text', text: rubric }];
@@ -315,7 +349,7 @@ async function evaluateLive(opts, invariants, evidence, provider) {
       body: JSON.stringify({ model: opts.model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content }] }),
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+    if (!res.ok) throw Object.assign(new Error(redact(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`)), { status: res.status });
     rawText = body?.choices?.[0]?.message?.content || '';
   }
   const latencyMs = Date.now() - started;
@@ -338,6 +372,19 @@ async function main() {
   if (!['pass', 'fail', 'escalate'].includes(opts.mockVerdict)) throw Object.assign(new Error('--mock-verdict must be pass, fail, or escalate'), { code: 2 });
   if (!(opts.failThreshold >= 0 && opts.failThreshold < opts.passThreshold && opts.passThreshold <= 1)) {
     throw Object.assign(new Error('thresholds must satisfy 0 <= fail-threshold < pass-threshold <= 1'), { code: 2 });
+  }
+  if (opts.cascade && !Object.hasOwn(DECISION_CASCADES, opts.cascade)) throw Object.assign(new Error(`--cascade must be ${Object.keys(DECISION_CASCADES).join(' or ')}`), { code: 2 });
+  if (opts.fallbacks && opts.fallbacks.length === 0) throw Object.assign(new Error('--fallbacks needs at least one model slug'), { code: 2 });
+  const chain = modelChain(opts);
+  if (chain && isCalibrated(opts.boundary)) {
+    throw Object.assign(new Error(`--cascade/--fallbacks are not allowed on calibrated boundary ${opts.boundary}: its thresholds are fitted to ${DEFAULT_MODEL} only`), { code: 2 });
+  }
+  if (chain) {
+    // Cascade slugs are OpenRouter Decisions models only; Gemini generateContent and chat/completions would break them.
+    if (opts.provider === 'gemini' || opts.api === 'chat') throw Object.assign(new Error('--cascade/--fallbacks always use OpenRouter /api/alpha/decisions: drop --provider gemini and --api chat'), { code: 2 });
+    opts.provider = 'openrouter';
+    opts.api = 'decisions';
+    opts.model = chain[0];
   }
 
   const calibrated = isCalibrated(opts.boundary);
@@ -362,12 +409,13 @@ async function main() {
       provider: provider || 'unconfigured', api: api || 'unconfigured', endpoint: endpointFor(api, opts.model),
       thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold },
       ...(calibrated ? { calibration: CALIBRATION_REF } : {}),
+      ...(chain ? { cascade: chain.map((model) => { const p = resolveProvider(opts.provider, model); const a = resolveApi(p, { ...opts, model }); return { model, provider: p || 'unconfigured', api: a || 'unconfigured', endpoint: endpointFor(a, model) }; }) } : {}),
       evidence_count: evidence.length, invariants,
     };
     const band = (inv) => `${inv.id}[${inv.role},${inv.polarity === -1 ? 'smell' : 'craft'},fail<=${opts.thresholdsSet ? opts.failThreshold : inv.fail},pass>=${opts.thresholdsSet ? opts.passThreshold : inv.pass}]`;
     process.stdout.write(opts.json ? `${JSON.stringify(out, null, 2)}\n` : calibrated
       ? `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} calibrated p_good bands: ${invariants.map(band).join(' ')}\n`
-      : `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} thresholds=[fail<=${opts.failThreshold}, pass>=${opts.passThreshold}]\n`);
+      : `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} thresholds=[fail<=${opts.failThreshold}, pass>=${opts.passThreshold}]${chain ? ` cascade=${chain.join(' -> ')}` : ''}\n`);
     return;
   }
 
@@ -383,10 +431,34 @@ async function main() {
     });
   } else {
     if (evidence.length === 0) throw Object.assign(new Error('--mode live requires at least one --input or --text evidence item'), { code: 2 });
-    const provider = resolveProvider(opts.provider, opts.model);
-    if (!provider) throw Object.assign(new Error(`missing API key for ${opts.model}: set ${/^[^/]+\//.test(opts.model) && !opts.model.startsWith('google/') ? 'OPENROUTER_API_KEY' : 'GEMINI_API_KEY or OPENROUTER_API_KEY'}`), { code: 1 });
-    if (provider === 'gemini' && opts.api !== 'auto') throw Object.assign(new Error('--api applies to --provider openrouter only'), { code: 2 });
-    ({ results, meta } = await evaluateLive(opts, invariants, evidence, provider));
+    const runOne = (model) => {
+      const provider = resolveProvider(opts.provider, model);
+      if (!provider) throw Object.assign(new Error(`missing API key for ${model}: set ${/^[^/]+\//.test(model) && !model.startsWith('google/') ? 'OPENROUTER_API_KEY' : 'GEMINI_API_KEY or OPENROUTER_API_KEY'}`), { code: 1 });
+      if (provider === 'gemini' && opts.api !== 'auto') throw Object.assign(new Error('--api applies to --provider openrouter only'), { code: 2 });
+      return evaluateLive({ ...opts, model }, invariants, evidence, provider);
+    };
+    if (!chain) ({ results, meta } = await runOne(opts.model));
+    else {
+      const attempts = [];
+      for (const model of chain) {
+        try {
+          const attempt = await runOne(model);
+          // A reply with no usable score at all is a route failure, not a mid-band verdict.
+          if (attempt.results.every((r) => r.probability === null)) throw new Error(`${model} returned no usable answers`);
+          ({ results, meta } = attempt);
+          attempts.push({ model, ok: true });
+          opts.model = model;
+          break;
+        } catch (err) {
+          if (err?.code === 2) throw err;
+          attempts.push({ model, ok: false, status: err?.status ?? null, error: err instanceof Error ? err.message : String(err) });
+          if (!advancesCascade(err)) break;
+        }
+      }
+      if (!results) throw new Error(`every cascade model failed: ${attempts.map((a) => `${a.model}: ${a.error}`).join('; ')}`);
+      meta = { ...meta, cascade: chain, attempts, fallback_used: attempts.length > 1 };
+      if (attempts.length > 1) process.stderr.write(`cascade: ${attempts.slice(0, -1).map((a) => `${a.model} failed (${a.error})`).join('; ')}; answered by ${opts.model}\n`);
+    }
   }
 
   const verdict = verdictOf(results);
@@ -397,7 +469,11 @@ async function main() {
   process.exitCode = verdict === 'PASS' ? 0 : verdict === 'ESCALATE' ? 3 : 1;
 }
 
-main().catch((err) => {
-  process.stderr.write(`error: ${err instanceof Error ? err.message : String(err)}\n`);
-  process.exitCode = err?.code === 2 ? 2 : 1;
-});
+module.exports = { DECISION_CASCADES, modelChain };
+
+if (require.main === module) {
+  main().catch((err) => {
+    process.stderr.write(`error: ${redact(err instanceof Error ? err.message : String(err))}\n`);
+    process.exitCode = err?.code === 2 ? 2 : 1;
+  });
+}

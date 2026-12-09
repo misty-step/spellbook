@@ -4,7 +4,7 @@ Spellbook (formerly `mistystack`): portable agent craft and philosophy in Agent 
 
 - `rules/core.md`: 6-bullet always-on standing rules (Active Folio first).
 - `skills/`: 42 skills indexed in `catalog.json`, including `foundations-lens`, `research-depth`, `sci-fi-capabilities-codex`, the vendored `socratic-tutor` and `i-have-adhd`, and nine vendored Emil Kowalski interaction skills. Pinned upstream skills carry `LICENSE` and `UPSTREAM.md` with provenance and local adaptations. Deterministic scripts live beside the skills that use them.
-- `bin/`: standalone zero-dependency Node workstation CLIs (`nano-banana-3`, `gemini-decision-1`, `voice-distill`) exposed via `package.json` `bin`.
+- `bin/`: standalone zero-dependency Node workstation CLIs (`nano-banana-3`, `gemini-decision-1`, `voice-distill`, `openrouter-tts`) exposed via `package.json` `bin`.
 - `.claude-plugin/`, `.agents/`, `package.json`: thin native manifests with zero external companion packs.
 - `.githooks/`: TruffleHog secret-scanning hooks (`./scripts/bootstrap`).
 - `docs/philosophy.md`: human-readable philosophy and lineage, with `docs/verification-philosophy.md` for the why behind `verify` (never auto-loaded into agent prompts).

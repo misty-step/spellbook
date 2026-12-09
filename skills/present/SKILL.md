@@ -33,6 +33,7 @@ Apply the [Foundations lens](../foundations-lens/SKILL.md) (One Thing at a Time 
 - **Zero raw FFmpeg `zoompan` jitter:** never use raw FFmpeg `zoompan` for Ken Burns or camera motion; render smooth camera moves with Playwright/HTML/Canvas/Remotion or crisp high-FPS sub-pixel compositor pans.
 - **Marin County TTS pronunciation law:** in all TTS narration, pronounce **Marin** as **`muh-RIN` (`/məˈɹɪn/`)**, never `MAR-in` or `MARE-in`. Spell phonetically or apply SSML/pronunciation overrides and verify rendered audio by ear.
 - **Voice memo distillation:** use standalone `voice-distill` (`bin/voice-distill --transcript <file>` or `--audio <file>`, plus `--check-tts` for Marin guardrails) to turn raw voice memos into crisp briefs and action lists.
+- **Narration TTS:** render voiceover with standalone `openrouter-tts` (`--profile studio`, default: ElevenLabs v4 → Fish Audio Drama 3 → Gemini 3.8 Flash TTS → Kokoro; `--profile realtime` for voice agents). It falls back on 429/5xx/format rejections and fails closed on `gpt-audio-mini`, which is banned for narration.
 
 ## 5-Beat Catch-Up Frame
 
