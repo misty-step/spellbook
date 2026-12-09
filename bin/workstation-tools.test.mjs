@@ -211,6 +211,10 @@ test('gemini-decision-1 routes decision models to the exact OpenRouter Decisions
     [['--model', 'typesafe/jev-1.14'], 'typesafe/jev-1.14', 'decisions'],
     [['--model', 'typesafe/jev-1.14-20261014'], 'typesafe/jev-1.14-20261014', 'decisions'],
     [['--model', 'typesafe/jev-router'], 'typesafe/jev-router', 'chat'],
+    [['--model', 'liquid/d1.3-ultra'], 'liquid/d1.3-ultra', 'decisions'],
+    [['--model', 'liquid/d1.3-ultra', '--api', 'auto'], 'liquid/d1.3-ultra', 'decisions'],
+    [['--model', 'cloudflare/clef-omni'], 'cloudflare/clef-omni', 'decisions'],
+    [['--model', 'heygen/heygen-decision-1-turbo'], 'heygen/heygen-decision-1-turbo', 'decisions'],
     [['--model', 'google/gemini-2.5-flash'], 'google/gemini-2.5-flash', 'chat'],
     [['--model', 'google/gemini-2.5-flash', '--api', 'decisions'], 'google/gemini-2.5-flash', 'decisions'],
     [['--api', 'chat'], 'google/gemini-decision-1', 'chat'],
@@ -768,7 +772,7 @@ test('openrouter-tts wraps audio/pcm replies in a 44-byte RIFF/WAVE header for .
 
 // --- Decisions and image fallback cascades (RADAR.md 2026-12-09) ---
 
-const TEXT_CASCADE = ['typesafe/jev-1.14', 'google/gemini-decision-1', 'liquid/d1.3-ultra', 'openai/gpt-6-luna-decisions'];
+const TEXT_CASCADE = ['liquid/d1.3-ultra', 'typesafe/jev-1.14', 'google/gemini-decision-1', 'openai/gpt-6-luna-decisions'];
 const MM_CASCADE = ['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni'];
 
 test('gemini-decision-1 --cascade text|multimodal plans every model on the Decisions API; default stays single-model', async () => {
@@ -797,9 +801,39 @@ test('gemini-decision-1 --cascade text|multimodal plans every model on the Decis
   assert.deepEqual(DECISION_CASCADES, { text: TEXT_CASCADE, multimodal: MM_CASCADE });
 });
 
+test('gemini-decision-1 --api auto resolves cascade slugs without a "decision" marker to the Decisions endpoint', () => {
+  const saved = process.env.OPENROUTER_DECISIONS_URL;
+  delete process.env.OPENROUTER_DECISIONS_URL;
+  try {
+    const { OPENROUTER_DECISIONS_URL, OPENROUTER_CHAT_URL, isDecisionsModel, resolveApi, endpointFor } = require('./gemini-decision-1');
+    assert.equal(OPENROUTER_DECISIONS_URL, 'https://openrouter.ai/api/alpha/decisions');
+    for (const model of ['liquid/d1.3-ultra', 'liquid/d1.3-ultra-20261209', 'cloudflare/clef-omni', 'heygen/heygen-decision-1-turbo', ...TEXT_CASCADE, ...MM_CASCADE]) {
+      assert.equal(isDecisionsModel(model), true, model);
+      const api = resolveApi('openrouter', { api: 'auto', model });
+      assert.equal(api, 'decisions', model);
+      assert.equal(endpointFor(api, model), OPENROUTER_DECISIONS_URL, model);
+    }
+    assert.equal(endpointFor(resolveApi('openrouter', { api: 'auto', model: 'google/gemini-2.5-flash' }), 'google/gemini-2.5-flash'), OPENROUTER_CHAT_URL);
+  } finally {
+    if (saved !== undefined) process.env.OPENROUTER_DECISIONS_URL = saved;
+  }
+});
+
+test('gemini-decision-1 --model liquid/d1.3-ultra --api auto (no --cascade) calls POST /api/alpha/decisions, never chat/completions', async () => {
+  await withDecisionsServer(decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.95]))), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--model', 'liquid/d1.3-ultra', '--api', 'auto', '--text', 'evidence', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => [r.method, r.url, r.body.model]), [['POST', '/api/alpha/decisions', 'liquid/d1.3-ultra']]);
+    const out = JSON.parse(res.stdout);
+    assert.equal(out.verdict, 'PASS');
+    assert.equal(out.api, 'decisions');
+    assert.equal('cascade' in out, false);
+  });
+});
+
 test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 401 and 422', async () => {
   const pass = decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.93])));
-  const failing = { 'typesafe/jev-1.14': { status: 503, json: { error: { message: 'no healthy upstream' } } }, 'google/gemini-decision-1': { status: 429, json: { error: { message: 'rate limited' } } }, 'liquid/d1.3-ultra': { status: 400, json: { error: { message: 'provider rejected state' } } } };
+  const failing = { 'liquid/d1.3-ultra': { status: 503, json: { error: { message: 'no healthy upstream' } } }, 'typesafe/jev-1.14': { status: 429, json: { error: { message: 'rate limited' } } }, 'google/gemini-decision-1': { status: 400, json: { error: { message: 'provider rejected state' } } } };
   await withDecisionsServer((body) => failing[body.model] || pass(body), async (env, requests) => {
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence', '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
@@ -809,9 +843,9 @@ test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 40
     assert.equal(out.model, 'openai/gpt-6-luna-decisions');
     assert.equal(out.fallback_used, true);
     assert.deepEqual(out.attempts.map((a) => [a.model, a.ok, a.status ?? null]), [
-      ['typesafe/jev-1.14', false, 503], ['google/gemini-decision-1', false, 429], ['liquid/d1.3-ultra', false, 400], ['openai/gpt-6-luna-decisions', true, null],
+      ['liquid/d1.3-ultra', false, 503], ['typesafe/jev-1.14', false, 429], ['google/gemini-decision-1', false, 400], ['openai/gpt-6-luna-decisions', true, null],
     ]);
-    assert.match(res.stderr, /cascade: typesafe\/jev-1\.14 failed \(OpenRouter Decisions HTTP 503: no healthy upstream\)/);
+    assert.match(res.stderr, /cascade: liquid\/d1\.3-ultra failed \(OpenRouter Decisions HTTP 503: no healthy upstream\)/);
   });
   // Malformed answers advance too; an auth failure stops the cascade at once.
   await withDecisionsServer((body) => (body.model === 'google/gemini-decision-1' ? { json: { nope: true } } : pass(body)), async (env, requests) => {
@@ -823,7 +857,7 @@ test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 40
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence'], { env });
     assert.equal(res.status, 1);
     assert.equal(requests.length, 1);
-    assert.match(res.stderr, /every cascade model failed: typesafe\/jev-1\.14: OpenRouter Decisions HTTP 401/);
+    assert.match(res.stderr, /every cascade model failed: liquid\/d1\.3-ultra: OpenRouter Decisions HTTP 401/);
     assert.equal(res.stderr.includes(OR_KEY), false);
   });
   // A 422 (and any other non-retryable 4xx) stops the cascade after one request, like 401/402/403.
@@ -831,7 +865,7 @@ test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 40
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence'], { env });
     assert.equal(res.status, 1);
     assert.equal(requests.length, 1);
-    assert.match(res.stderr, /every cascade model failed: typesafe\/jev-1\.14: OpenRouter Decisions HTTP 422/);
+    assert.match(res.stderr, /every cascade model failed: liquid\/d1\.3-ultra: OpenRouter Decisions HTTP 422/);
   });
   // Without --cascade a 503 is still a hard single-model failure (backwards compatible).
   await withDecisionsServer(() => ({ status: 503, json: { error: { message: 'down' } } }), async (env, requests) => {
@@ -962,7 +996,7 @@ test('gemini-decision-1 cascades always use the OpenRouter Decisions API and ski
     assert.equal(res.status, 2, extra.join(' '));
     assert.match(res.stderr, /always use OpenRouter \/api\/alpha\/decisions/);
   }
-  await withDecisionsServer((body) => (body.model === 'typesafe/jev-1.14' ? { status: 503, json: { error: { message: `echo ${OR_KEY}` } } } : decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9])))(body)), async (env) => {
+  await withDecisionsServer((body) => (body.model === 'liquid/d1.3-ultra' ? { status: 503, json: { error: { message: `echo ${OR_KEY}` } } } : decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9])))(body)), async (env) => {
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence', '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.equal(res.stdout.includes(OR_KEY) || res.stderr.includes(OR_KEY), false);
