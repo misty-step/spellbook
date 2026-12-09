@@ -21,6 +21,11 @@ Apply the [Foundations lens](../foundations-lens/SKILL.md) (One Thing at a Time 
 - **Collapse depth by default:** put deep prose, trade-off matrices, raw transcripts, and secondary receipts in closed `<details>` or inactive tabs so the unexpanded view scans in `<= 60` seconds (~2–3 screen heights).
 - **Show, don't tell:** replace prose with real SVG/Canvas charts, sparklines, comparison bars, or compact badges. Audit both viewports before publishing and halve prose if it reads like a wall of text.
 
+## Owner Briefing Altitude Law
+
+- **Speak at product, revenue, customer, and decision altitude:** owner briefings and executive videos show what shipped, what users or revenue gained, and what needs a decision.
+- **No plumbing vanity metrics:** never pad with internal infra counts (`0 leaked sandboxes`, `N/N sandboxes torn down`, Ed25519 receipt counts, work orders settled, CI logs). Surface plumbing **only** when it is broken or blocked and needs owner action.
+
 ## Interactive HTML Briefings & Media Craft
 
 - **Real data & evidence:** draw SVG/Canvas visuals from actual run numbers; embed playable `.mp4`/`.webm` walkthroughs and before/after captures beside the claims they prove. Keep video as embedded evidence rather than narrated slide decks.
