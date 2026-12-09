@@ -25,9 +25,19 @@ after(() => {
   for (const dir of tmpDirs) fs.rmSync(dir, { recursive: true, force: true });
 });
 
+// Ambient scoped keys on the operator's machine must never leak into a hermetic test run.
+// An `undefined` value in opts.env removes that variable entirely (truly unset, not empty).
+const SCOPED_KEY_ENVS = ['OPENROUTER_TTS_API_KEY', 'OPENROUTER_IMAGE_API_KEY', 'OPENROUTER_DECISIONS_API_KEY'];
+function hermeticEnv(extra = {}) {
+  const env = { ...process.env };
+  for (const k of SCOPED_KEY_ENVS) delete env[k];
+  for (const [k, v] of Object.entries(extra)) if (v === undefined) delete env[k]; else env[k] = v;
+  return env;
+}
+
 function run(bin, args, opts = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(bin, args, { env: { ...process.env, ...opts.env }, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(bin, args, { env: hermeticEnv(opts.env), stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '', stderr = '';
     child.stdout.on('data', (d) => { stdout += d; });
     child.stderr.on('data', (d) => { stderr += d; });
@@ -363,7 +373,7 @@ test('gemini-decision-1 surfaces Decisions HTTP and schema errors without leakin
 
   const noKey = await run(GD1, ['--boundary', 'design', '--mode', 'live', '--model', 'typesafe/jev-1.14', '--text', 'evidence'], { env: { ...DECISIONS_ENV, OPENROUTER_API_KEY: '', GEMINI_API_KEY: 'gm-test' } });
   assert.equal(noKey.status, 1);
-  assert.match(noKey.stderr, /missing API key for typesafe\/jev-1\.14: set OPENROUTER_API_KEY/);
+  assert.match(noKey.stderr, /missing API key for typesafe\/jev-1\.14: set OPENROUTER_DECISIONS_API_KEY/);
 });
 
 test('gemini-decision-1 keeps chat/completions for non-decision OpenRouter models and --api chat', async () => {
@@ -707,7 +717,7 @@ test('openrouter-tts stops on auth errors, reports every attempt, and fails when
   assert.match(unreachable.stderr, /deepgram\/aura-2: request failed/);
   const noKey = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3')], { env: { ...TTS_ENV, OPENROUTER_API_KEY: '' } });
   assert.equal(noKey.status, 1);
-  assert.match(noKey.stderr, /missing OPENROUTER_API_KEY/);
+  assert.match(noKey.stderr, /missing OPENROUTER_TTS_API_KEY/);
 });
 
 test('openrouter-tts realtime profile reads --text-file and calls eleven-v4-turbo first', async () => {
@@ -887,7 +897,7 @@ async function withImageServer(reply, fn) {
     req.on('end', () => {
       const body = JSON.parse(raw);
       const imagesApi = req.url === '/api/v1/images';
-      requests.push(Object.assign(body, { _url: req.url }));
+      requests.push(Object.defineProperty(Object.assign(body, { _url: req.url }), '_auth', { value: req.headers.authorization }));
       const { status = 200, message, noImage, cost } = reply(body);
       const ok = imagesApi
         ? (noImage ? { data: [] } : { created: 1, data: [{ b64_json: imagesPng.toString('base64'), media_type: 'image/png' }], usage: { cost: 0.0075 } })
@@ -1189,4 +1199,149 @@ test('gemini-decision-1 rejects binary stdin (--input -) with exit 2 and zero HT
     }
     assert.equal(requests.length, 0);
   });
+});
+
+// --- Wave P1: scoped OpenRouter keys (never depend on the shared OPENROUTER_API_KEY) + phonetic TTS ---
+
+const TTS_KEY = 'sk-or-tts-scoped-DO-NOT-LEAK';
+const IMAGE_KEY = 'sk-or-image-scoped-DO-NOT-LEAK';
+const DECISIONS_KEY = 'sk-or-decisions-scoped-DO-NOT-LEAK';
+const noLeak = (res, ...keys) => keys.forEach((k) => assert.equal(res.stdout.includes(k) || res.stderr.includes(k), false, `leaked ${k}`));
+
+test('openrouter-tts prefers OPENROUTER_TTS_API_KEY, works with OPENROUTER_API_KEY unset, and falls back only when set', async () => {
+  await withSpeechServer(() => ({ bytes: MP3 }), async (env, requests) => {
+    const out = path.join(makeTmp(), 'a.mp3');
+    const both = await run(TTS, ['--text', 'x', '--out', out, '--fallbacks', 'none', '--model', 'deepgram/aura-2'], { env: { ...env, OPENROUTER_TTS_API_KEY: TTS_KEY } });
+    assert.equal(both.status, 0, both.stderr);
+    assert.equal(requests.at(-1).headers.authorization, `Bearer ${TTS_KEY}`, 'scoped key beats OPENROUTER_API_KEY');
+
+    const scopedOnly = { ...env, OPENROUTER_TTS_API_KEY: TTS_KEY, OPENROUTER_API_KEY: undefined };
+    const only = await run(TTS, ['--text', 'x', '--out', out, '--fallbacks', 'none', '--model', 'deepgram/aura-2'], { env: scopedOnly });
+    assert.equal(only.status, 0, only.stderr);
+    assert.equal(requests.at(-1).headers.authorization, `Bearer ${TTS_KEY}`);
+
+    const fallback = await run(TTS, ['--text', 'x', '--out', out, '--fallbacks', 'none', '--model', 'deepgram/aura-2'], { env: { ...env, OPENROUTER_TTS_API_KEY: '' } });
+    assert.equal(fallback.status, 0, fallback.stderr);
+    assert.equal(requests.at(-1).headers.authorization, `Bearer ${OR_KEY}`, 'explicitly set OPENROUTER_API_KEY is the fallback');
+    assert.equal(requests.length, 3);
+  });
+  const { resolveKey } = require('./openrouter-tts');
+  assert.equal(resolveKey({ OPENROUTER_TTS_API_KEY: 'a', OPENROUTER_API_KEY: 'b' }), 'a');
+  assert.equal(resolveKey({ OPENROUTER_API_KEY: 'b' }), 'b');
+  assert.equal(resolveKey({}), null);
+});
+
+test('openrouter-tts fails closed naming OPENROUTER_TTS_API_KEY and redacts both keys from errors', async () => {
+  await withSpeechServer(() => ({ bytes: MP3 }), async (env, requests) => {
+    const bare = { ...env, OPENROUTER_TTS_API_KEY: '', OPENROUTER_API_KEY: undefined };
+    const none = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3')], { env: bare });
+    assert.equal(none.status, 1);
+    assert.match(none.stderr, /missing OPENROUTER_TTS_API_KEY/);
+    assert.equal(requests.length, 0, 'no key means zero HTTP requests');
+  });
+  await withSpeechServer(() => jsonError(401, `bad header Bearer ${TTS_KEY} shared=${OR_KEY}`), async (env) => {
+    for (const extra of [['--json'], []]) {
+      const res = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3'), ...extra], { env: { ...env, OPENROUTER_TTS_API_KEY: TTS_KEY } });
+      assert.equal(res.status, 1);
+      noLeak(res, TTS_KEY, OR_KEY);
+      assert.match(res.stdout + res.stderr, /Bearer \[REDACTED\] shared=\[REDACTED\]/);
+    }
+  });
+});
+
+test('openrouter-tts respells Marin, San Rafael and Petaluma in --dry-run --json; --no-phonetic keeps text verbatim', async () => {
+  const text = 'Welcome to Marin County: San Rafael, Petaluma, Sausalito and Corte Madera. Marina stays.';
+  const env = { ...TTS_ENV, OPENROUTER_API_KEY: '' };
+  const res = await run(TTS, ['--text', text, '--dry-run', '--json'], { env });
+  assert.equal(res.status, 0, res.stderr);
+  const plan = JSON.parse(res.stdout);
+  assert.equal(plan.phonetic, true);
+  assert.equal(plan.source_text, text);
+  assert.equal(plan.spoken_text, 'Welcome to Muh-rin County: San Ruh-fell, Pet-uh-loo-muh, Saw-suh-lee-toe and Cor-tay Muh-dare-uh. Marina stays.');
+  assert.deepEqual(plan.substitutions.map((x) => [x.from, x.to, x.count]), [
+    ['Marin', 'Muh-rin', 1], ['San Rafael', 'San Ruh-fell', 1], ['Petaluma', 'Pet-uh-loo-muh', 1],
+    ['Sausalito', 'Saw-suh-lee-toe', 1], ['Corte Madera', 'Cor-tay Muh-dare-uh', 1],
+  ]);
+  assert.equal(plan.input_chars, plan.spoken_text.length);
+  assert.equal(plan.cascade[0].input_chars, plan.spoken_text.length);
+
+  const raw = JSON.parse((await run(TTS, ['--text', text, '--dry-run', '--json', '--no-phonetic'], { env })).stdout);
+  assert.equal(raw.phonetic, false);
+  assert.equal(raw.spoken_text, text);
+  assert.deepEqual(raw.substitutions, []);
+
+  const { normalizePronunciation } = require('./openrouter-tts');
+  assert.equal(normalizePronunciation('MARIN! marin? (Marin)').text, 'MUH-RIN! muh-rin? (Muh-rin)');
+
+  // The normalized text, not the source, is what reaches the provider.
+  await withSpeechServer(() => ({ bytes: MP3 }), async (srv, requests) => {
+    const out = path.join(makeTmp(), 'a.mp3');
+    await run(TTS, ['--text', 'Marin trails.', '--out', out, '--fallbacks', 'none', '--model', 'deepgram/aura-2'], { env: srv });
+    await run(TTS, ['--text', 'Marin trails.', '--out', out, '--fallbacks', 'none', '--model', 'deepgram/aura-2', '--no-phonetic'], { env: srv });
+    assert.deepEqual(requests.map((r) => r.body.input), ['Muh-rin trails.', 'Marin trails.']);
+  });
+});
+
+test('nano-banana-3 prefers OPENROUTER_IMAGE_API_KEY, fails closed naming it, and redacts both keys', async () => {
+  const dir = makeTmp();
+  const args = (n, ledger = path.join(dir, 'l.jsonl')) => ['--prompt', 'p', '--out', path.join(dir, `${n}.png`), '--ledger', ledger, '--approved', '--model', 'google/gemini-nano-banana-3'];
+  await withImageServer(() => ({}), async (env, requests) => {
+    const scopedOnly = { ...env, OPENROUTER_IMAGE_API_KEY: IMAGE_KEY, OPENROUTER_API_KEY: undefined };
+    const only = await run(NB3, args('a'), { env: scopedOnly });
+    assert.equal(only.status, 0, only.stderr);
+    assert.equal(requests.at(-1)._auth, `Bearer ${IMAGE_KEY}`);
+
+    const both = await run(NB3, args('b'), { env: { ...env, OPENROUTER_IMAGE_API_KEY: IMAGE_KEY } });
+    assert.equal(both.status, 0, both.stderr);
+    assert.equal(requests.at(-1)._auth, `Bearer ${IMAGE_KEY}`, 'scoped key beats OPENROUTER_API_KEY');
+
+    const fallback = await run(NB3, args('c'), { env });
+    assert.equal(fallback.status, 0, fallback.stderr);
+    assert.equal(requests.at(-1)._auth, `Bearer ${OR_KEY}`);
+
+    const bare = { ...env, OPENROUTER_API_KEY: undefined };
+    const none = await run(NB3, args('d'), { env: bare });
+    assert.equal(none.status, 1);
+    assert.match(none.stderr, /missing API key: set OPENROUTER_IMAGE_API_KEY/);
+    assert.equal(requests.length, 3);
+  });
+  await withImageServer(() => ({ status: 401, message: `bad Bearer ${IMAGE_KEY} shared=${OR_KEY}` }), async (env) => {
+    const ledger = path.join(dir, 'leak.jsonl');
+    const res = await run(NB3, args('e', ledger), { env: { ...env, OPENROUTER_IMAGE_API_KEY: IMAGE_KEY } });
+    assert.equal(res.status, 1);
+    noLeak(res, IMAGE_KEY, OR_KEY);
+    assert.match(res.stderr, /\[REDACTED\] shared=\[REDACTED\]/);
+    if (fs.existsSync(ledger)) assert.equal(/DO-NOT-LEAK/.test(fs.readFileSync(ledger, 'utf8')), false);
+  });
+});
+
+test('gemini-decision-1 prefers OPENROUTER_DECISIONS_API_KEY, fails closed naming it, and redacts both keys', async () => {
+  const args = ['--boundary', 'design', '--mode', 'live', '--model', 'typesafe/jev-1.14', '--text', 'evidence', '--json'];
+  await withDecisionsServer(decisionsReply({}), async (env, requests) => {
+    const scopedOnly = { ...env, OPENROUTER_DECISIONS_API_KEY: DECISIONS_KEY, OPENROUTER_API_KEY: undefined };
+    await run(GD1, args, { env: scopedOnly });
+    assert.equal(requests.at(-1).headers.authorization, `Bearer ${DECISIONS_KEY}`);
+
+    await run(GD1, args, { env: { ...env, OPENROUTER_DECISIONS_API_KEY: DECISIONS_KEY } });
+    assert.equal(requests.at(-1).headers.authorization, `Bearer ${DECISIONS_KEY}`, 'scoped key beats OPENROUTER_API_KEY');
+
+    await run(GD1, args, { env });
+    assert.equal(requests.at(-1).headers.authorization, `Bearer ${OR_KEY}`);
+
+    const bare = { ...env, OPENROUTER_API_KEY: undefined };
+    const none = await run(GD1, args, { env: bare });
+    assert.equal(none.status, 1);
+    assert.match(none.stderr, /missing API key for typesafe\/jev-1\.14: set OPENROUTER_DECISIONS_API_KEY/);
+    assert.equal(requests.length, 3);
+  });
+  await withDecisionsServer(() => ({ status: 401, json: { error: { message: `bad Bearer ${DECISIONS_KEY} shared=${OR_KEY}` } } }), async (env) => {
+    const res = await run(GD1, args, { env: { ...env, OPENROUTER_DECISIONS_API_KEY: DECISIONS_KEY } });
+    assert.equal(res.status, 1);
+    noLeak(res, DECISIONS_KEY, OR_KEY);
+    assert.match(res.stdout + res.stderr, /\[REDACTED\] shared=\[REDACTED\]/);
+  });
+  const { openrouterKey } = require('./gemini-decision-1');
+  assert.equal(openrouterKey({ OPENROUTER_DECISIONS_API_KEY: 'a', OPENROUTER_API_KEY: 'b' }), 'a');
+  assert.equal(openrouterKey({ OPENROUTER_API_KEY: 'b' }), 'b');
+  assert.equal(openrouterKey({}), null);
 });

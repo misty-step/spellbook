@@ -123,7 +123,7 @@ Options:
   --json                     Emit structured JSON
   -h, --help                 Show help
 
-Env: OPENROUTER_API_KEY, GEMINI_API_KEY; OPENROUTER_DECISIONS_URL, OPENROUTER_BASE_URL (chat),
+Env: OPENROUTER_DECISIONS_API_KEY (scoped, preferred; OPENROUTER_API_KEY only as fallback), GEMINI_API_KEY; OPENROUTER_DECISIONS_URL, OPENROUTER_BASE_URL (chat),
 GEMINI_BASE_URL override endpoints for testing.
 
 Exit codes: 0 PASS (or dry-run), 1 FAIL or error, 2 usage error, 3 ESCALATE (mid-band human-eyes review).`;
@@ -241,8 +241,14 @@ function isDecisionsModel(model) {
   return DECISIONS_MODEL_RE.test(model) || KNOWN_DECISIONS_MODELS.some((m) => model === m || model.startsWith(`${m}-`));
 }
 
+// Scoped key first so this tool never depends on the shared OPENROUTER_API_KEY; that is only an explicit fallback.
+const OPENROUTER_KEY_ENVS = Object.freeze(['OPENROUTER_DECISIONS_API_KEY', 'OPENROUTER_API_KEY']);
+function openrouterKey(env = process.env) {
+  return OPENROUTER_KEY_ENVS.map((k) => env[k]).find(Boolean) || null;
+}
+
 function resolveProvider(requested, model) {
-  const hasOr = Boolean(process.env.OPENROUTER_API_KEY);
+  const hasOr = Boolean(openrouterKey());
   const hasGm = Boolean(process.env.GEMINI_API_KEY);
   if (requested === 'openrouter') return hasOr ? 'openrouter' : null;
   if (requested === 'gemini') return hasGm ? 'gemini' : null;
@@ -267,7 +273,7 @@ function endpointFor(api, model) {
 // Upstream error bodies can echo request headers; never let a key reach stdout or stderr.
 function redact(s) {
   let out = String(s);
-  for (const k of [process.env.OPENROUTER_API_KEY, process.env.GEMINI_API_KEY]) if (k) out = out.split(k).join('[REDACTED]');
+  for (const k of [...OPENROUTER_KEY_ENVS, 'GEMINI_API_KEY'].map((name) => process.env[name])) if (k) out = out.split(k).join('[REDACTED]');
   return out;
 }
 
@@ -309,7 +315,7 @@ async function evaluateDecisions(opts, invariants, evidence) {
   try {
     res = await fetch(endpoint, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'X-Title': 'spellbook gemini-decision-1' },
+      headers: { Authorization: `Bearer ${openrouterKey()}`, 'Content-Type': 'application/json', 'X-Title': 'spellbook gemini-decision-1' },
       body: JSON.stringify(decisionsRequest(opts, invariants, evidence)),
       signal: AbortSignal.timeout(DECISIONS_TIMEOUT_MS),
     });
@@ -367,7 +373,7 @@ async function evaluateLive(opts, invariants, evidence, provider) {
     for (const ev of evidence) content.push(ev.kind === 'image' ? { type: 'image_url', image_url: { url: `data:${ev.mime};base64,${ev.b64}` } } : { type: 'text', text: `[${ev.source}]\n${ev.text}` });
     const res = await fetch(endpointFor('chat', opts.model), {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${openrouterKey()}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: opts.model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content }] }),
     });
     const body = await res.json().catch(() => ({}));
@@ -455,7 +461,7 @@ async function main() {
     if (evidence.length === 0) throw Object.assign(new Error('--mode live requires at least one --input or --text evidence item'), { code: 2 });
     const runOne = (model) => {
       const provider = resolveProvider(opts.provider, model);
-      if (!provider) throw Object.assign(new Error(`missing API key for ${model}: set ${/^[^/]+\//.test(model) && !model.startsWith('google/') ? 'OPENROUTER_API_KEY' : 'GEMINI_API_KEY or OPENROUTER_API_KEY'}`), { code: 1 });
+      if (!provider) throw Object.assign(new Error(`missing API key for ${model}: set ${/^[^/]+\//.test(model) && !model.startsWith('google/') ? 'OPENROUTER_DECISIONS_API_KEY (or OPENROUTER_API_KEY fallback)' : 'GEMINI_API_KEY or OPENROUTER_DECISIONS_API_KEY (or OPENROUTER_API_KEY fallback)'}`), { code: 1 });
       if (provider === 'gemini' && opts.api !== 'auto') throw Object.assign(new Error('--api applies to --provider openrouter only'), { code: 2 });
       return evaluateLive({ ...opts, model }, invariants, evidence, provider);
     };
@@ -491,7 +497,7 @@ async function main() {
   process.exitCode = verdict === 'PASS' ? 0 : verdict === 'ESCALATE' ? 3 : 1;
 }
 
-module.exports = { DECISION_CASCADES, OPENROUTER_DECISIONS_URL, OPENROUTER_CHAT_URL, modelChain, isDecisionsModel, resolveApi, endpointFor };
+module.exports = { OPENROUTER_KEY_ENVS, openrouterKey, DECISION_CASCADES, OPENROUTER_DECISIONS_URL, OPENROUTER_CHAT_URL, modelChain, isDecisionsModel, resolveApi, endpointFor };
 
 if (require.main === module) {
   main().catch((err) => {
