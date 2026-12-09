@@ -158,3 +158,217 @@ test('voice-distill distills stdin transcripts offline and guards Marin TTS pron
   assert.equal(ok.status, 0);
   assert.deepEqual(JSON.parse(ok.stdout).tts_warnings, []);
 });
+
+// --- gemini-decision-1 on the OpenRouter Decisions API (POST /api/alpha/decisions) ---
+
+const OR_KEY = 'sk-or-test-DO-NOT-LEAK';
+const DISPATCH_IDS = ['single_scope', 'explicit_proof_plan', 'gates_respected', 'subtraction_checked'];
+const noul = (p) => ({ type: 'noul', noul: p });
+
+async function withDecisionsServer(reply, fn) {
+  const requests = [];
+  const server = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (d) => { raw += d; });
+    req.on('end', () => {
+      let body = null;
+      try { body = JSON.parse(raw); } catch { /* recorded as null */ }
+      requests.push({ method: req.method, url: req.url, headers: req.headers, body });
+      const { status = 200, json, text } = reply(body);
+      res.writeHead(status, { 'Content-Type': json === undefined ? 'text/plain' : 'application/json', Connection: 'close' });
+      res.end(json === undefined ? text ?? '' : JSON.stringify(json));
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const env = {
+    OPENROUTER_API_KEY: OR_KEY, GEMINI_API_KEY: '', GEMINI_DECISION_MODEL: '',
+    OPENROUTER_DECISIONS_URL: `http://127.0.0.1:${server.address().port}/api/alpha/decisions`,
+    // Any chat/completions call would hit this path and fail the URL assertion below.
+    OPENROUTER_BASE_URL: `http://127.0.0.1:${server.address().port}/api/v1/chat/completions`,
+  };
+  try { return await fn(env, requests); } finally { server.close(); }
+}
+
+function decisionsReply(scores, extra = {}) {
+  return (body) => ({
+    json: {
+      id: 'gen-dec-test-1', model: `${body?.model ?? 'unknown'}-20261111`, provider: 'Google AI Studio',
+      answers: Object.fromEntries(Object.entries(scores).map(([id, a]) => [id, typeof a === 'number' ? noul(a) : a])),
+      usage: { input_tokens: 448, output_tokens: 0, cost: 0.0000448 },
+      ...extra,
+    },
+  });
+}
+
+const DECISIONS_ENV = { OPENROUTER_API_KEY: OR_KEY, GEMINI_API_KEY: '', OPENROUTER_DECISIONS_URL: '', OPENROUTER_BASE_URL: '', GEMINI_DECISION_MODEL: '' };
+
+test('gemini-decision-1 routes decision models to the exact OpenRouter Decisions endpoint (dry-run)', async () => {
+  const cases = [
+    [[], 'google/gemini-decision-1', 'decisions'],
+    [['--model', 'google/gemini-decision-1-20261111'], 'google/gemini-decision-1-20261111', 'decisions'],
+    [['--model', 'typesafe/jev-1.14'], 'typesafe/jev-1.14', 'decisions'],
+    [['--model', 'typesafe/jev-1.14-20261014'], 'typesafe/jev-1.14-20261014', 'decisions'],
+    [['--model', 'typesafe/jev-router'], 'typesafe/jev-router', 'chat'],
+    [['--model', 'google/gemini-2.5-flash'], 'google/gemini-2.5-flash', 'chat'],
+    [['--model', 'google/gemini-2.5-flash', '--api', 'decisions'], 'google/gemini-2.5-flash', 'decisions'],
+    [['--api', 'chat'], 'google/gemini-decision-1', 'chat'],
+  ];
+  for (const [extra, model, api] of cases) {
+    const res = await run(GD1, ['--boundary', 'proof', '--dry-run', '--provider', 'openrouter', '--json', ...extra], { env: DECISIONS_ENV });
+    assert.equal(res.status, 0, res.stderr);
+    const body = JSON.parse(res.stdout);
+    assert.equal(body.model, model);
+    assert.equal(body.provider, 'openrouter');
+    assert.equal(body.api, api, `${model} ${extra.join(' ')}`);
+    assert.equal(body.endpoint, api === 'decisions' ? 'https://openrouter.ai/api/alpha/decisions' : 'https://openrouter.ai/api/v1/chat/completions');
+  }
+  // auto prefers Gemini only for google/* slugs; Jev exists only on OpenRouter.
+  const both = { ...DECISIONS_ENV, GEMINI_API_KEY: 'gm-test' };
+  const jev = JSON.parse((await run(GD1, ['--boundary', 'design', '--model', 'typesafe/jev-1.14', '--json'], { env: both })).stdout);
+  assert.deepEqual([jev.provider, jev.api], ['openrouter', 'decisions']);
+  const gem = JSON.parse((await run(GD1, ['--boundary', 'design', '--json'], { env: both })).stdout);
+  assert.deepEqual([gem.provider, gem.api], ['gemini', 'gemini']);
+
+  const bad = await run(GD1, ['--boundary', 'design', '--api', 'responses'], { env: DECISIONS_ENV });
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /--api must be auto, decisions, or chat/);
+});
+
+test('gemini-decision-1 live OpenRouter call sends the exact Decisions schema with text + image evidence', async () => {
+  const dir = makeTmp();
+  const png = path.join(dir, 'shot.png');
+  const pngBytes = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
+  fs.writeFileSync(png, pngBytes);
+  const notes = path.join(dir, 'brief.md');
+  fs.writeFileSync(notes, '# Brief\nOne outcome.');
+
+  await withDecisionsServer(decisionsReply({ single_scope: 0.95, explicit_proof_plan: 0.91, gates_respected: 0.99, subtraction_checked: 0.55, custom_1: 0.97 }), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--provider', 'openrouter', '--text', 'Ship one focused slice.', '--input', notes, '--input', png, '--invariant', 'Is the change reversible?', '--json'], { env });
+    assert.equal(res.status, 3, res.stderr);
+    assert.equal(requests.length, 1);
+    const [req] = requests;
+    assert.equal(req.method, 'POST');
+    assert.equal(req.url, '/api/alpha/decisions');
+    assert.equal(req.headers.authorization, `Bearer ${OR_KEY}`);
+    assert.equal(req.headers['content-type'], 'application/json');
+    assert.equal(req.headers['x-title'], 'spellbook gemini-decision-1');
+
+    assert.deepEqual(Object.keys(req.body).sort(), ['model', 'questions', 'state']);
+    assert.equal(req.body.model, 'google/gemini-decision-1');
+    assert.deepEqual(req.body.state, [
+      '[inline]\nShip one focused slice.',
+      `[${notes}]\n# Brief\nOne outcome.`,
+      { type: 'image_url', image_url: { url: `data:image/png;base64,${pngBytes.toString('base64')}` } },
+    ]);
+    assert.deepEqual(Object.keys(req.body.questions), [...DISPATCH_IDS, 'custom_1']);
+    for (const [id, q] of Object.entries(req.body.questions)) {
+      assert.deepEqual(Object.keys(q).sort(), ['criteria', 'instructions', 'type'], id);
+      assert.equal(q.type, 'noul');
+      assert.match(q.instructions, /^Boundary "dispatch"\. /);
+      assert.deepEqual(Object.keys(q.criteria).sort(), ['false', 'true']);
+    }
+    assert.match(req.body.questions.custom_1.instructions, /Is the change reversible\?$/);
+    assert.match(req.body.questions.single_scope.instructions, /one clear user outcome/);
+    // No chat/completions artefacts leak into the Decisions payload.
+    assert.equal(JSON.stringify(req.body).includes('response_format'), false);
+
+    const out = JSON.parse(res.stdout);
+    assert.equal(out.schema, 'spellbook.gemini-decision-1/v1');
+    assert.equal(out.verdict, 'ESCALATE');
+    assert.equal(out.api, 'decisions');
+    assert.equal(out.endpoint, env.OPENROUTER_DECISIONS_URL);
+    assert.equal(out.served_model, 'google/gemini-decision-1-20261111');
+    assert.equal(out.upstream_provider, 'Google AI Studio');
+    assert.equal(out.generation_id, 'gen-dec-test-1');
+    assert.ok(Number.isInteger(out.latency_ms) && out.latency_ms >= 0);
+    assert.deepEqual(out.usage, { input_tokens: 448, output_tokens: 0, cost_usd: 0.0000448 });
+    assert.deepEqual(out.results.map((r) => [r.id, r.probability, r.decision]), [
+      ['single_scope', 0.95, 'YES'], ['explicit_proof_plan', 0.91, 'YES'], ['gates_respected', 0.99, 'YES'],
+      ['subtraction_checked', 0.55, 'ESCALATE'], ['custom_1', 0.97, 'YES'],
+    ]);
+    assert.equal(res.stdout.includes(OR_KEY) || res.stderr.includes(OR_KEY), false);
+  });
+});
+
+test('gemini-decision-1 supports typesafe/jev-1.14 on the Decisions API and reports latency and cost in text mode', async () => {
+  await withDecisionsServer(decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9]))), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--model', 'typesafe/jev-1.14-20261014', '--text', 'evidence'], { env: { ...env, GEMINI_API_KEY: 'gm-test' } });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests[0].url, '/api/alpha/decisions');
+    assert.equal(requests[0].body.model, 'typesafe/jev-1.14-20261014');
+    assert.match(res.stdout, /^VERDICT: PASS \(boundary=dispatch, mode=live\)/);
+    assert.match(res.stdout, /\[YES\] single_scope \(p=0\.9\): p_yes=0\.9/);
+    assert.match(res.stdout, /api=decisions served_model=typesafe\/jev-1\.14-20261014-20261111 latency_ms=\d+ input_tokens=448 cost_usd=0\.0000448/);
+  });
+});
+
+test('gemini-decision-1 classifies Decisions probabilities against inclusive thresholds and fails closed', async () => {
+  const scenarios = [
+    // [scores, extra args, expected exit, expected decisions]
+    [[0.8, 0.95, 0.99, 0.81], [], 0, ['YES', 'YES', 'YES', 'YES']],
+    [[0.2, 0.95, 0.99, 0.95], [], 1, ['NO', 'YES', 'YES', 'YES']],
+    [[0.79, 0.95, 0.21, 0.95], [], 3, ['ESCALATE', 'YES', 'ESCALATE', 'YES']],
+    [[0.55, 0.95, 0.99, 0.95], ['--pass-threshold', '0.5'], 0, ['YES', 'YES', 'YES', 'YES']],
+    [[0.55, 0.95, 0.99, 0.95], ['--fail-threshold', '0.6', '--pass-threshold', '0.9'], 1, ['NO', 'YES', 'YES', 'YES']],
+    [[0, 1, 1, 1], [], 1, ['NO', 'YES', 'YES', 'YES']],
+    [[{ type: 'refusal' }, 0.95, 0.99, 0.95], [], 3, ['ESCALATE', 'YES', 'YES', 'YES']],
+    [[1.2, 0.95, 0.99, 0.95], [], 3, ['ESCALATE', 'YES', 'YES', 'YES']],
+    [[{ type: 'noul', noul: '0.9' }, 0.95, 0.99, 0.95], [], 3, ['ESCALATE', 'YES', 'YES', 'YES']],
+    [[{ type: 'choice', choice: 'yes' }, 0.95, 0.99, 0.95], [], 3, ['ESCALATE', 'YES', 'YES', 'YES']],
+    [[undefined, 0.95, 0.99, 0.95], [], 3, ['ESCALATE', 'YES', 'YES', 'YES']],
+  ];
+  for (const [scores, extra, status, decisions] of scenarios) {
+    const answers = Object.fromEntries(DISPATCH_IDS.map((id, i) => [id, scores[i]]).filter(([, v]) => v !== undefined));
+    await withDecisionsServer(decisionsReply(answers), async (env) => {
+      const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--text', 'evidence', '--json', ...extra], { env });
+      const label = JSON.stringify(scores) + extra.join(' ');
+      assert.equal(res.status, status, `${label}: ${res.stderr}`);
+      const out = JSON.parse(res.stdout);
+      assert.deepEqual(out.results.map((r) => r.decision), decisions, label);
+      const first = out.results[0];
+      if (decisions[0] === 'ESCALATE' && typeof scores[0] !== 'number') assert.equal(first.probability, null, label);
+      if (scores[0]?.type === 'refusal') assert.match(first.reason, /refused/);
+    });
+  }
+});
+
+test('gemini-decision-1 surfaces Decisions HTTP and schema errors without leaking the key', async () => {
+  const errors = [
+    [{ status: 400, json: { error: { code: 400, message: 'questions.single_scope: invalid question' } } }, /OpenRouter Decisions HTTP 400: questions\.single_scope: invalid question/],
+    [{ status: 403, json: { error: { code: 403, message: 'Key limit exceeded (monthly limit).' } } }, /OpenRouter Decisions HTTP 403: Key limit exceeded/],
+    [{ status: 502, text: '<html>bad gateway</html>' }, /OpenRouter Decisions HTTP 502/],
+    [{ status: 200, text: 'not json' }, /OpenRouter Decisions response has no answers object/],
+    [{ status: 200, json: { choices: [{ message: { content: '{}' } }] } }, /OpenRouter Decisions response has no answers object/],
+  ];
+  for (const [reply, pattern] of errors) {
+    await withDecisionsServer(() => reply, async (env, requests) => {
+      const res = await run(GD1, ['--boundary', 'design', '--mode', 'live', '--text', 'evidence', '--json'], { env });
+      assert.equal(res.status, 1, `${pattern}: ${res.stdout}`);
+      assert.match(res.stderr, pattern);
+      assert.equal(res.stdout, '');
+      assert.equal(requests[0].url, '/api/alpha/decisions');
+      assert.equal(res.stderr.includes(OR_KEY), false);
+    });
+  }
+
+  const unreachable = await run(GD1, ['--boundary', 'design', '--mode', 'live', '--text', 'evidence'], { env: { ...DECISIONS_ENV, OPENROUTER_DECISIONS_URL: 'http://127.0.0.1:1/api/alpha/decisions' } });
+  assert.equal(unreachable.status, 1);
+  assert.match(unreachable.stderr, /OpenRouter Decisions request failed/);
+
+  const noKey = await run(GD1, ['--boundary', 'design', '--mode', 'live', '--model', 'typesafe/jev-1.14', '--text', 'evidence'], { env: { ...DECISIONS_ENV, OPENROUTER_API_KEY: '', GEMINI_API_KEY: 'gm-test' } });
+  assert.equal(noKey.status, 1);
+  assert.match(noKey.stderr, /missing API key for typesafe\/jev-1\.14: set OPENROUTER_API_KEY/);
+});
+
+test('gemini-decision-1 keeps chat/completions for non-decision OpenRouter models and --api chat', async () => {
+  const chatReply = () => ({ json: { model: 'google/gemini-2.5-flash', choices: [{ message: { content: JSON.stringify({ results: DISPATCH_IDS.map((id) => ({ id, probability: 0.9, reason: 'ok' })) }) } }] } });
+  for (const extra of [['--model', 'google/gemini-2.5-flash'], ['--api', 'chat']]) {
+    await withDecisionsServer(chatReply, async (env, requests) => {
+      const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--provider', 'openrouter', '--text', 'evidence', '--json', ...extra], { env });
+      assert.equal(res.status, 0, res.stderr);
+      assert.equal(requests[0].url, '/api/v1/chat/completions');
+      assert.deepEqual(requests[0].body.response_format, { type: 'json_object' });
+      assert.equal(JSON.parse(res.stdout).api, 'chat');
+    });
+  }
+});
