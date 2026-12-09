@@ -1039,3 +1039,21 @@ test('gemini-decision-1 fails closed on raw audio/video/PDF --input instead of r
   assert.equal(ok.status, 0, ok.stderr);
   assert.match((await run(GD1, ['--help'])).stdout, /loads text and still images \(screenshots\) only/);
 });
+
+test('gemini-decision-1 fails closed on extra media extensions and arbitrary binary --input with zero HTTP requests', async () => {
+  const dir = makeTmp();
+  const aac = path.join(dir, 'sample.aac');
+  fs.writeFileSync(aac, Buffer.from([0xff, 0xf1, 0x50, 0x80]));
+  const blob = path.join(dir, 'blob.dat');
+  fs.writeFileSync(blob, Buffer.from([0xff, 0xf1, 0x00, 0x80]));
+  await withDecisionsServer(decisionsReply({}), async (env, requests) => {
+    const a = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--input', aac, '--json'], { env });
+    assert.equal(a.status, 2, a.stderr);
+    assert.match(a.stderr, /unsupported --input media/);
+    const b = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--input', blob, '--json'], { env });
+    assert.equal(b.status, 2, b.stderr);
+    assert.match(b.stderr, /unsupported binary file for text evidence.*pass UTF-8 text\/HTML\/JSON or still images, or call POST \/api\/alpha\/decisions directly/);
+    assert.equal(b.stdout, '');
+    assert.equal(requests.length, 0);
+  });
+});

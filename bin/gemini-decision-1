@@ -3,6 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { isUtf8 } = require('node:buffer');
 
 const DEFAULT_MODEL = process.env.GEMINI_DECISION_MODEL || 'google/gemini-decision-1';
 const OPENROUTER_DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions';
@@ -18,7 +19,7 @@ const DECISION_CASCADES = Object.freeze({
   multimodal: Object.freeze(['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni']),
 });
 // Raw media the CLI refuses to read: it loads text and still images only. Send these to POST /api/alpha/decisions directly.
-const UNSUPPORTED_MEDIA_EXTS = Object.freeze(['.mp4', '.mov', '.webm', '.mkv', '.mp3', '.wav', '.m4a', '.ogg', '.flac', '.pdf']);
+const UNSUPPORTED_MEDIA_EXTS = Object.freeze(['.mp4', '.mov', '.webm', '.mkv', '.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac', '.opus', '.aiff', '.aif', '.wma', '.avi', '.m4v', '.3gp', '.pdf']);
 const DECISIONS_MODEL_RE = /^[^/]+\/(?:jev-\d|[\w.-]*decisions?(?:$|[-.])|[\w.-]*-decide(?:$|[-.]))/i;
 const BOUNDARIES = Object.freeze({
   dispatch: [
@@ -195,7 +196,11 @@ function loadEvidence(opts) {
       const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png';
       parts.push({ kind: 'image', source: src, mime, b64: fs.readFileSync(src).toString('base64') });
     } else {
-      parts.push({ kind: 'text', source: src, text: fs.readFileSync(src, 'utf8') });
+      const buf = fs.readFileSync(src);
+      if (!isUtf8(buf) || buf.includes(0)) {
+        throw Object.assign(new Error(`unsupported binary file for text evidence: ${src}; pass UTF-8 text/HTML/JSON or still images, or call POST /api/alpha/decisions directly`), { code: 2 });
+      }
+      parts.push({ kind: 'text', source: src, text: buf.toString('utf8') });
     }
   }
   return parts;
