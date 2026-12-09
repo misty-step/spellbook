@@ -328,6 +328,14 @@
       "sha256": "3e26f2579141f9f972d6f93fde8c583c6189d6c1145e0fac806120dde26107f7",
       "bytes": 6227,
       "category": "verification"
+    },
+    {
+      "name": "visual-antislop-gate",
+      "description": "Measure and remove structural AI-slop on rendered UI: eyebrows, copy bloat, buried primary task (default and with secondary panels open), proportional currency, nested cards, CLS, overflow and external fonts; then a cold Sculptor subtraction pass and a cross-family screenshot critic with veto power.",
+      "path": "skills/visual-antislop-gate/SKILL.md",
+      "sha256": "a5a9a33f11fe2a7c0e8ff98d8617eca40527a82e31bf4b19f09f1142f39b48c6",
+      "bytes": 5102,
+      "category": "design"
     }
   ],
   "presets": {
