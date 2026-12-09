@@ -55,6 +55,8 @@ Options:
   --json                Emit structured JSON
   -h, --help            Show help
 
+Env: OPENROUTER_IMAGE_API_KEY (scoped, preferred; OPENROUTER_API_KEY only as fallback), GEMINI_API_KEY.
+
 Exit codes: 0 ok, 1 policy/cap/provider error, 2 usage error.`;
 
 function parseArgs(argv) {
@@ -112,8 +114,14 @@ function appendLedger(ledgerPath, row) {
   fs.appendFileSync(ledgerPath, `${JSON.stringify(row)}\n`, 'utf8');
 }
 
+// Scoped key first so this tool never depends on the shared OPENROUTER_API_KEY; that is only an explicit fallback.
+const OPENROUTER_KEY_ENVS = Object.freeze(['OPENROUTER_IMAGE_API_KEY', 'OPENROUTER_API_KEY']);
+function openrouterKey(env = process.env) {
+  return OPENROUTER_KEY_ENVS.map((k) => env[k]).find(Boolean) || null;
+}
+
 function resolveProvider(requested) {
-  const hasOr = Boolean(process.env.OPENROUTER_API_KEY);
+  const hasOr = Boolean(openrouterKey());
   const hasGm = Boolean(process.env.GEMINI_API_KEY);
   if (requested === 'openrouter') return hasOr ? 'openrouter' : null;
   if (requested === 'gemini') return hasGm ? 'gemini' : null;
@@ -123,7 +131,7 @@ function resolveProvider(requested) {
 // Upstream error bodies can echo request headers; never let a key reach stdout, stderr or the ledger.
 function redact(s) {
   let out = String(s);
-  for (const k of [process.env.OPENROUTER_API_KEY, process.env.GEMINI_API_KEY]) if (k) out = out.split(k).join('[REDACTED]');
+  for (const k of [...OPENROUTER_KEY_ENVS, 'GEMINI_API_KEY'].map((name) => process.env[name])) if (k) out = out.split(k).join('[REDACTED]');
   return out;
 }
 
@@ -155,7 +163,7 @@ async function postOpenRouter(url, payload) {
   try {
     res = await fetch(url, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${openrouterKey()}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
   } catch (err) {
@@ -260,7 +268,7 @@ async function main() {
     }, `DRY RUN arm=${opts.arm} model=${opts.model}${provider === 'openrouter' ? ` endpoint=${endpointFor(opts.model)}` : ''} size=${opts.size} est=$${estimated.toFixed(4)} remaining_after=$${(opts.cap - projected).toFixed(4)}`);
   }
   if (!opts.approved) throw Object.assign(new Error('D-187 human spend approval required: pass --approved or set NANO_BANANA_APPROVED=1'), { code: 1 });
-  if (!provider) throw Object.assign(new Error('missing API key: set OPENROUTER_API_KEY or GEMINI_API_KEY'), { code: 1 });
+  if (!provider) throw Object.assign(new Error('missing API key: set OPENROUTER_IMAGE_API_KEY (or OPENROUTER_API_KEY fallback) or GEMINI_API_KEY'), { code: 1 });
 
   let bytes;
   const attempts = [];
@@ -292,7 +300,7 @@ async function main() {
     `OK ${outPath} (${bytes.length} bytes, sha256=${sha256.slice(0, 12)}, est=$${estimated.toFixed(4)}, arm=${opts.arm})`);
 }
 
-module.exports = { IMAGE_CASCADE, EDIT_IMAGE_CASCADE, modelChain, endpointFor };
+module.exports = { OPENROUTER_KEY_ENVS, openrouterKey, IMAGE_CASCADE, EDIT_IMAGE_CASCADE, modelChain, endpointFor };
 
 if (require.main === module) {
   main().catch((err) => {

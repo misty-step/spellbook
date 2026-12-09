@@ -181,8 +181,8 @@
       "name": "nano-banana-3",
       "description": "Generate and edit earned bespoke visuals with the standalone nano-banana-3 CLI (OpenRouter/Gemini), enforcing D-187 per-arm spend caps, JSONL ledgering, and media craft rules.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "edd6b6e85ac40550a33c28b603ffc54c8ef3d60a4d9de1b9e686675d017bc5fd",
-      "bytes": 3174,
+      "sha256": "37b0fcc3ac943e80e7008e3051c2440b91ad82f0ef56a91e06e440f0e9f67cba",
+      "bytes": 3242,
       "category": "design"
     },
     {

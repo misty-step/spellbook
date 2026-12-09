@@ -25,6 +25,15 @@ const FAMILIES = Object.freeze([
 ]);
 const GENERIC = Object.freeze({ id: 'generic', voice: null, formats: ['mp3', 'wav', 'pcm'] });
 
+// Spoken-text pronunciation fixes: ElevenLabs and Fish Audio mangle these Bay Area names (Marin is muh-RIN).
+const PHONETIC_MAP = Object.freeze([
+  ['Marin', 'Muh-rin'],
+  ['San Rafael', 'San Ruh-fell'],
+  ['Petaluma', 'Pet-uh-loo-muh'],
+  ['Sausalito', 'Saw-suh-lee-toe'],
+  ['Corte Madera', 'Cor-tay Muh-dare-uh'],
+].map(([from, to]) => Object.freeze({ from, to, re: new RegExp(`\\b${from.split(' ').join('\\s+')}\\b`, 'gi') })));
+
 const USAGE = `Usage:
   openrouter-tts --text <str> --out <file> [options]
   openrouter-tts --text-file <path|-> --out narration.wav --profile realtime
@@ -42,6 +51,8 @@ Options:
   --format <mp3|wav|pcm>  Requested format (default: from --out extension, else mp3). wav works on every route:
                           providers without wav are asked for pcm and wrapped locally. mp3 falls back to wav on Gemini.
   --wrap-pcm              Wrap raw PCM responses in a 44-byte RIFF/WAVE header even when --out is not .wav
+  --no-phonetic           Send text verbatim (default respells hard place names before TTS, e.g.
+                          ${PHONETIC_MAP.map((p) => `${p.from} -> ${p.to}`).join(', ')})
   --dry-run               Print the ordered request plan without calling the API (no key needed)
   --json                  Emit structured JSON
   -h, --help              Show help
@@ -52,21 +63,41 @@ even with --profile realtime. Live voice-agent runtimes should stream pcm from P
 Fallback: network errors, timeouts, HTTP 400 (provider/format rejection), 404, 408, 429 and 5xx advance to the next
 model; 401/402/403 stop immediately. gpt-audio-mini is banned (fails closed via --model, --fallbacks or env).
 
-Env: OPENROUTER_API_KEY; OPENROUTER_TTS_MODEL, OPENROUTER_TTS_FALLBACKS, OPENROUTER_TTS_PROFILE defaults;
+Env: OPENROUTER_TTS_API_KEY (scoped key, preferred; falls back to OPENROUTER_API_KEY only when set); OPENROUTER_TTS_MODEL, OPENROUTER_TTS_FALLBACKS, OPENROUTER_TTS_PROFILE defaults;
 OPENROUTER_SPEECH_URL overrides the endpoint for testing; OPENROUTER_TTS_TIMEOUT_MS per attempt (default 120000).
 
 Exit codes: 0 ok, 1 every model failed / banned model / error, 2 usage error.`;
 
 const usageError = (msg) => Object.assign(new Error(msg), { code: 2 });
-// Upstream error bodies can echo request headers; never let the key reach stdout, stderr or files.
-const redact = (s) => { let out = String(s); const k = process.env.OPENROUTER_API_KEY; if (k) out = out.split(k).join('[REDACTED]'); return out; };
+// Scoped key first so a TTS-only credential never depends on the shared OPENROUTER_API_KEY.
+const KEY_ENVS = Object.freeze(['OPENROUTER_TTS_API_KEY', 'OPENROUTER_API_KEY']);
+const resolveKey = (env = process.env) => KEY_ENVS.map((k) => env[k]).find(Boolean) || null;
+// Upstream error bodies can echo request headers; never let either key reach stdout, stderr or files.
+const redact = (s) => {
+  let out = String(s);
+  for (const k of KEY_ENVS) if (process.env[k]) out = out.split(process.env[k]).join('[REDACTED]');
+  return out;
+};
+const matchCase = (src, to) => (src === src.toUpperCase() ? to.toUpperCase() : src === src.toLowerCase() ? to.toLowerCase() : to);
+
+// Returns the text to speak plus every substitution applied; surrounding punctuation and whitespace are untouched.
+function normalizePronunciation(text) {
+  const substitutions = [];
+  let spoken = String(text);
+  for (const { from, to, re } of PHONETIC_MAP) {
+    let count = 0;
+    spoken = spoken.replace(re, (m) => { count++; return matchCase(m, to); });
+    if (count) substitutions.push({ from, to, count });
+  }
+  return { text: spoken, substitutions };
+}
 const csv = (v) => String(v).split(',').map((s) => s.trim()).filter(Boolean);
 
 function parseArgs(argv, env = process.env) {
   const o = {
     profile: env.OPENROUTER_TTS_PROFILE || 'studio', model: env.OPENROUTER_TTS_MODEL || undefined,
     fallbacks: env.OPENROUTER_TTS_FALLBACKS ? csv(env.OPENROUTER_TTS_FALLBACKS) : undefined,
-    wrapPcm: false, dryRun: false, json: false, help: false, seenSlugs: [],
+    wrapPcm: false, dryRun: false, json: false, help: false, phonetic: true, seenSlugs: [],
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -75,6 +106,7 @@ function parseArgs(argv, env = process.env) {
     else if (a === '--dry-run') o.dryRun = true;
     else if (a === '--json') o.json = true;
     else if (a === '--wrap-pcm') o.wrapPcm = true;
+    else if (a === '--no-phonetic') o.phonetic = false;
     else if (a === '--text') o.text = next();
     else if (a === '--text-file') o.textFile = next();
     else if (a === '--out') o.out = next();
@@ -205,6 +237,9 @@ async function main() {
   if (!Object.hasOwn(TTS_CASCADES, opts.profile)) throw usageError(`--profile must be ${Object.keys(TTS_CASCADES).join(' or ')}`);
   opts.text = readText(opts);
   if (!opts.text || !opts.text.trim()) throw usageError('--text or --text-file with non-empty text is required');
+  const sourceText = opts.text;
+  const pronunciation = opts.phonetic ? normalizePronunciation(sourceText) : { text: sourceText, substitutions: [] };
+  opts.text = pronunciation.text;
   const outExt = opts.out ? path.extname(opts.out).slice(1).toLowerCase() : '';
   opts.format = opts.format || (['mp3', 'wav', 'pcm'].includes(outExt) ? outExt : 'mp3');
   if (!['mp3', 'wav', 'pcm'].includes(opts.format)) throw usageError('--format must be mp3, wav, or pcm');
@@ -221,11 +256,13 @@ async function main() {
     const steps = plans.map(({ body, ...p }) => ({ ...p, input_chars: body.input.length }));
     return emit(opts, {
       schema: 'spellbook.openrouter-tts.plan/v1', status: 'dry_run', profile: opts.profile, endpoint, requested_format: opts.format,
-      wrap_pcm_as_wav: wrapWanted, out: opts.out ? path.resolve(opts.out) : null, input_chars: opts.text.length, cascade: steps,
-    }, `DRY RUN profile=${opts.profile} format=${opts.format} chars=${opts.text.length} cascade: ${steps.map((s) => `${s.model}[${s.response_format}${s.voice ? `,${s.voice}` : ''}]`).join(' -> ')}`);
+      wrap_pcm_as_wav: wrapWanted, out: opts.out ? path.resolve(opts.out) : null, input_chars: opts.text.length,
+      key_env: KEY_ENVS.find((k) => process.env[k]) || null,
+      phonetic: opts.phonetic, source_text: sourceText, spoken_text: opts.text, substitutions: pronunciation.substitutions, cascade: steps,
+    }, `DRY RUN profile=${opts.profile} format=${opts.format} chars=${opts.text.length}${pronunciation.substitutions.length ? ` phonetic=${pronunciation.substitutions.map((x) => `${x.from}->${x.to}`).join(',')}` : ''} cascade: ${steps.map((s) => `${s.model}[${s.response_format}${s.voice ? `,${s.voice}` : ''}]`).join(' -> ')}`);
   }
-  const key = process.env.OPENROUTER_API_KEY;
-  if (!key) throw Object.assign(new Error('missing OPENROUTER_API_KEY'), { code: 1 });
+  const key = resolveKey();
+  if (!key) throw Object.assign(new Error('missing OPENROUTER_TTS_API_KEY: set the scoped OPENROUTER_TTS_API_KEY (OPENROUTER_API_KEY is used only as an explicit fallback)'), { code: 1 });
 
   const attempts = [];
   for (const plan of plans) {
@@ -265,7 +302,7 @@ async function main() {
   process.exitCode = 1;
 }
 
-module.exports = { TTS_CASCADES, FAMILIES, BANNED_RE, buildCascade, familyOf, wireFormat, wavHeader, wrapPcm, parsePcmType };
+module.exports = { KEY_ENVS, resolveKey, PHONETIC_MAP, normalizePronunciation, TTS_CASCADES, FAMILIES, BANNED_RE, buildCascade, familyOf, wireFormat, wavHeader, wrapPcm, parsePcmType };
 
 if (require.main === module) {
   main().catch((err) => {
