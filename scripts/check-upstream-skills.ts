@@ -144,15 +144,18 @@ export function inSourcePath(file: string, sourcePath: string): boolean {
 	return file === sourcePath || file.startsWith(`${sourcePath}/`);
 }
 
-const LICENSE_FILE = /^(?:LICEN[CS]E|COPYING|NOTICE)(?:[.-][\w.-]*)?$/i;
+/** LICENSE*, LICENCE*, COPYING* and NOTICE*, in any case. */
+const LICENSE_FILE = /^(?:LICEN[CS]E|COPYING|NOTICE)/i;
 
-/** Licence files at the repository root or inside the source path affect redistribution terms. */
+/**
+ * A licence file governs the pin when it sits inside a pinned directory, beside a pinned
+ * file, or in any directory that encloses the pinned path, up to the repository root.
+ */
 export function isLicenseFile(file: string, sourcePath: string): boolean {
 	const slash = file.lastIndexOf("/");
 	const dir = slash === -1 ? "" : file.slice(0, slash);
-	const base = file.slice(slash + 1);
-	if (!LICENSE_FILE.test(base)) return false;
-	return dir === "" || dir === sourcePath || dir.startsWith(`${sourcePath}/`);
+	if (!LICENSE_FILE.test(file.slice(slash + 1))) return false;
+	return dir === "" || inSourcePath(file, sourcePath) || inSourcePath(sourcePath, dir);
 }
 
 interface RepoFacts {

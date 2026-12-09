@@ -172,6 +172,33 @@ describe("path helpers", () => {
 		expect(isLicenseFile("docs/licensing.md", "skills/a")).toBe(false);
 	});
 
+	test("isLicenseFile covers a licence beside a single-file pin", () => {
+		const gemini = "skills/gemini-frontend-design/SKILL.md";
+		for (const name of ["LICENSE", "license", "LICENSE.txt", "LICENSE-APACHE", "LICENSE_MIT", "Licence.md", "COPYING", "copying.lesser", "NOTICE", "notice.md"]) {
+			expect(isLicenseFile(`skills/gemini-frontend-design/${name}`, gemini)).toBe(true);
+		}
+		expect(isLicenseFile(gemini, gemini)).toBe(false);
+		expect(isLicenseFile("skills/gemini-frontend-design/README.md", gemini)).toBe(false);
+		expect(isLicenseFile("skills/gemini-frontend-design/assets/LICENSE", gemini)).toBe(false);
+		expect(isLicenseFile("skills/gemini-frontend-designer/LICENSE", gemini)).toBe(false);
+		expect(isLicenseFile("skills/other/LICENSE", gemini)).toBe(false);
+	});
+
+	test("isLicenseFile covers a licence in every enclosing ancestor up to the root", () => {
+		for (const sourcePath of ["skills/gemini-frontend-design/SKILL.md", "skills/gemini-frontend-design"]) {
+			expect(isLicenseFile("skills/LICENSE", sourcePath)).toBe(true);
+			expect(isLicenseFile("skills/NOTICE.txt", sourcePath)).toBe(true);
+			expect(isLicenseFile("COPYING", sourcePath)).toBe(true);
+			expect(isLicenseFile("LICENSE", sourcePath)).toBe(true);
+			expect(isLicenseFile("skill/LICENSE", sourcePath)).toBe(false);
+			expect(isLicenseFile("docs/LICENSE", sourcePath)).toBe(false);
+		}
+		expect(isLicenseFile("a/b/c/d/LICENSE", "a/b/c/d/e/f/SKILL.md")).toBe(true);
+		expect(isLicenseFile("a/b/LICENSE", "a/b/c/d/e/f/SKILL.md")).toBe(true);
+		expect(isLicenseFile("a/b/c/d/e/f/g/LICENSE", "a/b/c/d/e/f")).toBe(true);
+		expect(isLicenseFile("a/x/LICENSE", "a/b/c/d/e/f/SKILL.md")).toBe(false);
+	});
+
 	test("isPermissive accepts MIT, Apache-2.0 and BSD-* only", () => {
 		for (const ok of ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause"]) expect(isPermissive(ok)).toBe(true);
 		for (const bad of ["GPL-3.0", "AGPL-3.0", "NOASSERTION", "", null, undefined]) expect(isPermissive(bad)).toBe(false);
@@ -249,6 +276,36 @@ describe("auditPins", () => {
 		const [s] = (await auditPins([pin()], api, NOW)).skills;
 		expect(s.status).toBe("alert");
 		expect(s.alerts.map((a) => a.code)).toEqual(["license-file-changed"]);
+	});
+
+	test("a licence change beside a single-file pin or in an enclosing directory alerts", async () => {
+		const single = pin({ skill: "gemini-frontend-design", sourcePath: "skills/animate/SKILL.md" });
+		for (const [file, before, after] of [
+			["skills/animate/LICENSE", undefined, "new"],
+			["skills/animate/LICENSE", "old", "new"],
+			["skills/animate/NOTICE.md", "old", undefined],
+			["skills/LICENSE", undefined, "new"],
+		] as const) {
+			const pinned = { ...BASE_TREE, ...(before ? { [file]: before } : {}) };
+			const head = { ...BASE_TREE, ...(after ? { [file]: after } : {}) };
+			const api = fakeApi({ "acme/skills": ahead(1, head) });
+			const realGet = api.get;
+			api.get = async (path) => {
+				if (path.includes(`/git/trees/${PIN}`)) {
+					const tree = Object.entries(pinned).map(([p, sha]) => ({ path: p, sha, mode: "100644", type: "blob" }));
+					return { status: 200, body: { tree, truncated: false } };
+				}
+				return realGet(path);
+			};
+			const [s] = (await auditPins([single], api, NOW)).skills;
+			expect(s.status).toBe("alert");
+			expect(s.alerts.map((a) => a.code)).toEqual(["license-file-changed"]);
+			expect(s.alerts[0].message).toContain(file);
+			expect(s.sourceChangedFiles).toEqual([]);
+		}
+		const sibling = fakeApi({ "acme/skills": ahead(1, { ...BASE_TREE, "skills/b/LICENSE": "new" }) });
+		const [other] = (await auditPins([single], sibling, NOW)).skills;
+		expect(other.alerts).toEqual([]);
 	});
 
 	test("rewritten or missing upstream history alerts", async () => {
