@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+'use strict';
+
+// Zero-dependency OpenRouter text-to-speech with ordered provider fallback (supercortex RADAR.md, 2026-12-09).
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const SPEECH_URL = 'https://openrouter.ai/api/v1/audio/speech';
+const TIMEOUT_MS = Number(process.env.OPENROUTER_TTS_TIMEOUT_MS) || 120_000;
+const TTS_CASCADES = Object.freeze({
+  studio: Object.freeze(['elevenlabs/eleven-v4', 'fish-audio/drama-3', 'google/gemini-3.8-flash-tts', 'hexgrad/kokoro-82m']),
+  realtime: Object.freeze(['elevenlabs/eleven-v4-turbo', 'fish-audio/s2.1-pro', 'deepgram/aura-2', 'google/gemini-3.8-flash-lite-tts']),
+});
+const BANNED_RE = /gpt-audio-mini/i;
+const BAN_MESSAGE = 'gpt-audio-mini is banned for TTS by supercortex RADAR.md (Speech / TTS rows); use --profile studio or realtime';
+// Live-verified on OpenRouter 2026-12-09: every family returns raw `audio/pcm;rate=R;channels=C` for pcm. Only
+// Gemini accepts wav and it rejects mp3; the others reject wav with HTTP 400. `voice: null` omits the field.
+const FAMILIES = Object.freeze([
+  { id: 'elevenlabs', match: /^elevenlabs\//i, voice: 'George', formats: ['mp3', 'pcm'] },
+  { id: 'fish-audio', match: /^fish-audio\//i, voice: null, formats: ['mp3', 'pcm'] },
+  { id: 'gemini-tts', match: /^google\/gemini-.*tts/i, voice: 'Charon', formats: ['wav', 'pcm'] },
+  { id: 'kokoro', match: /^hexgrad\/kokoro-/i, voice: 'am_michael', formats: ['mp3', 'pcm'] },
+  { id: 'deepgram', match: /^deepgram\/aura-/i, voice: 'aura-2-thalia-en', formats: ['mp3', 'pcm'] },
+]);
+const GENERIC = Object.freeze({ id: 'generic', voice: null, formats: ['mp3', 'wav', 'pcm'] });
+
+const USAGE = `Usage:
+  openrouter-tts --text <str> --out <file> [options]
+  openrouter-tts --text-file <path|-> --out narration.wav --profile realtime
+
+Options:
+  --text <str>            Text to speak
+  --text-file <path|->    Read text from a file ("-" for stdin)
+  --out <path>            Output audio file, written buffered after the full response (required unless --dry-run)
+  --profile <name>        studio (default): ${TTS_CASCADES.studio.join(' -> ')}
+                          realtime: ${TTS_CASCADES.realtime.join(' -> ')}
+  --model <slug>          Pin the primary model; the profile cascade still follows unless --fallbacks is given
+  --fallbacks <csv>       Explicit ordered fallback models (replaces the profile cascade; "none" for no fallback)
+  --voice <name>          Voice for the primary model's provider family (other families keep their defaults:
+                          elevenlabs George, fish-audio omitted, gemini Charon, kokoro am_michael, deepgram aura-2-thalia-en)
+  --format <mp3|wav|pcm>  Requested format (default: from --out extension, else mp3). wav works on every route:
+                          providers without wav are asked for pcm and wrapped locally. mp3 falls back to wav on Gemini.
+  --wrap-pcm              Wrap raw PCM responses in a 44-byte RIFF/WAVE header even when --out is not .wav
+  --dry-run               Print the ordered request plan without calling the API (no key needed)
+  --json                  Emit structured JSON
+  -h, --help              Show help
+
+Output: audio is buffered and written to --out once the full response arrives; the CLI does not stream chunk-by-chunk,
+even with --profile realtime. Live voice-agent runtimes should stream pcm from POST /api/v1/audio/speech directly.
+
+Fallback: network errors, timeouts, HTTP 400 (provider/format rejection), 404, 408, 429 and 5xx advance to the next
+model; 401/402/403 stop immediately. gpt-audio-mini is banned (fails closed via --model, --fallbacks or env).
+
+Env: OPENROUTER_API_KEY; OPENROUTER_TTS_MODEL, OPENROUTER_TTS_FALLBACKS, OPENROUTER_TTS_PROFILE defaults;
+OPENROUTER_SPEECH_URL overrides the endpoint for testing; OPENROUTER_TTS_TIMEOUT_MS per attempt (default 120000).
+
+Exit codes: 0 ok, 1 every model failed / banned model / error, 2 usage error.`;
+
+const usageError = (msg) => Object.assign(new Error(msg), { code: 2 });
+// Upstream error bodies can echo request headers; never let the key reach stdout, stderr or files.
+const redact = (s) => { let out = String(s); const k = process.env.OPENROUTER_API_KEY; if (k) out = out.split(k).join('[REDACTED]'); return out; };
+const csv = (v) => String(v).split(',').map((s) => s.trim()).filter(Boolean);
+
+function parseArgs(argv, env = process.env) {
+  const o = {
+    profile: env.OPENROUTER_TTS_PROFILE || 'studio', model: env.OPENROUTER_TTS_MODEL || undefined,
+    fallbacks: env.OPENROUTER_TTS_FALLBACKS ? csv(env.OPENROUTER_TTS_FALLBACKS) : undefined,
+    wrapPcm: false, dryRun: false, json: false, help: false, seenSlugs: [],
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const next = () => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw usageError(`${a} requires a value`); return v; };
+    if (a === '-h' || a === '--help') o.help = true;
+    else if (a === '--dry-run') o.dryRun = true;
+    else if (a === '--json') o.json = true;
+    else if (a === '--wrap-pcm') o.wrapPcm = true;
+    else if (a === '--text') o.text = next();
+    else if (a === '--text-file') o.textFile = next();
+    else if (a === '--out') o.out = next();
+    else if (a === '--profile') o.profile = next().toLowerCase();
+    else if (a === '--model') { o.model = next(); o.seenSlugs.push(o.model); }
+    else if (a === '--voice') o.voice = next();
+    else if (a === '--format') o.format = next().toLowerCase();
+    else if (a === '--fallbacks') { o.fallbacks = csv(next()); o.seenSlugs.push(...o.fallbacks); }
+    else throw usageError(`unknown argument: ${a}`);
+  }
+  return o;
+}
+
+function familyOf(model) {
+  return FAMILIES.find((f) => f.match.test(model)) || GENERIC;
+}
+
+// Ordered, de-duplicated model chain. "none" in --fallbacks disables fallback after the primary.
+function buildCascade(opts) {
+  const tail = opts.fallbacks ? opts.fallbacks.filter((m) => m.toLowerCase() !== 'none') : TTS_CASCADES[opts.profile];
+  return [...new Set([...(opts.model ? [opts.model] : []), ...tail])];
+}
+
+// Maps the caller's format onto what this provider accepts, and whether the PCM reply must be wrapped as WAV.
+function wireFormat(requested, family) {
+  if (family.formats.includes(requested)) return { send: requested, substituted: false };
+  if (requested === 'wav') return { send: 'pcm', substituted: false };
+  return { send: family.formats.includes('wav') ? 'wav' : 'pcm', substituted: true };
+}
+
+function planFor(model, opts, primaryFamily) {
+  const family = familyOf(model);
+  const voice = opts.voice && family.id === primaryFamily.id ? opts.voice : family.voice;
+  const { send, substituted } = wireFormat(opts.format, family);
+  const body = { model, input: opts.text, ...(voice ? { voice } : {}), response_format: send };
+  return { model, family: family.id, voice: voice || null, response_format: send, format_substituted: substituted, body };
+}
+
+// Standard 44-byte RIFF/WAVE header for 16-bit signed little-endian PCM.
+function wavHeader(dataBytes, rate, channels) {
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0, 'ascii');
+  h.writeUInt32LE(36 + dataBytes, 4);
+  h.write('WAVE', 8, 'ascii');
+  h.write('fmt ', 12, 'ascii');
+  h.writeUInt32LE(16, 16);
+  h.writeUInt16LE(1, 20);
+  h.writeUInt16LE(channels, 22);
+  h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * channels * 2, 28);
+  h.writeUInt16LE(channels * 2, 32);
+  h.writeUInt16LE(16, 34);
+  h.write('data', 36, 'ascii');
+  h.writeUInt32LE(dataBytes, 40);
+  return h;
+}
+
+function wrapPcm(pcm, rate, channels) {
+  return Buffer.concat([wavHeader(pcm.length, rate, channels), pcm]);
+}
+
+function parsePcmType(contentType) {
+  const m = /^audio\/(?:pcm|l16)\b(.*)$/i.exec(String(contentType || '').trim());
+  if (!m) return null;
+  const param = (k) => { const p = new RegExp(`;\\s*${k}=(\\d+)`, 'i').exec(m[1]); return p ? Number(p[1]) : null; };
+  return { rate: param('rate') || 24000, channels: param('channels') || 1 };
+}
+
+const FORMAT_OF = { 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav' };
+
+function attemptError(status, message) {
+  return Object.assign(new Error(message), { status });
+}
+
+const advances = (err) => err.status === undefined || [400, 404, 408, 429].includes(err.status) || err.status >= 500;
+
+async function speak(plan, endpoint, key) {
+  let res;
+  try {
+    res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'X-Title': 'spellbook openrouter-tts' },
+      body: JSON.stringify(plan.body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (err) {
+    throw attemptError(undefined, redact(`request failed: ${err?.name === 'TimeoutError' ? `timed out after ${TIMEOUT_MS}ms` : err?.message || err}`));
+  }
+  let bytes;
+  try {
+    bytes = Buffer.from(await res.arrayBuffer());
+  } catch (err) {
+    // Keep the HTTP status so a 401 with a broken body still stops the cascade.
+    throw attemptError(res.ok ? 502 : res.status, redact(`HTTP ${res.status}: body read failed: ${err?.message || err}`));
+  }
+  const contentType = res.headers.get('content-type') || '';
+  if (!res.ok) {
+    let msg = res.statusText;
+    try { msg = JSON.parse(bytes.toString('utf8'))?.error?.message || msg; } catch { /* non-JSON error body */ }
+    throw attemptError(res.status, redact(`HTTP ${res.status}${msg ? `: ${String(msg).replace(/\s+/g, ' ').slice(0, 300)}` : ''}`));
+  }
+  if (!/^audio\//i.test(contentType)) throw attemptError(502, `HTTP ${res.status} returned non-audio content-type "${contentType}"`);
+  if (bytes.length === 0) throw attemptError(502, `HTTP ${res.status} returned an empty audio body`);
+  return { status: res.status, contentType, bytes };
+}
+
+function readText(opts) {
+  if (opts.text !== undefined && opts.textFile !== undefined) throw usageError('pass --text or --text-file, not both');
+  if (opts.textFile !== undefined) {
+    if (opts.textFile !== '-' && !fs.existsSync(opts.textFile)) throw Object.assign(new Error(`--text-file not found: ${opts.textFile}`), { code: 1 });
+    return fs.readFileSync(opts.textFile === '-' ? 0 : opts.textFile, 'utf8');
+  }
+  return opts.text;
+}
+
+// Every output line passes the redactor: upstream headers (content-type) and bodies are untrusted.
+function emit(opts, obj, text, stream = process.stdout) {
+  if (opts.json) process.stdout.write(redact(`${JSON.stringify(obj, null, 2)}\n`));
+  else stream.write(redact(`${text}\n`));
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) return process.stdout.write(`${USAGE}\n`);
+  const envSlugs = ['OPENROUTER_TTS_MODEL', 'OPENROUTER_TTS_FALLBACKS'].flatMap((k) => (process.env[k] ? csv(process.env[k]) : []));
+  const banned = [...new Set([opts.model, ...(opts.fallbacks || []), ...opts.seenSlugs, ...envSlugs])].filter((m) => m && BANNED_RE.test(m));
+  if (banned.length) throw Object.assign(new Error(`${BAN_MESSAGE} (got ${banned.join(', ')})`), { code: 1 });
+  if (!Object.hasOwn(TTS_CASCADES, opts.profile)) throw usageError(`--profile must be ${Object.keys(TTS_CASCADES).join(' or ')}`);
+  opts.text = readText(opts);
+  if (!opts.text || !opts.text.trim()) throw usageError('--text or --text-file with non-empty text is required');
+  const outExt = opts.out ? path.extname(opts.out).slice(1).toLowerCase() : '';
+  opts.format = opts.format || (['mp3', 'wav', 'pcm'].includes(outExt) ? outExt : 'mp3');
+  if (!['mp3', 'wav', 'pcm'].includes(opts.format)) throw usageError('--format must be mp3, wav, or pcm');
+  if (!opts.out && !opts.dryRun) throw usageError('--out is required (or pass --dry-run)');
+
+  const cascade = buildCascade(opts);
+  if (cascade.length === 0) throw usageError('no models to try: --fallbacks none needs --model');
+  const primaryFamily = familyOf(cascade[0]);
+  const plans = cascade.map((m) => planFor(m, opts, primaryFamily));
+  const endpoint = process.env.OPENROUTER_SPEECH_URL || SPEECH_URL;
+  const wrapWanted = opts.wrapPcm || opts.format === 'wav' || outExt === 'wav';
+
+  if (opts.dryRun) {
+    const steps = plans.map(({ body, ...p }) => ({ ...p, input_chars: body.input.length }));
+    return emit(opts, {
+      schema: 'spellbook.openrouter-tts.plan/v1', status: 'dry_run', profile: opts.profile, endpoint, requested_format: opts.format,
+      wrap_pcm_as_wav: wrapWanted, out: opts.out ? path.resolve(opts.out) : null, input_chars: opts.text.length, cascade: steps,
+    }, `DRY RUN profile=${opts.profile} format=${opts.format} chars=${opts.text.length} cascade: ${steps.map((s) => `${s.model}[${s.response_format}${s.voice ? `,${s.voice}` : ''}]`).join(' -> ')}`);
+  }
+  const key = process.env.OPENROUTER_API_KEY;
+  if (!key) throw Object.assign(new Error('missing OPENROUTER_API_KEY'), { code: 1 });
+
+  const attempts = [];
+  for (const plan of plans) {
+    const started = Date.now();
+    let reply;
+    try {
+      reply = await speak(plan, endpoint, key);
+    } catch (err) {
+      attempts.push({ model: plan.model, ok: false, status: err.status ?? null, error: err.message, latency_ms: Date.now() - started });
+      if (!advances(err)) break;
+      continue;
+    }
+    {
+      const latencyMs = Date.now() - started;
+      attempts.push({ model: plan.model, ok: true, status: reply.status, latency_ms: latencyMs });
+      const pcm = parsePcmType(reply.contentType);
+      const wrapped = Boolean(pcm && wrapWanted);
+      const audio = wrapped ? wrapPcm(reply.bytes, pcm.rate, pcm.channels) : reply.bytes;
+      const format = wrapped ? 'wav' : pcm ? 'pcm' : FORMAT_OF[reply.contentType.split(';')[0].trim().toLowerCase()] || plan.response_format;
+      const outPath = path.resolve(opts.out);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, audio);
+      const sha256 = crypto.createHash('sha256').update(audio).digest('hex');
+      const result = {
+        schema: 'spellbook.openrouter-tts/v1', ok: true, profile: opts.profile, model: plan.model, voice: plan.voice,
+        requested_format: opts.format, format, content_type: reply.contentType, wrapped_pcm: wrapped,
+        ...(pcm ? { sample_rate: pcm.rate, channels: pcm.channels } : {}),
+        bytes: audio.length, sha256, out: outPath, latency_ms: latencyMs, fallback_used: attempts.length > 1, attempts,
+      };
+      if (format !== opts.format) process.stderr.write(redact(`warning: ${plan.model} returned ${format}, not the requested ${opts.format}\n`));
+      return emit(opts, result, `OK ${outPath} (${audio.length} bytes, ${format}, model=${plan.model}${wrapped ? `, wrapped pcm ${pcm.rate}Hz/${pcm.channels}ch` : ''}${attempts.length > 1 ? `, after ${attempts.length - 1} fallback(s)` : ''})`);
+    }
+  }
+  const summary = attempts.map((a) => `${a.model}: ${a.error}`).join('; ');
+  emit(opts, { schema: 'spellbook.openrouter-tts/v1', ok: false, error: 'all_models_failed', profile: opts.profile, attempts },
+    `error: no TTS model succeeded (${summary})`, process.stderr);
+  process.exitCode = 1;
+}
+
+module.exports = { TTS_CASCADES, FAMILIES, BANNED_RE, buildCascade, familyOf, wireFormat, wavHeader, wrapPcm, parsePcmType };
+
+if (require.main === module) {
+  main().catch((err) => {
+    process.stderr.write(`error: ${redact(err instanceof Error ? err.message : String(err))}\n`);
+    process.exitCode = err?.code === 2 ? 2 : 1;
+  });
+}

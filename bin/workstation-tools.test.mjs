@@ -5,12 +5,14 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const BIN_DIR = path.dirname(fileURLToPath(import.meta.url));
 const NB3 = path.join(BIN_DIR, 'nano-banana-3');
 const GD1 = path.join(BIN_DIR, 'gemini-decision-1');
 const VD = path.join(BIN_DIR, 'voice-distill');
+const TTS = path.join(BIN_DIR, 'openrouter-tts');
 const tmpDirs = [];
 
 function makeTmp() {
@@ -36,8 +38,8 @@ function run(bin, args, opts = {}) {
   });
 }
 
-test('all three standalone workstation CLIs are directly executable and respond to --help', async () => {
-  for (const bin of [NB3, GD1, VD]) {
+test('all standalone workstation CLIs are directly executable and respond to --help', async () => {
+  for (const bin of [NB3, GD1, VD, TTS]) {
     const res = await run(bin, ['--help']);
     assert.equal(res.status, 0, `${bin} --help failed: ${res.stderr}`);
     assert.match(res.stdout, /Usage:/);
@@ -530,6 +532,626 @@ test('gemini-decision-1 calibrated boundaries reject inputs outside the calibrat
       const res = await run(GD1, ['--mode', 'live', ...args], { env });
       assert.equal(res.status, 2, args.join(' '));
       assert.match(res.stderr, re);
+    }
+    assert.equal(requests.length, 0);
+  });
+});
+
+// --- openrouter-tts: OpenRouter POST /api/v1/audio/speech with ordered provider fallback ---
+
+const require = createRequire(import.meta.url);
+const STUDIO = ['elevenlabs/eleven-v4', 'fish-audio/drama-3', 'google/gemini-3.8-flash-tts', 'hexgrad/kokoro-82m'];
+const REALTIME = ['elevenlabs/eleven-v4-turbo', 'fish-audio/s2.1-pro', 'deepgram/aura-2', 'google/gemini-3.8-flash-lite-tts'];
+const TTS_ENV = { OPENROUTER_API_KEY: OR_KEY, OPENROUTER_TTS_MODEL: '', OPENROUTER_TTS_FALLBACKS: '', OPENROUTER_TTS_PROFILE: '' };
+
+// reply(body) -> { status, type, bytes }; records every request body.
+async function withSpeechServer(reply, fn) {
+  const requests = [];
+  const server = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (d) => { raw += d; });
+    req.on('end', () => {
+      const body = JSON.parse(raw);
+      requests.push({ url: req.url, headers: req.headers, body });
+      const { status = 200, type = 'audio/mpeg', bytes = Buffer.alloc(0) } = reply(body);
+      res.writeHead(status, { 'Content-Type': type, Connection: 'close' });
+      res.end(bytes);
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const env = { ...TTS_ENV, OPENROUTER_SPEECH_URL: `http://127.0.0.1:${server.address().port}/api/v1/audio/speech` };
+  try { return await fn(env, requests); } finally { server.close(); }
+}
+
+const jsonError = (status, message) => ({ status, type: 'application/json', bytes: Buffer.from(JSON.stringify({ error: { code: status, message } })) });
+const MP3 = Buffer.concat([Buffer.from('ID3'), Buffer.alloc(6000, 7)]);
+
+test('openrouter-tts --help documents both cascades, the gpt-audio-mini ban and the speech endpoint', async () => {
+  const res = await run(TTS, ['--help']);
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, new RegExp(STUDIO.join(' -> ').replaceAll('.', '\\.').replaceAll('/', '\\/')));
+  assert.match(res.stdout, new RegExp(REALTIME.join(' -> ').replaceAll('.', '\\.').replaceAll('/', '\\/')));
+  assert.match(res.stdout, /gpt-audio-mini is banned/);
+  assert.match(res.stdout, /OPENROUTER_SPEECH_URL/);
+});
+
+test('openrouter-tts --dry-run plans provider-aware voices and formats for studio and realtime without a key', async () => {
+  const studio = await run(TTS, ['--text', 'Hello studio.', '--out', 'brief.mp3', '--dry-run', '--json'], { env: { ...TTS_ENV, OPENROUTER_API_KEY: '' } });
+  assert.equal(studio.status, 0, studio.stderr);
+  const plan = JSON.parse(studio.stdout);
+  assert.equal(plan.status, 'dry_run');
+  assert.equal(plan.profile, 'studio');
+  assert.equal(plan.endpoint, 'https://openrouter.ai/api/v1/audio/speech');
+  assert.equal(plan.input_chars, 13);
+  assert.deepEqual(plan.cascade.map((s) => [s.model, s.voice, s.response_format, s.format_substituted]), [
+    ['elevenlabs/eleven-v4', 'George', 'mp3', false],
+    ['fish-audio/drama-3', null, 'mp3', false],
+    // Gemini rejects mp3 with HTTP 400, so the fallback asks for wav instead.
+    ['google/gemini-3.8-flash-tts', 'Charon', 'wav', true],
+    ['hexgrad/kokoro-82m', 'am_michael', 'mp3', false],
+  ]);
+
+  // wav works on every route: providers without wav get pcm, wrapped locally. --voice binds to the primary family only.
+  const rt = await run(TTS, ['--text', 'Hi', '--out', 'call.wav', '--profile', 'realtime', '--voice', 'Adam', '--dry-run', '--json'], { env: TTS_ENV });
+  assert.equal(rt.status, 0, rt.stderr);
+  const rtPlan = JSON.parse(rt.stdout);
+  assert.equal(rtPlan.requested_format, 'wav');
+  assert.equal(rtPlan.wrap_pcm_as_wav, true);
+  assert.deepEqual(rtPlan.cascade.map((s) => [s.model, s.voice, s.response_format]), [
+    ['elevenlabs/eleven-v4-turbo', 'Adam', 'pcm'], ['fish-audio/s2.1-pro', null, 'pcm'],
+    ['deepgram/aura-2', 'aura-2-thalia-en', 'pcm'], ['google/gemini-3.8-flash-lite-tts', 'Charon', 'wav'],
+  ]);
+
+  const pinned = JSON.parse((await run(TTS, ['--text', 'x', '--model', 'fish-audio/drama-3', '--fallbacks', 'hexgrad/kokoro-82m', '--dry-run', '--json'], { env: TTS_ENV })).stdout);
+  assert.deepEqual(pinned.cascade.map((s) => s.model), ['fish-audio/drama-3', 'hexgrad/kokoro-82m']);
+  const solo = JSON.parse((await run(TTS, ['--text', 'x', '--model', 'deepgram/aura-2', '--fallbacks', 'none', '--dry-run', '--json'], { env: TTS_ENV })).stdout);
+  assert.deepEqual(solo.cascade.map((s) => s.model), ['deepgram/aura-2']);
+
+  for (const [args, pattern] of [
+    [['--out', 'a.mp3'], /--text or --text-file/],
+    [['--text', 'x'], /--out is required/],
+    [['--text', 'x', '--out', 'a.mp3', '--profile', 'podcast'], /--profile must be studio or realtime/],
+    [['--text', 'x', '--out', 'a.mp3', '--format', 'ogg'], /--format must be mp3, wav, or pcm/],
+    [['--text', 'x', '--bogus'], /unknown argument/],
+  ]) {
+    const bad = await run(TTS, args, { env: TTS_ENV });
+    assert.equal(bad.status, 2, args.join(' '));
+    assert.match(bad.stderr, pattern);
+  }
+});
+
+test('openrouter-tts fails closed on gpt-audio-mini via --model, --fallbacks or env before any request', async () => {
+  await withSpeechServer(() => ({ bytes: MP3 }), async (env, requests) => {
+    const out = path.join(makeTmp(), 'x.mp3');
+    for (const [args, extraEnv] of [
+      [['--model', 'openai/gpt-audio-mini'], {}],
+      [['--model', 'OpenAI/GPT-Audio-Mini-2026-01-01', '--dry-run'], {}],
+      [['--fallbacks', 'fish-audio/drama-3,openai/gpt-audio-mini'], {}],
+      [[], { OPENROUTER_TTS_MODEL: 'openai/gpt-audio-mini' }],
+      [['--model', 'elevenlabs/eleven-v4'], { OPENROUTER_TTS_MODEL: 'openai/gpt-audio-mini' }],
+      [[], { OPENROUTER_TTS_FALLBACKS: 'deepgram/aura-2,openai/gpt-audio-mini' }],
+    ]) {
+      const res = await run(TTS, ['--text', 'Hello', '--out', out, ...args], { env: { ...env, ...extraEnv } });
+      assert.equal(res.status, 1, `${args.join(' ')} ${JSON.stringify(extraEnv)}`);
+      assert.match(res.stderr, /gpt-audio-mini is banned .*RADAR\.md/i);
+    }
+    assert.equal(requests.length, 0);
+    assert.equal(fs.existsSync(out), false);
+  });
+});
+
+test('openrouter-tts studio cascade advances past HTTP 503, 429 and 400 format rejections', async () => {
+  const wav = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(6000, 1)]);
+  const replies = {
+    'elevenlabs/eleven-v4': jsonError(503, 'upstream unavailable'),
+    'fish-audio/drama-3': jsonError(429, 'rate limited'),
+    'google/gemini-3.8-flash-tts': jsonError(400, 'response_format "wav" is not supported by this provider.'),
+    'hexgrad/kokoro-82m': { type: 'audio/mpeg', bytes: MP3 },
+  };
+  await withSpeechServer((body) => replies[body.model], async (env, requests) => {
+    const out = path.join(makeTmp(), 'narration.mp3');
+    const res = await run(TTS, ['--text', 'Studio narration.', '--out', out, '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => r.body.model), STUDIO);
+    assert.ok(requests.every((r) => r.url === '/api/v1/audio/speech' && r.headers.authorization === `Bearer ${OR_KEY}`));
+    assert.deepEqual(requests.map((r) => [r.body.voice, r.body.response_format]), [
+      ['George', 'mp3'], [undefined, 'mp3'], ['Charon', 'wav'], ['am_michael', 'mp3'],
+    ]);
+    assert.equal(requests[1].body.input, 'Studio narration.');
+    const result = JSON.parse(res.stdout);
+    assert.equal(result.ok, true);
+    assert.equal(result.model, 'hexgrad/kokoro-82m');
+    assert.equal(result.format, 'mp3');
+    assert.equal(result.fallback_used, true);
+    assert.deepEqual(result.attempts.map((a) => [a.model, a.ok, a.status]), [
+      ['elevenlabs/eleven-v4', false, 503], ['fish-audio/drama-3', false, 429],
+      ['google/gemini-3.8-flash-tts', false, 400], ['hexgrad/kokoro-82m', true, 200],
+    ]);
+    assert.match(result.attempts[0].error, /HTTP 503: upstream unavailable/);
+    assert.deepEqual(fs.readFileSync(out), MP3);
+    assert.equal(result.bytes, MP3.length);
+    assert.equal(res.stdout.includes(OR_KEY) || res.stderr.includes(OR_KEY), false);
+  });
+
+  // First-choice success never touches fallbacks; an mp3 caller served by Gemini gets wav and a warning.
+  await withSpeechServer((body) => (body.model.startsWith('google/') ? { type: 'audio/wav', bytes: wav } : jsonError(502, 'bad gateway')), async (env, requests) => {
+    const res = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'n.mp3'), '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests.length, 3);
+    assert.equal(JSON.parse(res.stdout).format, 'wav');
+    assert.match(res.stderr, /returned wav, not the requested mp3/);
+  });
+});
+
+test('openrouter-tts stops on auth errors, reports every attempt, and fails when all models fail', async () => {
+  await withSpeechServer(() => jsonError(401, 'No auth credentials found'), async (env, requests) => {
+    const res = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3'), '--json'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+    const body = JSON.parse(res.stdout);
+    assert.equal(body.error, 'all_models_failed');
+    assert.deepEqual(body.attempts.map((a) => a.status), [401]);
+  });
+  await withSpeechServer(() => ({ status: 200, type: 'application/json', bytes: Buffer.from('{}') }), async (env, requests) => {
+    const res = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3'), '--profile', 'realtime'], { env });
+    assert.equal(res.status, 1);
+    assert.deepEqual(requests.map((r) => r.body.model), REALTIME);
+    assert.match(res.stderr, /no TTS model succeeded .*non-audio content-type/);
+  });
+  const unreachable = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3'), '--fallbacks', 'none', '--model', 'deepgram/aura-2'], { env: { ...TTS_ENV, OPENROUTER_SPEECH_URL: 'http://127.0.0.1:1/api/v1/audio/speech' } });
+  assert.equal(unreachable.status, 1);
+  assert.match(unreachable.stderr, /deepgram\/aura-2: request failed/);
+  const noKey = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3')], { env: { ...TTS_ENV, OPENROUTER_API_KEY: '' } });
+  assert.equal(noKey.status, 1);
+  assert.match(noKey.stderr, /missing OPENROUTER_API_KEY/);
+});
+
+test('openrouter-tts realtime profile reads --text-file and calls eleven-v4-turbo first', async () => {
+  const dir = makeTmp();
+  const script = path.join(dir, 'line.txt');
+  fs.writeFileSync(script, 'Your table is ready.');
+  await withSpeechServer(() => ({ type: 'audio/mpeg', bytes: MP3 }), async (env, requests) => {
+    const res = await run(TTS, ['--text-file', script, '--out', path.join(dir, 'rt.mp3'), '--profile', 'realtime', '--voice', 'Adam', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests.length, 1);
+    assert.deepEqual(requests[0].body, { model: 'elevenlabs/eleven-v4-turbo', input: 'Your table is ready.', voice: 'Adam', response_format: 'mp3' });
+    const result = JSON.parse(res.stdout);
+    assert.equal(result.profile, 'realtime');
+    assert.equal(result.fallback_used, false);
+  });
+  await withSpeechServer(() => ({ type: 'audio/mpeg', bytes: MP3 }), async (env, requests) => {
+    const res = await run(TTS, ['--text-file', '-', '--out', path.join(dir, 'stdin.mp3')], { env, input: 'From stdin.' });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests[0].body.input, 'From stdin.');
+    assert.match(res.stdout, /^OK .*stdin\.mp3 \(6003 bytes, mp3, model=elevenlabs\/eleven-v4\)/);
+  });
+});
+
+test('openrouter-tts wraps audio/pcm replies in a 44-byte RIFF/WAVE header for .wav or --wrap-pcm', async () => {
+  const pcm = Buffer.alloc(9600);
+  for (let i = 0; i < pcm.length / 2; i++) pcm.writeInt16LE(Math.round(8000 * Math.sin(i / 10)), i * 2);
+  await withSpeechServer(() => ({ type: 'audio/pcm;rate=44100;channels=2', bytes: pcm }), async (env, requests) => {
+    const dir = makeTmp();
+    const wavOut = path.join(dir, 'voice.wav');
+    const res = await run(TTS, ['--text', 'Wrap me.', '--out', wavOut, '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests[0].body.response_format, 'pcm', 'elevenlabs has no wav, so wav is served from pcm');
+    const result = JSON.parse(res.stdout);
+    assert.deepEqual([result.format, result.wrapped_pcm, result.sample_rate, result.channels, result.bytes], ['wav', true, 44100, 2, pcm.length + 44]);
+    const file = fs.readFileSync(wavOut);
+    assert.equal(file.length, pcm.length + 44);
+    assert.equal(file.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(file.readUInt32LE(4), 36 + pcm.length);
+    assert.equal(file.toString('ascii', 8, 16), 'WAVEfmt ');
+    assert.deepEqual([file.readUInt32LE(16), file.readUInt16LE(20), file.readUInt16LE(22), file.readUInt32LE(24), file.readUInt32LE(28), file.readUInt16LE(32), file.readUInt16LE(34)],
+      [16, 1, 2, 44100, 44100 * 2 * 2, 4, 16]);
+    assert.equal(file.toString('ascii', 36, 40), 'data');
+    assert.equal(file.readUInt32LE(40), pcm.length);
+    assert.deepEqual(file.subarray(44), pcm);
+
+    const forced = await run(TTS, ['--text', 'x', '--format', 'pcm', '--wrap-pcm', '--out', path.join(dir, 'voice.bin'), '--json'], { env });
+    assert.equal(JSON.parse(forced.stdout).wrapped_pcm, true);
+    assert.equal(fs.readFileSync(path.join(dir, 'voice.bin')).toString('ascii', 0, 4), 'RIFF');
+
+    const raw = await run(TTS, ['--text', 'x', '--out', path.join(dir, 'voice.pcm'), '--json'], { env });
+    assert.equal(JSON.parse(raw.stdout).wrapped_pcm, false);
+    assert.deepEqual(fs.readFileSync(path.join(dir, 'voice.pcm')), pcm);
+  });
+
+  const tts = require('./openrouter-tts');
+  assert.deepEqual(tts.TTS_CASCADES, { studio: STUDIO, realtime: REALTIME });
+  assert.deepEqual(tts.parsePcmType('audio/pcm;rate=24000;channels=1'), { rate: 24000, channels: 1 });
+  assert.deepEqual(tts.parsePcmType('audio/pcm'), { rate: 24000, channels: 1 });
+  assert.equal(tts.parsePcmType('audio/mpeg'), null);
+  assert.equal(tts.wavHeader(0, 24000, 1).length, 44);
+});
+
+// --- Decisions and image fallback cascades (RADAR.md 2026-12-09) ---
+
+const TEXT_CASCADE = ['typesafe/jev-1.14', 'google/gemini-decision-1', 'liquid/d1.3-ultra', 'openai/gpt-6-luna-decisions'];
+const MM_CASCADE = ['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni'];
+
+test('gemini-decision-1 --cascade text|multimodal plans every model on the Decisions API; default stays single-model', async () => {
+  for (const [name, chain] of [['text', TEXT_CASCADE], ['multimodal', MM_CASCADE]]) {
+    const res = await run(GD1, ['--boundary', 'proof', '--cascade', name, '--json'], { env: DECISIONS_ENV });
+    assert.equal(res.status, 0, res.stderr);
+    const body = JSON.parse(res.stdout);
+    assert.equal(body.model, chain[0]);
+    assert.deepEqual(body.cascade.map((c) => [c.model, c.api, c.endpoint]), chain.map((m) => [m, 'decisions', 'https://openrouter.ai/api/alpha/decisions']));
+  }
+  const fb = JSON.parse((await run(GD1, ['--boundary', 'proof', '--model', 'liquid/d1.3-ultra', '--fallbacks', 'cloudflare/clef-omni', '--json'], { env: DECISIONS_ENV })).stdout);
+  assert.deepEqual(fb.cascade.map((c) => [c.model, c.api]), [['liquid/d1.3-ultra', 'decisions'], ['cloudflare/clef-omni', 'decisions']]);
+  const plain = JSON.parse((await run(GD1, ['--boundary', 'proof', '--json'], { env: DECISIONS_ENV })).stdout);
+  assert.equal(plain.model, 'google/gemini-decision-1');
+  assert.equal('cascade' in plain, false);
+
+  const bad = await run(GD1, ['--boundary', 'proof', '--cascade', 'video'], { env: DECISIONS_ENV });
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /--cascade must be text or multimodal/);
+  for (const boundary of ['d192', 'design-slop']) {
+    const cal = await run(GD1, ['--boundary', boundary, '--cascade', 'multimodal'], { env: DECISIONS_ENV });
+    assert.equal(cal.status, 2);
+    assert.match(cal.stderr, /not allowed on calibrated boundary/);
+  }
+  const { DECISION_CASCADES } = require('./gemini-decision-1');
+  assert.deepEqual(DECISION_CASCADES, { text: TEXT_CASCADE, multimodal: MM_CASCADE });
+});
+
+test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 401 and 422', async () => {
+  const pass = decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.93])));
+  const failing = { 'typesafe/jev-1.14': { status: 503, json: { error: { message: 'no healthy upstream' } } }, 'google/gemini-decision-1': { status: 429, json: { error: { message: 'rate limited' } } }, 'liquid/d1.3-ultra': { status: 400, json: { error: { message: 'provider rejected state' } } } };
+  await withDecisionsServer((body) => failing[body.model] || pass(body), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => [r.url, r.body.model]), TEXT_CASCADE.map((m) => ['/api/alpha/decisions', m]));
+    const out = JSON.parse(res.stdout);
+    assert.equal(out.verdict, 'PASS');
+    assert.equal(out.model, 'openai/gpt-6-luna-decisions');
+    assert.equal(out.fallback_used, true);
+    assert.deepEqual(out.attempts.map((a) => [a.model, a.ok, a.status ?? null]), [
+      ['typesafe/jev-1.14', false, 503], ['google/gemini-decision-1', false, 429], ['liquid/d1.3-ultra', false, 400], ['openai/gpt-6-luna-decisions', true, null],
+    ]);
+    assert.match(res.stderr, /cascade: typesafe\/jev-1\.14 failed \(OpenRouter Decisions HTTP 503: no healthy upstream\)/);
+  });
+  // Malformed answers advance too; an auth failure stops the cascade at once.
+  await withDecisionsServer((body) => (body.model === 'google/gemini-decision-1' ? { json: { nope: true } } : pass(body)), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'multimodal', '--text', 'evidence', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => r.body.model), MM_CASCADE.slice(0, 2));
+  });
+  await withDecisionsServer(() => ({ status: 401, json: { error: { message: 'User not found.' } } }), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+    assert.match(res.stderr, /every cascade model failed: typesafe\/jev-1\.14: OpenRouter Decisions HTTP 401/);
+    assert.equal(res.stderr.includes(OR_KEY), false);
+  });
+  // A 422 (and any other non-retryable 4xx) stops the cascade after one request, like 401/402/403.
+  await withDecisionsServer(() => ({ status: 422, json: { error: { message: 'unprocessable state' } } }), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+    assert.match(res.stderr, /every cascade model failed: typesafe\/jev-1\.14: OpenRouter Decisions HTTP 422/);
+  });
+  // Without --cascade a 503 is still a hard single-model failure (backwards compatible).
+  await withDecisionsServer(() => ({ status: 503, json: { error: { message: 'down' } } }), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--text', 'evidence'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+    assert.match(res.stderr, /^error: OpenRouter Decisions HTTP 503: down/);
+  });
+});
+
+async function withImageServer(reply, fn) {
+  const requests = [];
+  const png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
+  // Distinct bytes for /api/v1/images so tests prove the CLI decoded data[0].b64_json, not the chat shape.
+  const imagesPng = Buffer.concat([png, Buffer.from('images-api')]);
+  const server = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (d) => { raw += d; });
+    req.on('end', () => {
+      const body = JSON.parse(raw);
+      const imagesApi = req.url === '/api/v1/images';
+      requests.push(Object.assign(body, { _url: req.url }));
+      const { status = 200, message, noImage, cost } = reply(body);
+      const ok = imagesApi
+        ? (noImage ? { data: [] } : { created: 1, data: [{ b64_json: imagesPng.toString('base64'), media_type: 'image/png' }], usage: { cost: 0.0075 } })
+        : (noImage ? { choices: [{ message: { content: 'sorry' } }] } : { choices: [{ message: { images: [{ image_url: { url: `data:image/png;base64,${png.toString('base64')}` } }] } }] });
+      res.writeHead(status, { 'Content-Type': 'application/json', Connection: 'close' });
+      res.end(JSON.stringify(status === 200 ? ok : { error: { message }, ...(cost ? { usage: { cost } } : {}) }));
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const env = { OPENROUTER_API_KEY: OR_KEY, GEMINI_API_KEY: '', NANO_BANANA_MODEL: '', OPENROUTER_BASE_URL: `${base}/api/v1/chat/completions`, OPENROUTER_IMAGES_URL: `${base}/api/v1/images` };
+  try { return await fn(env, requests, png, imagesPng); } finally { server.close(); }
+}
+
+test('nano-banana-3 keeps Nano Banana 3 primary and falls back along the image cascade on 429/5xx', async () => {
+  const IMG = ['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'recraft/recraft-v2', 'microsoft/mai-image-2.7'];
+  const dir = makeTmp();
+  const ledger = path.join(dir, 'spend.jsonl');
+  const out = path.join(dir, 'hero.png');
+  const plan = JSON.parse((await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cascade', '--dry-run', '--json'], { env: { OPENROUTER_API_KEY: OR_KEY, NANO_BANANA_MODEL: '' } })).stdout);
+  assert.equal(plan.model, 'google/gemini-nano-banana-3');
+  assert.deepEqual(plan.cascade, IMG);
+  assert.equal(plan.cascade_mode, 'explicit');
+
+  const replies = { 'google/gemini-nano-banana-3': { status: 503, message: 'overloaded' }, 'black-forest-labs/flux-3-1-image': { status: 429, message: 'slow down' } };
+  await withImageServer((body) => replies[body.model] || {}, async (env, requests, _png, imagesPng) => {
+    const res = await run(NB3, ['--prompt', 'Coastal trail', '--out', out, '--ledger', ledger, '--approved', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => [r.model, r._url]), [
+      ['google/gemini-nano-banana-3', '/api/v1/chat/completions'], ['black-forest-labs/flux-3-1-image', '/api/v1/images'], ['recraft/recraft-v2', '/api/v1/images'],
+    ]);
+    assert.deepEqual(requests[0].modalities, ['image', 'text']);
+    const result = JSON.parse(res.stdout);
+    assert.equal(result.model, 'recraft/recraft-v2');
+    assert.deepEqual(result.fallback_from.map((a) => [a.model, a.status]), [['google/gemini-nano-banana-3', 503], ['black-forest-labs/flux-3-1-image', 429]]);
+    assert.deepEqual(fs.readFileSync(out), imagesPng);
+    const row = JSON.parse(fs.readFileSync(ledger, 'utf8').trim());
+    assert.equal(row.model, 'recraft/recraft-v2');
+    assert.match(res.stderr, /generated by recraft\/recraft-v2/);
+  });
+
+  // Implicit mode does not hop on a 400 (a prompt rejection is not a capacity failure); --cascade does.
+  await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 400, message: 'bad aspect' } : {}), async (env, requests) => {
+    const implicit = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved'], { env });
+    assert.equal(implicit.status, 1);
+    assert.equal(requests.length, 1);
+    assert.match(implicit.stderr, /^error: OpenRouter HTTP 400: bad aspect/);
+    const explicit = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--cascade', '--json'], { env });
+    assert.equal(explicit.status, 0, explicit.stderr);
+    assert.equal(JSON.parse(explicit.stdout).model, 'black-forest-labs/flux-3-1-image');
+    const pinned = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--fallbacks', 'microsoft/mai-image-2.7', '--json'], { env });
+    assert.equal(pinned.status, 0, pinned.stderr);
+    assert.deepEqual(requests.slice(-2).map((r) => r.model), ['google/gemini-nano-banana-3', 'microsoft/mai-image-2.7']);
+  });
+  await withImageServer(() => ({ status: 502, message: 'down' }), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--fallbacks', 'none'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+  });
+  const gem = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--provider', 'gemini', '--cascade', '--dry-run'], { env: { GEMINI_API_KEY: 'gm', OPENROUTER_API_KEY: '' } });
+  assert.equal(gem.status, 2);
+  assert.match(gem.stderr, /need the OpenRouter provider/);
+  assert.deepEqual(require('./nano-banana-3').IMAGE_CASCADE, IMG);
+});
+
+// --- Regressions from the cold cross-family verifier pass ---
+
+test('openrouter-tts bans gpt-audio-mini even when a later --model or --fallbacks overrides it', async () => {
+  for (const args of [
+    ['--model', 'google/GPT-AUDIO-MINI', '--model', 'elevenlabs/eleven-v4'],
+    ['--fallbacks', 'openai/gpt-audio-mini', '--fallbacks', 'fish-audio/drama-3'],
+  ]) {
+    const res = await run(TTS, ['--text', 'x', '--dry-run', ...args], { env: TTS_ENV });
+    assert.equal(res.status, 1, args.join(' '));
+    assert.match(res.stderr, /gpt-audio-mini is banned .*RADAR\.md/);
+  }
+});
+
+test('openrouter-tts does not retry after a local write failure and redacts a reflected key', async () => {
+  await withSpeechServer(() => ({ bytes: MP3 }), async (env, requests) => {
+    const res = await run(TTS, ['--text', 'x', '--out', makeTmp(), '--format', 'mp3'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1, 'a write error is local, not a provider failure');
+    assert.match(res.stderr, /EISDIR/);
+  });
+  await withSpeechServer((body) => (body.model === 'elevenlabs/eleven-v4' ? jsonError(503, `bad header Bearer ${OR_KEY}`) : { bytes: MP3 }), async (env) => {
+    const res = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3'), '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(res.stdout.includes(OR_KEY) || res.stderr.includes(OR_KEY), false);
+    assert.match(JSON.parse(res.stdout).attempts[0].error, /Bearer \[REDACTED\]/);
+  });
+});
+
+test('gemini-decision-1 cascades always use the OpenRouter Decisions API and skip empty answer sets', async () => {
+  await withDecisionsServer((body) => (body.model === 'google/gemini-decision-1' ? { json: { answers: {} } } : decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9])))(body)), async (env, requests) => {
+    // Both keys present: google/* would otherwise go to Gemini generateContent.
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'multimodal', '--text', 'evidence', '--json'], { env: { ...env, GEMINI_API_KEY: 'gm-test' } });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => [r.url, r.body.model]), [['/api/alpha/decisions', 'google/gemini-decision-1'], ['/api/alpha/decisions', 'heygen/heygen-decision-1-turbo']]);
+    assert.match(JSON.parse(res.stdout).attempts[0].error, /returned no usable answers/);
+  });
+  const plan = JSON.parse((await run(GD1, ['--boundary', 'proof', '--cascade', 'multimodal', '--json'], { env: { ...DECISIONS_ENV, GEMINI_API_KEY: 'gm-test' } })).stdout);
+  assert.deepEqual(plan.cascade.map((c) => c.api), ['decisions', 'decisions', 'decisions']);
+  for (const extra of [['--api', 'chat'], ['--provider', 'gemini']]) {
+    const res = await run(GD1, ['--boundary', 'proof', '--cascade', 'text', ...extra], { env: DECISIONS_ENV });
+    assert.equal(res.status, 2, extra.join(' '));
+    assert.match(res.stderr, /always use OpenRouter \/api\/alpha\/decisions/);
+  }
+  await withDecisionsServer((body) => (body.model === 'typesafe/jev-1.14' ? { status: 503, json: { error: { message: `echo ${OR_KEY}` } } } : decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9])))(body)), async (env) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(res.stdout.includes(OR_KEY) || res.stderr.includes(OR_KEY), false);
+  });
+});
+
+test('nano-banana-3 never risks a second charge: no fallback after a 200 without an image; key redacted from ledger', async () => {
+  const dir = makeTmp();
+  const ledger = path.join(dir, 'spend.jsonl');
+  const out = path.join(dir, 'a.png');
+  await withImageServer(() => ({ noImage: true }), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '0.04', '--approved', '--cascade'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1, 'a 200 may be billed, so the cascade must stop');
+    assert.match(res.stderr, /did not contain an inline base64 image/);
+  });
+  await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: `echo ${OR_KEY}` } : {}), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--approved', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests.length, 2);
+    for (const text of [res.stdout, res.stderr, fs.readFileSync(ledger, 'utf8')]) assert.equal(text.includes(OR_KEY), false);
+  });
+  // Custom google/gemini-* slugs stay on chat/completions with image + text; any other slug uses /api/v1/images.
+  await withImageServer(() => ({}), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--approved', '--model', 'google/gemini-custom-image', '--fallbacks', 'none'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests[0]._url, '/api/v1/chat/completions');
+    assert.deepEqual(requests[0].modalities, ['image', 'text']);
+    const other = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--approved', '--model', 'black-forest-labs/custom', '--fallbacks', 'none'], { env });
+    assert.equal(other.status, 0, other.stderr);
+    assert.equal(requests[1]._url, '/api/v1/images');
+    assert.equal(requests[1].modalities, undefined);
+  });
+});
+
+test('verifier pass 2: TTS redacts a key reflected in content-type; image cascade stops on a billed failure', async () => {
+  await withSpeechServer(() => ({ type: `audio/mpeg; x=${OR_KEY}`, bytes: MP3 }), async (env) => {
+    for (const extra of [['--json'], []]) {
+      const res = await run(TTS, ['--text', 'x', '--out', path.join(makeTmp(), 'a.mp3'), ...extra], { env });
+      assert.equal(res.status, 0, res.stderr);
+      assert.equal(res.stdout.includes(OR_KEY) || res.stderr.includes(OR_KEY), false);
+    }
+  });
+  const dir = makeTmp();
+  await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: 'late failure', cost: 0.04 } : {}), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', path.join(dir, 'a.png'), '--ledger', path.join(dir, 'l.jsonl'), '--cap', '0.04', '--approved'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1, 'a failure that reports a charge must not trigger a second billable call');
+    assert.match(res.stderr, /reported cost \$0\.04/);
+  });
+});
+
+test('nano-banana-3 --edit cascades over image-input models only and rejects text-only recraft-v2', async () => {
+  const EDIT = ['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'microsoft/mai-image-2.7'];
+  const dir = makeTmp();
+  const ledger = path.join(dir, 'spend.jsonl');
+  const out = path.join(dir, 'edited.png');
+  const src = path.join(dir, 'source.png');
+  fs.writeFileSync(src, Buffer.from('89504e470d0a1a0a', 'hex'));
+  const env = { OPENROUTER_API_KEY: OR_KEY, NANO_BANANA_MODEL: '' };
+  const base = ['--prompt', 'p', '--out', out, '--ledger', ledger, '--edit', src, '--dry-run', '--json'];
+  for (const extra of [[], ['--cascade']]) {
+    const res = await run(NB3, [...base, ...extra], { env });
+    assert.equal(res.status, 0, res.stderr);
+    const plan = JSON.parse(res.stdout);
+    assert.equal(plan.mode, 'edit');
+    assert.deepEqual(plan.cascade, EDIT);
+    assert.ok(!plan.cascade.includes('recraft/recraft-v2'));
+  }
+  for (const extra of [['--model', 'recraft/recraft-v2'], ['--fallbacks', 'black-forest-labs/flux-3-1-image,recraft/recraft-v2']]) {
+    const res = await run(NB3, [...base, ...extra], { env });
+    assert.equal(res.status, 2, `expected exit 2 for ${extra.join(' ')}`);
+    assert.match(res.stderr, /recraft\/recraft-v2 only accepts text input and cannot edit a reference image/);
+    assert.equal(res.stdout, '');
+  }
+  // Text-to-image generation still keeps recraft-v2 in the default cascade.
+  const gen = JSON.parse((await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cascade', '--dry-run', '--json'], { env })).stdout);
+  assert.ok(gen.cascade.includes('recraft/recraft-v2'));
+  assert.deepEqual(require('./nano-banana-3').EDIT_IMAGE_CASCADE, EDIT);
+  assert.match((await run(NB3, ['--help'])).stdout, /recraft\/recraft-v2 is text-to-image only/);
+});
+
+test('gemini-decision-1 fails closed on raw audio/video/PDF --input instead of reading bytes as text', async () => {
+  const dir = makeTmp();
+  for (const name of ['sample.mp4', 'sample.pdf', 'clip.wav', 'TALK.MOV']) {
+    const file = path.join(dir, name);
+    fs.writeFileSync(file, Buffer.from([0x00, 0xff, 0x25, 0x50, 0x44, 0x46]));
+    const res = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--input', file, '--json'], { env: DECISIONS_ENV });
+    assert.equal(res.status, 2, `expected exit 2 for ${name}: ${res.stderr}`);
+    assert.match(res.stderr, /unsupported --input media .*loads text and still images .* only; send raw audio\/video\/PDF to POST \/api\/alpha\/decisions directly/);
+    assert.equal(res.stdout, '');
+  }
+  const ok = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--text', 'scoped brief', '--json'], { env: DECISIONS_ENV });
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match((await run(GD1, ['--help'])).stdout, /loads text and still images \(screenshots\) only/);
+});
+
+test('gemini-decision-1 fails closed on extra media extensions and arbitrary binary --input with zero HTTP requests', async () => {
+  const dir = makeTmp();
+  const aac = path.join(dir, 'sample.aac');
+  fs.writeFileSync(aac, Buffer.from([0xff, 0xf1, 0x50, 0x80]));
+  const blob = path.join(dir, 'blob.dat');
+  fs.writeFileSync(blob, Buffer.from([0xff, 0xf1, 0x00, 0x80]));
+  await withDecisionsServer(decisionsReply({}), async (env, requests) => {
+    const a = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--input', aac, '--json'], { env });
+    assert.equal(a.status, 2, a.stderr);
+    assert.match(a.stderr, /unsupported --input media/);
+    const b = await run(GD1, ['--boundary', 'dispatch', '--cascade', 'multimodal', '--input', blob, '--json'], { env });
+    assert.equal(b.status, 2, b.stderr);
+    assert.match(b.stderr, /unsupported binary file for text evidence.*pass UTF-8 text\/HTML\/JSON or still images, or call POST \/api\/alpha\/decisions directly/);
+    assert.equal(b.stdout, '');
+    assert.equal(requests.length, 0);
+  });
+});
+
+// --- Regressions: OpenRouter Images API routing and binary stdin ---
+
+test('nano-banana-3 routes Images-API-only fallbacks to POST /api/v1/images and decodes data[0].b64_json', async () => {
+  const dir = makeTmp();
+  const ledger = path.join(dir, 'spend.jsonl');
+  const out = path.join(dir, 'hero.png');
+  await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: 'overloaded' } : {}), async (env, requests, _png, imagesPng) => {
+    const res = await run(NB3, ['--prompt', 'Coastal trail', '--out', out, '--ledger', ledger, '--size', '2K', '--aspect', '4:3', '--approved', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => [r.model, r._url]), [
+      ['google/gemini-nano-banana-3', '/api/v1/chat/completions'], ['black-forest-labs/flux-3-1-image', '/api/v1/images'],
+    ]);
+    const { _url, ...payload } = requests[1];
+    assert.deepEqual(payload, { model: 'black-forest-labs/flux-3-1-image', prompt: 'Coastal trail', response_format: 'b64_json', aspect_ratio: '4:3', size: '2K' });
+    assert.deepEqual(fs.readFileSync(out), imagesPng);
+    assert.equal(JSON.parse(res.stdout).model, 'black-forest-labs/flux-3-1-image');
+  });
+  // recraft-v2 / mai-image-2.7 do not advertise a resolution tier: send aspect_ratio only.
+  await withImageServer(() => ({}), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--model', 'recraft/recraft-v2', '--fallbacks', 'none'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(requests[0]._url, '/api/v1/images');
+    assert.equal(requests[0].size, undefined);
+    assert.equal(requests[0].aspect_ratio, '16:9');
+  });
+  // A 200 from /api/v1/images without data[0] may be billed: fail closed and do not advance.
+  await withImageServer((body) => (body.model === 'black-forest-labs/flux-3-1-image' ? { noImage: true } : {}), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'p', '--out', path.join(dir, 'none.png'), '--ledger', ledger, '--cap', '5', '--approved', '--model', 'black-forest-labs/flux-3-1-image', '--cascade'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+    assert.match(res.stderr, /did not contain data\[0\]\.b64_json or data\[0\]\.url/);
+  });
+  const plan = JSON.parse((await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cascade', '--dry-run', '--json'], { env: { OPENROUTER_API_KEY: OR_KEY, NANO_BANANA_MODEL: '' } })).stdout);
+  assert.equal(plan.endpoint, '/api/v1/chat/completions');
+  assert.deepEqual(plan.endpoints, {
+    'google/gemini-nano-banana-3': '/api/v1/chat/completions', 'black-forest-labs/flux-3-1-image': '/api/v1/images',
+    'recraft/recraft-v2': '/api/v1/images', 'microsoft/mai-image-2.7': '/api/v1/images',
+  });
+  assert.match((await run(NB3, ['--help'])).stdout, /POST \/api\/v1\/images/);
+});
+
+test('nano-banana-3 --edit fallback sends input_references to /api/v1/images and skips recraft-v2', async () => {
+  const dir = makeTmp();
+  const src = path.join(dir, 'source.png');
+  const srcBytes = Buffer.from('89504e470d0a1a0a', 'hex');
+  fs.writeFileSync(src, srcBytes);
+  const out = path.join(dir, 'edited.png');
+  await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: 'overloaded' } : {}), async (env, requests, _png, imagesPng) => {
+    const res = await run(NB3, ['--prompt', 'warmer light', '--out', out, '--ledger', path.join(dir, 'l.jsonl'), '--edit', src, '--approved', '--json'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => [r.model, r._url]), [
+      ['google/gemini-nano-banana-3', '/api/v1/chat/completions'], ['black-forest-labs/flux-3-1-image', '/api/v1/images'],
+    ]);
+    assert.deepEqual(requests[1].input_references, [{ type: 'image_url', image_url: { url: `data:image/png;base64,${srcBytes.toString('base64')}` } }]);
+    assert.ok(!requests.some((r) => r.model === 'recraft/recraft-v2'));
+    assert.deepEqual(fs.readFileSync(out), imagesPng);
+  });
+  // When flux also fails, the edit cascade goes straight to mai-image-2.7 (recraft-v2 is never tried).
+  await withImageServer((body) => (body.model === 'microsoft/mai-image-2.7' ? {} : { status: 503, message: 'overloaded' }), async (env, requests) => {
+    const res = await run(NB3, ['--prompt', 'warmer light', '--out', out, '--ledger', path.join(dir, 'l.jsonl'), '--cap', '5', '--edit', src, '--approved'], { env });
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(requests.map((r) => r.model), ['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'microsoft/mai-image-2.7']);
+    assert.equal(requests[2]._url, '/api/v1/images');
+    assert.equal(requests[2].input_references.length, 1);
+  });
+});
+
+test('gemini-decision-1 rejects binary stdin (--input -) with exit 2 and zero HTTP requests', async () => {
+  await withDecisionsServer(decisionsReply({}), async (env, requests) => {
+    for (const input of [Buffer.from([0xff, 0xf1, 0x50, 0x80]), Buffer.from('readable\0with embedded NUL')]) {
+      const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--input', '-', '--json'], { env, input });
+      assert.equal(res.status, 2, res.stderr);
+      assert.match(res.stderr, /unsupported binary stdin for text evidence/);
+      assert.equal(res.stdout, '');
     }
     assert.equal(requests.length, 0);
   });

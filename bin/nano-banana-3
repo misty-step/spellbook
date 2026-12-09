@@ -8,6 +8,21 @@ const path = require('node:path');
 
 const RATES_USD = Object.freeze({ '1K': 0.04, '2K': 0.075, '4K': 0.12 });
 const DEFAULT_MODEL = process.env.NANO_BANANA_MODEL || 'google/gemini-nano-banana-3';
+// Ordered OpenRouter image fallback cascade (supercortex RADAR.md, verified 2026-12-09). Nano Banana 3 stays primary.
+const IMAGE_CASCADE = Object.freeze(['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'recraft/recraft-v2', 'microsoft/mai-image-2.7']);
+// --edit sends a reference image, so only image-input models qualify. recraft/recraft-v2 is text-to-image only
+// (OpenRouter input_modalities: ["text"]) and is excluded.
+const TEXT_ONLY_IMAGE_MODELS = Object.freeze(['recraft/recraft-v2']);
+const EDIT_IMAGE_CASCADE = Object.freeze(['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'microsoft/mai-image-2.7']);
+// OpenRouter image endpoints (docs: /docs/guides/overview/multimodal/image-generation, checked 2026-12-09).
+// google/gemini-* image models serve both chat/completions and /api/v1/images; we keep them on chat/completions.
+// Every other slug (flux, recraft, mai-image, ...) is Images-API-only: POST /api/v1/images, not chat/completions.
+const OPENROUTER_API_URL = process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1/chat/completions';
+const OPENROUTER_IMAGES_URL = process.env.OPENROUTER_IMAGES_URL || 'https://openrouter.ai/api/v1/images';
+const usesImagesApi = (model) => !model.toLowerCase().startsWith('google/gemini-');
+const endpointFor = (model) => (usesImagesApi(model) ? '/api/v1/images' : '/api/v1/chat/completions');
+// Per-endpoint supported_parameters omit resolution/size for these, so a size tier is not sent (aspect_ratio only).
+const NO_SIZE_IMAGE_MODELS = Object.freeze(['recraft/recraft-v2', 'microsoft/mai-image-2.7']);
 const DEFAULT_LEDGER = process.env.NANO_BANANA_LEDGER || path.join(os.homedir(), '.local/state/spellbook/nano-banana-3.jsonl');
 const USAGE = `Usage:
   nano-banana-3 --prompt <text> --out <file> [options]
@@ -21,6 +36,16 @@ Options:
   --aspect <ratio>      Aspect ratio, e.g. 16:9, 4:5, 3:2, 1:1 (default: 16:9)
   --model <slug>        Model slug (default: ${DEFAULT_MODEL})
   --provider <mode>     auto | openrouter | gemini (default: auto)
+  --cascade             Try the OpenRouter fallback cascade in order on unbilled HTTP 400/404/408/429/5xx failures:
+                        ${IMAGE_CASCADE.join(' -> ')}
+                        Without it, unbilled OpenRouter HTTP 408/429/5xx failures still fall back along the same cascade.
+                        Dropped connections and HTTP 200 without an image stop immediately (D-187: avoid double-billing).
+                        With --edit, the cascade is image-input models only:
+                        ${EDIT_IMAGE_CASCADE.join(' -> ')}
+                        (recraft/recraft-v2 is text-to-image only; --edit with it via --model/--fallbacks exits 2)
+                        Endpoint routing (OpenRouter): google/gemini-* -> POST /api/v1/chat/completions;
+                        every other slug (flux, recraft, mai-image) -> POST /api/v1/images (Images API only)
+  --fallbacks <csv>     Explicit ordered fallback models (implies --cascade; "none" disables auto-fallback)
   --arm <id>            Arm ID for per-arm spend cap (default: $SPELLBOOK_ARM_ID or "default")
   --cap <usd>           D-187 per-arm spend cap in USD (default: $NANO_BANANA_CAP_USD or 1.00)
   --ledger <file>       Append-only JSONL spend ledger path
@@ -54,7 +79,9 @@ function parseArgs(argv) {
     else if (a === '--edit') o.edit = next();
     else if (a === '--size') o.size = next().toUpperCase();
     else if (a === '--aspect') o.aspect = next();
-    else if (a === '--model') o.model = next();
+    else if (a === '--model') { o.model = next(); o.modelSet = true; }
+    else if (a === '--cascade') o.cascade = true;
+    else if (a === '--fallbacks') o.fallbacks = next().split(',').map((m) => m.trim()).filter(Boolean);
     else if (a === '--provider') o.provider = next().toLowerCase();
     else if (a === '--arm') o.arm = next();
     else if (a === '--cap') o.cap = Number(next());
@@ -93,28 +120,92 @@ function resolveProvider(requested) {
   return hasOr ? 'openrouter' : hasGm ? 'gemini' : null;
 }
 
+// Upstream error bodies can echo request headers; never let a key reach stdout, stderr or the ledger.
+function redact(s) {
+  let out = String(s);
+  for (const k of [process.env.OPENROUTER_API_KEY, process.env.GEMINI_API_KEY]) if (k) out = out.split(k).join('[REDACTED]');
+  return out;
+}
+
+// [models, explicit]: explicit cascades also advance on 400/404 rejections; the implicit one only on 408/429/5xx.
+function modelChain(opts, provider) {
+  const explicit = Boolean(opts.cascade || (opts.fallbacks && !(opts.fallbacks.length === 1 && opts.fallbacks[0].toLowerCase() === 'none')));
+  const fallbacks = opts.fallbacks ? opts.fallbacks.filter((m) => m.toLowerCase() !== 'none') : null;
+  if (opts.edit) {
+    const textOnly = [opts.model, ...(fallbacks || [])].find((m) => TEXT_ONLY_IMAGE_MODELS.includes(m.toLowerCase()));
+    if (textOnly) throw Object.assign(new Error(`${textOnly} only accepts text input and cannot edit a reference image; drop it from --model/--fallbacks or use one of ${EDIT_IMAGE_CASCADE.join(', ')}`), { code: 2 });
+  }
+  if (provider === 'gemini') return [[opts.model], explicit];
+  const tail = fallbacks || (opts.edit ? EDIT_IMAGE_CASCADE : IMAGE_CASCADE);
+  return [[...new Set([opts.model, ...tail])], explicit];
+}
+
+// D-187: only advance when the provider explicitly rejected the request (nothing billed). A network drop or an HTTP 200
+// without an image may already have been charged, so it stops the cascade instead of risking a second charge.
+const advancesCascade = (err, explicit) => !err.billed && (err.status === 408 || err.status === 429 || err.status >= 500
+  || (explicit && (err.status === 400 || err.status === 404)));
+
 function mimeFor(file) {
   const ext = path.extname(file).toLowerCase();
   return ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png';
 }
 
-async function generateLive(opts, provider) {
-  const editData = opts.edit ? { mime: mimeFor(opts.edit), b64: fs.readFileSync(opts.edit).toString('base64') } : null;
-  if (provider === 'openrouter') {
-    const content = [{ type: 'text', text: opts.prompt }];
-    if (editData) content.push({ type: 'image_url', image_url: { url: `data:${editData.mime};base64,${editData.b64}` } });
-    const res = await fetch(process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1/chat/completions', {
+async function postOpenRouter(url, payload) {
+  let res;
+  try {
+    res = await fetch(url, {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: opts.model, modalities: ['image', 'text'], image_config: { aspect_ratio: opts.aspect, image_size: opts.size }, messages: [{ role: 'user', content }] }),
+      body: JSON.stringify(payload),
     });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
-    const url = body?.choices?.[0]?.message?.images?.[0]?.image_url?.url || body?.choices?.[0]?.message?.images?.[0]?.url;
-    const match = typeof url === 'string' && /^data:image\/[^;]+;base64,(.+)$/.exec(url);
-    if (!match) throw new Error('OpenRouter response did not contain an inline base64 image');
-    return Buffer.from(match[1], 'base64');
+  } catch (err) {
+    throw new Error(redact(`OpenRouter request failed: ${err?.message || err}`));
   }
+  const body = await res.json().catch(() => ({}));
+  // A failed response that still reports a charge counts as billed: never spend again on a fallback (D-187).
+  const billed = Number(body?.usage?.cost) > 0;
+  if (!res.ok) throw Object.assign(new Error(redact(`OpenRouter HTTP ${res.status}: ${body?.error?.message || res.statusText}${billed ? ` (reported cost $${Number(body.usage.cost)})` : ''}`)), { status: res.status, billed });
+  return body;
+}
+
+// POST /api/v1/chat/completions (google/gemini-* image models).
+async function openrouterChat(opts, editData) {
+  const content = [{ type: 'text', text: opts.prompt }];
+  if (editData) content.push({ type: 'image_url', image_url: { url: `data:${editData.mime};base64,${editData.b64}` } });
+  const body = await postOpenRouter(OPENROUTER_API_URL, { model: opts.model, modalities: ['image', 'text'], image_config: { aspect_ratio: opts.aspect, image_size: opts.size }, messages: [{ role: 'user', content }] });
+  const url = body?.choices?.[0]?.message?.images?.[0]?.image_url?.url || body?.choices?.[0]?.message?.images?.[0]?.url;
+  const match = typeof url === 'string' && /^data:image\/[^;]+;base64,(.+)$/.exec(url);
+  if (!match) throw Object.assign(new Error('OpenRouter response did not contain an inline base64 image'), { status: 200 });
+  return Buffer.from(match[1], 'base64');
+}
+
+// POST /api/v1/images (Images-API-only models). input_references entries use the documented
+// { type: 'image_url', image_url: { url } } shape; size is a resolution tier (1K/2K/4K).
+async function openrouterImages(opts, editData) {
+  const body = await postOpenRouter(OPENROUTER_IMAGES_URL, {
+    model: opts.model, prompt: opts.prompt, response_format: 'b64_json',
+    ...(opts.aspect ? { aspect_ratio: opts.aspect } : {}),
+    ...(opts.size && !NO_SIZE_IMAGE_MODELS.includes(opts.model.toLowerCase()) ? { size: opts.size } : {}),
+    ...(editData ? { input_references: [{ type: 'image_url', image_url: { url: `data:${editData.mime};base64,${editData.b64}` } }] } : {}),
+  });
+  // HTTP 200 may already be billed, so a missing/unfetchable image carries status 200 and stops the cascade (D-187).
+  const image = body?.data?.[0];
+  if (typeof image?.b64_json === 'string' && image.b64_json) return Buffer.from(image.b64_json, 'base64');
+  if (typeof image?.url === 'string' && image.url) {
+    try {
+      const res = await fetch(image.url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return Buffer.from(await res.arrayBuffer());
+    } catch (err) {
+      throw Object.assign(new Error(redact(`OpenRouter image URL download failed: ${err?.message || err}`)), { status: 200 });
+    }
+  }
+  throw Object.assign(new Error('OpenRouter /api/v1/images response did not contain data[0].b64_json or data[0].url'), { status: 200 });
+}
+
+async function generateLive(opts, provider) {
+  const editData = opts.edit ? { mime: mimeFor(opts.edit), b64: fs.readFileSync(opts.edit).toString('base64') } : null;
+  if (provider === 'openrouter') return usesImagesApi(opts.model) ? openrouterImages(opts, editData) : openrouterChat(opts, editData);
   const geminiModel = opts.model.replace(/^google\//, '');
   const parts = [{ text: `${opts.prompt}\nAspect ratio: ${opts.aspect}. Resolution tier: ${opts.size}.` }];
   if (editData) parts.push({ inlineData: { mimeType: editData.mime, data: editData.b64 } });
@@ -125,7 +216,7 @@ async function generateLive(opts, provider) {
     body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE'] } }),
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}: ${body?.error?.message || res.statusText}`);
+  if (!res.ok) throw new Error(redact(`Gemini API HTTP ${res.status}: ${body?.error?.message || res.statusText}`));
   const imgPart = (body?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
   if (!imgPart) throw new Error('Gemini API response did not contain inline image data');
   return Buffer.from(imgPart.inlineData.data, 'base64');
@@ -156,24 +247,43 @@ async function main() {
     return;
   }
   const provider = resolveProvider(opts.provider);
+  const [chain, explicit] = modelChain(opts, provider);
+  if (explicit && provider === 'gemini') throw Object.assign(new Error('--cascade/--fallbacks need the OpenRouter provider (fallback models are not on the Gemini API)'), { code: 2 });
   if (opts.dryRun) {
     return emit(opts, {
       schema: 'spellbook.nano-banana-3.plan/v1', status: 'dry_run', arm: opts.arm, mode: opts.edit ? 'edit' : 'generate',
       model: opts.model, provider: provider || 'unconfigured', size: opts.size, aspect: opts.aspect,
       estimated_usd: estimated, spent_usd: spent, remaining_after_usd: Number((opts.cap - projected).toFixed(6)),
       approved: opts.approved, out: path.resolve(opts.out), ledger: opts.ledger,
-    }, `DRY RUN arm=${opts.arm} model=${opts.model} size=${opts.size} est=$${estimated.toFixed(4)} remaining_after=$${(opts.cap - projected).toFixed(4)}`);
+      ...(provider === 'openrouter' ? { endpoint: endpointFor(opts.model), endpoints: Object.fromEntries(chain.map((m) => [m, endpointFor(m)])) } : {}),
+      ...(chain.length > 1 ? { cascade: chain, cascade_mode: explicit ? 'explicit' : 'on-429-5xx' } : {}),
+    }, `DRY RUN arm=${opts.arm} model=${opts.model}${provider === 'openrouter' ? ` endpoint=${endpointFor(opts.model)}` : ''} size=${opts.size} est=$${estimated.toFixed(4)} remaining_after=$${(opts.cap - projected).toFixed(4)}`);
   }
   if (!opts.approved) throw Object.assign(new Error('D-187 human spend approval required: pass --approved or set NANO_BANANA_APPROVED=1'), { code: 1 });
   if (!provider) throw Object.assign(new Error('missing API key: set OPENROUTER_API_KEY or GEMINI_API_KEY'), { code: 1 });
 
-  const bytes = await generateLive(opts, provider);
+  let bytes;
+  const attempts = [];
+  for (const model of chain) {
+    try {
+      bytes = await generateLive({ ...opts, model }, provider);
+      attempts.push({ model, ok: true });
+      break;
+    } catch (err) {
+      attempts.push({ model, ok: false, status: err.status ?? null, error: err.message });
+      if (!advancesCascade(err, explicit)) break;
+    }
+  }
+  if (!bytes) throw new Error(attempts.length === 1 ? attempts[0].error : `every cascade model failed: ${attempts.map((a) => `${a.model}: ${a.error}`).join('; ')}`);
+  const servedModel = attempts.at(-1).model;
+  if (attempts.length > 1) process.stderr.write(`cascade: ${attempts.slice(0, -1).map((a) => `${a.model} failed (${a.error})`).join('; ')}; generated by ${servedModel}\n`);
   const outPath = path.resolve(opts.out);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, bytes);
   const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
   const row = {
-    ts: new Date().toISOString(), tool: 'nano-banana-3', arm: opts.arm, provider, model: opts.model,
+    ts: new Date().toISOString(), tool: 'nano-banana-3', arm: opts.arm, provider, model: servedModel,
+    ...(attempts.length > 1 ? { fallback_from: attempts.slice(0, -1) } : {}),
     mode: opts.edit ? 'edit' : 'generate', size: opts.size, aspect: opts.aspect,
     estimated_usd: estimated, bytes: bytes.length, sha256, out: outPath, status: 'ok',
   };
@@ -182,7 +292,11 @@ async function main() {
     `OK ${outPath} (${bytes.length} bytes, sha256=${sha256.slice(0, 12)}, est=$${estimated.toFixed(4)}, arm=${opts.arm})`);
 }
 
-main().catch((err) => {
-  process.stderr.write(`error: ${err instanceof Error ? err.message : String(err)}\n`);
-  process.exitCode = err?.code === 2 ? 2 : 1;
-});
+module.exports = { IMAGE_CASCADE, EDIT_IMAGE_CASCADE, modelChain, endpointFor };
+
+if (require.main === module) {
+  main().catch((err) => {
+    process.stderr.write(`error: ${redact(err instanceof Error ? err.message : String(err))}\n`);
+    process.exitCode = err?.code === 2 ? 2 : 1;
+  });
+}
