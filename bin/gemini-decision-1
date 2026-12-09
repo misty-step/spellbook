@@ -9,13 +9,14 @@ const DEFAULT_MODEL = process.env.GEMINI_DECISION_MODEL || 'google/gemini-decisi
 const OPENROUTER_DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions';
 const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const DECISIONS_TIMEOUT_MS = 60_000;
-// OpenRouter decision models (gemini-decision-1, jev-1.x, *-decision*, *-decide*) only answer on
+// OpenRouter decision models (gemini-decision-1, jev-1.x, *-decision*, *-decide*, plus every DECISION_CASCADES slug such
+// as liquid/d1.3-ultra or cloudflare/clef-omni, see isDecisionsModel) only answer on
 // POST /api/alpha/decisions; chat/completions rejects them with HTTP 400. `--api` overrides the guess.
 // Ordered OpenRouter Decisions fallback cascades (supercortex RADAR.md, verified 2026-12-09). Opt-in via --cascade or
 // --fallbacks; without them only --model (default google/gemini-decision-1) is called. Frontier escalation on
 // uncertainty stays the caller's job: ESCALATE verdicts never advance the cascade, only upstream failures do.
 const DECISION_CASCADES = Object.freeze({
-  text: Object.freeze(['typesafe/jev-1.14', 'google/gemini-decision-1', 'liquid/d1.3-ultra', 'openai/gpt-6-luna-decisions']),
+  text: Object.freeze(['liquid/d1.3-ultra', 'typesafe/jev-1.14', 'google/gemini-decision-1', 'openai/gpt-6-luna-decisions']),
   multimodal: Object.freeze(['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni']),
 });
 // Raw media the CLI refuses to read: it loads text and still images only. Send these to POST /api/alpha/decisions directly.
@@ -116,8 +117,9 @@ Options:
   --fallbacks <csv>          Explicit ordered fallback models (overrides the --cascade list)
   --provider <mode>          auto | openrouter | gemini (default: auto)
   --api <mode>               auto | decisions | chat: OpenRouter endpoint (default: auto,
-                             decisions for decision models such as google/gemini-decision-1
-                             or typesafe/jev-1.14, chat/completions otherwise)
+                             decisions for decision models such as google/gemini-decision-1,
+                             liquid/d1.3-ultra, typesafe/jev-1.14 and every cascade model,
+                             chat/completions otherwise)
   --json                     Emit structured JSON
   -h, --help                 Show help
 
@@ -489,7 +491,7 @@ async function main() {
   process.exitCode = verdict === 'PASS' ? 0 : verdict === 'ESCALATE' ? 3 : 1;
 }
 
-module.exports = { DECISION_CASCADES, modelChain };
+module.exports = { DECISION_CASCADES, OPENROUTER_DECISIONS_URL, OPENROUTER_CHAT_URL, modelChain, isDecisionsModel, resolveApi, endpointFor };
 
 if (require.main === module) {
   main().catch((err) => {
