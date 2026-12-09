@@ -797,7 +797,7 @@ test('gemini-decision-1 --cascade text|multimodal plans every model on the Decis
   assert.deepEqual(DECISION_CASCADES, { text: TEXT_CASCADE, multimodal: MM_CASCADE });
 });
 
-test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 401', async () => {
+test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 401 and 422', async () => {
   const pass = decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.93])));
   const failing = { 'typesafe/jev-1.14': { status: 503, json: { error: { message: 'no healthy upstream' } } }, 'google/gemini-decision-1': { status: 429, json: { error: { message: 'rate limited' } } }, 'liquid/d1.3-ultra': { status: 400, json: { error: { message: 'provider rejected state' } } } };
   await withDecisionsServer((body) => failing[body.model] || pass(body), async (env, requests) => {
@@ -825,6 +825,13 @@ test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 40
     assert.equal(requests.length, 1);
     assert.match(res.stderr, /every cascade model failed: typesafe\/jev-1\.14: OpenRouter Decisions HTTP 401/);
     assert.equal(res.stderr.includes(OR_KEY), false);
+  });
+  // A 422 (and any other non-retryable 4xx) stops the cascade after one request, like 401/402/403.
+  await withDecisionsServer(() => ({ status: 422, json: { error: { message: 'unprocessable state' } } }), async (env, requests) => {
+    const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence'], { env });
+    assert.equal(res.status, 1);
+    assert.equal(requests.length, 1);
+    assert.match(res.stderr, /every cascade model failed: typesafe\/jev-1\.14: OpenRouter Decisions HTTP 422/);
   });
   // Without --cascade a 503 is still a hard single-model failure (backwards compatible).
   await withDecisionsServer(() => ({ status: 503, json: { error: { message: 'down' } } }), async (env, requests) => {

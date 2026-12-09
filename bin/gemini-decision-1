@@ -107,7 +107,7 @@ Options:
   --mock-verdict <v>         pass | fail | escalate for --mode mock (default: pass)
   --model <slug>             Model slug (default: ${DEFAULT_MODEL}); with --cascade/--fallbacks it is tried first
   --cascade <text|multimodal> Ordered OpenRouter fallback cascade (RADAR.md); advances on network errors, timeouts,
-                             HTTP 400/404/408/429/5xx and malformed replies, stops on 401/402/403.
+                             HTTP 400/404/408/429/5xx and malformed replies, stops on 401/402/403/422 and other non-retryable 4xx.
                              text: ${DECISION_CASCADES.text.join(' -> ')}
                              multimodal: ${DECISION_CASCADES.multimodal.join(' -> ')}
                              The CLI loads text and still images (screenshots) only; raw audio/video/PDF --input
@@ -281,8 +281,9 @@ function modelChain(opts) {
   return [...new Set([...(opts.modelSet ? [opts.model] : []), ...tail])];
 }
 
-// Auth and billing failures would repeat on every model; everything else may be route-specific.
-const advancesCascade = (err) => ![401, 402, 403].includes(err?.status);
+// Only transient or route-specific failures advance (matches --help and bin/openrouter-tts); auth,
+// billing, 422 and other non-retryable 4xx would repeat on every model, so they stop the cascade.
+const advancesCascade = (err) => err?.status === undefined || [400, 404, 408, 429].includes(err.status) || err.status >= 500;
 
 // OpenRouter Decisions API: evidence goes in `state`, each invariant is a typed `noul` (yes/no)
 // question, and the provider returns a calibrated yes-probability per question with no generated text.
