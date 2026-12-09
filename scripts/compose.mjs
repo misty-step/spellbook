@@ -26,7 +26,7 @@ export const ROOT_ENV = 'SPELLBOOK_ROOT';
  *   design        — visual, interaction and motion craft
  *   verification  — independent proof that a change is correct, safe or shipped
  *   reflection    — learning loops over sessions, traces and the harness itself
- *   communication — handing work back to a human reader
+ *   communication — handing work back to, or teaching, a human reader
  *   git           — repository mechanics
  */
 export const CATEGORY_BY_SKILL = Object.freeze({
@@ -59,6 +59,7 @@ export const CATEGORY_BY_SKILL = Object.freeze({
   'trace-mining': 'reflection',
   present: 'communication',
   'project-anatomy': 'communication',
+  'socratic-tutor': 'communication',
   'resolve-merge-conflicts': 'git',
 });
 
