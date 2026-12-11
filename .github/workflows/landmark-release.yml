@@ -24,7 +24,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.source }}
           fetch-depth: 0
@@ -41,7 +41,7 @@ jobs:
           printf 'Release source: `%s`\n\nSingle critical assessment: %s\n' "$SOURCE" "$REVIEW" >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare generated notes
         id: prepare
-        uses: misty-step/landmark@0be932f9fd775f826427eb5ada2f24efb9a393d8 # v0.28.9
+        uses: misty-step/landmark@d443b69caf9b1043f3f6127974e0e0af5425db80 # v0.28.15
         with:
           mode: prepare-protected
           release-branch: landmark/release
@@ -57,14 +57,14 @@ jobs:
       - name: Mint existing release-bot token
         if: steps.prepare.outputs.released == 'true'
         id: bot-token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.RELEASE_BOT_APP_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
       - name: Open generated-notes pull request
         if: steps.prepare.outputs.released == 'true'
         id: release-pr
-        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ steps.bot-token.outputs.token }}
           branch: ${{ steps.prepare.outputs.release-branch }}
@@ -105,13 +105,13 @@ jobs:
       contents: write
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.candidate }}
           fetch-depth: 0
           persist-credentials: false
       - name: Publish landed candidate after release CI
-        uses: misty-step/landmark@0be932f9fd775f826427eb5ada2f24efb9a393d8 # v0.28.9
+        uses: misty-step/landmark@d443b69caf9b1043f3f6127974e0e0af5425db80 # v0.28.15
         with:
           mode: publish-protected
           github-token: ${{ github.token }}
