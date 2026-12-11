@@ -5,9 +5,14 @@ const skill = document.skill;
 {skill && (
   <section class="skill-metadata" aria-label="Skill metadata">
     <dl>
-      <div><dt data-pagefind-ignore>Skill name</dt><dd><p><code class="sp-code-inline">{skill.name}</code></p></dd></div>
-      <div><dt data-pagefind-ignore>When to use</dt><dd><p>{skill.description}</p></dd></div>
-      <div><dt data-pagefind-ignore>Size</dt><dd><p>{skill.words} words</p></dd></div>
+      <div><dt data-pagefind-ignore>Trigger</dt><dd><p>{skill.description}</p></dd></div>
+      <div><dt data-pagefind-ignore>SKILL.md</dt><dd><p>{skill.words} words, loaded when the trigger fires</p></dd></div>
+      {skill.references?.length > 0 && (
+        <div>
+          <dt data-pagefind-ignore>On demand</dt>
+          <dd><ul class="skill-refs" role="list">{skill.references.map((ref) => <li><a class="sp-link" href={ref.url}><code class="sp-code-inline">{ref.file}</code></a></li>)}</ul></dd>
+        </div>
+      )}
       {skill.script && (
         <div>
           <dt data-pagefind-ignore>Script</dt>

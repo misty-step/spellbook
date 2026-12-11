@@ -5,7 +5,7 @@
   const meta = document.querySelector('meta[name="theme-color"]');
   const storageKey = 'misty-step-theme';
   const modes = ['auto', 'light', 'dark'];
-  const labels = ['Auto (system)', 'Light', 'Dark'];
+  const labels = ['System', 'Light', 'Dark'];
   let mode = 'auto';
   let button;
 

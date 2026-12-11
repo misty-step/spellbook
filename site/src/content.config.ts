@@ -7,6 +7,7 @@ const repository = defineCollection({
     base: new URL('../../', import.meta.url),
     pattern: [
       'skills/*/SKILL.md',
+      'skills/*/references/*.md',
       'rules/core.md',
       'docs/philosophy.md',
     ],

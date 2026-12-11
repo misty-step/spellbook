@@ -34,14 +34,13 @@ test("doctor passes on the current spellbook repository including new runner fil
 	const untrackedCheck = runDoctorChecks(repoRoot, {
 		paths: [
 			"AGENTS.md",
-			"SPEC.md",
 			"docs/decisions/0029-agentic-verification-and-release-trains.md",
 			"scripts/check-runner.ts",
 			"scripts/check-runner.test.ts",
 			"scripts/verify",
 		],
 	});
-	expect(untrackedCheck).toEqual({ ok: true, errors: [], fileCount: 6 });
+	expect(untrackedCheck).toEqual({ ok: true, errors: [], fileCount: 5 });
 
 	const live = runDoctorChecks(repoRoot);
 	expect(live.errors).toEqual([]);
@@ -106,7 +105,7 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 		nonExec: ["AGENTS.md", ".gitignore", ".landmark.yml"],
 	});
 
-	expect(resolveChangedSurfaces(["SPEC.md", "site/src/pages/index.astro"]).surfaces).toEqual(["site"]);
+	expect(resolveChangedSurfaces(["DESIGN.md", "site/src/pages/index.astro"]).surfaces).toEqual(["site"]);
 	expect(resolveChangedSurfaces([".claude-plugin/plugin.json", ".agents/skills.json"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["bin/nano-banana-3", "bin/gemini-decision-1", "bin/voice-distill"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["skills/misty/SKILL.md"]).surfaces).toEqual(["plugin", "site"]);

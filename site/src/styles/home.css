@@ -61,56 +61,14 @@
 .composer-inputs { display: grid; gap: var(--space-md); padding: var(--space-lg); }
 .composer h2 { font-size: clamp(2.375rem, 3.5vw, 3.25rem); }
 .composer-label { font: var(--type-label); }
-.composer-roles, .composer-skills { display: grid; gap: var(--space-sm); }
 .composer-line { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
-.preset-picker {
-  --preset-columns: 4;
-  display: grid;
-  grid-template-columns: repeat(var(--preset-columns), minmax(0, 1fr));
-  position: relative;
-  isolation: isolate;
-  padding: 3px;
-  border-radius: var(--radius-control);
-  background: var(--canvas);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-.preset-indicator {
-  position: absolute;
-  inset: 3px auto auto 3px;
-  z-index: -1;
-  inline-size: calc((100% - 6px) / var(--preset-columns));
-  block-size: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--primary);
-  transform: translate(var(--role-x, 0%), var(--role-y, 0%));
-  transition: transform 230ms var(--ease-in-out);
-}
-.preset-picker[data-preset-index="1"] .preset-indicator { --role-x: 100%; }
-.preset-picker[data-preset-index="2"] .preset-indicator { --role-x: 200%; }
-.preset-picker[data-preset-index="3"] .preset-indicator { --role-x: 300%; }
 .composer button { cursor: pointer; }
 .composer button:disabled { opacity: 0.55; cursor: default; }
 .composer button[aria-busy="true"] { cursor: progress; }
-.preset-picker button {
-  min-block-size: 44px;
-  padding: 0 var(--space-xs);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--ink);
-  font: var(--type-mono);
-  font-size: 0.83rem;
-  transition: color 140ms var(--ease-out), transform 120ms var(--ease-out);
-}
-.preset-picker button[aria-pressed="true"] { color: var(--on-primary); }
 .composer button:active { transform: scale(0.97); }
-.preset-description { min-block-size: 1.4em; color: var(--muted); font: var(--type-label); }
-
-.composer-skills { position: relative; }
-.active-skills, .skill-options { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-xs); }
-.active-skills { min-block-size: 68px; }
-:is(.active-skills, .skill-options) button {
-  min-block-size: 34px;
+.skill-options { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-xs); }
+.skill-options button {
+  min-block-size: 44px;
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -119,40 +77,15 @@
   max-inline-size: 100%;
   overflow-wrap: anywhere;
   font: var(--type-mono);
-  font-size: 0.75rem;
-  transition: background-color 140ms ease, transform 120ms var(--ease-out);
+  font-size: 0.8125rem;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
 }
-:is(.active-skills, .skill-options) button[aria-pressed="true"] {
+.skill-options button[aria-pressed="true"] {
   background: color-mix(in srgb, var(--primary) 12%, var(--surface));
   color: var(--ink);
   border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
 }
-.skill-picker summary {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-block-size: 34px;
-  color: var(--ink);
-  font: var(--type-label);
-  cursor: pointer;
-  list-style: none;
-}
-.skill-picker summary::-webkit-details-marker { display: none; }
-.skill-picker summary span { color: var(--primary); font: var(--type-mono); }
-.skill-picker[open] summary span { transform: rotate(45deg); }
-.skill-options {
-  position: absolute;
-  z-index: 1;
-  inset: 34px 0 auto;
-  max-block-size: 15rem;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: var(--space-sm);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  box-shadow: 0 8px 24px #10141C26;
-}
+.skill-options button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .composer-output {
   padding: var(--space-md) var(--space-lg) var(--space-lg);
@@ -167,7 +100,7 @@
   align-items: center;
   gap: var(--space-sm);
   min-inline-size: 132px;
-  min-block-size: 36px;
+  min-block-size: 44px;
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid #556782;
   border-radius: var(--radius-sm);
@@ -186,7 +119,7 @@
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 220ms var(--ease-out);
 }
-.composer-command { min-block-size: 2lh; margin-block-start: var(--space-xs); color: #BDD5FF; white-space: pre-wrap; overflow-wrap: anywhere; }
+.composer-command { min-block-size: max(2lh, 44px); margin-block-start: var(--space-xs); color: #BDD5FF; white-space: pre-wrap; overflow-wrap: anywhere; }
 .composer-command code, .manifest-preview code { font: inherit; }
 .manifest { margin-block-start: var(--space-sm); padding-block-start: var(--space-sm); border-block-start: 1px solid #384456; }
 .manifest .composer-label, .manifest-count { font: var(--type-mono); font-size: 0.75rem; }
@@ -207,18 +140,15 @@
 html:not([data-js]) [data-copy-command] { visibility: hidden; }
 
 @media (hover: hover) and (pointer: fine) {
-  .preset-picker button[aria-pressed="false"]:hover { color: var(--primary); }
-  :is(.active-skills, .skill-options) button:hover { border-color: var(--primary); }
-  .skill-picker summary:hover { text-decoration: underline; }
+  .skill-options button:hover { border-color: var(--primary); }
   .composer-copy:enabled:hover { background: #30425E; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .composer button, .preset-indicator, [data-state="copied"] .copy-icon path[pathLength] { transition: none; }
+  .composer button, [data-state="copied"] .copy-icon path[pathLength] { transition: none; }
   .composer button:active { transform: none; }
 }
 @media (forced-colors: active) {
-  .preset-indicator { border: 2px solid Highlight; }
-  :is(.active-skills, .skill-options) button[aria-pressed="true"] { border: 2px solid Highlight; }
+  .skill-options button[aria-pressed="true"] { border: 2px solid Highlight; }
 }
 @media (max-width: 1050px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -235,17 +165,11 @@ html:not([data-js]) [data-copy-command] { visibility: hidden; }
   .hero-stage::before { inset-inline: calc(-1 * var(--space-md)); }
   .composer-inputs, .composer-output { padding: var(--space-md); }
   .composer-inputs { gap: var(--space-sm); }
-  .composer-skills { gap: var(--space-xs); }
-  .active-skills { min-block-size: 34px; }
-  :is(.active-skills, .skill-options) button { padding-inline: 5px; }
-  .composer-command { min-block-size: 0; font-size: 0.8125rem; }
+  .skill-options button { padding-inline: var(--space-xs); }
+  .composer-command { min-block-size: 44px; font-size: 0.8125rem; }
 }
 @media (max-width: 450px) {
   .hero-copy h1 { font-size: clamp(3.75rem, 13vw, 4.5rem); }
-  .preset-picker { --preset-columns: 2; }
-  .preset-picker[data-preset-index="2"] .preset-indicator { --role-x: 0%; --role-y: 100%; }
-  .preset-picker[data-preset-index="3"] .preset-indicator { --role-x: 100%; --role-y: 100%; }
-  .preset-description { min-block-size: 2.8em; }
 }
 
 .home-section { display: grid; gap: var(--space-lg); padding-block-start: var(--space-section); }
@@ -257,7 +181,7 @@ html:not([data-js]) [data-copy-command] { visibility: hidden; }
   .home-split > .section-head { padding-inline-end: var(--space-lg); }
 }
 
-.skill-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.skill-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
 .skill-group { border-block-start: 1px solid var(--border); padding-block-start: var(--space-sm); }
 .skill-group h3 { font: var(--type-label); color: var(--muted); text-transform: capitalize; }
 .skill-group ul { margin-block-start: var(--space-xs); }

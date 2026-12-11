@@ -173,7 +173,10 @@ test('an icon-only drawn-SVG theme cycle button with 44px targets passes', { ski
     .card { border:1px solid #ddd; border-radius:12px; padding:12px; margin:12px; }
   </style>
   <header><b>Spellbook</b><button aria-label="Theme: system. Switch to light"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor"/><path d="M10 3a7 7 0 0 1 0 14z"/></svg></button></header>
-  <main data-primary-task><h1>Library</h1><div class="card">Fifteen skills.</div></main>`);
+  <main data-primary-task><h1>Library</h1><div class="card">Fifteen skills.</div><p>Never ship <code>☾</code> as an icon. Read <a href="#more">more</a>.</p>
+    <table><tr><td><code style="background:#eee;border-radius:4px;padding:8px;display:inline">a long inline code chip that wraps across several lines inside a narrow cell</code></td></tr></table>
+    <h3 id="more"><code>will-change</code> <a href="#more">#</a></h3>
+    <ul><li>Judges record <code style="font-size:13px">PASS</code></li></ul><h2>Builder etiquette</h2></main>`);
   const report = await audit(file, '--viewport', 'mobile');
   assert.deepEqual(codes(report), [], JSON.stringify(report.violations));
 });

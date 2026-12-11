@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { home } from '../copy/home.mjs';
 import { release, repoRoot, repositoryUrl } from './release.mjs';
-import { auditRepo, formatScorecard } from '../../../skills/foundations/scripts/misty-check.mjs';
+import { auditRepo, formatScorecard } from '../../../skills/misty/scripts/misty-check.mjs';
 
 const CORE = 'rules/core.md';
 const CARDINALS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four'];
@@ -62,7 +62,7 @@ function build(graph) {
     target: './spellbook',
   };
   const checkSample = [
-    '$ node skills/foundations/scripts/misty-check.mjs .',
+    '$ node skills/misty/scripts/misty-check.mjs .',
     formatScorecard(sampleReport),
   ].join('\n');
 

@@ -4,6 +4,7 @@ const { document, graph, toc = false, activeUrl } = Astro.props;
 const headings = document ? document.headings.filter((heading) => heading.depth > 1 && heading.depth < 4) : [];
 const skills = graph.documents.filter((item) => item.kind === 'Skills');
 const currentUrl = activeUrl ?? document?.url;
+const openSkill = document?.parentId ?? document?.id;
 ---
 {toc ? (
   <nav class="doc-nav" aria-label="On this page">
@@ -24,7 +25,14 @@ const currentUrl = activeUrl ?? document?.url;
     <p class="doc-nav-heading">Skills</p>
     <ul class="doc-nav-list" role="list">
       {skills.map((item) => (
-        <li><a href={item.url} aria-current={item.url === currentUrl ? 'page' : undefined}>{item.skill.name}</a></li>
+        <li>
+          <a href={item.url} aria-current={item.url === currentUrl ? 'page' : undefined}>{item.skill.name}</a>
+          {item.id === openSkill && item.skill.references?.length > 0 && (
+            <ul class="doc-nav-list doc-nav-refs" role="list">
+              {item.skill.references.map((ref) => <li><a href={ref.url} aria-current={ref.url === currentUrl ? 'page' : undefined}>{ref.file.replace(/^references\//, '')}</a></li>)}
+            </ul>
+          )}
+        </li>
       ))}
     </ul>
   </nav>

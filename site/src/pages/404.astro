@@ -1,17 +1,23 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import HeadlineText from '../components/HeadlineText.astro';
 import { getGraph } from '../lib/content.mjs';
-import { countFacts } from '../lib/home.mjs';
-const facts = countFacts(await getGraph());
+const graph = await getGraph();
+const skills = graph.documents.filter((document) => document.kind === 'Skills');
 ---
 <SiteLayout title="Page not found" section="About" path="/404.html" noindex>
-  <div class="frame page">
-    <section class="page-head">
-      <h1 class="page-title"><HeadlineText text="Page not found" stop /></h1>
-      <p class="lede">This address does not identify a page in the current spellbook revision.</p>
-      <div class="actions"><a class="sp-button" href="/library/">Browse all {facts.skillCount} skills</a><a class="sp-secondary" href="/search/">Search the method</a></div>
-      <p class="lede"><a class="sp-link" href="/">Return home</a> or <a class="sp-link" href="/philosophy/">read Philosophy &amp; Lineage</a>.</p>
-    </section>
+  <div class="frame lost">
+    <svg class="lost-art" viewBox="0 0 240 150" width="240" height="150" aria-hidden="true">
+      <path class="lost-cover" d="M120 28C98 14 62 10 22 16v112c40-6 76-2 98 12 22-14 58-18 98-12V16c-40-6-76-2-98 12Z" />
+      <path class="lost-spine" d="M120 28v112" />
+      <path class="lost-lines" d="M40 40c22-3 44-1 64 6M40 58c22-3 44-1 64 6M40 76c22-3 44-1 64 6M40 94c22-3 44-1 64 6" />
+      <path class="lost-page" d="M136 46c20-7 42-9 64-6v72c-22-3-44-1-64 6Z" />
+      <text class="lost-code" x="168" y="86" text-anchor="middle">404</text>
+    </svg>
+    <h1 class="page-title lost-title">This page was torn out.</h1>
+    <p class="lede">Nothing lives at this address in the current revision. Skills that were merged keep redirecting to their new home.</p>
+    <div class="actions"><a class="sp-button" href="/library/">Open the library</a><a class="sp-secondary" href="/search/">Search</a></div>
+    <nav class="lost-skills" aria-label="All skills">
+      <ul role="list">{skills.map((document) => <li><a class="sp-link" href={document.url}>{document.skill.name}</a></li>)}</ul>
+    </nav>
   </div>
 </SiteLayout>

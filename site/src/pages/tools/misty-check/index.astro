@@ -7,7 +7,7 @@ import HeadlineText from '../../../components/HeadlineText.astro';
 import { getGraph } from '../../../lib/content.mjs';
 import { TOOL_SCRIPTS } from '../../../lib/graph.mjs';
 import { blobUrl, encodePath, release, repoRoot } from '../../../lib/release.mjs';
-import { auditRepo, formatScorecard } from '../../../../../skills/foundations/scripts/misty-check.mjs';
+import { auditRepo, formatScorecard } from '../../../../../skills/misty/scripts/misty-check.mjs';
 
 const graph = await getGraph();
 const tool = TOOL_SCRIPTS.find((item) => item.id === 'misty-check');

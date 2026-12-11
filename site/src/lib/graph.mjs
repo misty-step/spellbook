@@ -22,52 +22,32 @@ const addClass = (node, name) => { node.properties.className = [...(node.propert
 
 const SKILL_ORDER = [
   'misty',
-  'foundations',
-  'foundations-lens',
-  'pre-design-research',
+  'overmind',
+  'system1-decisions',
   'research',
+  'sci-fi-capabilities-codex',
   'design',
   'design-exploration',
   'design-extract',
-  'anti-median-gate',
-  'prototype',
-  'emil-design-eng',
-  'animate',
-  'review-animations',
-  'interrupt-ui',
-  'animation-performance',
-  'remove-animations',
-  'find-animation-opportunities',
-  'improve-animations',
-  'council',
-  'be-delusional',
+  'nano-banana-3',
   'verify',
-  'present',
-  'project-anatomy',
-  'session-retro',
-  'trace-mining',
-  'reflect',
-  'harness-experiments',
-  'context-designer',
-  'experiment-designer',
-  'verdict-synthesis',
   'eval-engineering',
-  'define-product',
-  'security-audit',
-  'release-watch',
-  'resolve-merge-conflicts',
+  'reflect',
+  'present',
+  'socratic-tutor',
+  'i-have-adhd',
 ];
 
 export const TOOL_SCRIPTS = [
   {
     id: 'misty-check',
-    skillName: 'foundations',
+    skillName: 'misty',
     name: 'misty-check.mjs',
-    path: 'skills/foundations/scripts/misty-check.mjs',
+    path: 'skills/misty/scripts/misty-check.mjs',
     url: '/tools/misty-check/',
     language: 'JavaScript (Node built-ins only)',
-    modules: ['skills/foundations/scripts/misty-check-observability.mjs'],
-    command: 'node skills/foundations/scripts/misty-check.mjs [path] [--json] [--strict] [--strict-layout] [--strict-observability]',
+    modules: ['skills/misty/scripts/misty-check-observability.mjs'],
+    command: 'node skills/misty/scripts/misty-check.mjs [path] [--json] [--strict] [--strict-layout] [--strict-observability]',
     summary: 'Deterministic ~1-second repository baseline auditor checking product intent (intent/overview.md or PRODUCT.md) and DESIGN.md presence (with advisory Active Folio and surface-class summaries that never reject custom structures or non-web repos), structural layout thresholds (<=15 source files/dir, <=2,000 LOC/file, .misty-check.allow), production observability on web apps, workers, and services (truthful health endpoint, telemetry config, client error and CSP capture), agent guide, local run docs, test/lint scripts, secret hygiene, and a /healthz or /api/health endpoint.',
   },
   {
@@ -78,7 +58,7 @@ export const TOOL_SCRIPTS = [
     url: '/tools/slop-check/',
     language: 'JavaScript (Node built-ins only)',
     command: 'node skills/design/scripts/slop-check.mjs [path ...] [--json]',
-    summary: 'Deterministic checks for CSS and HTML-like markup, including decorative side stripes, nested cards, violet gradients and gradient text, neon glows, hard shadows, eyebrow labels, raw metadata dumps, transition: all, ease-in, scale(0), UI motion over 300ms, missing reduced-motion, removed focus outlines, incomplete button states, unsized images and uncalibrated spacing. Exits 1 on any finding.',
+    summary: 'Deterministic checks for CSS and HTML-like markup, including theme <select> pickers, raw glyph icons, side stripes on rounded cards, eyebrow kickers, nested cards, violet gradients and gradient text, neon glows, hard shadows, raw metadata dumps, transition: all, ease-in, scale(0), UI motion over 300ms, missing reduced-motion, removed focus outlines, incomplete button states, unsized images and uncalibrated spacing. Exits 1 on any finding.',
   },
   {
     id: 'arena',
@@ -89,16 +69,6 @@ export const TOOL_SCRIPTS = [
     language: 'JavaScript (Node built-ins only)',
     command: 'node skills/design-exploration/scripts/arena.mjs <open|verdict|reveal|tally> [flags]',
     summary: 'Blind Design Arena and harness-ablation ledger: shuffles configurations into numbered slots, appends judge verdicts durably before the key is revealed, and tallies wins and mean rank per configuration and per model or skill pack.',
-  },
-  {
-    id: 'extract-conflict-context',
-    skillName: 'resolve-merge-conflicts',
-    name: 'extract_conflict_context.py',
-    path: 'skills/resolve-merge-conflicts/scripts/extract_conflict_context.py',
-    url: '/tools/extract-conflict-context/',
-    language: 'Python 3 (standard library)',
-    command: 'python3 skills/resolve-merge-conflicts/scripts/extract_conflict_context.py [--file <path>] [--all] [--json]',
-    summary: 'Extracts unresolved Git paths, compact conflict hunks, and ours-vs-theirs diffs without loading full conflicted files into context.',
   },
 ];
 
@@ -112,12 +82,15 @@ function routeFor(id) {
   if (rootRoutes[id]) return rootRoutes[id];
   const skill = /^skills\/([^/]+)\/SKILL\.md$/.exec(id);
   if (skill) return `/library/skills/${skill[1]}/`;
+  const reference = /^skills\/([^/]+)\/references\/([^/]+)\.md$/.exec(id);
+  if (reference) return `/library/skills/${reference[1]}/${reference[2]}/`;
   return `/${id.replace(/\.md$/, '')}/`;
 }
 
 function kindFor(id) {
   if (id === 'rules/core.md') return 'Core';
   if (/^skills\/[^/]+\/SKILL\.md$/.test(id)) return 'Skills';
+  if (/^skills\/[^/]+\/references\/[^/]+\.md$/.test(id)) return 'References';
   if (id === 'docs/philosophy.md') return 'Philosophy';
   return 'About';
 }
@@ -129,6 +102,8 @@ function orderFor(id) {
     const idx = SKILL_ORDER.indexOf(skill[1]);
     return idx === -1 ? 50 : idx + 1;
   }
+  const reference = /^skills\/([^/]+)\/references\//.exec(id);
+  if (reference) return 60 + Math.max(0, SKILL_ORDER.indexOf(reference[1])) / 100;
   if (id === 'docs/philosophy.md') return 90;
   return 100;
 }
@@ -342,6 +317,15 @@ export async function createGraph(entries) {
     documents.push(doc);
   }
   documents.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  // Level 3 of progressive disclosure: each skill's flat references/ hang off the skill page.
+  const skillsById = new Map(documents.filter((doc) => doc.kind === 'Skills').map((doc) => [doc.id, doc]));
+  for (const doc of documents) {
+    if (doc.kind !== 'References') continue;
+    const parent = skillsById.get(doc.id.replace(/references\/[^/]+\.md$/, 'SKILL.md'));
+    if (!parent) throw new Error(`${doc.id}: reference has no parent SKILL.md`);
+    doc.parentId = parent.id;
+    (parent.skill.references ??= []).push({ id: doc.id, title: doc.title, url: doc.url, file: doc.id.split('/').slice(2).join('/') });
+  }
   const graph = {
     documents,
     byId: new Map(documents.map((doc) => [doc.id, doc])),

@@ -6,7 +6,8 @@ import SkillMetadata from '../components/SkillMetadata.astro';
 import { release, repositoryUrl, encodePath } from '../lib/release.mjs';
 const { document, graph } = Astro.props;
 const titleHeading = document.headings.find((heading) => heading.depth === 1);
-const siblings = graph.documents.filter((item) => item.kind === document.kind).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+const parent = document.parentId ? graph.byId.get(document.parentId) : null;
+const siblings = graph.documents.filter((item) => item.kind === document.kind && item.parentId === document.parentId).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 const index = siblings.findIndex((item) => item.id === document.id);
 const previous = siblings[index - 1];
 const next = siblings[index + 1];
@@ -18,7 +19,7 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
   <div class="frame docs-shell">
     <aside class="docs-sidebar" data-pagefind-ignore><DocNavigation {document} {graph} /></aside>
     <article class="docs-content">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore><a class="sp-link" href="/">Home</a> / <a class="sp-link" href={kindIndex}>{document.kind}</a></nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore><a class="sp-link" href="/">Home</a> / <a class="sp-link" href={kindIndex}>{parent ? 'Library' : document.kind}</a>{parent && <> / <a class="sp-link" href={parent.url}>{parent.skill.name}</a></>}</nav>
       <details class="docs-disclosure browse-mobile" data-pagefind-ignore><summary>Browse method</summary><DocNavigation {document} {graph} /></details>
       <header class="doc-header">
         <h1 class="page-title" id={titleHeading.id}><HeadlineText text={document.title} stop /><a class="heading-anchor" href={`#${titleHeading.id}`} aria-label={`Link to ${document.title}`} data-pagefind-ignore>#</a></h1>

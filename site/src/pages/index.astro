@@ -8,6 +8,7 @@ import '../styles/home.css';
 const graph = await getGraph();
 const page = getHome(graph);
 const { hero, sections: { catalog, skills, core, check, install, philosophy } } = page;
+const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0;
 ---
 <SiteLayout title={page.title} description={hero.sub}>
   <section class="hero" aria-labelledby="home-title">
@@ -32,7 +33,7 @@ const { hero, sections: { catalog, skills, core, check, install, philosophy } } 
           <div class="skill-group">
             <h3>{category}</h3>
             <ul role="list">
-              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a></li>)}
+              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a>{refs(skill) > 0 && <span class="skill-ref-count"> · {refs(skill)} {refs(skill) === 1 ? 'reference' : 'references'}</span>}</li>)}
             </ul>
           </div>
         ))}
@@ -42,7 +43,7 @@ const { hero, sections: { catalog, skills, core, check, install, philosophy } } 
     <section class="home-section home-split" id="core">
       <div class="section-head">
         <h2><HeadlineText text={core.title} /></h2>
-        <p class="section-intro">{core.intro}</p>
+        {core.intro && <p class="section-intro">{core.intro}</p>}
         <div class="actions"><a class="sp-secondary" href={core.source.href}>Read {core.source.label}</a></div>
       </div>
       <figure class="core-figure">

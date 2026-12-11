@@ -42,6 +42,6 @@ It encodes incentives and invariants, not a checklist of edge cases. A stronger 
 
 ## How to tell it works
 
-Count, in fresh traces, passes to convergence and net lines added per review pass after the first. Both should fall without an increase in post-merge regressions. If regressions rise, the failure models are being written too narrowly; fix them there, not by reopening the gate. The [`trace-mining`](../skills/trace-mining/SKILL.md) skill owns that measurement, and the [`reflect`](../skills/reflect/SKILL.md) loops keep the verification suite itself lean.
+Count, in fresh traces, passes to convergence and net lines added per review pass after the first. Both should fall without an increase in post-merge regressions. If regressions rise, the failure models are being written too narrowly; fix them there, not by reopening the gate. The [trace mining](../skills/reflect/references/trace-mining.md) skill owns that measurement, and the [`reflect`](../skills/reflect/SKILL.md) loops keep the verification suite itself lean.
 
 Named credit for the ideas here lives in [`ATTRIBUTION.md`](../ATTRIBUTION.md).

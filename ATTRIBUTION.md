@@ -26,16 +26,16 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Show, don't tell (`present`: reader-first medium, five-beat catch-up) | Putri Karunia |
 | Deep modules as review counter-pressure (`verify` Axis 2, `reflect` entropy audit) | John Ousterhout, *A Philosophy of Software Design* |
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
-| UI Design Vocabulary taxonomy (`skills/anti-median-gate/ui-design-vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
+| UI Design Vocabulary taxonomy (`skills/design/references/vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
 
 ## Source map
 
 | Upstream revision | Material adapted here | Licence |
 | --- | --- | --- |
 | [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) | Inspired the visual-reference-to-canvas workflow in `design-extract`. Spellbook implements its own measurement tool, viewer and pixel-audit workflow. | MIT, Ibelick |
-| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | `socratic-tutor` (`SKILL.md`), vendored unchanged into `skills/socratic-tutor/` (2026-12-08). The upstream root `LICENSE.md` ships byte for byte as [skills/socratic-tutor/LICENSE](skills/socratic-tutor/LICENSE); [UPSTREAM.md](skills/socratic-tutor/UPSTREAM.md) records the pin, source path and shipped file hash, and `scripts/vendored-skills.test.ts` fails on any drift. | MIT, Jane Street Group, LLC |
-| [ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd) | `i-have-adhd` (`SKILL.md`), vendored unchanged into `skills/i-have-adhd/` (2026-12-09). The upstream root `LICENSE` ships byte for byte as [skills/i-have-adhd/LICENSE](skills/i-have-adhd/LICENSE); [UPSTREAM.md](skills/i-have-adhd/UPSTREAM.md) records the pin, source path and shipped file hash, and `scripts/vendored-skills.test.ts` fails on any drift. Upstream hooks, extensions and harness adapters are not bundled. | MIT, Ayoub Ghriss |
-| [google-gemini/demolab at `482f4ef`](skills/gemini-frontend-design/UPSTREAM.md) | `gemini-frontend-design` with Spellbook frontmatter and Misty Step brand and image-spend guidance. The [upstream licence](skills/gemini-frontend-design/LICENSE) ships with the skill. | Apache-2.0, Google Gemini |
+| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | `socratic-tutor` (`SKILL.md`), vendored into `skills/socratic-tutor/` (2026-12-08); Spellbook added one `category` frontmatter line (2026-12-11). The upstream root `LICENSE.md` ships byte for byte as [skills/socratic-tutor/LICENSE](skills/socratic-tutor/LICENSE). Pin and original file hash: [Upstream pins](#upstream-pins). | MIT, Jane Street Group, LLC |
+| [ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd) | `i-have-adhd` (`SKILL.md`), vendored into `skills/i-have-adhd/` (2026-12-09); Spellbook set its `metadata.category` to `communication` (2026-12-11). The upstream root `LICENSE` ships byte for byte as [skills/i-have-adhd/LICENSE](skills/i-have-adhd/LICENSE). Upstream hooks, extensions and harness adapters are not bundled. | MIT, Ayoub Ghriss |
+| [google-gemini/demolab@482f4ef68d6faf4daca4443aca7a63d073f8f21d](https://github.com/google-gemini/demolab) | `gemini-frontend-design`, with Misty Step brand and image-spend guidance, now the *Gemini Frontend Design* section of [skills/design/references/interaction-craft.md](skills/design/references/interaction-craft.md) (2026-12-11). The Apache-2.0 licence ships in [skills/design/LICENSE](skills/design/LICENSE). | Apache-2.0, Google Gemini |
 | [vtrivedy/skills at `0bfbf8c`](https://github.com/vtrivedy/skills/blob/0bfbf8cbc5f4f3d91c00c9a6d037879c20c8265b/skills/research-depth/SKILL.md) | The single-vector frontier research method in `research-depth`, credited to `@Vtrivedy10` and restated with a technical evidence chain and architectural decision format. | Reference only. No licence was published at the pinned revision. |
 | [pstack at `c742dd6`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) | Not installed. Its mode, principles and playbooks informed `misty`, `skills/misty/principles.md`, agent-design, setup, verification, design, ship-loop, research and test-audit. | MIT, Lauren Tan |
 | [mattpocock/skills@59db609eb1e18aaf59b63284d0e52255aff0c63c](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c) | Shaping, research, domain-language and agent-writing methods from `grill-me`, `grilling`, `grill-with-docs`, `to-spec`, `to-tickets`, `domain-modeling`, `writing-for-agents`, `research` and `pr`. | MIT, Matt Pocock |
@@ -45,7 +45,7 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | [emilkowalski/skills@2d228630ba1446365f614a108cb8252f1feda202](https://github.com/emilkowalski/skills/tree/2d228630ba1446365f614a108cb8252f1feda202) | `emil-design-eng`, animation vocabulary, animation performance, animate and motion-review methods rewritten in `skills/design/`. | MIT, Emil Kowalski |
 | [pbakaus/impeccable@5adaee704634e9031ec8943721c4ffa1a3c22221](https://github.com/pbakaus/impeccable/tree/5adaee704634e9031ec8943721c4ffa1a3c22221) | Critique, polish and audit references rewritten in `skills/design/`; modified by Misty Step for its review contract and reduced scope. No upstream executable is bundled. | Apache-2.0, Paul Bakaus |
 | [emilkowalski/skills@64eb3deb9a5fbfa041faf783e0bc3fd635872e9c](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c) | Interaction design-engineering ideas from `emil-design-eng`, `animate`, `review-animations` (`STANDARDS.md`) and `gestures` — animate-or-not by frequency, sub-300ms durations, strong ease-out and never ease-in for UI, no `scale(0)`, origin-aware popovers, press feedback, interruptible transitions and velocity-based gestures — adapted as `slop-check.mjs` heuristics and design guidance (2026-11-28). No upstream text or code copied. | MIT, Emil Kowalski |
-| [emilkowalski/skills@fba220cc17cf5699e925e6b7eac006c36eed0d00](https://github.com/emilkowalski/skills/tree/fba220cc17cf5699e925e6b7eac006c36eed0d00) | `prototype` (`SKILL.md`, `PICKER.md`), `emil-design-eng` (`SKILL.md`), `animate` (`SKILL.md`, `RECIPES.md`) and `review-animations` (`SKILL.md`, `STANDARDS.md`), vendored into `skills/` (2026-12-03) and refreshed to this pin (2026-12-09); `interrupt-ui` (`SKILL.md`), `animation-performance` (`SKILL.md`), `remove-animations` (`SKILL.md`), `find-animation-opportunities` (`SKILL.md`) and `improve-animations` (`SKILL.md`, `AUDIT.md`, `PLAN-TEMPLATE.md`), vendored unchanged at this pin (2026-12-09). Spellbook adapts `prototype/SKILL.md` for Quintessence and keeps the remaining upstream skill files verbatim. Each directory carries the upstream `LICENSE` and an `UPSTREAM.md` with the pin, source path and shipped file hashes. The prototype record also gives the original upstream digest. `scripts/vendored-skills.test.ts` fails on any drift. `design` and `design-exploration` route to them. | MIT, Emil Kowalski |
+| [emilkowalski/skills@fba220cc17cf5699e925e6b7eac006c36eed0d00](https://github.com/emilkowalski/skills/tree/fba220cc17cf5699e925e6b7eac006c36eed0d00) | `emil-design-eng`, `animate` (+`RECIPES.md`), `interrupt-ui`, `animation-performance`, `review-animations` (+`STANDARDS.md`), `find-animation-opportunities`, `remove-animations`, `improve-animations` (+`AUDIT.md`, `PLAN-TEMPLATE.md`) and `prototype` (+`PICKER.md`), vendored 2026-12-03 to 2026-12-09 and consolidated on 2026-12-11 into [skills/design/references/](skills/design/references/) (`interaction-craft.md`, `motion.md`, `motion-audit.md`) and [skills/design-exploration/references/prototype.md](skills/design-exploration/references/prototype.md). Modifications: frontmatter and the per-skill *Initial Response* boilerplate removed, headings demoted one level, sibling-skill references rewritten to point at the merged files; `prototype` keeps its earlier Quintessence adaptation. The MIT notice ships in [skills/design/LICENSE](skills/design/LICENSE) and [skills/design-exploration/LICENSE](skills/design-exploration/LICENSE). Pins and original file hashes: [Upstream pins](#upstream-pins). | MIT, Emil Kowalski |
 | [pbakaus/impeccable@2fc5e1459efbbf06d92c7306517c286bf12490cf](https://github.com/pbakaus/impeccable/tree/2fc5e1459efbbf06d92c7306517c286bf12490cf) | Craft-floor heuristics from `reference/craft-floor.md` (one-sided accent bars, nested cards, gradient text, hard offset shadows, zero-offset glows, eyebrow labels, glyphs as icons, undesigned browser surfaces) and surface modes from `SKILL.md`, adapted as `slop-check.mjs` heuristics and design guidance (2026-11-28). No upstream text or executable copied. | Apache-2.0, Paul Bakaus |
 | [Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill) | Brief inference before any page (what is sold, who uses it, the one main action, the real material), real assets and icons over drawn lookalikes, and rendered-page verification at fixed viewports, restated in `skills/design/SKILL.md` (2026-11-28). No upstream text, assets or scripts copied. | MIT, Leonxlnx |
 | [vercel-labs/agent-skills@5a37a6329fbad3666c3207392a6a7c0110e92efb](https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines) (snapshot of [vercel-labs/web-interface-guidelines@434b7f9](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md)) | Accessibility, focus-visible, form, layout-shift, animation and content-handling guidelines, restated in the complete-states section of `skills/design/SKILL.md` and encoded as the `focus-outline`, `img-size`, `transition-all` and `reduced-motion` checks (2026-11-28). No upstream text copied. | MIT (web-interface-guidelines), Vercel |
@@ -58,12 +58,58 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 
 Kody is FSL-1.1 reference material only: no Kody text or implementation is copied. Taste, Hallmark, TypeSafe, and the linked essays are references, not bundled upstream material.
 
+## Upstream pins
+
+Recorded when the separate vendored skill directories and their `UPSTREAM.md` files were retired (2026-12-11). Hashes are of the files as shipped before consolidation; git history at `dbed86f` holds those bytes.
+
+| Upstream skill | Pinned commit | File | SHA-256 |
+| --- | --- | --- | --- |
+| emilkowalski/skills `animate` | `fba220c` | `SKILL.md` | `4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585` |
+| emilkowalski/skills `animate` | `fba220c` | `RECIPES.md` | `129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9` |
+| emilkowalski/skills `animation-performance` | `fba220c` | `SKILL.md` | `6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80` |
+| emilkowalski/skills `emil-design-eng` | `fba220c` | `SKILL.md` | `cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6` |
+| emilkowalski/skills `find-animation-opportunities` | `fba220c` | `SKILL.md` | `331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4` |
+| emilkowalski/skills `improve-animations` | `fba220c` | `SKILL.md` | `632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6` |
+| emilkowalski/skills `improve-animations` | `fba220c` | `AUDIT.md` | `90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524` |
+| emilkowalski/skills `improve-animations` | `fba220c` | `PLAN-TEMPLATE.md` | `e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844` |
+| emilkowalski/skills `interrupt-ui` | `fba220c` | `SKILL.md` | `bc11d2c366eb7256e2597bce7fdc51a32a06fea3656e68a5c42a28169a833a04` |
+| emilkowalski/skills `prototype` (adapted) | `fba220c` | `SKILL.md` | `b50a82ad96aa4b0317d3bfaac277550dcbb6252f87cd989dbfbd65059a55e9c0` |
+| emilkowalski/skills `prototype` | `fba220c` | `PICKER.md` | `6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d` |
+| emilkowalski/skills `remove-animations` | `fba220c` | `SKILL.md` | `228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408` |
+| emilkowalski/skills `review-animations` | `fba220c` | `SKILL.md` | `9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188` |
+| emilkowalski/skills `review-animations` | `fba220c` | `STANDARDS.md` | `2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e` |
+| google-gemini/demolab `gemini-frontend-design` | `482f4ef` | `SKILL.md` | `ccab8e99791e132c07ecd460fb35c43580f0331f86ea4cdc0f3be9da2cdcb066` |
+| janestreet/agent_skills `socratic-tutor` | `45a7e47` | `SKILL.md` | `9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37` |
+| ayghri/i-have-adhd `i-have-adhd` | `e32d020` | `SKILL.md` | `88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3` |
+
+## Consolidation map (2026-12-11)
+
+Forty-two skills became fifteen. Each retired skill's text, and its attribution above, now lives here:
+
+| Retired skill | New home |
+| --- | --- |
+| `foundations-lens`, `foundations`, `define-product`, `be-delusional`, `council` | `skills/misty/references/` (`misty-check.mjs` moved to `skills/misty/scripts/`) |
+| `pre-design-research`, `research-depth` | `skills/research/references/pre-design.md`, `depth.md` |
+| `emil-design-eng`, `gemini-frontend-design` | `skills/design/references/interaction-craft.md` |
+| `animate`, `interrupt-ui`, `animation-performance` | `skills/design/references/motion.md` |
+| `review-animations`, `find-animation-opportunities`, `remove-animations`, `improve-animations` | `skills/design/references/motion-audit.md` |
+| `visual-antislop-gate`, `anti-median-gate` | `skills/design/references/anti-slop.md`, `vocabulary.md`, `exemplars.md`; `audit.mjs` moved to `skills/design/scripts/` |
+| `prototype`, `verdict-synthesis` | `skills/design-exploration/references/` |
+| `release-watch`, `security-audit` | `skills/verify/references/` |
+| `experiment-designer`, `harness-experiments` | `skills/eval-engineering/references/` |
+| `session-retro`, `trace-mining` | `skills/reflect/references/` |
+| `project-anatomy` | `skills/present/references/project-anatomy.md` |
+| `context-designer` | Deleted; superseded by Overmind's System 1 dynamic agent composer (`skills/overmind`) |
+| `resolve-merge-conflicts` | Deleted with its conflict extractor; the Warp attribution above is historical |
+
 ## Skill provenance
 
 These source records cover each Misty-authored skill directory, including supporting files. Rows marked retired preserve historical attribution only. They are not installed skills or live routes. The source map above owns upstream revisions and licence notices. pstack references use the lock, not another pin here.
 
 | Skill | Source record |
 | --- | --- |
+| `overmind` | Owner-directed intent `intent/progressive-disclosure-redesign.md` (2026-12-11): one concern per intent, Recompile Test, 5-layer compression, run and trace API as served by the Overmind `/llms.txt`, blind Verdict judging and Factory reconciliation. Authored in this repository. |
+| `system1-decisions` | Owner-directed intent `intent/progressive-disclosure-redesign.md` (2026-12-11): System 1 + System 2 design on OpenRouter `POST /api/alpha/decisions`, with request shape, cascades and calibrated thresholds taken from `bin/gemini-decision-1`. Authored in this repository. |
 | `misty` | misty-step/mistystack#533 Q10-Q12; pstack poteto-mode structure (cursor/plugins@c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack); earlier internal comparison; earlier Misty Step foundations work |
 | `nano-banana-3` | Misty Step studio brief and D-187 Article 1. Pricing and model capabilities from [Google Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3) and [image generation documentation](https://ai.google.dev/gemini-api/docs/image-generation). |
 | `sci-fi-capabilities-codex` | Misty Step capability inventory and recipes. The Neon → Astra hill-climbing handoff comes from `@ArYoMo`. Provider and tool sources are linked at the relevant capability. |

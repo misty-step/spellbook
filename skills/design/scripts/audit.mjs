@@ -172,7 +172,7 @@ function measure({ primary }) {
   };
   const titles = textEls.filter(isTitle);
   const eyebrows = [];
-  const microLabels = textEls.filter(el => isMicroLabel(el) && !el.closest('button,a,[role=button],[role=tab],label') && !el.matches('h1,h2,h3,h4') || (el.matches('h1,h2,h3,h4') && isMicroLabel(el)));
+  const microLabels = textEls.filter(el => isMicroLabel(el) && !el.closest('button,a,[role=button],[role=tab],label,code,pre,kbd,samp') && !el.matches('h1,h2,h3,h4') || (el.matches('h1,h2,h3,h4') && isMicroLabel(el)));
   for (const label of microLabels) {
     const a = rect(label);
     let best = null;
@@ -216,7 +216,8 @@ function measure({ primary }) {
   // 4. Nested cards: framed boxes (border on 3+ sides, shadow, or filled + rounded) inside another framed box.
   const bg = el => { const css = getComputedStyle(el); return alpha(css.backgroundColor) > 0.05 ? css.backgroundColor : null; };
   const isCard = el => {
-    if (el.matches('input,select,textarea,img,svg,video,canvas,iframe,hr,table,tr,td,th') ) return false;
+    if (el.matches('input,select,textarea,img,svg,video,canvas,iframe,hr,table,tr,td,th,code,kbd,samp') ) return false;
+    if (getComputedStyle(el).display === 'inline') return false; // inline boxes wrap text; they are never cards
     const r = rect(el);
     if (r.width < 120 || r.height < 48 || r.width >= vw - 4) return false;
     if (el.matches('button,a,[role=button],[role=tab],label') && r.height < 56) return false;
@@ -262,6 +263,7 @@ function measure({ primary }) {
   const glyphRe = /[\u2600\u2601\u263C\u263D\u263E\u25D0-\u25D3\u2630\u2699\u2715\u2716\u{1F311}-\u{1F31E}]/u;
   const glyphIcons = [];
   for (const el of all) {
+    if (el.closest('code,pre,kbd,samp')) continue; // a glyph quoted as text is not an icon
     const own = ownText(el);
     const pseudo = ['::before', '::after'].map(p => getComputedStyle(el, p).content).filter(c => c && c !== 'none' && c !== 'normal').join(' ');
     const hit = (own.match(glyphRe) || pseudo.match(glyphRe));
@@ -288,7 +290,8 @@ function measure({ primary }) {
   for (const el of document.querySelectorAll(interactive)) {
     if (!visible(el) || !el.getClientRects().length || el.closest('[inert],[aria-hidden=true]')) continue;
     const css = getComputedStyle(el);
-    const inlineInText = css.display === 'inline' && [...(el.parentElement?.childNodes || [])].some(n => n !== el && n.nodeType === 3 && n.data.trim());
+    // WCAG 2.5.8 inline exception: an inline target sharing its line box with other text in the same block.
+    const inlineInText = css.display === 'inline' && clean(el.parentElement?.textContent || '').length > clean(el.textContent || '').length;
     if (inlineInText) continue;
     const r = rect(el);
     if (r.width < 44 - 0.5 || r.height < 44 - 0.5) smallTargets.push({ selector: path(el), width: round(r.width), height: round(r.height), label: clean(el.innerText || el.getAttribute('aria-label') || '').slice(0, 30) });

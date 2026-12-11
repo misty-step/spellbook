@@ -33,7 +33,7 @@ export const RULES = {
   'hard-shadow': 'Zero-blur offset block shadow outside a chosen neobrutalist world.',
   'eyebrow': 'Eyebrow or kicker label above a heading. Delete it and let the heading speak.',
   'theme-select': 'Theme picker built as a `<select>`. Use one icon-only button that cycles System, Light and Dark with drawn SVG icons.',
-  'glyph-icon': 'Raw Unicode glyph (such as ☾, ☀ or ◐) used as an icon. Draw it as an inline SVG from one consistent icon set.',
+  'glyph-icon': 'Raw Unicode glyph (a moon, sun, half-disc, gear, menu or close character) used as an icon. Draw it as an inline SVG from one consistent icon set.',
   'transition-all': '`transition: all` animates layout and colour by accident. List the exact properties.',
   'ease-in': '`ease-in` on UI motion starts slow and feels dead. Use a strong ease-out, e.g. cubic-bezier(0.23, 1, 0.32, 1).',
   'scale-zero': 'Animating from `scale(0)` pops out of nowhere. Start from scale(0.95) with opacity 0.',

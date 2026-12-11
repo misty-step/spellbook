@@ -1,7 +1,6 @@
-# Keep the native pi package independent of all website tooling and output.
+# Keep the npm package independent of all website tooling and output.
 /site/
 /intent/
-/mirari.yaml
 
 # npm uses this file instead of .gitignore; retain its runtime exclusions.
 /.worktrees/

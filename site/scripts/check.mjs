@@ -152,6 +152,7 @@ function publicSource(source) {
   if (!nonempty(source) || source.includes('\\') || source.split('/').some((part) => !part || part === '.' || part === '..' || part.startsWith('.'))) return false;
   if (source === 'rules/core.md' || source === 'docs/philosophy.md') return true;
   if (/^skills\/[^/]+\/SKILL\.md$/.test(source)) return true;
+  if (/^skills\/[^/]+\/references\/[a-zA-Z0-9._-]+\.md$/.test(source)) return true;
   if (/^skills\/[^/]+\/scripts\/[a-zA-Z0-9._-]+\.(mjs|py)$/.test(source)) return true;
   return false;
 }
@@ -267,7 +268,6 @@ async function main() {
   required('library/core/index.html');
   required('library/misty/index.html');
   required('tools/misty-check/index.html');
-  required('tools/extract-conflict-context/index.html');
   required('tools/slop-check/index.html');
   required('tools/arena/index.html');
   required('philosophy/index.html');
@@ -289,11 +289,27 @@ async function main() {
   }
   expect(files.get('.assetsignore')?.toString('utf8').split('\n').includes('.worker/'), '.assetsignore: Worker code and index must not be public assets');
 
+  // Design rules from DESIGN.md and the design skill, checked on every built page.
+  const glyphs = /[\u2600\u2601\u263C\u263D\u263E\u25D0-\u25D3\u2630\u2699\u2715\u2716]/u;
+  for (const [file, page] of pages) {
+    if (!file.endsWith('.html') || !page.tags.some(({ name }) => name === 'main')) continue;
+    const html = files.get(file).toString('utf8');
+    const visible = html.replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+    expect(!glyphs.test(visible), `${file}: raw glyph icon in visible text; draw icons as SVG`);
+    expect(!page.tags.some(({ name, attributes }) => name === 'select' && /theme|appearance|scheme/i.test(`${attributes.get('id') ?? ''} ${attributes.get('name') ?? ''} ${attributes.get('aria-label') ?? ''}`)), `${file}: theme picker must not be a <select>`);
+    const toggles = page.tags.filter(({ name, attributes }) => name === 'button' && attributes.has('data-theme-toggle'));
+    expect(toggles.length === 1 && /^Theme is System\. Switch to Light\.$/.test(toggles[0].attributes.get('aria-label') ?? ''), `${file}: needs exactly one icon-only System/Light/Dark theme button`);
+    const icons = page.tags.filter(({ name, attributes }) => name === 'svg' && attributes.has('data-theme-icon')).map(({ attributes }) => attributes.get('data-theme-icon'));
+    expect(icons.join(',') === 'auto,light,dark', `${file}: theme button must carry drawn System, Light and Dark SVG icons (found ${icons.join(',')})`);
+    expect(!/\bpresets?\b/i.test(visible), `${file}: role presets were removed; page still mentions them`);
+  }
+
   const notFound = required('404.html')?.toString('utf8');
   if (notFound) {
     expect(/404|not found/i.test(notFound), '404.html: must explain the missing page');
     const recovery = pages.get('404.html')?.links.some(({ value }) => /^\/(search|library)\/(?:[?#]|$)/.test(value));
     expect(recovery, '404.html: must link to search or library recovery');
+    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/(?:skills\/[^/]+\/|misty\/)$/.test(value)).length ?? 0) >= 15, '404.html: must be the bespoke torn-page 404 with a route to every skill');
   }
 
   const index = json('content-index.json');

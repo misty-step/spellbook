@@ -52,7 +52,6 @@ const SITE_ROOT_DOCS = new Set([
 	"CONTRIBUTING.md",
 	"DESIGN.md",
 	"README.md",
-	"SPEC.md",
 ]);
 
 export class BudgetExceededError extends Error {
