@@ -145,17 +145,11 @@ function lintManifests(root: string, errors: string[]) {
 		}
 	}
 
-	// package.json
+	// package.json: npm metadata and bin only; no harness-specific config.
 	const pkg = load("package.json");
 	if (pkg) {
 		if (!nonempty(pkg.name) || !nonempty(pkg.version)) errors.push("package.json: name and version must be non-empty");
-		const pi = isRecord(pkg.pi) ? pkg.pi : {};
-		if (!Array.isArray(pi.skills) || pi.skills.length !== 1 || checkPath("package.json: pi.skills", pi.skills[0], "directory") !== resolve(root, "skills")) {
-			errors.push("package.json: pi.skills must reference ./skills");
-		}
-		if ("extensions" in pi) {
-			errors.push("package.json: pi.extensions should not reference removed adapters");
-		}
+		if ("pi" in pkg) errors.push("package.json: pi config was removed; skills install from ./skills directly");
 	}
 }
 
@@ -318,15 +312,8 @@ if (import.meta.main) {
 			if (!tests.success) process.exit(tests.exitCode || 1);
 		}
 
-		const nodeTests = Bun.spawnSync(["node", "--test", "skills/foundations/scripts/misty-check.test.mjs"], {
-			cwd: root,
-			stdout: "inherit",
-			stderr: "inherit",
-		});
-		if (!nodeTests.success) process.exit(nodeTests.exitCode || 1);
-
 		if (lintOnly) {
-			console.log("SKIP claude: --lint-only; isolated install not exercised");
+			console.log("Scope: lint and maintained tests; native install proof is `scripts/check verify --surface plugin`");
 		} else {
 			const claude = Bun.which("claude");
 			if (!claude) {

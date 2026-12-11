@@ -16,13 +16,5 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/misty-step/spellbook.git"
-  },
-  "keywords": [
-    "pi-package"
-  ],
-  "pi": {
-    "skills": [
-      "./skills"
-    ]
   }
 }

@@ -51,10 +51,12 @@ test("doctor passes on the current spellbook repository including new runner fil
 
 test("doctor rejects unmapped files in the surface closure", () => {
 	const result = runDoctorChecks(repoRoot, {
-		paths: ["AGENTS.md", ".chimera/factory.yaml", ".chimera/other.yaml", "unmapped/orphan.bin"],
+		paths: ["AGENTS.md", ".chimera/factory.yaml", "mirari.yaml", "presets.json", "unmapped/orphan.bin"],
 	});
 	expect(result.ok).toBe(false);
-	expect(result.errors).toContain("unmapped tracked file in surface closure: .chimera/other.yaml");
+	for (const removed of [".chimera/factory.yaml", "mirari.yaml", "presets.json"]) {
+		expect(result.errors).toContain(`unmapped tracked file in surface closure: ${removed}`);
+	}
 	expect(result.errors).toContain("unmapped tracked file in surface closure: unmapped/orphan.bin");
 });
 
@@ -93,8 +95,6 @@ test("doctor rejects active CodeRabbit auto_review and allows disabled auto_revi
 
 test("surface closure classifies non-exec, site, plugin, shared and fail-closed unmapped paths", () => {
 	expect(classifyRepoPath("AGENTS.md")).toEqual({ kind: "non-exec" });
-	expect(classifyRepoPath(".chimera/factory.yaml")).toEqual({ kind: "non-exec" });
-	expect(classifyRepoPath("mirari.yaml")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("skills/verification/LICENSE")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("docs/decisions/0000-template.md")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("intent/overview.md")).toEqual({ kind: "surfaces", surfaces: ["site"] });
@@ -110,7 +110,7 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 	expect(resolveChangedSurfaces([".claude-plugin/plugin.json", ".agents/skills.json"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["bin/nano-banana-3", "bin/gemini-decision-1", "bin/voice-distill"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["skills/misty/SKILL.md"]).surfaces).toEqual(["plugin", "site"]);
-	expect(resolveChangedSurfaces(["skills/foundations/scripts/misty-check.mjs"]).surfaces).toEqual(["plugin", "site"]);
+	expect(resolveChangedSurfaces(["skills/misty/scripts/misty-check.mjs"]).surfaces).toEqual(["plugin", "site"]);
 	expect(resolveChangedSurfaces(["scripts/check-runner.ts"]).surfaces).toEqual(["plugin", "site"]);
 	expect(classifyRepoPath("catalog.json")).toEqual({ kind: "shared" });
 

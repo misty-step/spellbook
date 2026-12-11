@@ -1,37 +1,44 @@
 ---
 name: design
-description: "Visual and interaction craft grounded in the Six Foundations: DESIGN.md Active Folio parity, One Thing at a Time, Simple != Plain tactile craft, Signal vs. Noise, accessible states, and deterministic slop checks."
-expires: 2027-01-20
+description: "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) enforced by slop-check.mjs and audit.mjs."
+category: design
+expires: 2027-03-11
 ---
 
 # Design
 
-Apply the [Foundations lens](../foundations-lens/SKILL.md) to every surface. Pair `DESIGN.md` with `PRODUCT.md` as the visual half of the Active Folio — present-tense visual hierarchy, typography, spacing, motion, and tokens kept in exact parity with shipped stylesheets and assets. Record only product-specific identity, tokens, and explicit opt-outs rather than restating universal or surface-class baselines.
-
-**Copy in `DESIGN.md` is exact or absent.** Open directives ("a subtitle clarifies the trial") invite invented narrator copy. State the exact string, placement, and length budget, or mark the region copy-free. Screenshot every embedded third-party widget (Clerk, Stripe, etc.) to record what it already renders so surrounding copy never duplicates or contradicts it, and theme via vendor options rather than rewriting localization strings.
+Apply the [Foundations lens](../misty/references/foundations-lens.md) to every surface. `DESIGN.md` is the visual half of the Active Folio: present-tense hierarchy, typography, spacing, motion and tokens kept in exact parity with shipped stylesheets. Record only product-specific identity and opt-outs. **Copy in `DESIGN.md` is exact or absent:** state the string, placement and length budget, or mark the region copy-free; screenshot embedded third-party widgets so surrounding copy never repeats them.
 
 ## Direct the surface
 
-Before writing markup, state the user, their one job, the real content and assets, and what success looks like. **One Thing at a Time:** keep each screen focused on one primary decision, collapsing or hiding prior context as the user advances; use multi-pane layouts only when side-by-side comparison is genuinely required.
+State the user, their one job, the real content and assets, and what success looks like before writing markup. Give each screen one primary decision and collapse prior context as the user advances. Strip redundant cards, pills, borders and filler until every element earns its place (Signal vs. Noise), then give what remains crisp alignment, unmistakable hierarchy, icons from one drawn set, earned bespoke visuals (`nano-banana-3` or live Canvas/SVG) and tactile feedback. New surfaces and redesigns go through [design-exploration](../design-exploration/SKILL.md); fixes on settled surfaces need only the gate below.
 
-**Simple ≠ Plain + Tactile Craft:** strip redundant cards, pill badges, decorative borders, and filler copy until every element earns its place through the Signal vs. Noise four-question law, then give what remains crisp alignment, unmistakable hierarchy, purposeful icons from one consistent drawn set (never emoji or lookalike logos), earned bespoke visuals (via standalone `nano-banana-3` or live Canvas/Three.js), and tactile feedback.
+## Universal craft
 
-- **New visual surfaces, redesigns, or visual-system changes** run through explicit `EXPLORE` or `REFINE` passes and a blind three-arm Design Arena per [design-exploration](../design-exploration/SKILL.md). Plain docs reusing locked tokens or fixes on settled surfaces need no arena, only the gate below.
-- **Heroes and chrome:** give opening heroes `min-height: 100svh` with bespoke imagery or interactive visuals rather than flat screenshots or code boxes. Keep the masthead quiet over full-bleed heroes, transitioning to a hairline bar on scroll. Offer a single `36×36px` Auto/Light/Dark theme toggle with an updated accessible label.
-- **Copy economy:** cap CTA labels at 2–3 words, skip uppercase eyebrow kickers above H1s, make one sharp promise with one supporting line and one clear action, and keep ambient hero motion slow, silent, and static under `prefers-reduced-motion`.
-
-## Motion and interaction
-
-Give frequent interactions immediate feedback and use movement to explain state changes: `120–280ms` ease-out transitions on explicit `transform` and `opacity` properties, anchored popovers, mid-flight retargeting, in-place busy states with duplicate-submit protection, and reduced-motion equivalents. Consult the vendored `emil-design-eng`, `animate`, `review-animations`, and `prototype` skills for component polish, motion builds, motion reviews, and live variants, and `interrupt-ui`, `animation-performance`, `remove-animations`, `find-animation-opportunities`, and `improve-animations` for interruptibility, frame budget, motion subtraction, missing motion, and codebase-wide motion audits.
-
-## Complete, accessible states
-
-Ship every interactive state — default, hover, active, `:focus-visible`, disabled, pending, error, and empty — tested with short, typical, and very long real content. Ensure full keyboard reach, visible focus rings, labeled icon buttons and inputs, inline recovery errors, `aria-live` async announcements, explicit media dimensions (zero layout shift), and WCAG contrast (`4.5:1` body, `3:1` large text).
-
-## Surface-class craft
-
-Apply universal craft everywhere plus conditional baselines unless opted out in `PRODUCT.md`: **Web Apps** ship canonical marks, multi-size favicons, `390×844` and `1440×900` responsive layouts with `0px` horizontal overflow, light/dark parity, PWA manifest, and clean meta tags; **Native/Desktop Apps** follow OS conventions, system theme parity, and clean permissions; **Evidence / Artifact** views keep one focal idea per screen, scannable tables (`<= 4` columns), and supporting receipts on demand.
+- **Skip to the punch.** Lead with the content. No eyebrow kickers over headings, no page heading that repeats the nav item, no meta-explanatory subline ("This page shows…"). One sharp promise, one supporting line, one 2–3 word action.
+- **Theme control.** One icon-only button that cycles **System → Light → Dark**, drawn as inline SVG (half-disc, sun, moon) with an `aria-label` naming the current state and the next. Never a `<select>`, a bulky switch, or raw Unicode glyphs such as `☾`, `☀` or `◐`.
+- **Workspaces** get a quiet side rail, not a top bar crowded with tabs; each product gets its own distinct mark.
+- **No accent stripes.** Never a coloured left border or `box-shadow: inset 3px 0` stripe on a rounded card or callout. Use a full hairline, a tint, or a leading icon.
+- **No SaaS bento.** Never a grid of same-sized rounded tiles standing in for a project board or feature list. Use rows, a table, or one focal composition.
+- **Bespoke 404.** Every product ships its own 404 in its own voice and mark, with a route back, never a framework default.
+- **Touch and fit.** Interactive targets are `>= 44×44px` at `390px` wide. Horizontal overflow is `0px` at every width.
+- **Complete states.** Default, hover, active, `:focus-visible`, disabled, pending, error and empty, tested with short, typical and very long content; full keyboard reach, labelled icon buttons, `aria-live` for async results, explicit media dimensions, WCAG contrast (`4.5:1` body, `3:1` large).
+- **Motion.** `120–280ms` strong ease-out on `transform` and `opacity` only, never `ease-in` or `transition: all`, interruptible, with a `prefers-reduced-motion` equivalent. Animate only what explains a state change.
 
 ## Gate and proof
 
-Run `node skills/design/scripts/slop-check.mjs <paths> [--json]` on built CSS/HTML (document justified exceptions with `slop-check-allow: <rule> -- <reason>`). Verify the live artifact in a headed browser at `1440×900` and `390×844` in both themes per [verify](../verify/SKILL.md).
+```sh
+node skills/design/scripts/slop-check.mjs <source-or-built-paths> [--json]   # static: CSS and markup
+node skills/design/scripts/audit.mjs <url-or-file> [--json] [--screenshot-dir dir]   # rendered: Chrome at 1440 and 390
+```
+
+Both exit `1` on any finding. `slop-check.mjs` rejects theme `<select>`s, glyph icons, left-stripe cards, eyebrow kickers, nested cards, violet gradients, glows, `transition: all`, `ease-in`, slow motion, missing reduced-motion, missing focus or button states, raw JSON dumps, unsized images and spacing sprawl. Justify a single exception in the file with `slop-check-allow: <rule> -- <reason>`. `audit.mjs` measures eyebrows, word budgets, primary-task position, tabular figures, nested cards, rounded-card stripes, theme `<select>`s, glyph icons, tap targets under 44px, CLS, overflow, external fonts and runtime errors. Tests: `node --test skills/design/scripts/*.test.mjs`. Then walk the live artifact in a headed browser at `1440×900` and `390×844`, light and dark, per [verify](../verify/SKILL.md).
+
+## References (load on demand)
+
+- [`references/interaction-craft.md`](references/interaction-craft.md) — component polish: press and hover states, popover origin, tooltip timing, gestures, layout and typography for tailored pages.
+- [`references/motion.md`](references/motion.md) — building an animation: whether to animate, curve and duration, recipes, interruptibility, frame budget.
+- [`references/motion-audit.md`](references/motion-audit.md) — reviewing motion: the standards catalogue, finding missing motion, removing excess motion, codebase audits and implementation plans.
+- [`references/anti-slop.md`](references/anti-slop.md) — the rendered anti-slop gate, the cold Sculptor subtraction pass, the screenshot critic with veto, and anti-median review admission.
+- [`references/vocabulary.md`](references/vocabulary.md) — shared UI design vocabulary for briefs and critiques.
+- [`references/exemplars.md`](references/exemplars.md) — measured before/after subtraction pairs.

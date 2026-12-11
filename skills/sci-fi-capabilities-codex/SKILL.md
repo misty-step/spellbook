@@ -1,13 +1,13 @@
 ---
 name: sci-fi-capabilities-codex
-description: "Non-exhaustive brainstorming seeds for decision models, Nano Banana 3 image generation, streaming vision, visual extraction, formal verification, and headed proof — always paired with live web discovery."
+description: "Use when brainstorming what becomes possible if judgment, vision, generation or proof gets 10x cheaper: non-exhaustive capability seeds (decision models, image generation, streaming vision, visual extraction, formal verification, headed proof), always paired with live web discovery."
 category: research
 expires: "2027-01-22"
 ---
 
 # Sci-Fi Capabilities Codex
 
-Part of the [Foundations lens](../foundations-lens/SKILL.md). Before locking a product or architecture, ask which part of the user journey becomes practical if observation, judgment, generation, or proof gets 10× cheaper or faster. Sketch one composition against the simplest baseline, naming each handoff's input/output, cost/latency ceiling, and the single assumption that could kill the idea — then verify that assumption with [Research depth](../research-depth/SKILL.md).
+Part of the [Foundations lens](../misty/references/foundations-lens.md). Before locking a product or architecture, ask which part of the user journey becomes practical if observation, judgment, generation, or proof gets 10× cheaper or faster. Sketch one composition against the simplest baseline, naming each handoff's input/output, cost/latency ceiling, and the single assumption that could kill the idea — then verify that assumption with [Research depth](../research/references/depth.md).
 
 ## Capability seeds
 
@@ -19,7 +19,7 @@ These are non-exhaustive seeds that bridge training cutoffs. Pair them with live
 - **Squint MCP:** Capture live pages, extract rendered design tokens and pixel shares, and compare candidates against reference craft rules. Confirm installed MCP tools and per-viewport capture latency. [Squint MCP](https://github.com/sh4wty1/squint-mcp) · [Design extract](../design-extract/SKILL.md)
 - **Quint formal verification:** Use `@informalsystems/quint` (`quint run`, `quint verify`) for executable TLA-style state machines when billing, ledgers, queues, or locks must hold strict invariants; turn counterexamples into implementation checks. [Quint docs](https://quint.sh/docs/what-does-quint-do)
 - **Headed Chrome & Cold Human-Eyes Vision Critic:** Drive the real app with Playwright at `1440×900` and `390×844` (testing modal closes, header stability, unmuted video playback, and clean copy) and hand rendered evidence to a fresh cross-family critic with builder rationale withheld. [Playwright](https://playwright.dev/docs/api/class-browsertype) · [Vision critic gate](../verify/SKILL.md#cold-multimodal-vision-critic-gate)
-- **Multi-family frontier reasoning:** Pair distinct model families for hill-climbing, blind multi-arm design arenas ([verdict-synthesis](../verdict-synthesis/SKILL.md)), and paired single-variable A/B experiments ([experiment-designer](../experiment-designer/SKILL.md)), pinning effective model/effort and logging tokens, spend, and wall-clock time.
+- **Multi-family frontier reasoning:** Pair distinct model families for hill-climbing, blind multi-arm design arenas ([verdict synthesis](../design-exploration/references/verdict-synthesis.md)), and paired single-variable A/B experiments ([experiment design](../eval-engineering/references/experiment-designer.md)), pinning effective model/effort and logging tokens, spend, and wall-clock time.
 
 ## Example compositions
 

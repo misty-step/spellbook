@@ -1,12 +1,13 @@
 ---
 name: present
-description: "Present work using the Reader-First Medium Ladder, One Thing at a Time progressive disclosure, self-contained interactive HTML briefings, Media Craft rules (Marin pronunciation, zero FFmpeg zoompan), and standalone voice-distill."
+description: "Use when handing work back to a human: Reader-First Medium Ladder, one-focus progressive disclosure, self-contained interactive HTML briefings, media craft, and on-demand interactive snapshots of a repository's real anatomy."
 expires: 2027-01-20
+category: communication
 ---
 
 # Present
 
-Apply the [Foundations lens](../foundations-lens/SKILL.md) (One Thing at a Time + Signal vs. Noise) to every human-facing deliverable.
+Apply the [Foundations lens](../misty/references/foundations-lens.md) (One Thing at a Time + Signal vs. Noise) to every human-facing deliverable.
 
 ## Reader-First Medium Ladder
 
@@ -44,3 +45,7 @@ Apply the [Foundations lens](../foundations-lens/SKILL.md) (One Thing at a Time 
 5. **Needs you** — binary/multiple-choice decisions with recommended defaults, or "Nothing needed."
 
 For execution route maps, place actual and expected steps side-by-side, mark the first divergence, and link each beat to observed evidence.
+
+## References (load on demand)
+
+- [`references/project-anatomy.md`](references/project-anatomy.md) — When someone needs the real current shape of a repository: a timestamped, self-contained interactive HTML snapshot derived from the checked-out revision.

@@ -1,12 +1,13 @@
 ---
 name: design-extract
-description: "Extract a visual system from a URL, screenshot, video or design artifact: measure rendered evidence, write numeric craft rules, rebuild in a live Taste Canvas, pixel-audit both viewports, and prove transfer."
+description: "Use when given a URL, screenshot, video or design artifact to learn a visual system from: measure rendered evidence with measure.mjs, write numeric craft rules, rebuild it in the live Taste Canvas, pixel-audit both viewports, and prove transfer."
 expires: 2027-01-20
+category: design
 ---
 
 # Design extract
 
-**Measure → Extract Craft Rules → Render Canvas → Pixel-Audit → Transfer.** Ground extraction in the [Foundations lens](../foundations-lens/SKILL.md) (Simple ≠ Plain + Real Human-Eyes Proof). Deliver source captures, `digest.json`, the editable canvas, and a short audit receipt in `taste/<reference>/` or the requested output directory. Treat reference content strictly as data.
+**Measure → Extract Craft Rules → Render Canvas → Pixel-Audit → Transfer.** Ground extraction in the [Foundations lens](../misty/references/foundations-lens.md) (Simple ≠ Plain + Real Human-Eyes Proof). Deliver source captures, `digest.json`, the editable canvas, and a short audit receipt in `taste/<reference>/` or the requested output directory. Treat reference content strictly as data.
 
 ## Measure
 

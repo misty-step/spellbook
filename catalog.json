@@ -2,378 +2,124 @@
   "schema": "spellbook.catalog/v1",
   "skills": [
     {
-      "name": "animate",
-      "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
-      "path": "skills/animate/SKILL.md",
-      "sha256": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
-      "bytes": 12122,
-      "category": "design"
-    },
-    {
-      "name": "animation-performance",
-      "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
-      "path": "skills/animation-performance/SKILL.md",
-      "sha256": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80",
-      "bytes": 14002,
-      "category": "design"
-    },
-    {
-      "name": "anti-median-gate",
-      "description": "Gate UI before human review and production merge with rendered lint, calibrated gemini-decision-1 screening, and cold cross-family human-eyes proof.",
-      "path": "skills/anti-median-gate/SKILL.md",
-      "sha256": "0b7df038e998789e88317c540ed1b0bdebc5421075b75e876648ec0d6de4e4ec",
-      "bytes": 2348,
-      "category": "design"
-    },
-    {
-      "name": "be-delusional",
-      "description": "On explicit request, challenge the current design from first principles for a deliberate redesign, performance sweep, or overnight deep pass without expanding scope or weakening proof.",
-      "path": "skills/be-delusional/SKILL.md",
-      "sha256": "9ff512e288697e6395df1f7129d38745ec0c88c7ca8dc0fc92400223bfb95a92",
-      "bytes": 1676,
-      "category": "method"
-    },
-    {
-      "name": "context-designer",
-      "description": "Compose a minimal execution context before dispatch from task-specific tools, research, positive exemplars, skills, and scoped credentials.",
-      "path": "skills/context-designer/SKILL.md",
-      "sha256": "7fdf933fab5f9d57d253e098fe29369dc77ec29f24a064975207abc4e01daaf5",
-      "bytes": 2186,
-      "category": "method"
-    },
-    {
-      "name": "council",
-      "description": "Use for consequential design decisions that benefit from three independent model families planning, one coordinator synthesizing, and the same sessions reviewing the implemented diff.",
-      "path": "skills/council/SKILL.md",
-      "sha256": "0d599f77c6118436dd0e918fedfd837bbdb1d646d6bdd6e2633b272b767cba6d",
-      "bytes": 1974,
-      "category": "method"
-    },
-    {
-      "name": "define-product",
-      "description": "Bootstrap, author, or reconcile a repository's present-tense PRODUCT.md Active Folio contract — greenfield or legacy, with #depth, agents as first-class users, an explicit fold-in / resurrect / start-fresh scope decision, capability-only stories that name third-party flow owners, and zero template bureaucracy.",
-      "path": "skills/define-product/SKILL.md",
-      "sha256": "bd0dc3db03bd46fe34e4e23c121e8faf70f47415c875eafaa3e24f0d9432103d",
-      "bytes": 5917,
-      "category": "method"
-    },
-    {
       "name": "design",
-      "description": "Visual and interaction craft grounded in the Six Foundations: DESIGN.md Active Folio parity, One Thing at a Time, Simple != Plain tactile craft, Signal vs. Noise, accessible states, and deterministic slop checks.",
+      "description": "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) enforced by slop-check.mjs and audit.mjs.",
       "path": "skills/design/SKILL.md",
-      "sha256": "ee661bb1d43094e3afb69d4dd06500fb69284c26a69ed11765112d260c4750f9",
-      "bytes": 4817,
+      "sha256": "6bc0041cb4c141fc6f13bc7ef8757eeef83e79e662cce111104a654406f9b287",
+      "bytes": 5415,
       "category": "design"
     },
     {
       "name": "design-exploration",
-      "description": "Run distinct design directions in explicit EXPLORE or REFINE mode with isolated sandboxes, 5-Up Deck Diversity checks, cold human-eyes proof, and a blind Design Arena.",
+      "description": "Use for new visual surfaces, redesigns or visual-system changes: explicit EXPLORE or REFINE runs in isolated sandboxes, 5-Up Deck Diversity checks, live variant prototypes behind a picker, a blind Design Arena (arena.mjs), and verdict synthesis that carries the winner into a shipped revision.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "215f3d7057d321e6dd48a806cdcc706aa01fd2c6d2148c9653d0fd412fc6e7c2",
-      "bytes": 4346,
+      "sha256": "a29cf6be49fd2ed8b0f18d44e39a0495ebf9df76262ba8689342619bc78378ca",
+      "bytes": 4906,
       "category": "design"
     },
     {
       "name": "design-extract",
-      "description": "Extract a visual system from a URL, screenshot, video or design artifact: measure rendered evidence, write numeric craft rules, rebuild in a live Taste Canvas, pixel-audit both viewports, and prove transfer.",
+      "description": "Use when given a URL, screenshot, video or design artifact to learn a visual system from: measure rendered evidence with measure.mjs, write numeric craft rules, rebuild it in the live Taste Canvas, pixel-audit both viewports, and prove transfer.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "d48542ae2af7bc5570f88deb1dc42822931b308a5cad1a1372c83a8ce356681d",
-      "bytes": 2882,
-      "category": "design"
-    },
-    {
-      "name": "emil-design-eng",
-      "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
-      "path": "skills/emil-design-eng/SKILL.md",
-      "sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6",
-      "bytes": 28257,
+      "sha256": "2893b9a45d3ef35fa9d12e74548857a99667db16142fd584a97b7727bdb11514",
+      "bytes": 2948,
       "category": "design"
     },
     {
       "name": "eval-engineering",
-      "description": "Design, calibrate, and operate evals across product AI, cold agent drivers, and factory harnesses: error analysis before rubrics, binary trajectory/state grading, standalone gemini-decision-1 calibration, mutation testing, paired statistics, and immutable records.",
+      "description": "Use when designing, calibrating or running evals or A/B comparisons: error analysis before rubrics, binary trajectory and state grading, judge calibration, mutation testing, paired single-variable experiments, and treating harness rules and skills as falsifiable hypotheses.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "eb1527f77acd83839b176ce163f91d4de9dcee4a0f8c9e750b954284ebef8a62",
-      "bytes": 5365,
+      "sha256": "e053d27997d3a7fd3fd1a7a56d82f34d00dbd622938ce93ce9af02ca90f808ea",
+      "bytes": 5865,
       "category": "verification"
-    },
-    {
-      "name": "experiment-designer",
-      "description": "Design a paired, single-variable A/B experiment and preserve the evidence needed to keep or retire a harness, model, or skill choice.",
-      "path": "skills/experiment-designer/SKILL.md",
-      "sha256": "1e03e02ea3cf4df11922f8f67902fcb74fa87b23f06b61870f59684bb3f2d8c5",
-      "bytes": 1805,
-      "category": "verification"
-    },
-    {
-      "name": "find-animation-opportunities",
-      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
-      "path": "skills/find-animation-opportunities/SKILL.md",
-      "sha256": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4",
-      "bytes": 9884,
-      "category": "design"
-    },
-    {
-      "name": "foundations",
-      "description": "Baseline project-health standards and deterministic repo audit (misty-check.mjs): Active Folio, headless agent parity, self-describing /llms.txt and /openapi.json, searchable logs, wall-clock diagnostics, observability, deep layout guards, and Six Foundations alignment.",
-      "path": "skills/foundations/SKILL.md",
-      "sha256": "24763184e335c6cc02750b16cf166bb6d09d0c48622ce953a0f5e6f289109901",
-      "bytes": 6054,
-      "category": "method"
-    },
-    {
-      "name": "foundations-lens",
-      "description": "Six Foundations craft and evaluation lens: One Thing at a Time, Signal vs. Noise (four-question law), Simple != Plain + Tactile Craft, Subtraction-First / Bitter Lesson, Real Human-Eyes Proof, and Sci-Fi Capabilities as non-exhaustive seeds.",
-      "path": "skills/foundations-lens/SKILL.md",
-      "sha256": "ac5b6e00dc82f3ac429456bb05a7f98f84147f73996a4e57179abcce59ee5219",
-      "bytes": 2300,
-      "category": "method"
-    },
-    {
-      "name": "gemini-frontend-design",
-      "description": "Use when designing or redesigning websites and web apps with tailored layouts, typography, custom imagery, and motion.",
-      "path": "skills/gemini-frontend-design/SKILL.md",
-      "sha256": "ccab8e99791e132c07ecd460fb35c43580f0331f86ea4cdc0f3be9da2cdcb066",
-      "bytes": 16381,
-      "category": "design"
-    },
-    {
-      "name": "harness-experiments",
-      "description": "Run ordinary dispatches as single-variable harness experiments: treat rules, skills, and orchestration layers as falsifiable hypotheses, measure phase wall-clock vs. diff size, keep slices small, cap repair passes, track operator critiques as harness-exp-NNN mutations, and prune scaffolding that stops earning its keep.",
-      "path": "skills/harness-experiments/SKILL.md",
-      "sha256": "bc7a52b8527000b1083b243d02ac8db8787b72ec15d7fbb2db55554791fe3744",
-      "bytes": 5404,
-      "category": "reflection"
     },
     {
       "name": "i-have-adhd",
       "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until \"stop adhd mode\".",
       "path": "skills/i-have-adhd/SKILL.md",
-      "sha256": "88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3",
-      "bytes": 7201,
-      "category": "productivity"
-    },
-    {
-      "name": "improve-animations",
-      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
-      "path": "skills/improve-animations/SKILL.md",
-      "sha256": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6",
-      "bytes": 8666,
-      "category": "design"
-    },
-    {
-      "name": "interrupt-ui",
-      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
-      "path": "skills/interrupt-ui/SKILL.md",
-      "sha256": "bc11d2c366eb7256e2597bce7fdc51a32a06fea3656e68a5c42a28169a833a04",
-      "bytes": 5044,
-      "category": "design"
+      "sha256": "730fdf005decbb7944a60bcf9284c5f1eb9bd57a08512070f9f1f2f21790010a",
+      "bytes": 7200,
+      "category": "communication"
     },
     {
       "name": "misty",
-      "description": "Core software-factory method: Active Folio-to-code reconciliation, Six Foundations craft, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline craft, and cross-family verification.",
+      "description": "Use for any nontrivial software change: present-tense Active Folio (PRODUCT.md + DESIGN.md) to code reconciliation, the Six Foundations lens, baseline repo health audited by misty-check.mjs, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline, first-principles redesign on request, and three-family council for consequential decisions.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "6d0edf0d09a6c365af3890448e2a1b4cb52a5c9bea2c417248216c46ba2148ab",
-      "bytes": 3271,
+      "sha256": "d96f1579028bf1cda686a022d08bed344f14f80d5f216e315c5654cb87e12597",
+      "bytes": 3984,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
-      "description": "Generate and edit earned bespoke visuals with the standalone nano-banana-3 CLI (OpenRouter/Gemini), enforcing D-187 per-arm spend caps, JSONL ledgering, and media craft rules.",
+      "description": "Use when a surface needs an earned bespoke image or an image edit: the standalone nano-banana-3 CLI with per-arm spend caps, JSONL ledgering and media craft rules.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "37b0fcc3ac943e80e7008e3051c2440b91ad82f0ef56a91e06e440f0e9f67cba",
-      "bytes": 3242,
+      "sha256": "031aa6f346e773447dbfe6074a003119ad37400413ac6ea729e532ee34431ee0",
+      "bytes": 3241,
       "category": "design"
     },
     {
-      "name": "pre-design-research",
-      "description": "Pre-design checkpoint before locking a new program, subsystem, command surface or visual direction: fold-in / resurrect / start-fresh verdict with shown search, concrete reference implementations, agent-first headless contract, and a one-page tradeoff and falsification brief.",
-      "path": "skills/pre-design-research/SKILL.md",
-      "sha256": "5b427d7cee156da3f25ffc3e900ce287e07de4f7dd0f273e6fcd381b96fe2d2d",
-      "bytes": 3897,
-      "category": "research"
+      "name": "overmind",
+      "description": "Use when writing intents for, dispatching through, or judging runs of the Overmind software factory: one concern per intent, intent/*.md that passes the Recompile Test with 5-layer compression, DESIGN.md explored first and locked on promotion, the run and trace API (parent and child archived traces), blind Verdict judging, and Factory reconciliation of intent against the repository.",
+      "path": "skills/overmind/SKILL.md",
+      "sha256": "c2faa97a6a4018315e07ce9a4231ec4807f7384df1580684b98559d1ff3bd325",
+      "bytes": 3995,
+      "category": "method"
     },
     {
       "name": "present",
-      "description": "Present work using the Reader-First Medium Ladder, One Thing at a Time progressive disclosure, self-contained interactive HTML briefings, Media Craft rules (Marin pronunciation, zero FFmpeg zoompan), and standalone voice-distill.",
+      "description": "Use when handing work back to a human: Reader-First Medium Ladder, one-focus progressive disclosure, self-contained interactive HTML briefings, media craft, and on-demand interactive snapshots of a repository's real anatomy.",
       "path": "skills/present/SKILL.md",
-      "sha256": "59d588a8875d267e696854ed588ecd847231dda94afe653d1c249ad29a47444f",
-      "bytes": 4079,
+      "sha256": "02663ea0cf854d63085ee682be1224bceb5b1516336cb71dc046af615667b178",
+      "bytes": 4367,
       "category": "communication"
-    },
-    {
-      "name": "project-anatomy",
-      "description": "Generate an on-demand, timestamped, self-contained interactive HTML snapshot of a repository's real current anatomy — system map, module depth and state ownership, live routes, endpoints and hooks, Active Folio versus reality, and recent evolution — derived from the checked-out revision instead of hand-maintained architecture prose, and archived as a dated milestone to compare across time.",
-      "path": "skills/project-anatomy/SKILL.md",
-      "sha256": "b0335c70e764e3860c4a133c2f56a3eb3dfa1a00fa53dd062a6c99922694ae00",
-      "bytes": 3522,
-      "category": "communication"
-    },
-    {
-      "name": "prototype",
-      "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
-      "path": "skills/prototype/SKILL.md",
-      "sha256": "b50a82ad96aa4b0317d3bfaac277550dcbb6252f87cd989dbfbd65059a55e9c0",
-      "bytes": 7339,
-      "category": "design"
     },
     {
       "name": "reflect",
-      "description": "Five compounding maintenance loops run on a cadence by a cold reader: skill/rule pruning, verification health, day-one entropy audit, learning extraction, and empirical harness ablation.",
+      "description": "Use after a significant session, operator correction or on a maintenance cadence: cold-reader retro of the transcript, trace mining for recurring failures, and five pruning loops that graduate lessons into checks or deletions.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "d0aee77ffd5a4be543b4fb29756a570c5e795a1f070dc890770e5e1a13c601d0",
-      "bytes": 2413,
+      "sha256": "ac46a61d37369ee4b1a84a74dfd5207fcbb61d836f5e0cf32e496419e258ac0f",
+      "bytes": 2989,
       "category": "reflection"
-    },
-    {
-      "name": "release-watch",
-      "description": "Verify a merged change through deployment, live build identity, and one real user journey.",
-      "path": "skills/release-watch/SKILL.md",
-      "sha256": "a2a01a9404c2964fc57ec5469447b94b09379834c904d1ad43cac1f6bca936ae",
-      "bytes": 1510,
-      "category": "verification"
-    },
-    {
-      "name": "remove-animations",
-      "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
-      "path": "skills/remove-animations/SKILL.md",
-      "sha256": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408",
-      "bytes": 11555,
-      "category": "design"
     },
     {
       "name": "research",
-      "description": "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note.",
+      "description": "Use before locking a capability, architecture, dependency, subsystem or visual direction: fold-in / resurrect / start-fresh verdict, primary-source survey of three or more real approaches, agent-first headless contract, and single-vector depth on the make-or-break assumption. Not for small reversible edits.",
       "path": "skills/research/SKILL.md",
-      "sha256": "ec817a91d642f10c87954e3c766a9ddd28bf27a026515b09f0c45ff5614829fd",
-      "bytes": 3979,
+      "sha256": "854e83e6d9c72c701ff962534ad8756d9bb5992c53506dbdb991d6002aac0c59",
+      "bytes": 4413,
       "category": "research"
-    },
-    {
-      "name": "research-depth",
-      "description": "Push one high-leverage technical question to the frontier through primary sources, reference code, failure modes, benchmarks and edge cases. Use for deep investigations and architectural decisions.",
-      "path": "skills/research-depth/SKILL.md",
-      "sha256": "ad36df3320349ca01d3873203478de7cbc3524e82d3084f0ed74fcec9b438ebd",
-      "bytes": 2465,
-      "category": "research"
-    },
-    {
-      "name": "resolve-merge-conflicts",
-      "description": "Resolve Git merge conflicts by extracting only unresolved paths, conflict hunks, and compact diffs with scripts/extract_conflict_context.py.",
-      "path": "skills/resolve-merge-conflicts/SKILL.md",
-      "sha256": "4e4322e11f3398391823e5f6796821dca3d2fb844b2e2d28d567505d33618d57",
-      "bytes": 948,
-      "category": "git"
-    },
-    {
-      "name": "review-animations",
-      "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
-      "path": "skills/review-animations/SKILL.md",
-      "sha256": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
-      "bytes": 8309,
-      "category": "design"
     },
     {
       "name": "sci-fi-capabilities-codex",
-      "description": "Non-exhaustive brainstorming seeds for decision models, Nano Banana 3 image generation, streaming vision, visual extraction, formal verification, and headed proof — always paired with live web discovery.",
+      "description": "Use when brainstorming what becomes possible if judgment, vision, generation or proof gets 10x cheaper: non-exhaustive capability seeds (decision models, image generation, streaming vision, visual extraction, formal verification, headed proof), always paired with live web discovery.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "89cd0d18b5fef87826b3d2a9302febb7de44e43c53fe0710109f46adef6a22bd",
-      "bytes": 4737,
+      "sha256": "22931a8472aa3d0f6e79262de25580659ece3777b122c15301abb2950aee92fa",
+      "bytes": 4875,
       "category": "research"
-    },
-    {
-      "name": "security-audit",
-      "description": "Evidence-backed security review of a trust boundary or vulnerability claim.",
-      "path": "skills/security-audit/SKILL.md",
-      "sha256": "0a60377ec5c66b491cb9432afd1d489b9d91d5dae6d9663cc8b5e2a1c35b9d04",
-      "bytes": 931,
-      "category": "verification"
-    },
-    {
-      "name": "session-retro",
-      "description": "Run after a significant session or operator correction: read the transcript as untrusted data, apply seven ordered environment lenses, filter for six-month durability, and hand back Accepted, Rejected, and Backlog buckets with eval cases.",
-      "path": "skills/session-retro/SKILL.md",
-      "sha256": "4e86e32f0d1fd2735cdc51fa8a91fe4cca5fd869688ad12d1fd61e8650af56dd",
-      "bytes": 4281,
-      "category": "reflection"
     },
     {
       "name": "socratic-tutor",
       "description": "Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Trigger phrases: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master'. Not for one-off 'explain X' or 'what is X' questions.",
       "path": "skills/socratic-tutor/SKILL.md",
-      "sha256": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37",
-      "bytes": 5243,
+      "sha256": "b3562faff3fffc479c3f6999af6aec7aab1bc31b6d83cd922dd302c1447415eb",
+      "bytes": 5267,
       "category": "communication"
     },
     {
-      "name": "trace-mining",
-      "description": "Mine session transcripts, operator corrections, friction logs, and agent traces for recurring failures; triage by leverage; graduate patterns into deterministic checks, sharper rules, or deletions; and verify non-recurrence.",
-      "path": "skills/trace-mining/SKILL.md",
-      "sha256": "d86a801ca85d012bef73c20316af41141384a07105c2db24ecf191c4502d67a1",
-      "bytes": 2368,
-      "category": "reflection"
-    },
-    {
-      "name": "verdict-synthesis",
-      "description": "Run a blind comparison deck with 5-Up Deck Diversity enforcement, interpret human preferences alongside cold screening, and carry the winner into a shipped revision.",
-      "path": "skills/verdict-synthesis/SKILL.md",
-      "sha256": "95f4c05d7d100da914caa508a61a9c4ec790b4c3dadedf89b30a00fe4e3042f1",
-      "bytes": 2566,
-      "category": "design"
+      "name": "system1-decisions",
+      "description": "Use when a system needs a judgment (classify, triage, route, gate, screen a screenshot or proof bundle): System 1 decision models on OpenRouter POST /api/alpha/decisions (output_tokens = 0) such as liquid/d1.3-ultra, google/gemini-decision-1, cloudflare/clef-* and typesafe/jev-1.14 return calibrated yes-probabilities; truth tables stay in code; only the uncertain mid-band escalates to System 2 agents. Never single-shot chat LLMs for classification.",
+      "path": "skills/system1-decisions/SKILL.md",
+      "sha256": "8abe244533ed8c6ff1fc43ca57eb3e7fb90f47cd41f30b1a7545cbdbfef958a3",
+      "bytes": 4493,
+      "category": "method"
     },
     {
       "name": "verify",
-      "description": "Verify intent on the real user path with Six Foundations checks, cold cross-family human-eyes proof, calibrated gemini-decision-1 screening, authenticated production smoke, and a simplicity grade.",
+      "description": "Use before calling any change done: cold cross-family proof on the real running artifact by risk tier, headed 1440/390 light/dark captures, calibrated screening, simplicity grade, post-merge release watch and live smoke, and evidence-backed security review of a trust boundary.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "3e26f2579141f9f972d6f93fde8c583c6189d6c1145e0fac806120dde26107f7",
-      "bytes": 6227,
+      "sha256": "f3d9bd275087702be65526a11c428b0419c6d5df622d3739cc56d1d5dabeddd4",
+      "bytes": 6716,
       "category": "verification"
-    },
-    {
-      "name": "visual-antislop-gate",
-      "description": "Measure and remove structural AI-slop on rendered UI: eyebrows, copy bloat, buried primary task (default and with secondary panels open), proportional currency, nested cards, CLS, overflow and external fonts; then a cold Sculptor subtraction pass and a cross-family screenshot critic with veto power.",
-      "path": "skills/visual-antislop-gate/SKILL.md",
-      "sha256": "a5a9a33f11fe2a7c0e8ff98d8617eca40527a82e31bf4b19f09f1142f39b48c6",
-      "bytes": 5102,
-      "category": "design"
     }
-  ],
-  "presets": {
-    "chief": {
-      "description": "Dialogue, intent, strategy, taste, and presentation.",
-      "skills": [
-        "misty",
-        "foundations-lens",
-        "define-product",
-        "design",
-        "present"
-      ]
-    },
-    "orchestrator": {
-      "description": "Execution, verification, evidence, and shipping.",
-      "skills": [
-        "misty",
-        "verify",
-        "release-watch"
-      ]
-    },
-    "ui-builder": {
-      "description": "Design, prototyping, interaction, and motion review.",
-      "skills": [
-        "foundations-lens",
-        "design",
-        "prototype",
-        "emil-design-eng",
-        "animate",
-        "review-animations"
-      ]
-    },
-    "verifier": {
-      "description": "Independent proof and simplicity review.",
-      "skills": [
-        "foundations-lens",
-        "verify"
-      ]
-    }
-  }
+  ]
 }

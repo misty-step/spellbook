@@ -1,12 +1,13 @@
 ---
 name: research
-description: "Pre-design research before locking a Folio capability, architecture, subsystem, dependency or visual direction: Quick and Deep modes, primary sources over memory (pinned docs, exemplary open-source code, postmortems), three or more genuinely different approaches compared honestly on simplicity, depth, operational burden and failure modes, and a short cited research note."
+description: "Use before locking a capability, architecture, dependency, subsystem or visual direction: fold-in / resurrect / start-fresh verdict, primary-source survey of three or more real approaches, agent-first headless contract, and single-vector depth on the make-or-break assumption. Not for small reversible edits."
 expires: 2027-01-20
+category: research
 ---
 
 # Research
 
-The first plausible design is an anchor, not an answer. Looking costs minutes; rebuilding a subsystem built on the wrong idea costs weeks, and model memory of an ecosystem is always a little stale. Before writing a Folio section that locks a capability, an architecture or protocol choice, a new subsystem, a dependency, or the references behind a visual direction, survey what already exists and how it fails. Skip it for small, reversible changes — research is a lever for one-way doors, not a ritual. Whether to build at all, and the headless contract and budgets a design must meet, are settled by the checkpoint the `pre-design-research` skill describes; this skill is how its surveys are run. When one technical assumption could change the recommendation, [Research depth](../research-depth/SKILL.md) is the method for chasing it; the [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) offers capability seeds.
+The first plausible design is an anchor, not an answer. Looking costs minutes; rebuilding a subsystem built on the wrong idea costs weeks, and model memory of an ecosystem is always a little stale. Before writing a Folio section that locks a capability, an architecture or protocol choice, a new subsystem, a dependency, or the references behind a visual direction, survey what already exists and how it fails. Skip it for small, reversible changes — research is a lever for one-way doors, not a ritual. Whether to build at all, and the headless contract and budgets a design must meet, are settled by the [pre-design checkpoint](references/pre-design.md); the rest of this page is how its surveys are run. When one technical assumption could change the recommendation, [research depth](references/depth.md) is the method for chasing it; the [Sci-Fi Capabilities Codex](../sci-fi-capabilities-codex/SKILL.md) offers capability seeds.
 
 ## Two modes
 
@@ -49,3 +50,8 @@ Hand back one short note beside the decision it feeds (the brief, the pull reque
 5. **Sources** — every claim linked to a URL at a revision or a `path:line`; unverified items marked.
 
 Only the resulting intent moves into the Active Folio. Visual directions continue from these references as the `design-exploration` skill describes.
+
+## References (load on demand)
+
+- [`references/pre-design.md`](references/pre-design.md) — Before a new program, subsystem, command surface or visual direction: the fold / resurrect / fresh verdict, reference survey, headless contract and one-page brief.
+- [`references/depth.md`](references/depth.md) — When one technical assumption decides the verdict: push that single vector to the frontier through primary sources, reference code, failure modes and a falsifying spike.

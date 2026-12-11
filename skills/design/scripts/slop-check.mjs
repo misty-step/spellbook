@@ -25,13 +25,15 @@ const MAX_UI_MS = 300;
 const SPACING_LIMIT = 12;
 
 export const RULES = {
-  'side-stripe': 'Decorative one-sided accent bar on a box. Use a full hairline border, a tint, or a leading icon or label.',
+  'side-stripe': 'Decorative one-sided accent bar on a box, including a coloured left border or `inset 3px 0` shadow on a rounded card. Use a full hairline border, a tint, or a leading icon or label.',
   'nested-card': 'Card nested inside a card. Flatten: one container, then spacing and type carry the grouping.',
   'ai-gradient': 'Generic violet/purple gradient. Use the brand palette; one accent, placed where the decision lives.',
   'gradient-text': 'Gradient-filled text. Carry emphasis with weight, size or position.',
   'neon-glow': 'Zero-offset coloured glow. Depth comes from offset, soft shadows; emphasis from type and space.',
   'hard-shadow': 'Zero-blur offset block shadow outside a chosen neobrutalist world.',
   'eyebrow': 'Eyebrow or kicker label above a heading. Delete it and let the heading speak.',
+  'theme-select': 'Theme picker built as a `<select>`. Use one icon-only button that cycles System, Light and Dark with drawn SVG icons.',
+  'glyph-icon': 'Raw Unicode glyph (such as ☾, ☀ or ◐) used as an icon. Draw it as an inline SVG from one consistent icon set.',
   'transition-all': '`transition: all` animates layout and colour by accident. List the exact properties.',
   'ease-in': '`ease-in` on UI motion starts slow and feels dead. Use a strong ease-out, e.g. cubic-bezier(0.23, 1, 0.32, 1).',
   'scale-zero': 'Animating from `scale(0)` pops out of nowhere. Start from scale(0.95) with opacity 0.',
@@ -173,6 +175,12 @@ const heavySide = (d, sides) => new RegExp(`^border-(?:${sides})(?:-width)?$`).t
 /** A heavy border on one vertical side; an L or corner shape (a checkmark, a bracket) also sets a horizontal side. */
 const sideStripe = (d) => heavySide(d, 'left|right|inline-start|inline-end');
 const crossSide = (d) => heavySide(d, 'top|bottom|block-start|block-end');
+const ACCENT_VAR = /var\(--[\w-]*(?:accent|primary|brand|highlight|signal|info|success|warning|danger|error)[\w-]*/i;
+/** Any visible one-sided vertical border whose colour is an accent (saturated or an accent token). */
+const accentSide = (d) => /^border-(?:left|right|inline-start|inline-end)(?:-color)?$/.test(d.prop) && !/\b(?:none|hidden)\b/i.test(d.value)
+  && ((d.value.match(COLOR_RE) ?? []).some(saturated) || ACCENT_VAR.test(d.value) || SATURATED_NAMES.test(d.value.replace(COLOR_RE, ' ')));
+const rounded = (rule) => rule.decls.some((d) => /^border(?:-(?:top|bottom)-(?:left|right))?-radius$/.test(d.prop) && !/^0(?:px|rem|em|%)?(?:\s|$)/.test(d.value.trim()));
+const EYEBROW_CLASS = /(?:^|[^\w-])(?:eyebrow|kicker|overline|pretitle|pre-title|supertitle)(?![\w-])|[-_](?:eyebrow|kicker|overline)(?![\w-])/i;
 
 /** Split a selector into compound selectors at top-level descendant and child/sibling combinators. */
 function compounds(selector) {
@@ -237,7 +245,8 @@ function cssFindings(file, rules, out, project) {
     }
     for (const d of rule.decls) {
       const v = d.value.toLowerCase();
-      if (sideStripe(d) && !/blockquote/i.test(sel) && !rule.decls.some((o) => crossSide(o))) out.push(finding('side-stripe', file, d.line, `${d.prop}: ${d.value}`));
+      if (!/blockquote/i.test(sel) && !rule.decls.some((o) => crossSide(o)) && (sideStripe(d) || (accentSide(d) && rounded(rule)))) out.push(finding('side-stripe', file, d.line, `${d.prop}: ${d.value}`));
+      if (d.prop === 'content' && GLYPH_RE.test(d.value)) out.push(finding('glyph-icon', file, d.line, `${sel} { content: ${d.value} }`));
       if (d.prop === 'box-shadow' || d.prop === 'text-shadow') {
         for (const layer of shadowLayers(v)) {
           const [x = 0, y = 0, blur = 0, spread = 0] = layer.lengths;
@@ -274,6 +283,7 @@ function cssFindings(file, rules, out, project) {
         }
       }
     }
+    if (EYEBROW_CLASS.test(sel) && rule.decls.length) out.push(finding('eyebrow', file, rule.line, sel));
     if (/::?(before|after)\b/.test(sel)) {
       const w = px(props.get('width')?.value ?? '');
       const tall = (props.get('top')?.value === '0' && props.get('bottom')?.value === '0') || /^100%$/.test(props.get('height')?.value ?? '') || /^0\b/.test(props.get('inset')?.value ?? '');
@@ -288,6 +298,11 @@ const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input'
 const CARD_TOKEN = /^(?:card|[a-z0-9]+[-_]card|[a-z0-9]*Card)$/;
 
 const blank = (m) => m.replace(/[^\n]/g, ' ');
+/** Moons, suns, half-discs, hamburger, gear and close glyphs that stand in for drawn icons. */
+export const GLYPH_RE = /[\u2600\u2601\u263C\u263D\u263E\u25D0-\u25D3\u2630\u2699\u2715\u2716\u{1F311}-\u{1F31E}]|\\(?:0*2600|0*2601|0*263[cde]|0*25d[0-3]|0*2630|0*2699|0*271[56])\b/iu;
+const THEME_ATTR = /\b(?:theme|appearance|colou?r[-_ ]?scheme|dark[-_ ]?mode|light[-_ ]?mode)\b/i;
+const HEADING = /^h[1-3]$/;
+const KICKER_TAGS = new Set(['p', 'span', 'div', 'small', 'strong', 'b', 'em', 'i']);
 
 function markupFindings(file, source, out) {
   const text = source
@@ -295,9 +310,14 @@ function markupFindings(file, source, out) {
     .replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, open, _tag, body, close) => open + blank(body) + close);
   const stack = [];
   let textStart = 0;
+  let lastClosed = null;
   const checkText = (end) => {
     const segment = text.slice(textStart, end);
+    if (segment.trim()) lastClosed = null;
+    for (const e of stack) e.text += ` ${segment}`;
     if (stack.some((e) => CODE_TAGS.has(e.name))) return;
+    const glyph = GLYPH_RE.exec(segment);
+    if (glyph && !segment.includes('&')) out.push(finding('glyph-icon', file, lineAt(text, textStart + glyph.index), segment.trim().slice(0, 40)));
     const dump = /\{\s*"[\w-]+"\s*:|\b\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)\b/.exec(segment);
     if (dump) out.push(finding('raw-dump', file, lineAt(text, textStart + dump.index), segment.trim().slice(0, 80)));
   };
@@ -310,16 +330,33 @@ function markupFindings(file, source, out) {
     const name = tag.toLowerCase();
     if (closing) {
       const idx = stack.findLastIndex((e) => e.name === name);
-      if (idx !== -1) stack.length = idx;
+      if (idx !== -1) {
+        const el = stack[idx];
+        stack.length = idx;
+        if (name === 'select' && !el.themeFlagged && /\blight\b/i.test(el.text) && /\bdark\b/i.test(el.text)) out.push(finding('theme-select', file, el.line, '<select> offering Light and Dark'));
+        lastClosed = el;
+      }
       continue;
     }
     const line = lineAt(text, m.index);
+    const kicker = lastClosed;
+    lastClosed = null;
     const classes = (/(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`]*)["'`]\s*\})/.exec(attrs) ?? []).slice(1).find((x) => x !== undefined)?.split(/\s+/).filter(Boolean) ?? [];
     const isCard = classes.some((c) => CARD_TOKEN.test(c));
     if (isCard && stack.some((e) => e.card)) out.push(finding('nested-card', file, line, `<${tag} class="${classes.join(' ')}">`));
-    if (classes.some((c) => /^(?:eyebrow|kicker|overline)$|[-_](?:eyebrow|kicker)$/i.test(c))) out.push(finding('eyebrow', file, line, `<${tag} class="${classes.join(' ')}">`));
+    const eyebrowClass = classes.some((c) => EYEBROW_CLASS.test(c));
+    if (eyebrowClass) out.push(finding('eyebrow', file, line, `<${tag} class="${classes.join(' ')}">`));
+    if (HEADING.test(name) && kicker && !kicker.eyebrow && KICKER_TAGS.has(kicker.name)) {
+      const words = kicker.text.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean);
+      const letters = kicker.text.match(/\p{L}/gu) ?? [];
+      const shouting = letters.length >= 3 && letters.every((ch) => ch === ch.toUpperCase() && ch !== ch.toLowerCase());
+      const uppercased = /text-transform\s*:\s*uppercase/i.test(kicker.attrs);
+      if (words.length && words.length <= 5 && (shouting || uppercased)) out.push(finding('eyebrow', file, kicker.line, `${words.join(' ')} above <${tag}>`));
+    }
+    let themeFlagged = false;
+    if (name === 'select' && THEME_ATTR.test(attrs)) { themeFlagged = true; out.push(finding('theme-select', file, line, m[0].slice(0, 80))); }
     if (tag === 'img' && !(/\swidth\s*=/.test(attrs) && /\sheight\s*=/.test(attrs))) out.push(finding('img-size', file, line, m[0].slice(0, 80)));
-    if (!selfClose && !VOID.has(name)) stack.push({ name, card: isCard });
+    if (!selfClose && !VOID.has(name)) stack.push({ name, card: isCard, text: '', line, attrs, eyebrow: eyebrowClass, themeFlagged });
   }
   checkText(text.length);
 }

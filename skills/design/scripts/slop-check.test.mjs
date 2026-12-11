@@ -278,3 +278,59 @@ test('inline style attributes are read whether double- or single-quoted (CLI exi
     assert.equal(spawnSync(process.execPath, [script, calm.dir], { encoding: 'utf8' }).status, 0, 'a calm single-quoted style is clean');
   } finally { [double, single, calm].forEach((s) => s.done()); }
 });
+
+test('the intent instant-rejects: <select> theme pickers, raw glyph icons, rounded-card left stripes and eyebrow kickers', () => {
+  const { report, done } = scratch({
+    'page.html': `<header>
+  <select name="theme"><option>Auto</option></select>
+  <select aria-label="Mode"><option>System</option><option>Light</option><option>Dark</option></select>
+  <button aria-label="Switch theme">☾</button>
+</header>
+<section>
+  <p>OVERVIEW</p>
+  <h1>Library</h1>
+  <span style="text-transform: uppercase">New this week</span>
+  <h2>Fifteen skills</h2>
+  <p class="pretitle">Step one</p>
+  <h2>Install</h2>
+</section>`,
+    'cards.css': `
+.callout { border-radius: 12px; box-shadow: inset 3px 0 0 var(--accent); }
+.tile { border-radius: 8px; border: 1px solid #e5e7eb; border-left: 1px solid #0562ef; }
+.chip { border-radius: 6px; border-left-color: var(--color-primary); border-left-style: solid; border-left-width: 1px; }
+.section-kicker { font-size: 12px; }
+.icon-moon::before { content: "\\263E"; }
+`,
+  });
+  try {
+    const by = (rule) => report.findings.filter((f) => f.rule === rule).map((f) => `${f.file}:${f.line}`);
+    assert.deepEqual(by('theme-select'), ['page.html:2', 'page.html:3']);
+    assert.deepEqual(by('glyph-icon'), ['cards.css:6', 'page.html:4']);
+    assert.deepEqual(by('side-stripe'), ['cards.css:2', 'cards.css:3', 'cards.css:4']);
+    assert.deepEqual(by('eyebrow'), ['cards.css:5', 'page.html:7', 'page.html:9', 'page.html:11']);
+  } finally { done(); }
+});
+
+test('calm equivalents pass: an icon-only SVG theme button, a language <select>, hairline cards, sentence-case leads and quiet labels', () => {
+  const { report, done } = scratch({
+    'page.html': `<header>
+  <button aria-label="Theme: system. Switch to light"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 0 1 0 14z"/></svg></button>
+  <select aria-label="Language"><option>English</option><option>Deutsch</option></select>
+</header>
+<main>
+  <h1>Library</h1>
+  <p>Fifteen skills, loaded on demand.</p>
+  <h2>Install</h2>
+  <pre><code>☾ is just text inside code</code></pre>
+</main>`,
+    'cards.css': `
+.card { border-radius: 12px; border: 1px solid #e5e7eb; }
+.row { border-left: 1px solid #e5e7eb; }
+.quote { border-radius: 4px; border-left: 1px solid #ddd; }
+.label { font-size: 12px; text-transform: uppercase; }
+`,
+  });
+  try {
+    assert.deepEqual(report.findings, []);
+  } finally { done(); }
+});

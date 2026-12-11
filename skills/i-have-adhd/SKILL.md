@@ -5,7 +5,7 @@ disable-model-invocation: true
 license: MIT
 metadata:
   tags: "ADHD, Output Style, Productivity, Formatting"
-  category: "productivity"
+  category: communication
 ---
 
 # i-have-adhd

@@ -12,7 +12,7 @@ usage() {
     '       scripts/verify verify [--changed [base]] [--surface <plugin|site>] [--shard <i>/<n>]' \
     '' \
     'all: maintained tests and structural lint; no native installation.' \
-    'plugin: maintained tests and isolated Claude, Codex, pi and Antigravity install checks.' \
+    'plugin: maintained tests and an isolated Claude Code install check.' \
     'doctor: environment prerequisites, surface closure completeness, workflow and review-bot hygiene.' \
     'fast: <=120s budgeted shell, version, strict lint and maintained contract suites.' \
     'verify: <=300s/surface real verification with fail-closed --changed closure and --shard.' \

@@ -1,16 +1,17 @@
 ---
 name: eval-engineering
-description: "Design, calibrate, and operate evals across product AI, cold agent drivers, and factory harnesses: error analysis before rubrics, binary trajectory/state grading, standalone gemini-decision-1 calibration, mutation testing, paired statistics, and immutable records."
+description: "Use when designing, calibrating or running evals or A/B comparisons: error analysis before rubrics, binary trajectory and state grading, judge calibration, mutation testing, paired single-variable experiments, and treating harness rules and skills as falsifiable hypotheses."
 prevents: "Rubrics invented before anyone read a failure, judges that grade plausible prose instead of what happened, uncalibrated scores trusted as truth, suites that stay green in a broken world, and single noisy rollouts promoted to conclusions."
 owner: Misty Step
 source: "Owner-directed, 2026-12-02: frontier agentic evaluation practice (error analysis, trajectory and state grading, judge calibration, mutation testing, pass@k and pass^k reliability, eval-driven development). Authored in this repository; no upstream text copied."
 expires: 2027-01-20
 review_on_model_gen: true
+category: verification
 ---
 
 # Eval engineering
 
-An uncalibrated eval produces confident noise. Apply the [Foundations lens](../foundations-lens/SKILL.md) (Subtraction-First, Signal vs. Noise, Real Human-Eyes Proof) across one measurement engine serving three rings: **Product** (in-app AI features on redacted sessions), **Agent Experience** (cold drivers given only public CLI/API/docs/UI surfaces), and **Factory** (orchestrators, builders, verifiers, skills, and design loops). `trace-mining` feeds raw failures, `harness-experiments` runs one-variable arms, and `verify` proves single changes.
+An uncalibrated eval produces confident noise. Apply the [Foundations lens](../misty/references/foundations-lens.md) (Subtraction-First, Signal vs. Noise, Real Human-Eyes Proof) across one measurement engine serving three rings: **Product** (in-app AI features on redacted sessions), **Agent Experience** (cold drivers given only public CLI/API/docs/UI surfaces), and **Factory** (orchestrators, builders, verifiers, skills, and design loops). trace mining feeds raw failures, `harness-experiments` runs one-variable arms, and `verify` proves single changes.
 
 ## 1. Error analysis before graders
 
@@ -47,3 +48,8 @@ Single-rollout `pass@1` deltas are noise:
 
 - **Append-only raw records:** log task, revision, ablated variable, seed, full trace, final state, timings, cost, and raw grader verdicts (secret/PII-redacted at write time). Never edit raw records; store dated conclusions separately so recalibrated judges can re-grade history cheaply.
 - **Capability vs. regression suites:** capability evals target unachieved behavior (starting low and climbing); solved cases holding under `pass^k` graduate into the blocking regression suite (~100% expected). Every human operator correction becomes a regression case. Keep a held-out slice untouched during tuning, and flag suites with lapsed calibration as stale rather than green.
+
+## References (load on demand)
+
+- [`references/experiment-designer.md`](references/experiment-designer.md) — When choosing between harnesses, models or skills: a paired single-variable A/B with preserved evidence.
+- [`references/harness-experiments.md`](references/harness-experiments.md) — When a rule, skill or orchestration layer might be dead weight: run ordinary dispatches as falsifiable harness experiments and prune what stops earning its keep.

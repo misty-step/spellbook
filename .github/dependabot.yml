@@ -1,7 +1,6 @@
 # Grouped weekly dependency freshness. Majors still arrive one per PR for review;
 # minor and patch updates batch into one PR per ecosystem. Nothing auto-merges.
-# Vendored skills are not packages: scripts/check-upstream-skills.ts and
-# .github/workflows/freshness-watch.yml watch those pins instead.
+# Upstream skill text is adapted into references/ and credited in ATTRIBUTION.md; it is not a package.
 version: 2
 updates:
   - package-ecosystem: npm

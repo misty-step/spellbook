@@ -21,7 +21,7 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const SKILLS = {
   zeta: '---\nname: zeta\ndescription: "Last skill, with a quoted: colon and \\"escapes\\"."\ncategory: Design\n---\n\n# Zeta\n\nZeta body.\n',
   alpha: "---\nname: alpha\ndescription: 'Single-quoted, it''s fine.'\nmetadata:\n  category: research\n---\n# Alpha\n\nAlpha body.\n",
-  mid: '---\nname: mid\ndescription: Plain unquoted scalar — with a dash\n---\n\n# Mid\n\nMid body.\n',
+  mid: '---\nname: mid\ndescription: Plain unquoted scalar — with a dash\ncategory: method\n---\n\n# Mid\n\nMid body.\n',
 };
 
 function makeFixture(skills = SKILLS) {
@@ -78,7 +78,7 @@ test('catalog --write is deterministic, sorted by name, and hashes raw bytes', (
     assert.equal(entry.sha256, sha(raw));
     assert.equal(entry.bytes, raw.length);
   }
-  assert.deepEqual(catalog.skills.map((s) => s.category), ['research', 'general', 'design']);
+  assert.deepEqual(catalog.skills.map((s) => s.category), ['research', 'method', 'design']);
   assert.deepEqual(buildCatalog(root), catalog);
 });
 
@@ -99,7 +99,7 @@ test('catalog --check passes in sync and detects modified, added and removed ski
   assert.match(modified.stderr, /changed: skills\/mid\/SKILL\.md/);
   assert.equal(run(['catalog', '--write'], root).code, 0);
 
-  writeSkill(root, 'beta', '---\nname: beta\ndescription: Added later.\n---\n# Beta\n');
+  writeSkill(root, 'beta', '---\nname: beta\ndescription: Added later.\ncategory: method\n---\n# Beta\n');
   const added = run(['catalog', '--check'], root);
   assert.equal(added.code, 1);
   assert.match(added.stderr, /added: skills\/beta\/SKILL\.md/);
@@ -147,80 +147,36 @@ test('compose emits a verified manifest with skills in requested order', () => {
   assert.deepEqual(JSON.parse(readFileSync(out, 'utf8')), manifest);
 });
 
-test('all four catalog presets resolve in curated order and hash the skill bytes', () => {
+test('a skill without a frontmatter category fails the catalog build', () => {
+  const root = makeFixture({ ...SKILLS, bare: '---\nname: bare\ndescription: No category here.\n---\n\n# Bare\n' });
+  const result = run(['catalog', '--write'], root);
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /skill bare: frontmatter is missing category/);
+});
+
+test('--preset is gone: compose and catalog reject it as an unknown argument', () => {
+  const root = makeFixture();
+  assert.equal(run(['catalog', '--write'], root).code, 0);
+  for (const args of [['compose', '--preset', 'chief'], ['compose', '--preset', 'chief', '--skills', 'alpha'], ['catalog', '--check', '--preset', 'x']]) {
+    const result = run(args, root);
+    assert.equal(result.code, 2, args.join(' '));
+    assert.match(result.stderr, /unknown argument: --preset/);
+  }
+  assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
+});
+
+test('the repository catalog lists exactly the fifteen domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
-  assert.deepEqual(Object.keys(catalog.presets), ['chief', 'orchestrator', 'ui-builder', 'verifier']);
-  for (const [name, preset] of Object.entries(catalog.presets)) {
-    const result = run(['compose', '--preset', name, '--json'], REPO);
-    assert.equal(result.code, 0, result.stderr);
-    const manifest = JSON.parse(result.stdout);
-    assert.deepEqual(manifest.skills.map((skill) => skill.name), preset.skills);
-    assert.deepEqual(manifest.file_hashes, Object.fromEntries(preset.skills.map((skill) => {
-      const file = `skills/${skill}/SKILL.md`;
-      return [file, sha(readFileSync(path.join(REPO, file)))];
-    })));
+  assert.deepEqual(catalog.skills.map((s) => s.name), [
+    'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'misty', 'nano-banana-3',
+    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'system1-decisions', 'verify',
+  ]);
+  assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
+  for (const skill of catalog.skills) {
+    const lines = readFileSync(path.join(REPO, skill.path), 'utf8').split('\n').length;
+    assert.ok(lines < 300, `${skill.path} has ${lines} lines`);
+    assert.match(skill.category, /^(?:method|research|design|verification|reflection|communication)$/);
   }
-});
-
-test('compose appends new skills to a preset in requested order and writes the JSON manifest', () => {
-  const root = makeFixture();
-  writeFileSync(path.join(root, 'presets.json'), JSON.stringify({
-    chief: { description: 'Guide the work.', skills: ['zeta'] },
-  }));
-  assert.equal(run(['catalog', '--write'], root).code, 0);
-
-  const out = path.join(root, 'out.json');
-  const result = run(['compose', '--preset', 'chief', '--skills', 'mid,zeta,alpha', '--json', '--out', out], root);
-  assert.equal(result.code, 0, result.stderr);
-  assert.equal(result.stdout, '');
-  const manifest = JSON.parse(readFileSync(out, 'utf8'));
-  assert.equal(manifest.schema, 'spellbook.compose/v1');
-  assert.deepEqual(manifest.skills.map((skill) => skill.name), ['zeta', 'mid', 'alpha']);
-  assert.equal(run(['compose', '--preset', 'chief', '--skills', 'alpha,alpha'], root).code, 2);
-});
-
-test('unknown presets fail closed even with valid extra skills and an output path', () => {
-  const root = makeFixture();
-  writeFileSync(path.join(root, 'presets.json'), JSON.stringify({
-    chief: { description: 'Guide the work.', skills: ['zeta'] },
-  }));
-  assert.equal(run(['catalog', '--write'], root).code, 0);
-
-  const out = path.join(root, 'out.json');
-  writeFileSync(out, 'previous output');
-  for (const name of ['ghost', 'constructor', '__proto__', '']) {
-    const result = run(['compose', '--preset', name, '--skills', 'alpha', '--json', '--out', out], root);
-    assert.equal(result.code, 1, result.stderr);
-    assert.match(result.stderr, /unknown preset/);
-    assert.equal(result.stdout, '');
-    assert.equal(readFileSync(out, 'utf8'), 'previous output');
-  }
-});
-
-test('catalog --check rejects preset drift and references to unknown skills', () => {
-  const root = makeFixture();
-  const presetsFile = path.join(root, 'presets.json');
-  const presets = { chief: { description: 'Guide the work.', skills: ['alpha'] } };
-  writeFileSync(presetsFile, JSON.stringify(presets));
-  assert.equal(run(['catalog', '--write'], root).code, 0);
-  assert.equal(run(['catalog', '--check'], root).code, 0);
-
-  const catalogFile = path.join(root, 'catalog.json');
-  const catalog = JSON.parse(readFileSync(catalogFile, 'utf8'));
-  catalog.presets.chief.skills = ['ghost'];
-  writeFileSync(catalogFile, JSON.stringify(catalog));
-  const stale = run(['catalog', '--check'], root);
-  assert.equal(stale.code, 1);
-  assert.match(stale.stderr, /presets differ from presets\.json/);
-  const compose = run(['compose', '--preset', 'chief'], root);
-  assert.equal(compose.code, 1);
-  assert.match(compose.stderr, /preset "chief" references unknown skill\(s\): ghost/);
-
-  presets.chief.skills = ['ghost'];
-  writeFileSync(presetsFile, JSON.stringify(presets));
-  const broken = run(['catalog', '--check'], root);
-  assert.equal(broken.code, 1);
-  assert.match(broken.stderr, /preset "chief" references unknown skill\(s\): ghost/);
 });
 
 test('compose fails closed on unknown, duplicate or empty skill lists', () => {
@@ -275,7 +231,7 @@ test('the committed repository catalog is in sync with skills/*/SKILL.md', () =>
   assert.equal(run(['catalog'], REPO).code, 2);
 });
 
-test('catalog, presets, composer, and composed roles carry zero private data', () => {
+test('catalog, composer, and the fully composed library carry zero private data', () => {
   const banned = [
     ['misty', 'step'].join('-'),
     ['misty', 'step'].join(''),
@@ -284,21 +240,18 @@ test('catalog, presets, composer, and composed roles carry zero private data', (
     ['seren', 'ity'].join(''),
     ['kay', 'lee'].join(''),
     ['phae', 'drus'].join(''),
-    ['over', 'mind'].join(''),
     ['sc', 'ry'].join(''),
     ['r', '90'].join(''),
     ['day', 'book'].join(''),
     ['business', 'ops'].join(':'),
   ];
   const email = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/i;
-  const publicInputs = ['catalog.json', 'presets.json', 'scripts/compose.mjs'];
+  const publicInputs = ['catalog.json', 'scripts/compose.mjs'];
   const texts = publicInputs.map((rel) => [rel, readFileSync(path.join(REPO, rel), 'utf8')]);
-  const { presets } = JSON.parse(texts[0][1]);
-  for (const name of Object.keys(presets)) {
-    const result = run(['compose', '--preset', name, '--json'], REPO);
-    assert.equal(result.code, 0, result.stderr);
-    texts.push([name, result.stdout]);
-  }
+  const names = JSON.parse(texts[0][1]).skills.map((skill) => skill.name);
+  const result = run(['compose', '--skills', names.join(','), '--json'], REPO);
+  assert.equal(result.code, 0, result.stderr);
+  texts.push(['composed library', result.stdout]);
   for (const [source, content] of texts) {
     const text = content.toLowerCase();
     for (const term of banned) assert.ok(!text.includes(term), `${source} contains a banned private term`);

@@ -9,7 +9,7 @@ import { checkProtectedRelease } from "./protected-release-check";
 const roots: string[] = [];
 const servers: { stop(force?: boolean): void }[] = [];
 const sockets: Socket[] = [];
-const landmark = process.env.LANDMARK_BIN;
+const landmark = process.env.LANDMARK_BIN || Bun.which("landmark") || undefined;
 
 afterEach(() => {
 	for (const socket of sockets.splice(0)) socket.destroy();

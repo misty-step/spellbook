@@ -41,15 +41,15 @@ function makeFixture() {
 	);
 	put(".agents/skills.json", JSON.stringify({ entries: [{ path: "skills" }] }));
 	put(".agents/rules.json", JSON.stringify({ entries: [{ path: "rules" }] }));
-	put("package.json", JSON.stringify({ name: "mistystack", version: "0.5.7", pi: { skills: ["./skills"] } }));
+	put("package.json", JSON.stringify({ name: "mistystack", version: "0.5.7" }));
 	return { root, put };
 }
 
-test("current lean repository passes strict plugin lint with 42 skills", () => {
+test("current lean repository passes strict plugin lint with 15 skills", () => {
 	const report = lintPlugin(repoRoot, true);
 	expect(report.errors).toEqual([]);
 	expect(report.warnings).toEqual([]);
-	expect(report.skillCount).toBe(42);
+	expect(report.skillCount).toBe(15);
 });
 
 test("rejects personal names, external companion packs, oversized core, and broken links", () => {
@@ -87,4 +87,11 @@ test("rejects lineage names in portable rules and renaming the stable Claude ins
 	expect(report.errors).toContain("rules/core.md: portable skills and rules must not contain personal names");
 	expect(report.errors.some((e) => e.includes("marketplace.json: name must stay mistystack"))).toBe(true);
 	expect(report.errors.some((e) => e.includes("only the local mistystack plugin"))).toBe(true);
+});
+
+test("rejects a reintroduced pi package config", () => {
+	const { root, put } = makeFixture();
+	put("package.json", JSON.stringify({ name: "mistystack", version: "0.5.7", pi: { skills: ["./skills"] } }));
+	const report = lintPlugin(root, true);
+	expect(report.errors).toContain("package.json: pi config was removed; skills install from ./skills directly");
 });

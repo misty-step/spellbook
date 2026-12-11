@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const roots: string[] = [];
-const landmark = process.env.LANDMARK_BIN;
+const landmark = process.env.LANDMARK_BIN || Bun.which("landmark") || undefined;
 
 
 afterEach(() => {

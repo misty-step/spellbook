@@ -1,13 +1,14 @@
 ---
 name: verify
-description: "Verify intent on the real user path with Six Foundations checks, cold cross-family human-eyes proof, calibrated gemini-decision-1 screening, authenticated production smoke, and a simplicity grade."
+description: "Use before calling any change done: cold cross-family proof on the real running artifact by risk tier, headed 1440/390 light/dark captures, calibrated screening, simplicity grade, post-merge release watch and live smoke, and evidence-backed security review of a trust boundary."
 expires: 2027-01-20
 review_on_model_gen: true
+category: verification
 ---
 
 # Verify
 
-Enforce the [Foundations lens](../foundations-lens/SKILL.md) (especially Real Human-Eyes Proof, Signal vs. Noise, and Subtraction-First). Have a cold Verifier from a different model family than the builder independently reproduce proof from the acceptance criteria, Active Folio, diff, and evidence — with builder rationale withheld. Record intent, failure model (users, writers, stakes, plausible failures), and pass number. Route refactoring or redesign to separate passes.
+Enforce the [Foundations lens](../misty/references/foundations-lens.md) (especially Real Human-Eyes Proof, Signal vs. Noise, and Subtraction-First). Have a cold Verifier from a different model family than the builder independently reproduce proof from the acceptance criteria, Active Folio, diff, and evidence — with builder rationale withheld. Record intent, failure model (users, writers, stakes, plausible failures), and pass number. Route refactoring or redesign to separate passes.
 
 ## Risk tiers and required evidence (D-192)
 
@@ -21,7 +22,7 @@ Record the highest tier triggered by the diff and failure model:
 
 Run this gate before seeding a UI candidate for human review and again before production merge. Optionally pre-screen with standalone `gemini-decision-1 --boundary proof --input <capture>` (escalating any `ESCALATE` mid-band result or final merge gate to full cross-family review). Give a fresh cross-family multimodal model the brief, expected flows, canonical brand assets, running URL, and accepted winner (when one exists), with builder identity and self-critique sealed. Inspect full-page desktop (`1440×900`) and mobile (`390×844`) screenshots and drive full live flows in a headed browser across every route, chrome, footer, and embedded panel. DOM booleans, lint, or decision scores alone never satisfy this gate.
 
-- **Signal vs. Noise Four-Question Audit:** apply all four questions from [foundations-lens](../foundations-lens/SKILL.md) to every visible string, label, badge, nav item, control, explanation, and link.
+- **Signal vs. Noise Four-Question Audit:** apply all four questions from [Foundations lens](../misty/references/foundations-lens.md) to every visible string, label, badge, nav item, control, explanation, and link.
 - **Interactive & media browser checks:**
   - Reopen every modal, dialog, and drawer to verify all three close paths (`X`, backdrop click, `Escape`) dismiss cleanly and return focus.
   - Across every nav route and viewport, assert identical computed wordmark `fontFamily`/`fontSize` and `<= 1px` bounding-box drift (`x`, `y`, `width`, `height`).
@@ -62,3 +63,8 @@ Depth: deeper | neutral | shallower — <why, with file references>
 ```
 
 Fix blockers at the root. Take minor findings now only for deletions or trivial fixes; log the rest as follow-up notes.
+
+## References (load on demand)
+
+- [`references/release-watch.md`](references/release-watch.md) — After merge: follow the change through deployment, live build identity and one real user journey.
+- [`references/security-audit.md`](references/security-audit.md) — When a diff crosses a trust boundary or someone claims a vulnerability: evidence-backed review.

@@ -1,6 +1,6 @@
 ---
 name: nano-banana-3
-description: "Generate and edit earned bespoke visuals with the standalone nano-banana-3 CLI (OpenRouter/Gemini), enforcing D-187 per-arm spend caps, JSONL ledgering, and media craft rules."
+description: "Use when a surface needs an earned bespoke image or an image edit: the standalone nano-banana-3 CLI with per-arm spend caps, JSONL ledgering and media craft rules."
 category: design
 owner: Misty Step
 prevents: Unledgered image spend, repeated full-image rerolls, FFmpeg zoompan jitter, and temporary provider URLs.
@@ -11,7 +11,7 @@ review_on_model_gen: true
 
 # Nano Banana 3 studio
 
-Use Nano Banana 3 for earned bespoke visuals per [Foundations lens](../foundations-lens/SKILL.md) (Simple ≠ Plain + Tactile Craft). Never generate decorative filler or share pre-generated image packs across `EXPLORE` design arms.
+Use Nano Banana 3 for earned bespoke visuals per [Foundations lens](../misty/references/foundations-lens.md) (Simple ≠ Plain + Tactile Craft). Never generate decorative filler or share pre-generated image packs across `EXPLORE` design arms.
 
 ## Standalone CLI, D-187 spend cap, and ledger
 
