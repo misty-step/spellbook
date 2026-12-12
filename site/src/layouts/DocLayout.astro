@@ -1,9 +1,11 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 import DocNavigation from '../components/DocNavigation.astro';
-import HeadlineText from '../components/HeadlineText.astro';
 import SkillMetadata from '../components/SkillMetadata.astro';
+import TaskBar from '../components/TaskBar.astro';
 import { release, repositoryUrl, encodePath } from '../lib/release.mjs';
+import { readerSkills } from '../lib/reader-data.mjs';
+import { icons } from '../lib/icons.mjs';
 const { document, graph } = Astro.props;
 const titleHeading = document.headings.find((heading) => heading.depth === 1);
 const parent = document.parentId ? graph.byId.get(document.parentId) : null;
@@ -14,48 +16,60 @@ const next = siblings[index + 1];
 const backlinks = [...document.backlinks].map((id) => graph.byId.get(id));
 const kindIndex = { Core: '/library/core/', Philosophy: '/philosophy/' }[document.kind] ?? '/library/';
 const hasToc = document.headings.some((heading) => heading.depth > 1);
+const skills = readerSkills(graph);
+const catalogEntry = skills.find((skill) => skill.path === document.id);
+const parentEntry = parent && skills.find((skill) => skill.path === parent.id);
 ---
 <SiteLayout title={document.title} description={document.skill?.description} section={document.kind} path={document.url}>
-  <div class="frame docs-shell">
-    <aside class="docs-sidebar" data-pagefind-ignore><DocNavigation {document} {graph} /></aside>
+  <div class="docs-shell">
+    <aside class="docs-rail" data-pagefind-ignore><DocNavigation {document} {graph} /></aside>
     <article class="docs-content">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore><a class="sp-link" href="/">Home</a> / <a class="sp-link" href={kindIndex}>{parent ? 'Library' : document.kind}</a>{parent && <> / <a class="sp-link" href={parent.url}>{parent.skill.name}</a></>}</nav>
-      <details class="docs-disclosure browse-mobile" data-pagefind-ignore><summary>Browse method</summary><DocNavigation {document} {graph} /></details>
+      <TaskBar />
+      <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore><a href={kindIndex}>{parent || document.kind === 'Skills' ? 'Library' : document.kind}</a>{parent && <a href={parent.url}>{parent.skill.name}</a>}</nav>
+      <details class="docs-disclosure browse-mobile" data-pagefind-ignore><summary>Browse skills</summary><DocNavigation {document} {graph} /></details>
       <header class="doc-header">
-        <h1 class="page-title" id={titleHeading.id}><HeadlineText text={document.title} stop /><a class="heading-anchor" href={`#${titleHeading.id}`} aria-label={`Link to ${document.title}`} data-pagefind-ignore>#</a></h1>
-        {document.lineCounts && <p class="doc-note">{document.lineCounts.total} source lines, {document.lineCounts.body} after frontmatter · Always applied: <code class="sp-code-inline">{String(document.data.alwaysApply)}</code>.</p>}
-        {document.kind === 'Philosophy' && <p class="doc-note">Human-readable background — lives in <code class="sp-code-inline">docs/philosophy.md</code> and is never auto-loaded into agent prompts.</p>}
+        <h1 class="page-title" id={titleHeading.id}>{document.title}</h1>
+        {document.lineCounts && <p class="muted">{document.lineCounts.total} source lines, {document.lineCounts.body} after frontmatter · Always applied: <code>{String(document.data.alwaysApply)}</code>.</p>}
+        {document.kind === 'Philosophy' && <p class="muted">Human-readable background in <code>docs/philosophy.md</code>, never auto-loaded into agent prompts.</p>}
+        {parentEntry && (
+          <div class="parent-skill" data-pagefind-ignore>
+            <p class="muted">A reference of <a class="text-link" href={parent.url}>{parentEntry.name}</a>, loaded only when that skill needs it.</p>
+            <button class="mb-pill mb-pill-secondary add" type="button" data-add={parentEntry.name} aria-pressed="false" hidden><Fragment set:html={icons.plus} /><Fragment set:html={icons.check} /><span data-label>Add</span><span class="mb-sr"> {parentEntry.name}</span></button>
+          </div>
+        )}
       </header>
-      <SkillMetadata {document} />
-      <div class="source-provenance" data-pagefind-ignore>
-        <p><code class="sp-code-inline">{document.id}</code></p>
-        <a class="sp-link" href={document.source.blobUrl} target="_blank" rel="noopener noreferrer">Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`${repositoryUrl}/edit/master/${encodePath(document.id)}`} target="_blank" rel="noopener noreferrer">Edit on GitHub</a> · <a class="sp-link" href={`/source/${encodePath(document.id)}`}>Raw Markdown</a>
-      </div>
+      <SkillMetadata {document} {catalogEntry} />
+      <p class="provenance mb-meta" data-pagefind-ignore>
+        <code>{document.id}</code>
+        <a href={document.source.blobUrl} target="_blank" rel="noopener noreferrer">Source at {release.commit.slice(0, 7)}</a>
+        <a href={`${repositoryUrl}/edit/master/${encodePath(document.id)}`} target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+        <a href={`/source/${encodePath(document.id)}`}>Raw Markdown</a>
+      </p>
       {hasToc && <details class="docs-disclosure toc-mobile" data-pagefind-ignore><summary>On this page</summary><DocNavigation {document} {graph} toc /></details>}
       <div class="doc-body prose" set:html={document.html} />
       {document.skill?.script && (
-        <section class="related-content" data-pagefind-ignore>
-          <h2>Deterministic script</h2>
-          <p class="entry-body">{document.skill.script.summary}</p>
-          <div class="actions script-actions">
-            <a class="sp-button" href={document.skill.script.url}>Inspect {document.skill.script.name}</a>
-            <a class="sp-secondary" href={`/source/${encodePath(document.skill.script.path)}`}>Raw script</a>
+        <section class="related" data-pagefind-ignore>
+          <h2 class="related-title">Deterministic script</h2>
+          <p class="muted">{document.skill.script.summary}</p>
+          <div class="actions">
+            <a class="mb-pill" href={document.skill.script.url}>Inspect {document.skill.script.name}</a>
+            <a class="mb-pill mb-pill-secondary" href={`/source/${encodePath(document.skill.script.path)}`}>Raw script</a>
           </div>
         </section>
       )}
       {(previous || next) && (
-        <nav class="doc-pagination" aria-label="Reading order" data-pagefind-ignore>
-          {previous && <a rel="prev" href={previous.url}>Previous: {previous.title}</a>}
-          {next && <a rel="next" href={next.url}>Next: {next.title}</a>}
+        <nav class="pager" aria-label="Reading order" data-pagefind-ignore>
+          {previous && <a rel="prev" href={previous.url}><span class="mb-meta">Previous</span>{previous.title}</a>}
+          {next && <a rel="next" href={next.url}><span class="mb-meta">Next</span>{next.title}</a>}
         </nav>
       )}
       {backlinks.length > 0 && (
-        <section class="related-content" data-pagefind-ignore>
-          <h2>Linked from</h2>
-          <ul role="list">{backlinks.map((item) => <li><a class="sp-link" href={item.url}>{item.title}</a></li>)}</ul>
+        <section class="related" data-pagefind-ignore>
+          <h2 class="related-title">Linked from</h2>
+          <ul class="ref-list" role="list">{backlinks.map((item) => <li><a href={item.url}>{item.title}</a></li>)}</ul>
         </section>
       )}
     </article>
-    {hasToc && <aside class="docs-toc" data-pagefind-ignore><p>On this page</p><DocNavigation {document} {graph} toc /></aside>}
+    {hasToc && <aside class="docs-toc" data-pagefind-ignore><p class="mb-meta">On this page</p><DocNavigation {document} {graph} toc /></aside>}
   </div>
 </SiteLayout>

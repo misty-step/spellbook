@@ -1,23 +1,35 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getGraph } from '../lib/content.mjs';
+import { readerSkills } from '../lib/reader-data.mjs';
+import { icons } from '../lib/icons.mjs';
 const graph = await getGraph();
-const skills = graph.documents.filter((document) => document.kind === 'Skills');
+const skills = readerSkills(graph);
 ---
-<SiteLayout title="Page not found" section="About" path="/404.html" noindex>
-  <div class="frame lost">
-    <svg class="lost-art" viewBox="0 0 240 150" width="240" height="150" aria-hidden="true">
-      <path class="lost-cover" d="M120 28C98 14 62 10 22 16v112c40-6 76-2 98 12 22-14 58-18 98-12V16c-40-6-76-2-98 12Z" />
-      <path class="lost-spine" d="M120 28v112" />
-      <path class="lost-lines" d="M40 40c22-3 44-1 64 6M40 58c22-3 44-1 64 6M40 76c22-3 44-1 64 6M40 94c22-3 44-1 64 6" />
-      <path class="lost-page" d="M136 46c20-7 42-9 64-6v72c-22-3-44-1-64 6Z" />
-      <text class="lost-code" x="168" y="86" text-anchor="middle">404</text>
-    </svg>
-    <h1 class="page-title lost-title">This page was torn out.</h1>
-    <p class="lede">Nothing lives at this address in the current revision. Skills that were merged keep redirecting to their new home.</p>
-    <div class="actions"><a class="sp-button" href="/library/">Open the library</a><a class="sp-secondary" href="/search/">Search</a></div>
+<SiteLayout title="Page not found" section="About" path="/404.html" noindex field>
+  <div class="page lost">
+    <div class="lost-head" data-calm>
+      <svg class="lost-art" viewBox="0 0 240 150" width="240" height="150" aria-hidden="true">
+        <path class="lost-cover" d="M120 28C98 14 62 10 22 16v112c40-6 76-2 98 12 22-14 58-18 98-12V16c-40-6-76-2-98 12Z" />
+        <path class="lost-spine" d="M120 28v112" />
+        <path class="lost-lines" d="M40 40c22-3 44-1 64 6M40 58c22-3 44-1 64 6M40 76c22-3 44-1 64 6M40 94c22-3 44-1 64 6" />
+        <path class="lost-page" d="M136 46c20-7 42-9 64-6v72c-22-3-44-1-64 6Z" />
+        <text class="lost-code" x="168" y="86" text-anchor="middle">404</text>
+      </svg>
+      <h1 class="page-title">This page was <em>torn out.</em></h1>
+      <p class="muted">Nothing lives at this address in the current revision. Skills that were merged keep redirecting to their new home.</p>
+      <form class="lost-ask" action="/find/" method="get" role="search" data-primary-task>
+        <label class="mb-sr" for="lost-q">Describe what you came to do</label>
+        <div class="ask-box">
+          <Fragment set:html={icons.search} />
+          <input id="lost-q" name="q" type="search" autocomplete="off" placeholder="Describe what you came to do" />
+          <button class="mb-pill" type="submit">Find a skill</button>
+        </div>
+      </form>
+      <div class="actions"><a class="mb-pill mb-pill-secondary" href="/library/">Open the library</a><a class="mb-pill mb-pill-secondary" href="/search/">Search every page</a></div>
+    </div>
     <nav class="lost-skills" aria-label="All skills">
-      <ul role="list">{skills.map((document) => <li><a class="sp-link" href={document.url}>{document.skill.name}</a></li>)}</ul>
+      <ul class="shelf-skills" role="list">{skills.map((skill) => <li><a href={skill.url}>{skill.name}</a></li>)}</ul>
     </nav>
   </div>
 </SiteLayout>

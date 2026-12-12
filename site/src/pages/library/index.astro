@@ -1,38 +1,52 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import HeadlineText from '../../components/HeadlineText.astro';
+import SkillRow from '../../components/SkillRow.astro';
 import { getGraph } from '../../lib/content.mjs';
-import { catalogKinds } from '../../lib/graph.mjs';
 import { countFacts } from '../../lib/home.mjs';
+import { readerSkills } from '../../lib/reader-data.mjs';
+import { icons } from '../../lib/icons.mjs';
 const graph = await getGraph();
 const facts = countFacts(graph);
-const documents = graph.documents.filter((document) => catalogKinds.includes(document.kind));
+const skills = readerSkills(graph);
+const core = graph.byId.get('rules/core.md');
+const shelves = Object.entries(Object.groupBy(skills, (skill) => skill.category));
 ---
 <SiteLayout title="Skills" section="Skills">
-  <div class="frame tool">
-    <div class="tool-panel">
-      <h1 class="page-title"><HeadlineText text="Skills" stop /></h1>
-      <p class="lede">The standing rules and {facts.skills} portable skills. <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a> lists every skill with its SHA-256 digest.</p>
-      <form class="sp-card tool-form" action="/library/" method="get" data-catalog-controls hidden>
-        <div class="sp-field"><label class="sp-label" for="catalog-q">Filter entries</label><input class="sp-input" id="catalog-q" type="search" name="q" placeholder="Name or trigger" /></div>
-        <div class="sp-field"><label class="sp-label" for="catalog-section">Section</label><select class="sp-input" id="catalog-section" name="section"><option value="">All sections ({documents.length})</option>{catalogKinds.map((kind) => <option value={kind}>{kind} ({documents.filter((document) => document.kind === kind).length})</option>)}</select></div>
-        <button class="sp-button" type="submit">Filter</button>
-      </form>
-      <p class="status" role="status" aria-live="polite" data-catalog-status>{documents.length} entries</p>
-      <noscript><p class="status">All entries are available below. Interactive filtering needs JavaScript.</p></noscript>
-    </div>
-    <div class="tool-results">
-      <ul class="entries" role="list">{documents.map((document) => (
-        <li class="entry" data-catalog-item data-section={document.kind} data-search={`${document.title} ${document.skill?.name ?? ''} ${document.skill?.description ?? ''}`.toLowerCase()}>
-          <div class="entry-meta">
-            <span class="sp-tag">{document.kind}</span>
-            {document.skill?.script && <a class="sp-link" href={document.skill.script.url}>+ {document.skill.script.name}</a>}
-          </div>
-          <h2 class="entry-title"><a href={document.url}>{document.title}</a></h2>
-          {document.skill ? <p class="entry-body">{document.skill.description}</p> : <p class="entry-body"><code class="sp-code-inline">{document.id}</code></p>}
+  <div class="page library">
+    <header class="page-head">
+      <h1 class="page-title">{facts.Skills} skills and the rules every session keeps</h1>
+      <p class="muted">Each trigger says when its skill loads. <a class="text-link" href="/catalog.json">catalog.json</a> lists every skill with its SHA-256 digest.</p>
+    </header>
+    <form class="filter" action="/library/" method="get" role="search" data-catalog-controls data-primary-task>
+      <label class="mb-sr" for="catalog-q">Filter skills by name or trigger</label>
+      <div class="ask-box filter-box">
+        <Fragment set:html={icons.search} />
+        <input id="catalog-q" type="search" name="q" autocomplete="off" placeholder="Filter by name or trigger" />
+      </div>
+      <p class="filter-status mb-meta" role="status" aria-live="polite" data-catalog-status>{skills.length + 1} entries</p>
+    </form>
+    <section class="shelf" aria-labelledby="shelf-core" data-catalog-shelf>
+      <h2 class="shelf-name mb-meta" id="shelf-core">Always on</h2>
+      <ul class="skill-rows" role="list">
+        <li class="skill-row" data-skill-row data-search={`core rules always-on standing ${core.body}`.toLowerCase()}>
+          <h3 class="skill-name"><a href={core.url}>core.md</a></h3>
+          <p class="skill-trigger">{countFacts(graph).CoreRules} standing rules loaded into every session, in every harness.</p>
+          <p class="skill-facts mb-meta"><span>rules/core.md</span></p>
         </li>
-      ))}</ul>
-      <div class="sp-empty" data-catalog-empty hidden><p class="sp-empty-title">No matching entries.</p><p class="sp-empty-note">Clear the filters or <a class="sp-link" href="/">return home</a>.</p></div>
+      </ul>
+    </section>
+    {shelves.map(([shelf, entries]) => (
+      <section class="shelf" aria-labelledby={`shelf-${shelf}`} data-catalog-shelf>
+        <h2 class="shelf-name mb-meta" id={`shelf-${shelf}`}>{shelf}</h2>
+        <ul class="skill-rows" role="list">{entries.map((skill) => <SkillRow skill={skill} />)}</ul>
+      </section>
+    ))}
+    <div class="empty" data-catalog-empty hidden>
+      <p class="empty-line">No skill mentions <q data-catalog-term></q>.</p>
+      <div class="actions">
+        <button class="mb-pill mb-pill-secondary" type="button" data-catalog-clear>Clear the filter</button>
+        <a class="mb-pill" href="/find/" data-catalog-ask>Ask the finder</a>
+      </div>
     </div>
   </div>
   <script>import '../../scripts/catalog.mjs';</script>

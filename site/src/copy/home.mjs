@@ -8,6 +8,11 @@ export const home = {
     sub: 'Fifteen portable skills for coding agents. Each loads only when its trigger fires.',
     primary: { label: 'Install', href: '#install' },
   },
+  tries: ['polish a settings page', 'prove a fix works before merging', 'compare two prompts fairly'],
+  browse: {
+    title: (count) => `Or browse all ${count} skills`,
+    library: 'Open the library',
+  },
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,
     intro: 'A one-line trigger decides when a skill loads, a lean SKILL.md says what and why, and references and scripts load only when the task needs them.',
@@ -16,14 +21,7 @@ export const home = {
   core: (facts) => ({
     title: `${facts.CoreRules} rules. Every session.`,
     intro: '',
-    caption: 'Verbatim always-on standing rules from',
   }),
-  check: {
-    title: 'Code beats prose.',
-    intro: 'Run a quick repository health check for project docs, local tests, and deployment basics.',
-    primary: { label: 'Read misty-check.mjs', href: '/tools/misty-check/' },
-    secondary: { label: 'misty skill', href: '/library/misty/' },
-  },
   install: (facts) => ({
     title: 'Works on any harness.',
     intro: 'Standard Agent Skills format for Claude Code, Codex, Cursor, Antigravity and OpenCode.',

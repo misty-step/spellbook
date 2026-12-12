@@ -18,21 +18,22 @@ async function appendResults(current) {
   if (current !== request) return;
   for (const result of documents) {
     const item = document.createElement('li');
-    item.className = 'entry';
+    item.className = 'result';
     const heading = document.createElement('h2');
-    heading.className = 'entry-title';
+    heading.className = 'result-title';
     const link = document.createElement('a');
     link.href = result.url;
     link.textContent = result.meta.title;
     heading.append(link);
     const excerpt = document.createElement('p');
-    excerpt.className = 'entry-body';
+    excerpt.className = 'result-excerpt';
     // Pagefind documents its excerpt HTML as escaped text plus safe <mark> tags.
     excerpt.innerHTML = result.excerpt;
     item.append(heading, excerpt);
     const headings = (result.sub_results ?? []).filter((entry) => entry.url.includes('#'));
     if (headings.length) {
       const list = document.createElement('ul');
+      list.className = 'result-sections';
       for (const entry of headings) {
         const child = document.createElement('li');
         const anchor = document.createElement('a');
@@ -58,7 +59,7 @@ async function search() {
   history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
   results.replaceChildren();
   more.hidden = true;
-  if (!term && !section.value) { status.textContent = 'Enter a term or choose a section.'; return; }
+  if (!term && !section.value) { status.textContent = 'Enter a phrase or choose a section.'; return; }
   status.textContent = 'Searching this revision…';
   try {
     pagefind ??= import(/* @vite-ignore */ '/pagefind/pagefind.js');
@@ -67,17 +68,17 @@ async function search() {
     if (!found || current !== request) return;
     matches = found.results;
     shown = 0;
-    status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'page' : 'pages'} found.` : 'No results. Try another term or browse the library below.';
+    status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'page' : 'pages'} found.` : 'No page matches. Try fewer words, another section, or the finder.';
     await appendResults(current);
   } catch {
     if (current !== request) return;
     results.replaceChildren();
-    status.textContent = 'Search is unavailable. Browse the library or guide below; reading does not depend on search.';
+    status.textContent = 'Search is unavailable right now. Reading does not depend on it: browse the library or ask the finder.';
   }
 }
 form.addEventListener('submit', (event) => { event.preventDefault(); search(); });
 query.addEventListener('input', search);
-section.addEventListener('change', search);
+form.addEventListener('change', search);
 more.addEventListener('click', async () => {
   more.disabled = true;
   try { await appendResults(request); }

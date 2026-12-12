@@ -1,0 +1,111 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('./fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('./fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* These roles follow the system before JS runs, except for a head-bootstrapped
+   explicit preference. There is deliberately no palette transition on the root. */
+:root {
+  color-scheme: light dark;
+  --mb-canvas: light-dark(#ECE7DB, #0E1115);
+  --mb-surface: light-dark(#F3EFE5, #13171C);
+  --mb-ink: light-dark(#1B1A16, #ECE8DE);
+  --mb-muted: light-dark(#5E5A4F, #9AA2AB);
+  --mb-line: light-dark(#1B1A1626, #ECE8DE1F);
+  --mb-accent: light-dark(#D23F1E, #E85B3A);
+  /* The accent for small text: 4.5:1 on paper and slate. --mb-accent is for marks, rules and large type. */
+  --mb-accent-text: light-dark(#BB381B, #E85B3A);
+  --mb-accent-secondary: light-dark(#D23F1E, #7EA2FF);
+  --mb-cta-bg: light-dark(#1B1A16, #ECE8DE);
+  --mb-cta-fg: light-dark(#F3EFE5, #0E1115);
+
+  --mb-display: 'Instrument Serif', serif;
+  --mb-sans: 'IBM Plex Sans', sans-serif;
+  --mb-mono: 'IBM Plex Mono', monospace;
+  --mb-display-weight: 400;
+  --mb-display-leading: 0.96;
+  --mb-display-tracking: -0.015em;
+  --mb-body-weight: 400;
+  --mb-body-leading: 1.55;
+  --mb-mono-weight: 400;
+  --mb-mono-leading: 1.45;
+  --mb-figures: tabular-nums;
+  --mb-type-scale: 1;
+
+  --mb-space-1: 4px;
+  --mb-space-2: 8px;
+  --mb-space-3: 12px;
+  --mb-space-4: 16px;
+  --mb-space-5: 20px;
+  --mb-space-6: 24px;
+  --mb-space-8: 32px;
+  --mb-space-12: 48px;
+  --mb-gutter: clamp(var(--mb-space-5), 3.4vw, var(--mb-space-12));
+  --mb-card-radius: 16px;
+  --mb-drawer-radius: 20px;
+  --mb-pill-radius: 9999px;
+  --mb-hairline: 1px solid var(--mb-line);
+  --mb-tap: 44px;
+  --mb-press-scale: 0.97;
+  --mb-field-intensity: 1;
+
+  --mb-tint-time: 120ms;
+  --mb-press-time: 160ms;
+  --mb-lift-time: 220ms;
+  --mb-drawer-time: 280ms;
+  --mb-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mb-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root[data-mb-theme='light'] { color-scheme: light; }
+:root[data-mb-theme='dark'] { color-scheme: dark; }

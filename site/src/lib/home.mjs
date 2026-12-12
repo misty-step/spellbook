@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { home } from '../copy/home.mjs';
-import { release, repoRoot, repositoryUrl } from './release.mjs';
-import { auditRepo, formatScorecard } from '../../../skills/misty/scripts/misty-check.mjs';
+import { repoRoot, repositoryUrl } from './release.mjs';
 
 const CORE = 'rules/core.md';
 const CARDINALS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four'];
@@ -55,22 +54,10 @@ function build(graph) {
   const facts = factsOf(contents);
   const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'catalog.json'), 'utf8'));
 
-  // Run misty-check against this repository at build time for a real, honest preview.
-  const audit = auditRepo(repoRoot);
-  const sampleReport = {
-    ...audit,
-    target: './spellbook',
-  };
-  const checkSample = [
-    '$ node skills/misty/scripts/misty-check.mjs .',
-    formatScorecard(sampleReport),
-  ].join('\n');
-
   return {
     title: home.title,
     hero: home.hero,
     sections: {
-      catalog,
       skills: {
         ...home.skills(facts),
         groups: Object.entries(Object.groupBy(catalog.skills, (skill) => skill.category)),
@@ -79,12 +66,6 @@ function build(graph) {
         ...home.core(facts),
         lines,
         source: { label: CORE, href: core.url },
-        commit: release.commit.slice(0, 7),
-        commitUrl: core.source.blobUrl,
-      },
-      check: {
-        ...home.check,
-        sample: checkSample,
       },
       install: home.install(facts),
       philosophy: home.philosophy,

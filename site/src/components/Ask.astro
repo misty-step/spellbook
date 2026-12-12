@@ -1,0 +1,22 @@
+---
+// The question: one generous field that sends a task to the finder. Home sets it large;
+// the finder keeps it compact above the matches so the task stays in view.
+import { MAX_QUERY_LENGTH } from '../lib/skill-search.mjs';
+import { icons } from '../lib/icons.mjs';
+const { compact = false, tries = [] } = Astro.props;
+---
+<form class:list={['ask', { 'ask-compact': compact }]} action="/find/" method="get" role="search" novalidate data-ask data-calm data-primary-task>
+  <h1 class="ask-question"><label for="ask-q">What do you need <em>to do?</em></label></h1>
+  <div class="ask-box">
+    <Fragment set:html={icons.search} />
+    <textarea id="ask-q" name="q" rows="1" required autocomplete="off" spellcheck="true" enterkeyhint="search" aria-describedby="ask-note" data-max-length={MAX_QUERY_LENGTH} placeholder="Describe the work in your own words"></textarea>
+    <button class="mb-pill" type="submit">Find a skill</button>
+  </div>
+  <p class="ask-note" id="ask-note" data-ask-note>Jev ranks every skill against your task.</p>
+  {tries.length > 0 && (
+    <div class="ask-try">
+      <span class="mb-meta">Try</span>
+      {tries.map((task) => <a class="mb-pill mb-pill-secondary" href={`/find/?${new URLSearchParams({ q: task })}`} data-try={task}>{task}</a>)}
+    </div>
+  )}
+</form>

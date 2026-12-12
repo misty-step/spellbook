@@ -1,23 +1,28 @@
 ---
-const { document } = Astro.props;
+// A skill's three levels at a glance: the trigger that loads it, the SKILL.md it loads, and what
+// stays on demand. The trigger leads, since it is what a reader matched on.
+import { encodePath } from '../lib/release.mjs';
+import { icons } from '../lib/icons.mjs';
+const { document, catalogEntry } = Astro.props;
 const skill = document.skill;
 ---
 {skill && (
-  <section class="skill-metadata" aria-label="Skill metadata">
-    <dl>
-      <div><dt data-pagefind-ignore>Trigger</dt><dd><p>{skill.description}</p></dd></div>
-      <div><dt data-pagefind-ignore>SKILL.md</dt><dd><p>{skill.words} words, loaded when the trigger fires</p></dd></div>
+  <section class="skill-card" aria-label="Skill at a glance">
+    <p class="skill-card-trigger"><span class="mb-meta" data-pagefind-ignore>Trigger</span> {skill.description}</p>
+    {catalogEntry && (
+      <div class="actions" data-pagefind-ignore>
+        <button class="mb-pill add" type="button" data-add={catalogEntry.name} aria-pressed="false" hidden><Fragment set:html={icons.plus} /><Fragment set:html={icons.check} /><span data-label>Add</span><span class="mb-sr"> {catalogEntry.name}</span></button>
+        <a class="mb-pill mb-pill-secondary" href={`/source/${encodePath(catalogEntry.path)}`}>Raw SKILL.md</a>
+      </div>
+    )}
+    <dl class="skill-card-facts" data-pagefind-ignore>
+      <div><dt>SKILL.md</dt><dd>{skill.words} words, loaded when the trigger fires</dd></div>
       {skill.references?.length > 0 && (
-        <div>
-          <dt data-pagefind-ignore>On demand</dt>
-          <dd><ul class="skill-refs" role="list">{skill.references.map((ref) => <li><a class="sp-link" href={ref.url}><code class="sp-code-inline">{ref.file}</code></a></li>)}</ul></dd>
-        </div>
+        <div><dt>On demand</dt><dd><ul class="ref-list" role="list">{skill.references.map((ref) => <li><a href={ref.url}>{ref.title}</a></li>)}</ul></dd></div>
       )}
-      {skill.script && (
-        <div>
-          <dt data-pagefind-ignore>Script</dt>
-          <dd><p><a class="sp-link" href={skill.script.url}><code class="sp-code-inline">{skill.script.path}</code></a></p></dd>
-        </div>
+      {skill.script && <div><dt>Script</dt><dd><a href={skill.script.url}><code>{skill.script.path}</code></a></dd></div>}
+      {catalogEntry && (
+        <div><dt>SHA-256</dt><dd><details class="digest"><summary>Show digest</summary><code>{catalogEntry.sha256}</code></details></dd></div>
       )}
     </dl>
   </section>

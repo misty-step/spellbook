@@ -1,0 +1,13 @@
+---
+// One skill in a hairline list: name, shelf, trigger, references, and the selection toggle.
+import { icons } from '../lib/icons.mjs';
+const { skill, heading = 'h3' } = Astro.props;
+const Heading = heading;
+const refs = skill.refs.length;
+---
+<li class="skill-row" data-skill-row data-name={skill.name} data-category={skill.category} data-search={`${skill.name} ${skill.category} ${skill.description}`.toLowerCase()}>
+  <Heading class="skill-name"><a href={skill.url}>{skill.name}</a></Heading>
+  <p class="skill-trigger" data-trigger>{skill.description}</p>
+  <p class="skill-facts mb-meta"><span>{skill.category}</span>{refs > 0 && <span>{refs} {refs === 1 ? 'reference' : 'references'}</span>}</p>
+  <button class="mb-pill mb-pill-secondary add" type="button" data-add={skill.name} aria-pressed="false" hidden><Fragment set:html={icons.plus} /><Fragment set:html={icons.check} /><span data-label>Add</span><span class="mb-sr"> {skill.name}</span></button>
+</li>
