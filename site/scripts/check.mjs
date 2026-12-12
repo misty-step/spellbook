@@ -6,6 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import astroConfig from '../astro.config.mjs';
 import { CANONICAL_ORIGIN, LEGACY_HOSTS } from '../src/lib/hosts.mjs';
 import { PERSONAL_NAMES } from '../src/lib/portable-voice.mjs';
+import { TOOL_SCRIPTS } from '../src/lib/graph.mjs';
 
 // Check the built static artifact: links, fragments, CSP, redirects, raw sources, sitemap, worker, and Pagefind.
 const site = fileURLToPath(new URL('..', import.meta.url));
@@ -236,6 +237,11 @@ async function main() {
     required(`${from.slice(1)}index.html`);
   }
   for (const [from] of redirects) checkLink(from, '/', `_redirects ${from}`);
+  // A retired route answers only with a redirect stub, never a rendered page, and no live tool page is redirected away.
+  for (const [from] of redirects) {
+    expect(!/<main\b/i.test(files.get(`${from.slice(1)}index.html`)?.toString('utf8') ?? ''), `_redirects ${from}: built page must be a redirect stub, not a rendered page`);
+    expect(!TOOL_SCRIPTS.some((tool) => tool.url === from), `_redirects ${from}: redirects away a live tool page`);
+  }
   for (const [file, page] of pages) {
     const base = route(file);
     for (const { name, attributes } of page.tags) {
@@ -268,7 +274,6 @@ async function main() {
   required('library/core/index.html');
   required('library/misty/index.html');
   required('tools/misty-check/index.html');
-  required('tools/slop-check/index.html');
   required('tools/arena/index.html');
   required('philosophy/index.html');
   required('find/index.html');

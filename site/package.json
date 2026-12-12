@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/build-skill-index.mjs && astro build && pagefind --site dist && node scripts/bundle-worker.mjs",
-    "check": "node --test scripts/*.test.mjs && node ../skills/design/scripts/slop-check.mjs src public && node scripts/check.mjs",
+    "check": "node --test scripts/*.test.mjs && node scripts/check.mjs",
     "preview": "astro preview",
     "serve": "wrangler dev --local --var ENVIRONMENT:local"
   },

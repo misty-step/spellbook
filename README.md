@@ -26,7 +26,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
   | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation |
   | `research` | Pre-design checkpoint, primary-source surveys, single-vector depth |
   | `sci-fi-capabilities-codex` | Capability seeds paired with live discovery |
-  | `design` | UI, interaction and motion craft, anti-slop gates (`slop-check.mjs`, `audit.mjs`) |
+  | `design` | UI, interaction and motion craft, rendered anti-slop gate (`audit.mjs`) |
   | `design-exploration` | EXPLORE/REFINE runs, live prototypes, blind Design Arena (`arena.mjs`), verdict synthesis |
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
@@ -38,7 +38,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
   | `i-have-adhd` | Output shaped for ADHD readers (manual only) |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
-- Deterministic scripts — [`misty-check.mjs`](skills/misty/scripts/misty-check.mjs) (a zero-dependency baseline auditor), [`slop-check.mjs`](skills/design/scripts/slop-check.mjs) and [`audit.mjs`](skills/design/scripts/audit.mjs) (static and rendered anti-slop gates), and [`arena.mjs`](skills/design-exploration/scripts/arena.mjs).
+- Deterministic scripts — [`misty-check.mjs`](skills/misty/scripts/misty-check.mjs) (a zero-dependency baseline auditor), [`audit.mjs`](skills/design/scripts/audit.mjs) (the rendered anti-slop gate) and [`arena.mjs`](skills/design-exploration/scripts/arena.mjs).
 - Standalone workstation CLIs ([`bin/`](bin/)) — zero-dependency Node executables (`nano-banana-3`, `gemini-decision-1`, `voice-distill`, `openrouter-tts`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).

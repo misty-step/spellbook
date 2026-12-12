@@ -51,16 +51,6 @@ export const TOOL_SCRIPTS = [
     summary: 'Deterministic ~1-second repository baseline auditor checking product intent (intent/overview.md or PRODUCT.md) and DESIGN.md presence (with advisory Active Folio and surface-class summaries that never reject custom structures or non-web repos), structural layout thresholds (<=15 source files/dir, <=2,000 LOC/file, .misty-check.allow), production observability on web apps, workers, and services (truthful health endpoint, telemetry config, client error and CSP capture), agent guide, local run docs, test/lint scripts, secret hygiene, and a /healthz or /api/health endpoint.',
   },
   {
-    id: 'slop-check',
-    skillName: 'design',
-    name: 'slop-check.mjs',
-    path: 'skills/design/scripts/slop-check.mjs',
-    url: '/tools/slop-check/',
-    language: 'JavaScript (Node built-ins only)',
-    command: 'node skills/design/scripts/slop-check.mjs [path ...] [--json]',
-    summary: 'Deterministic checks for CSS and HTML-like markup, including theme <select> pickers, raw glyph icons, side stripes on rounded cards, eyebrow kickers, nested cards, violet gradients and gradient text, neon glows, hard shadows, raw metadata dumps, transition: all, ease-in, scale(0), UI motion over 300ms, missing reduced-motion, removed focus outlines, incomplete button states, unsized images and uncalibrated spacing. Exits 1 on any finding.',
-  },
-  {
     id: 'arena',
     skillName: 'design-exploration',
     name: 'arena.mjs',

@@ -375,7 +375,7 @@ async function runFast(root: string, args: string[]): Promise<number> {
 	const budgetSeconds = resolveBudgetSeconds("CHECK_FAST_BUDGET_SECONDS", DEFAULT_FAST_BUDGET_SECONDS);
 	const steps = [
 		["node", "--test", "skills/misty/scripts/misty-check.test.mjs"],
-		["node", "--test", "skills/design/scripts/slop-check.test.mjs", "skills/design/scripts/audit.test.mjs", "skills/design-exploration/scripts/arena.test.mjs"],
+		["node", "--test", "skills/design/scripts/audit.test.mjs", "skills/design-exploration/scripts/arena.test.mjs"],
 		["node", "--test", "skills/design-extract/test/measure.test.mjs"],
 		["node", "--test", "bin/workstation-tools.test.mjs"],
 		["node", "--test", "scripts/compose.test.mjs"],

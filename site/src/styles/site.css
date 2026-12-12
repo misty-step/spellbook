@@ -19,7 +19,7 @@
 
 body { display: flex; flex-direction: column; min-block-size: 100svh; margin: 0; overflow-wrap: break-word; }
 main { flex: auto; }
-/* slop-check-allow: focus-outline -- programmatic skip-link targets only; the visible :focus-visible ring comes from the brand package. */
+/* Programmatic skip-link targets only; the visible :focus-visible ring comes from the brand package. */
 main:focus, [tabindex="-1"]:focus { outline: none; }
 :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre) { margin: 0; }
 :where(ul, ol)[role="list"] { padding: 0; list-style: none; }

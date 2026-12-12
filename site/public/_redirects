@@ -74,6 +74,7 @@
 /library/skills/context-designer/ /library/skills/overmind/ 301
 /library/skills/resolve-merge-conflicts/ /library/ 301
 /tools/extract-conflict-context/ /library/ 301
+/tools/slop-check/ /library/skills/design/ 301
 /library/skills/security-audit/references/AI-AND-LLM/ /library/skills/verify/security-audit/ 301
 /library/skills/security-audit/references/ATTACK-CLASSES/ /library/skills/verify/security-audit/ 301
 /library/skills/security-audit/references/CLIENT-SIDE/ /library/skills/verify/security-audit/ 301

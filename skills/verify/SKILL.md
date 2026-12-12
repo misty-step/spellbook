@@ -27,7 +27,7 @@ Everything else is non-blocking follow-up: pre-existing UI or hygiene debt, lega
 Choose the checks the change needs. There is no fixed ritual.
 
 - **Backend, API, scorer, config:** call the real live endpoints or run the real inputs and read the outputs. That is minutes of work. Skip browser walkthroughs, video and external crawls unless the intent asks for them.
-- **UI and UX:** look at the real rendered behavior the change touches, in light and dark and at desktop and mobile widths, and run `node skills/design/scripts/slop-check.mjs` and `node skills/design/scripts/audit.mjs` clean on the changed surface.
+- **UI and UX:** look at the real rendered behavior the change touches, in light and dark and at desktop and mobile widths, and run `node skills/design/scripts/audit.mjs` clean on the changed surface.
 - **Docs and copy:** read the rendered text in context and run the repository's checks.
 - **Auth, billing, migrations, deploys, AI guardrails:** try to get around the boundary on purpose. Load the references below when they apply.
 

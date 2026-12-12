@@ -31,7 +31,7 @@ Baseline: rewritten for the 15-skill progressive-disclosure library (2026-12-11)
 | Selection | Runs |
 | --- | --- |
 | `doctor` | Required tools; every tracked file maps to a surface (`plugin`, `site`, `shared` or `non-exec`); no `pull_request` workflow triggers; no active review bot. |
-| `fast` (≤120 s) | `misty-check`, `slop-check` + `audit` + `arena`, `measure`, workstation and compose suites; `catalog --check`; `sh -n` on shell scripts; manifest version check; strict lint (frontmatter, links, "the `x` skill" names, personal names, manifests) and every `scripts/*.test.ts` Bun suite. |
+| `fast` (≤120 s) | `misty-check`, `audit` + `arena`, `measure`, workstation and compose suites; `catalog --check`; `sh -n` on shell scripts; manifest version check; strict lint (frontmatter, links, "the `x` skill" names, personal names, manifests) and every `scripts/*.test.ts` Bun suite. |
 | `verify --surface plugin` | Strict lint and tests plus an isolated `claude plugin` install in a scratch HOME. |
 | `verify --surface site` | `npm --prefix site run build` then `run check`. |
 
@@ -41,5 +41,5 @@ Browser suites need Playwright and Chrome; the file-mode suite drops inherited c
 
 - **Inputs.** Astro reads `skills/*/SKILL.md`, `skills/*/references/*.md`, `rules/core.md` and `docs/philosophy.md` in place (`site/src/content.config.ts`). A skill renders at `/library/skills/<name>/` (`misty` at `/library/misty/`) and each reference at `/library/skills/<name>/<reference>/`.
 - **Build.** `npm run build`: skill-finder index, `astro build`, Pagefind, and a Wrangler dry-run bundle of the Worker.
-- **Check.** `npm run check`: site unit tests, `slop-check.mjs` over `site/src` and `site/public`, then `site/scripts/check.mjs` over the built artifact: links and fragments, CSP, redirects, raw sources, sitemap, Worker routes, Pagefind, and the design rules (one icon-only System/Light/Dark button with drawn SVGs on every page, no theme `<select>`, no raw glyph icons, no presets, the bespoke 404).
+- **Check.** `npm run check`: site unit tests, then `site/scripts/check.mjs` over the built artifact: links and fragments, CSP, redirects, raw sources, sitemap, Worker routes, Pagefind, and the design rules (one icon-only System/Light/Dark button with drawn SVGs on every page, no theme `<select>`, no raw glyph icons, no presets, the bespoke 404).
 - **Runtime.** One Worker (`site/src/lib/site-worker.mjs`) runs first for every path: `/healthz` and `/api/health`, `/api/find`, `/api/client-error`, generated `/llms.txt` and `/openapi.json`, legacy-host redirects, then static assets. Retired skill URLs redirect to the reference that absorbed them (`site/astro.config.mjs`, mirrored in `site/public/_redirects`).

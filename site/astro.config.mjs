@@ -136,6 +136,7 @@ export const siteRedirects = {
   '/library/skills/context-designer/': '/library/skills/overmind/',
   '/library/skills/resolve-merge-conflicts/': '/library/',
   '/tools/extract-conflict-context/': '/library/',
+  '/tools/slop-check/': '/library/skills/design/',
   ...retired('/library/skills/security-audit/references/', legacySecurityRefs, '/library/skills/verify/security-audit/'),
   ...retired('/library/playbooks/', legacyPlaybooks, '/library/misty/'),
   ...retired('/library/principles/', legacyPrinciples, '/philosophy/'),

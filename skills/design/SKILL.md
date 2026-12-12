@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) enforced by slop-check.mjs and audit.mjs."
+description: "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) measured on the rendered page by audit.mjs."
 category: design
 expires: 2027-03-11
 ---
@@ -28,11 +28,10 @@ State the user, their one job, the real content and assets, and what success loo
 ## Gate and proof
 
 ```sh
-node skills/design/scripts/slop-check.mjs <source-or-built-paths> [--json]   # static: CSS and markup
 node skills/design/scripts/audit.mjs <url-or-file> [--json] [--screenshot-dir dir]   # rendered: Chrome at 1440 and 390
 ```
 
-Both exit `1` on any finding. `slop-check.mjs` rejects theme `<select>`s, glyph icons, left-stripe cards, eyebrow kickers, nested cards, violet gradients, glows, `transition: all`, `ease-in`, slow motion, missing reduced-motion, missing focus or button states, raw JSON dumps, unsized images and spacing sprawl. Justify a single exception in the file with `slop-check-allow: <rule> -- <reason>`. `audit.mjs` measures eyebrows, word budgets, primary-task position, tabular figures, nested cards, rounded-card stripes, theme `<select>`s, glyph icons, tap targets under 44px, CLS, overflow, external fonts and runtime errors. Tests: `node --test skills/design/scripts/*.test.mjs`. Then walk the live artifact in a headed browser at `1440×900` and `390×844`, light and dark, and prove the change per [verify](../verify/SKILL.md).
+It exits `1` on any finding. `audit.mjs` measures eyebrows, word budgets, primary-task position, tabular figures, nested cards, rounded-card stripes, theme `<select>`s, glyph icons, tap targets under 44px, CLS, overflow, external fonts and runtime errors. Tests: `node --test skills/design/scripts/*.test.mjs`. The rules it cannot measure (gradients, glows, motion curves and durations, complete states) are judged by eye: walk the live artifact in a headed browser at `1440×900` and `390×844`, light and dark, and prove the change per [verify](../verify/SKILL.md).
 
 ## References (load on demand)
 

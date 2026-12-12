@@ -56,19 +56,18 @@ Enforce the [Foundations lens](../../misty/references/foundations-lens.md) befor
 
 Draft the headline, supporting line, and 2–3 word action labels from the audience, job, and verified product facts before building layout. Use words a customer would say aloud; strip jargon and sales clichés. Have a cold cross-family reader review only the brief and copy, quote anything that rings false, and rewrite until clean.
 
-### 2. Run the deterministic checks
+### 2. Run the rendered check
 
 ```sh
-node skills/design/scripts/slop-check.mjs <built-css-and-html> --json
 node skills/design/scripts/audit.mjs <url-or-file> --json --screenshot-dir captures
 ```
 
-`slop-check.mjs` reads source and built files; `audit.mjs` measures the rendered page (section above). Either exits `1` on a finding. Fix findings and recapture.
+`audit.mjs` measures the rendered page in Chrome (section above) and exits `1` on a finding. Fix findings and recapture.
 
 ### 3. Require cold human-eyes proof at both gates
 
-Before human review and again before production merge, run [UI verification](../../verify/SKILL.md#size-the-checks-to-the-blast-radius) on the exact revision. You may pre-screen candidates with standalone `gemini-decision-1 --boundary design --input <screenshot>` to catch obvious misses early, but clean lint, DOM booleans, or decision-model scores alone never substitute for a fresh cross-family critic inspecting full-page desktop (`1440×900`) and mobile (`390×844`) captures and driving live flows in a headed browser.
+Before human review and again before production merge, run [UI verification](../../verify/SKILL.md#size-the-checks-to-the-blast-radius) on the exact revision. You may pre-screen candidates with standalone `gemini-decision-1 --boundary design --input <screenshot>` to catch obvious misses early, but a clean audit, DOM booleans, or decision-model scores alone never substitute for a fresh cross-family critic inspecting full-page desktop (`1440×900`) and mobile (`390×844`) captures and driving live flows in a headed browser.
 
 ### 4. Calibrate review admission
 
-Give the cold critic the brief, both viewport captures, the owner's Top-8 Loved and Bottom-8 Hated exemplars with ranks, `taste/owner-taste.md`, and [vocabulary.md](vocabulary.md) (builder identity hidden; missing exemplars block scoring). Score each viewport 1–10 on originality vs. AI median, copy naturalness, typography and spatial restraint, and emotional resonance, citing a visible detail and nearest loved/hated IDs per axis. Take the lower viewport mean without rounding; admit only with clean lint, passing cold proof, and `>= 8/10`.
+Give the cold critic the brief, both viewport captures, the owner's Top-8 Loved and Bottom-8 Hated exemplars with ranks, `taste/owner-taste.md`, and [vocabulary.md](vocabulary.md) (builder identity hidden; missing exemplars block scoring). Score each viewport 1–10 on originality vs. AI median, copy naturalness, typography and spatial restraint, and emotional resonance, citing a visible detail and nearest loved/hated IDs per axis. Take the lower viewport mean without rounding; admit only with a clean audit, passing cold proof, and `>= 8/10`.
