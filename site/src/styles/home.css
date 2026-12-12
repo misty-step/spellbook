@@ -52,7 +52,7 @@
 .shelf-category { padding-block: var(--space-xs); border-block-end: 1px solid var(--ink); color: var(--ink); font: 500 13px/1.4 var(--font-mono); text-transform: lowercase; }
 .shelf-row { display: flex; align-items: center; gap: var(--space-md); padding-block: var(--space-sm); border-block-end: 1px solid var(--border); }
 .shelf-text { flex: 1; display: grid; grid-template-columns: minmax(10.5rem, 14rem) minmax(0, 1fr); align-items: baseline; gap: 0 var(--space-lg); min-inline-size: 0; }
-.shelf-name { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); font: 500 15px/1.2 var(--font-mono); text-decoration: none; overflow-wrap: anywhere; }
+.shelf-name { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; color: var(--ink); font: 500 15px/1.2 var(--font-mono); text-decoration: none; overflow-wrap: anywhere; }
 .shelf-trigger { color: var(--muted); font-size: 15px; line-height: 1.45; }
 .shelf-refs { white-space: nowrap; }
 
