@@ -59,10 +59,10 @@
     },
     {
       "name": "overmind",
-      "description": "Use when writing intents for, dispatching through, or judging runs of the Overmind software factory: one concern per intent, intent/*.md that passes the Recompile Test with 5-layer compression, DESIGN.md explored first and locked on promotion, the run and trace API (parent and child archived traces), blind Verdict judging, and Factory reconciliation of intent against the repository.",
+      "description": "Use when writing an Overmind intent, building as Direct Lead, judging a blind Verdict or diagnosing a run from archived traces.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "c2faa97a6a4018315e07ce9a4231ec4807f7384df1580684b98559d1ff3bd325",
-      "bytes": 3995,
+      "sha256": "a34df481bd9ff7f77ae0ce102004a9ebd0e995bc805833fe27a9a55901ce0791",
+      "bytes": 3169,
       "category": "method"
     },
     {
@@ -115,10 +115,10 @@
     },
     {
       "name": "verify",
-      "description": "Use before calling any change done: act as the intent's real user on the live artifact, try to break what this intent promises, and return PASS or FAIL with observed proof; block only on broken promises, security or data flaws, or regressions this change introduced; size the checks to the blast radius; release watch and security review on demand.",
+      "description": "Use before calling a change done: test the intent on the live artifact, report PASS or FAIL with observed proof and give each finding a Defect Badge. Includes blind review, release watch and security review.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "3e58950bcb7082475627a712d41a517130ad5965e030f89ffb430370c5c1c35a",
-      "bytes": 3170,
+      "sha256": "7c5cf84bc20fafa7ef0b61033ee7a64361406047fca01527f30c1e8974f37acf",
+      "bytes": 2941,
       "category": "verification"
     }
   ]
