@@ -27,7 +27,7 @@ export function resultAnchor(name, value, base = location.href, create = (tag) =
 }
 
 // Words worth marking or matching in a trigger: three letters or more, minus the glue.
-const STOP = new Set('the and for with that this from into your you are was were how what when use any all can not but our its out has have get let make need want work task some more about them then than'.split(' '));
+const STOP = new Set('the and for with that this from into your you are was were how what when use any all can not but our its out has have get let make need want work task some more about them then than before after one whether actually new old just over also like'.split(' '));
 export const terms = (value) => [...new Set((value.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}-]{2,}/gu) ?? []).filter((word) => !STOP.has(word)))];
 
 const finder = typeof document !== 'undefined' ? document.querySelector('[data-finder]') : null;
@@ -368,8 +368,10 @@ function row(result, closeness) {
   if (link) title.append(link); else title.textContent = name;
   if (closeness === null) slot(item, 'percent').remove();
   else slot(item, 'percent').textContent = percent(closeness);
+  // Runners-up show the trigger's condition, the clause before its colon; the best match shows it whole.
   const description = text(result.description) ?? known?.description;
-  if (description) slot(item, 'trigger').append(...marked(description));
+  const clause = description?.includes(': ') ? `${description.slice(0, description.indexOf(': '))}.` : description;
+  if (description) slot(item, 'trigger').append(...marked(clause));
   else slot(item, 'trigger').remove();
   if (known) slot(item, 'actions').append(addButton(name));
   else slot(item, 'actions').remove();

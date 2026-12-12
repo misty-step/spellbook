@@ -3,6 +3,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Ask from '../../components/Ask.astro';
 import { home } from '../../copy/home.mjs';
 import { icons } from '../../lib/icons.mjs';
+import { getGraph } from '../../lib/content.mjs';
+import { readerSkills } from '../../lib/reader-data.mjs';
+const shelves = Object.entries(Object.groupBy(readerSkills(await getGraph()), (skill) => skill.category));
 const intro = 'Describe a task. Jev ranks every skill spellbook ships or recommends by how well it fits.';
 ---
 <SiteLayout title="Find a skill" section="Find" description={intro} noindex>
@@ -15,6 +18,15 @@ const intro = 'Describe a task. Jev ranks every skill spellbook ships or recomme
       <div class="best-slot" data-best></div>
     </div>
     <div class="finder-rest">
+      <section class="finder-browse" aria-labelledby="browse-title">
+        <h2 class="rest-title mb-meta" id="browse-title">Or open a skill by shelf</h2>
+        {shelves.map(([shelf, entries]) => (
+          <div class="shelf">
+            <h3 class="shelf-name mb-meta">{shelf}</h3>
+            <ul class="shelf-skills" role="list">{entries.map((skill) => <li><a href={skill.url}>{skill.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </section>
       <div class="finder-recover" data-recover hidden>
         <div class="actions">
           <button class="mb-pill" type="button" data-retry>Try again</button>

@@ -21,10 +21,10 @@ const sections = [...new Set([...graph.documents.map((document) => document.kind
       </fieldset>
     </form>
     <noscript><p class="muted">Search needs JavaScript. All content is readable without it: <a class="text-link" href="/library/">browse the skills</a> or <a class="text-link" href="/philosophy/">read Philosophy &amp; Lineage</a>.</p></noscript>
+    <p class="muted">Looking for a skill to use? <a class="text-link" href="/find/">Describe your task to the finder</a>.</p>
     <p class="finder-status" role="status" aria-live="polite" data-search-status>Every skill, reference, rule and script at this revision.</p>
     <ol class="results" role="list" data-search-results></ol>
     <button class="mb-pill mb-pill-secondary more" type="button" data-search-more hidden>Show more results</button>
-    <p class="muted">Looking for a skill to use? <a class="text-link" href="/find/">Describe your task to the finder</a>.</p>
   </div>
   <script>import '../../scripts/search.mjs';</script>
 </SiteLayout>

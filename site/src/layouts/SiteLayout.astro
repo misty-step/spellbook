@@ -7,6 +7,8 @@ import mark from '../vendor/manaburn/mark.svg?url';
 import markDark from '../vendor/manaburn/mark-dark.svg?url';
 import serifFont from '../vendor/manaburn/fonts/instrument-serif-latin-400-normal.woff2?url';
 import sansFont from '../vendor/manaburn/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
+import sansMedium from '../vendor/manaburn/fonts/ibm-plex-sans-latin-500-normal.woff2?url';
+import monoFont from '../vendor/manaburn/fonts/ibm-plex-mono-latin-400-normal.woff2?url';
 import faviconSvg from '@misty-step/brand/identity/icons/favicon.svg?url';
 import favicon32 from '@misty-step/brand/identity/icons/favicon-32.png?url';
 import appIcon from '@misty-step/brand/identity/icons/app-180-ink.png?url';
@@ -62,6 +64,8 @@ const skillsJson = JSON.stringify(readerSkills(graph)).replaceAll('<', '\\u003c'
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansMedium} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={faviconSvg} type="image/svg+xml" />
     <link rel="icon" href={favicon32} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={appIcon} />

@@ -19,7 +19,7 @@ const sampleOutput = formatScorecard({ ...audit, target: './spellbook' });
 <SiteLayout title="misty-check.mjs" description={tool.summary} section="Tools" path={tool.url}>
   <div class="docs-shell">
     <aside class="docs-rail" data-pagefind-ignore><DocNavigation {graph} activeUrl={tool.url} /></aside>
-    <article class="docs-content">
+    <article class="docs-content" data-primary-task>
       <TaskBar />
       <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore><a href="/library/">Library</a><a href="/library/misty/">misty</a></nav>
       <details class="docs-disclosure browse-mobile" data-pagefind-ignore><summary>Browse skills</summary><DocNavigation {graph} activeUrl={tool.url} /></details>
