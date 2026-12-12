@@ -1,15 +1,23 @@
-# Spellbook reader
+---
+arms: 3
+---
 
-The home hero spans at least one small viewport. A monumental Instrument Serif headline sits alongside the skill composer on a Signal Cobalt plane. The reader pairs Stone (`#F4F5F6`) and Cobalt (`#0562EF`) in light mode with Slate (`#10141C`) and Cobalt (`#4D8DFF`) in dark mode. IBM Plex Sans carries interface text and IBM Plex Mono carries skill names, commands and digests.
+# Spellbook
 
-The home headline is “Give agents a craft.” Its supporting line is “Fifteen portable skills for coding agents. Each loads only when its trigger fires.” The composer, titled “Compose”, shows all fifteen skills as 44px toggles, the runnable `spellbook compose --skills … --json` command, and the SHA-256 `file_hashes` together. There are no role presets.
+A developer arrives with a task and leaves with a skill they understand and a command they can run. Let them start that task immediately. Give the craft of the reader the same attention as the search field.
 
-The masthead presents Library, Catalog, and GitHub, with no page heading or kicker repeating the nav. One icon-only 44 × 44 px button cycles System, Light, and Dark; a drawn half-disc, sun, and moon identify the current choice, and its label names the current and next state. No theme control is a `<select>` or a Unicode glyph.
+## Character
 
-A skill page leads with its trigger, its `SKILL.md` size, and its on-demand references, each reference rendered as its own page beneath the skill. Cards use full hairline borders, never a coloured side stripe.
+Take the openness of Misty Step Studio and the precision of a carefully typeset field guide. Build on Manaburn's paper, slate, clear ink, restrained accent, self-hosted faces and tactile motion. Give Spellbook a recognizable silhouette of its own. Draw on the real skill names, commands, references and editorial marks. Reserve the moving field for breathing room around content. Keep code, results and long reading surfaces quiet.
 
-The 404 is a drawn open book with a dashed, torn-out page marked 404, the line “This page was torn out.”, routes to the library and search, and a link to every skill.
+The first viewport has one obvious action. Remove the full-height sales hero, rebrand history, philosophy boilerplate, decorative labels, repetitive headings and oversized footer. Keep businesslike links and provenance easy to find. Let the composer disclose complexity as people choose skills. Align the field, label, text baseline, button, keyboard focus, errors and results as one deliberate composition. Keep the submitted task visible while reading results. The useful part of a command stays easy to copy at phone width.
 
-Every control is at least 44 × 44 px at 390 px wide, and no page scrolls horizontally at any width.
+## Explore three distinct approaches
 
-The standalone Taste Canvas uses a neutral editorial viewer with labelled, isolated live pieces. Light and dark change the viewer surround. Fit and zoom keep specimens legible, and Copy tokens exports their semantic CSS values.
+| Direction | First interaction | What stays visible |
+| --- | --- | --- |
+| Task | Describe work in a generous search field | The question and the best match with its trigger |
+| Index | Scan or filter a typeset library by purpose | The position in the library while reading a skill |
+| Selection | Start a working set from a task or a skill | The chosen skills and the command as the set changes |
+
+Choose one direction per arm. Compare them as working pages at equal size. Each supports the complete journey. Vary hierarchy and interaction, preserving brand identity and truthful content. Desktop and phone should both feel designed for reading. One drawn icon cycles System, Light and Dark with live OS sync and no flash. Honor reduced motion. Use plain action labels, visible keyboard focus and inline feedback. No modal inspectors.
