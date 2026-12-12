@@ -1,103 +1,77 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import HeadlineText from '../components/HeadlineText.astro';
-import SkillComposer from '../components/SkillComposer.astro';
+import AddSkill from '../components/AddSkill.astro';
 import { getGraph } from '../lib/content.mjs';
 import { getHome } from '../lib/home.mjs';
+import { MAX_QUERY_LENGTH } from '../lib/skill-search.mjs';
+import { triggerOf } from '../lib/working-set.mjs';
 import '../styles/home.css';
 const graph = await getGraph();
 const page = getHome(graph);
-const { hero, sections: { catalog, skills, core, check, install, philosophy } } = page;
+const { hero, sections: { skills, install } } = page;
 const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0;
 ---
 <SiteLayout title={page.title} description={hero.sub}>
-  <section class="hero" aria-labelledby="home-title">
-    <div class="frame hero-grid">
-      <div class="hero-copy">
-        <h1 id="home-title"><span>{hero.headline[0]}</span>{' '}<span><HeadlineText text={hero.headline[1]} /></span></h1>
-        <p class="hero-sub">{hero.sub}</p>
-        <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
-      </div>
-      <div class="hero-stage" id="catalog"><SkillComposer catalog={catalog} /></div>
+  <section class="start" aria-labelledby="home-title" data-field-band>
+    <div class="start-field" aria-hidden="true" data-field><canvas width="480" height="300"></canvas></div>
+    <div class="start-copy" data-field-calm>
+      <h1 id="home-title">{hero.headline[0]} <em>{hero.headline[1]}</em></h1>
+      <p class="start-sub">{hero.sub}</p>
+      <form class="task" action="/find/" method="get" role="search" data-primary-task>
+        <label class="task-label" for="task-q">{hero.task.label}</label>
+        <div class="task-row">
+          <input class="task-input" id="task-q" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} autocomplete="off" enterkeyhint="search" placeholder={hero.task.placeholder} />
+          <button class="pill" type="submit">{hero.task.action}</button>
+        </div>
+      </form>
     </div>
   </section>
-  <div class="frame">
-    <section class="home-section" id="skills">
-      <div class="section-head">
-        <h2><HeadlineText text={skills.title} /></h2>
-        <p class="section-intro">{skills.intro}</p>
-        <div class="actions"><a class="sp-link" href={skills.library.href}>{skills.library.label}</a></div>
-      </div>
-      <div class="skill-groups">
-        {skills.groups.map(([category, entries]) => (
-          <div class="skill-group">
-            <h3>{category}</h3>
-            <ul role="list">
-              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a>{refs(skill) > 0 && <span class="skill-ref-count"> · {refs(skill)} {refs(skill) === 1 ? 'reference' : 'references'}</span>}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
 
-    <section class="home-section home-split" id="core">
-      <div class="section-head">
-        <h2><HeadlineText text={core.title} /></h2>
-        {core.intro && <p class="section-intro">{core.intro}</p>}
-        <div class="actions"><a class="sp-secondary" href={core.source.href}>Read {core.source.label}</a></div>
-      </div>
-      <figure class="core-figure">
-        <pre class="sp-code core-code" tabindex="0"><code>{core.lines.join('\n')}</code></pre>
-        <figcaption>{core.caption} <a class="sp-link" href={core.commitUrl} target="_blank" rel="noopener noreferrer">{core.source.label} at <code>{core.commit}</code></a>.</figcaption>
-      </figure>
-    </section>
-
-    <section class="home-section home-split" id="check">
-      <div class="section-head">
-        <h2><HeadlineText text={check.title} /></h2>
-        <p class="section-intro">{check.intro}</p>
-        <div class="actions">
-          <a class="sp-button" href={check.primary.href}>{check.primary.label}</a>
-          <a class="sp-secondary" href={check.secondary.href}>{check.secondary.label}</a>
-        </div>
-      </div>
-      <figure class="core-figure">
-        <pre class="sp-code check-sample" tabindex="0"><code>{check.sample}</code></pre>
-        <figcaption>Live build-time output of <a class="sp-link" href="/tools/misty-check/"><code>misty-check.mjs</code></a> against this repository.</figcaption>
-      </figure>
-    </section>
-
-    <section class="home-section home-split" id="install">
-      <div class="section-head">
-        <h2><HeadlineText text={install.title} /></h2>
-        <p class="section-intro">{install.intro}</p>
-      </div>
-      <div class="install">
-        <div class="sp-tabs" role="tablist" aria-label="Choose your harness">
-          {install.tabs.map((tab, index) => (
-            <button type="button" role="tab" class="sp-tab" id={`install-tab-${tab.id}`} aria-controls={`install-panel-${tab.id}`} aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1}>{tab.name}</button>
+  <section class="shelf" id="skills" aria-labelledby="skills-title">
+    <div class="shelf-head">
+      <h2 id="skills-title">{skills.title}</h2>
+      <p class="shelf-intro">{skills.intro}</p>
+    </div>
+    {skills.groups.map(([category, entries]) => (
+      <div class="shelf-group">
+        <h3 class="shelf-category">{category}</h3>
+        <ul class="shelf-list" role="list">
+          {entries.map((skill) => (
+            <li class="shelf-row">
+              <div class="shelf-text">
+                <a class="shelf-name" href={graph.byId.get(skill.path).url}>{skill.name}</a>
+                <p class="shelf-trigger">{triggerOf(skill.description)}{refs(skill) > 0 && <span class="shelf-refs"> · {refs(skill)} {refs(skill) === 1 ? 'reference' : 'references'}</span>}</p>
+              </div>
+              <AddSkill name={skill.name} />
+            </li>
           ))}
-        </div>
-        {install.tabs.map((tab, index) => (
-          <div class="sp-tabpanel install-panel" role="tabpanel" id={`install-panel-${tab.id}`} aria-labelledby={`install-tab-${tab.id}`} hidden={index !== 0}>
-            <div class="install-command">
-              <pre class="sp-code" tabindex="0" aria-label={`${tab.name} install commands`}><code>{tab.lines.join('\n')}</code></pre>
-              <button class="sp-secondary copy" type="button" data-copied={install.copied} data-failed={install.copyFailed}>{install.copy}</button>
-            </div>
-            <p class="install-note">{tab.note}</p>
-          </div>
-        ))}
-        <span class="sp-sr" role="status" data-copy-status></span>
+        </ul>
       </div>
-    </section>
+    ))}
+  </section>
 
-    <section class="home-section home-close" id="philosophy">
-      <h2><HeadlineText text={philosophy.title} /></h2>
-      <p class="section-intro">{philosophy.body}</p>
-      <div class="actions">
-        <a class="sp-button" href={philosophy.primary.href}>{philosophy.primary.label}</a>
-        <a class="sp-secondary" href={philosophy.secondary.href} target="_blank" rel="noopener noreferrer">{philosophy.secondary.label}</a>
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="shelf-head">
+      <h2 id="install-title">{install.title}</h2>
+      <p class="shelf-intro">{install.intro}</p>
+    </div>
+    <div class="install-body">
+      <div class="sp-tabs" role="tablist" aria-label="Choose your harness">
+        {install.tabs.map((tab, index) => (
+          <button type="button" role="tab" class="sp-tab" id={`install-tab-${tab.id}`} aria-controls={`install-panel-${tab.id}`} aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1}>{tab.name}</button>
+        ))}
       </div>
-    </section>
-  </div>
+      {install.tabs.map((tab, index) => (
+        <div class="sp-tabpanel install-panel" role="tabpanel" id={`install-panel-${tab.id}`} aria-labelledby={`install-tab-${tab.id}`} hidden={index !== 0}>
+          <div class="install-command">
+            <pre class="sp-code" tabindex="0" aria-label={`${tab.name} install commands`}><code>{tab.lines.join('\n')}</code></pre>
+            <button class="sp-secondary copy" type="button" data-copied={install.copied} data-failed={install.copyFailed}>{install.copy}</button>
+          </div>
+          <p class="install-note">{tab.note}</p>
+        </div>
+      ))}
+      <span class="sp-sr" role="status" data-copy-status></span>
+    </div>
+  </section>
+  <script>import '../scripts/field.mjs';</script>
 </SiteLayout>

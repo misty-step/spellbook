@@ -5,7 +5,6 @@ const section = form.elements.namedItem('section');
 const initial = new URLSearchParams(location.search);
 query.value = initial.get('q') ?? '';
 section.value = initial.get('section') ?? '';
-form.hidden = false;
 function filter(updateUrl = true) {
   let count = 0;
   const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);

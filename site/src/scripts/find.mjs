@@ -35,6 +35,10 @@ const run = document.querySelector('[data-find-run]');
 const list = document.querySelector('[data-find-results]');
 const more = document.querySelector('[data-find-more]');
 const announcer = document.querySelector('[data-find-announce]');
+const queryLine = document.querySelector('[data-find-query]');
+const queryText = document.querySelector('[data-find-query-text]');
+// The reader's own pages for the skills it ships, from the working set's catalog.
+const local = new Map(JSON.parse(document.querySelector('[data-set-catalog]')?.textContent ?? '[]').map((skill) => [skill.name, skill]));
 const templates = new Map([...document.querySelectorAll('template[data-find-template]')].map((node) => [node.dataset.findTemplate, node.content.firstElementChild]));
 
 const MAX_QUERY_LENGTH = Number(field.dataset.maxLength);
@@ -120,11 +124,14 @@ function reject(message) {
   pending?.controller.abort();
   pending = null;
   reset();
+  queryLine.hidden = true;
   flag(message);
 }
 
-function begin() {
+function begin(query) {
   reset();
+  queryText.textContent = query;
+  queryLine.hidden = false;
   list.setAttribute('aria-busy', 'true');
   list.append(clone('placeholder'), clone('placeholder'), clone('placeholder'));
   say(null, 'Ranking skills…');
@@ -171,7 +178,7 @@ async function find(query) {
     request.timedOut = true;
     request.controller.abort();
   }, DEADLINE_SECONDS * 1000);
-  begin();
+  begin(query);
   const reply = await ask(query, request.controller.signal).catch(() => null);
   clearTimeout(deadline);
   if (pending !== request) return;
@@ -230,10 +237,20 @@ function page() {
 function entry(result) {
   const item = clone('result');
   const name = text(result.name) ?? text(result.id) ?? '';
-  const link = resultAnchor(name, result.url);
+  const own = local.get(name);
+  const link = resultAnchor(name, own?.url ?? result.url);
   const title = slot(item, 'name');
   if (link) title.append(link);
   else title.textContent = name;
+  if (own) {
+    const add = clone('add');
+    add.dataset.addSkill = name;
+    add.removeAttribute('aria-pressed');
+    add.setAttribute('aria-label', `Add ${name} to the working set`);
+    slot(item, 'add').replaceWith(add);
+  } else {
+    slot(item, 'add').remove();
+  }
 
   const closeness = finite(result.closeness);
   slot(item, 'percent').textContent = closeness === null ? 'Not scored' : `${Math.round(closeness * 100)}%`;

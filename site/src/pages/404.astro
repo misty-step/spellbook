@@ -14,8 +14,8 @@ const skills = graph.documents.filter((document) => document.kind === 'Skills');
       <text class="lost-code" x="168" y="86" text-anchor="middle">404</text>
     </svg>
     <h1 class="page-title lost-title">This page was torn out.</h1>
-    <p class="lede">Nothing lives at this address in the current revision. Skills that were merged keep redirecting to their new home.</p>
-    <div class="actions"><a class="sp-button" href="/library/">Open the library</a><a class="sp-secondary" href="/search/">Search</a></div>
+    <p class="lede">Nothing lives at this address in this revision. Merged skills redirect to their new home.</p>
+    <div class="actions" data-primary-task><a class="sp-button" href="/library/">Open the library</a><a class="sp-secondary" href="/search/">Search</a></div>
     <nav class="lost-skills" aria-label="All skills">
       <ul role="list">{skills.map((document) => <li><a class="sp-link" href={document.url}>{document.skill.name}</a></li>)}</ul>
     </nav>

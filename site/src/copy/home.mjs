@@ -3,14 +3,14 @@
 
 export const home = {
   title: 'spellbook',
-  hero: {
-    headline: ['Give agents', 'a craft.'],
-    sub: 'Fifteen portable skills for coding agents. Each loads only when its trigger fires.',
-    primary: { label: 'Install', href: '#install' },
-  },
+  hero: (facts) => ({
+    headline: ['Pick the skills', 'for the job.'],
+    sub: `Describe a task or start from any of the ${facts.skills} skills. Spellbook keeps the set and the command that loads it.`,
+    task: { label: 'Task', placeholder: 'Review a pull request for security', action: 'Find skills' },
+  }),
   skills: (facts) => ({
-    title: `${facts.Skills} skills. Three levels deep.`,
-    intro: 'A one-line trigger decides when a skill loads, a lean SKILL.md says what and why, and references and scripts load only when the task needs them.',
+    title: 'Start from a skill',
+    intro: `A one-line trigger decides when each of the ${facts.skills} skills loads; its SKILL.md and references load only when the task needs them.`,
     library: { label: 'Open the library', href: '/library/' },
   }),
   core: (facts) => ({
@@ -18,12 +18,6 @@ export const home = {
     intro: '',
     caption: 'Verbatim always-on standing rules from',
   }),
-  check: {
-    title: 'Code beats prose.',
-    intro: 'Run a quick repository health check for project docs, local tests, and deployment basics.',
-    primary: { label: 'Read misty-check.mjs', href: '/tools/misty-check/' },
-    secondary: { label: 'misty skill', href: '/library/misty/' },
-  },
   install: (facts) => ({
     title: 'Works on any harness.',
     intro: 'Standard Agent Skills format for Claude Code, Codex, Cursor, Antigravity and OpenCode.',
@@ -70,6 +64,6 @@ export const home = {
     secondary: { label: 'Browse on GitHub', href: 'https://github.com/misty-step/spellbook' },
   },
   footer: {
-    line: 'Spellbook (formerly mistystack) is portable agent craft and philosophy for coding agents, MIT licensed.',
+    line: 'Spellbook, formerly mistystack. MIT licensed.',
   },
 };

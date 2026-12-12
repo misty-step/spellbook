@@ -2,16 +2,17 @@
 import { icon, statusIcon } from '@misty-step/brand/spine';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineText from '../../components/HeadlineText.astro';
+import AddSkill from '../../components/AddSkill.astro';
 import { MAX_QUERY_LENGTH } from '../../lib/skill-search.mjs';
 import '../../styles/find.css';
-const intro = 'Describe a task. Jev ranks every skill spellbook ships or recommends by how well it fits.';
+const intro = 'Describe a task. Jev ranks every skill spellbook ships by how well it fits; add the ones you want to your working set.';
 ---
 <SiteLayout title="Find a skill" section="Find" description={intro} noindex>
   <div class="frame tool">
     <div class="tool-panel">
       <h1 class="page-title"><HeadlineText text="Find a skill" stop /></h1>
       <p class="lede">{intro}</p>
-      <form class="sp-card tool-form find-form" action="/find/" method="get" role="search" novalidate data-find-form>
+      <form class="sp-card tool-form find-form" action="/find/" method="get" role="search" novalidate data-find-form data-primary-task>
         <div class="sp-field"><label class="sp-label" for="find-q">Task</label><textarea class="sp-input" id="find-q" name="q" rows="3" autocomplete="off" enterkeyhint="search" data-max-length={MAX_QUERY_LENGTH} placeholder="Try “review a pull request for security issues”"></textarea><p class="sp-field-note" id="find-q-error" hidden></p></div>
         <button class="sp-button" type="submit">Find skills</button>
       </form>
@@ -23,12 +24,13 @@ const intro = 'Describe a task. Jev ranks every skill spellbook ships or recomme
       </div>
     </div>
     <div class="tool-results find-results">
+      <p class="find-query" data-find-query hidden><span class="find-query-label">Ranked for</span> <q data-find-query-text></q></p>
       <ol class="sp-ranked" aria-label="Ranked skills" data-find-results></ol>
       <button class="sp-secondary tool-more" type="button" data-find-more hidden>Show more skills</button>
       <span class="sp-sr" role="status" data-find-announce></span>
       <template data-find-template="result">
         <li class="sp-ranked-result">
-          <h2 class="sp-ranked-name" data-slot="name"></h2>
+          <div class="find-head"><h2 class="sp-ranked-name" data-slot="name"></h2><span data-slot="add"></span></div>
           <p class="sp-closeness"><meter min="0" max="1" value="0" aria-hidden="true" data-slot="bar"></meter><span><span class="sp-sr">Closeness </span><span data-slot="percent"></span></span></p>
           <p class="sp-ranked-description" data-slot="description"></p>
           <div class="sp-ranked-source">
@@ -43,6 +45,7 @@ const intro = 'Describe a task. Jev ranks every skill spellbook ships or recomme
       <template data-find-template="placeholder">
         <li class="find-placeholder" aria-hidden="true"><span class="sp-skeleton find-skeleton-title"></span><span class="sp-skeleton find-skeleton-bar"></span><span class="sp-skeleton find-skeleton-short"></span></li>
       </template>
+      <template data-find-template="add"><AddSkill name="" /></template>
       <template data-find-template="warn"><Fragment set:html={statusIcon('warn')} /></template>
       <template data-find-template="err"><Fragment set:html={statusIcon('err')} /></template>
     </div>

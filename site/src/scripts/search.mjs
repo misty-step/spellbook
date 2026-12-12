@@ -1,3 +1,5 @@
+import { skillForUrl } from '../lib/working-set.mjs';
+
 const form = document.querySelector('[data-search-form]');
 const query = form.elements.namedItem('q');
 const section = form.elements.namedItem('section');
@@ -5,6 +7,8 @@ const status = document.querySelector('[data-search-status]');
 const results = document.querySelector('[data-search-results]');
 const more = document.querySelector('[data-search-more]');
 const params = new URLSearchParams(location.search);
+const catalog = JSON.parse(document.querySelector('[data-set-catalog]')?.textContent ?? '[]');
+const addTemplate = document.querySelector('[data-search-add]').content.firstElementChild;
 query.value = params.get('q') ?? '';
 section.value = params.get('section') ?? '';
 let pagefind;
@@ -30,6 +34,15 @@ async function appendResults(current) {
     // Pagefind documents its excerpt HTML as escaped text plus safe <mark> tags.
     excerpt.innerHTML = result.excerpt;
     item.append(heading, excerpt);
+    // A page that belongs to a skill, or is one of its references, can add that skill to the set.
+    const skill = skillForUrl(result.url, catalog);
+    if (skill) {
+      const add = document.importNode(addTemplate, true);
+      add.dataset.addSkill = skill;
+      add.removeAttribute('aria-pressed');
+      add.setAttribute('aria-label', `Add ${skill} to the working set`);
+      item.append(add);
+    }
     const headings = (result.sub_results ?? []).filter((entry) => entry.url.includes('#'));
     if (headings.length) {
       const list = document.createElement('ul');

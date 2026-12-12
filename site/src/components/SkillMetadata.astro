@@ -5,7 +5,7 @@ const skill = document.skill;
 {skill && (
   <section class="skill-metadata" aria-label="Skill metadata">
     <dl>
-      <div><dt data-pagefind-ignore>Trigger</dt><dd><p>{skill.description}</p></dd></div>
+      <div><dt data-pagefind-ignore>Trigger</dt><dd><p class="skill-trigger">{skill.description}</p></dd></div>
       <div><dt data-pagefind-ignore>SKILL.md</dt><dd><p>{skill.words} words, loaded when the trigger fires</p></dd></div>
       {skill.references?.length > 0 && (
         <div>

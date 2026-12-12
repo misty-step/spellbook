@@ -1,32 +1,55 @@
-/* M2 · C1 palette and type over the shared Misty Step component geometry. */
+/*
+  Manaburn (misty-step/manaburn@7b9a239) roles over the shared Misty Step component geometry.
+  Paper and slate, clear ink, a restrained vermilion accent and ink-pill actions.
+  manaburn.css supplies the self-hosted faces and the --mb-* roles; this file maps them
+  onto the tokens brand.css and spine.css read.
+*/
 html[data-brand="misty-step"][data-theme] {
   color-scheme: light dark;
-  --canvas: light-dark(#F4F5F6, #10141C);
-  --surface: light-dark(#FFF, #181F2B);
-  --ink: light-dark(#10141C, #F4F5F6);
-  --muted: light-dark(#4E5869, #ABB9CB);
-  --border: light-dark(#CED5DF, #384456);
-  --primary: light-dark(#0562EF, #4D8DFF);
-  --button-primary-background: var(--primary);
-  --on-primary: light-dark(#FFF, #10141C);
-  --code-background: #10141C;
-  --code-text: #F4F5F6;
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-heading: var(--font-display);
-  --font-title: var(--font-display);
-  --font-body: "IBM Plex Sans Variable", sans-serif;
-  --font-label: var(--font-body);
-  --font-mono: "IBM Plex Mono", monospace;
+  --canvas: var(--mb-canvas);
+  --surface: var(--mb-surface);
+  --ink: var(--mb-ink);
+  --muted: var(--mb-muted);
+  /* Decorative hairlines use --mb-line; control outlines need 3:1, so they mix ink in. */
+  --border: var(--mb-line);
+  --control-border: color-mix(in srgb, var(--mb-ink) 42%, var(--mb-surface));
+  --primary: var(--mb-accent-text);
+  --accent: var(--mb-accent);
+  --button-primary-background: var(--mb-cta-bg);
+  --on-primary: var(--mb-cta-fg);
+  --tint: color-mix(in srgb, var(--mb-ink) 6%, var(--mb-surface));
+  --code-background: color-mix(in srgb, var(--mb-ink) 5%, var(--mb-surface));
+  --code-text: var(--mb-ink);
+  --font-display: var(--mb-display);
+  --font-heading: var(--mb-display);
+  --font-title: var(--mb-display);
+  --font-body: var(--mb-sans);
+  --font-label: var(--mb-sans);
+  --font-mono: var(--mb-mono);
+  --display-leading: var(--mb-display-leading);
+  --display-tracking: var(--mb-display-tracking);
+  --heading-tracking: var(--mb-display-tracking);
+  --title-tracking: -0.01em;
+  --body-size: 17px;
+  --body-leading: var(--mb-body-leading);
+  --label-size: 14px;
+  --mono-size: 13px;
+  --mono-leading: var(--mb-mono-leading);
+  --radius-sm: 8px;
+  --radius-control: 9999px;
+  --radius-card: var(--mb-card-radius);
   --type-title: var(--title-weight) var(--title-size)/var(--title-leading) var(--font-title);
   --type-body: var(--body-weight) var(--body-size)/var(--body-leading) var(--font-body);
   --type-label: var(--label-weight) var(--label-size)/var(--label-leading) var(--font-label);
   --type-mono: var(--mono-weight) var(--mono-size)/var(--mono-leading) var(--font-mono);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-out: var(--mb-ease-out);
+  --rail-size: 320px;
+  font-variant-numeric: tabular-nums;
 }
 
 html[data-brand="misty-step"][data-theme="light"] { color-scheme: light; }
 html[data-brand="misty-step"][data-theme="dark"] { color-scheme: dark; }
 
-.ms-lockup .ms-mark path { fill: var(--primary); }
-.ms-lockup .ms-mark path + path { opacity: 0.66; }
+.ms-lockup .ms-mark path { fill: var(--ink); }
+.ms-lockup .ms-mark path + path { fill: var(--accent); opacity: 1; }
+.ms-stop { color: var(--accent); }

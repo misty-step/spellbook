@@ -15,7 +15,7 @@ for (const button of document.querySelectorAll('.copy')) {
   });
 }
 
-for (const disclosure of document.querySelectorAll('.nav-menu, .browse-mobile, .toc-mobile')) {
+for (const disclosure of document.querySelectorAll('.browse-mobile, .toc')) {
   disclosure.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest('a');

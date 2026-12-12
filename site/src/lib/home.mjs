@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { home } from '../copy/home.mjs';
 import { release, repoRoot, repositoryUrl } from './release.mjs';
-import { auditRepo, formatScorecard } from '../../../skills/misty/scripts/misty-check.mjs';
 
 const CORE = 'rules/core.md';
 const CARDINALS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four'];
@@ -21,6 +20,12 @@ const Cardinal = (n, what) => cardinal(n, what).replace(/^./, (c) => c.toUpperCa
 function coreLines(core) {
   const list = core.ast.children.find((node) => node.type === 'list') ?? fail(`${CORE} has no list`);
   return list.children.map((item) => core.body.slice(item.position.start.offset, item.position.end.offset).trim());
+}
+
+let catalog;
+// The repository's catalog.json, read once per build.
+export function getCatalog() {
+  return catalog ??= JSON.parse(readFileSync(path.join(repoRoot, 'catalog.json'), 'utf8'));
 }
 
 let page;
@@ -53,22 +58,11 @@ function build(graph) {
   const contents = inventory(graph);
   const { core, lines } = contents;
   const facts = factsOf(contents);
-  const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'catalog.json'), 'utf8'));
-
-  // Run misty-check against this repository at build time for a real, honest preview.
-  const audit = auditRepo(repoRoot);
-  const sampleReport = {
-    ...audit,
-    target: './spellbook',
-  };
-  const checkSample = [
-    '$ node skills/misty/scripts/misty-check.mjs .',
-    formatScorecard(sampleReport),
-  ].join('\n');
+  const catalog = getCatalog();
 
   return {
     title: home.title,
-    hero: home.hero,
+    hero: home.hero(facts),
     sections: {
       catalog,
       skills: {
@@ -81,10 +75,6 @@ function build(graph) {
         source: { label: CORE, href: core.url },
         commit: release.commit.slice(0, 7),
         commitUrl: core.source.blobUrl,
-      },
-      check: {
-        ...home.check,
-        sample: checkSample,
       },
       install: home.install(facts),
       philosophy: home.philosophy,

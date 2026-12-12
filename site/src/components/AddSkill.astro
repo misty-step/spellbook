@@ -1,0 +1,10 @@
+---
+// One toggle that adds a skill to the working set or takes it out. The working-set script keeps every copy in sync.
+const { name, label = 'Add', wide = false } = Astro.props;
+---
+<button class:list={['add-skill', { 'add-skill-wide': wide }]} type="button" data-add-skill={name} aria-pressed="false" aria-label={`Add ${name} to the working set`}>
+  <svg class="add-skill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="add-skill-plus" d="M12 5v14M5 12h14" /><path class="add-skill-check" d="m5 12.5 4.5 4.5L19 7" />
+  </svg>
+  <span class="add-skill-off">{label}</span><span class="add-skill-on">In set</span>
+</button>

@@ -3,6 +3,7 @@ import SiteLayout from './SiteLayout.astro';
 import DocNavigation from '../components/DocNavigation.astro';
 import HeadlineText from '../components/HeadlineText.astro';
 import SkillMetadata from '../components/SkillMetadata.astro';
+import AddSkill from '../components/AddSkill.astro';
 import { release, repositoryUrl, encodePath } from '../lib/release.mjs';
 const { document, graph } = Astro.props;
 const titleHeading = document.headings.find((heading) => heading.depth === 1);
@@ -14,6 +15,8 @@ const next = siblings[index + 1];
 const backlinks = [...document.backlinks].map((id) => graph.byId.get(id));
 const kindIndex = { Core: '/library/core/', Philosophy: '/philosophy/' }[document.kind] ?? '/library/';
 const hasToc = document.headings.some((heading) => heading.depth > 1);
+// A skill page adds itself; a reference page adds the skill it loads with.
+const owner = document.skill?.name ?? parent?.skill?.name;
 ---
 <SiteLayout title={document.title} description={document.skill?.description} section={document.kind} path={document.url}>
   <div class="frame docs-shell">
@@ -22,16 +25,22 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
       <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore><a class="sp-link" href="/">Home</a> / <a class="sp-link" href={kindIndex}>{parent ? 'Library' : document.kind}</a>{parent && <> / <a class="sp-link" href={parent.url}>{parent.skill.name}</a></>}</nav>
       <details class="docs-disclosure browse-mobile" data-pagefind-ignore><summary>Browse method</summary><DocNavigation {document} {graph} /></details>
       <header class="doc-header">
-        <h1 class="page-title" id={titleHeading.id}><HeadlineText text={document.title} stop /><a class="heading-anchor" href={`#${titleHeading.id}`} aria-label={`Link to ${document.title}`} data-pagefind-ignore>#</a></h1>
+        <h1 class="page-title" id={titleHeading.id}><HeadlineText text={document.title} stop /></h1>
         {document.lineCounts && <p class="doc-note">{document.lineCounts.total} source lines, {document.lineCounts.body} after frontmatter · Always applied: <code class="sp-code-inline">{String(document.data.alwaysApply)}</code>.</p>}
         {document.kind === 'Philosophy' && <p class="doc-note">Human-readable background — lives in <code class="sp-code-inline">docs/philosophy.md</code> and is never auto-loaded into agent prompts.</p>}
       </header>
+      {owner && (
+        <div class="doc-actions" data-pagefind-ignore>
+          <AddSkill name={owner} label={parent ? `Add ${owner}` : 'Add to set'} wide />
+          {parent && <p class="doc-note">This reference loads with <a class="sp-link" href={parent.url}>{owner}</a> when a task needs it.</p>}
+        </div>
+      )}
       <SkillMetadata {document} />
       <div class="source-provenance" data-pagefind-ignore>
         <p><code class="sp-code-inline">{document.id}</code></p>
         <a class="sp-link" href={document.source.blobUrl} target="_blank" rel="noopener noreferrer">Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`${repositoryUrl}/edit/master/${encodePath(document.id)}`} target="_blank" rel="noopener noreferrer">Edit on GitHub</a> · <a class="sp-link" href={`/source/${encodePath(document.id)}`}>Raw Markdown</a>
       </div>
-      {hasToc && <details class="docs-disclosure toc-mobile" data-pagefind-ignore><summary>On this page</summary><DocNavigation {document} {graph} toc /></details>}
+      {hasToc && <details class="docs-disclosure toc" data-pagefind-ignore><summary>On this page</summary><DocNavigation {document} {graph} toc /></details>}
       <div class="doc-body prose" set:html={document.html} />
       {document.skill?.script && (
         <section class="related-content" data-pagefind-ignore>
@@ -56,6 +65,5 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
         </section>
       )}
     </article>
-    {hasToc && <aside class="docs-toc" data-pagefind-ignore><p>On this page</p><DocNavigation {document} {graph} toc /></aside>}
   </div>
 </SiteLayout>

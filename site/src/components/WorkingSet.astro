@@ -1,0 +1,54 @@
+---
+import { icon } from '@misty-step/brand/spine';
+import { getCatalog } from '../lib/home.mjs';
+import { getGraph } from '../lib/content.mjs';
+import { triggerOf } from '../lib/working-set.mjs';
+
+const graph = await getGraph();
+const skills = getCatalog().skills.map(({ name, path, sha256, description, category }) => ({
+  name, path, sha256, category, trigger: triggerOf(description), url: graph.byId.get(path).url,
+}));
+---
+<aside class="set" id="working-set" aria-labelledby="set-title" data-set data-state="empty" data-pagefind-ignore>
+  <div class="set-head">
+    <h2 class="set-title" id="set-title">Working set</h2>
+    <span class="set-count" data-set-count>0 skills</span>
+    <button class="set-expand" type="button" aria-expanded="false" aria-controls="set-body" data-set-expand>
+      <span data-set-expand-label>Show set</span>
+      <svg class="set-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+    </button>
+  </div>
+  <div class="set-body" id="set-body">
+    <p class="set-empty" data-set-empty>Describe a task or add a skill. The set follows you to every page.</p>
+    <ol class="set-list" role="list" data-set-list></ol>
+    <details class="set-digests" data-set-digests>
+      <summary>File digests</summary>
+      <pre class="set-hashes" tabindex="0" aria-label="SHA-256 file_hashes"><code data-set-hashes>{'{}'}</code></pre>
+    </details>
+    <div class="set-foot">
+      <p class="set-note">Runs with the <a href="/#install">spellbook CLI</a>.</p>
+      <button class="set-clear" type="button" data-set-clear>Clear set</button>
+    </div>
+  </div>
+  <div class="set-command">
+    <pre class="set-command-text" tabindex="0" aria-label="Command"><code data-set-command>Add a skill to build the command.</code></pre>
+    <button class="set-copy" type="button" disabled data-set-copy>
+      <span class="set-copy-icon" aria-hidden="true">
+        <Fragment set:html={icon('copy')} />
+        <Fragment set:html={icon('check')} />
+      </span>
+      <span data-set-copy-label>Copy</span>
+    </button>
+  </div>
+  <span class="sp-sr" role="status" aria-live="polite" data-set-status></span>
+  <template data-set-row>
+    <li class="set-row">
+      <a class="set-name" data-slot="name"></a>
+      <p class="set-trigger" data-slot="trigger"></p>
+      <button class="set-remove" type="button" data-set-remove>
+        <Fragment set:html={icon('x')} />
+      </button>
+    </li>
+  </template>
+  <script type="application/json" data-set-catalog set:html={JSON.stringify(skills).replaceAll('<', '\\u003c')} />
+</aside>

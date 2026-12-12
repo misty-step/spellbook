@@ -17,7 +17,7 @@
   function apply() {
     root.dataset.theme = mode;
     const dark = mode === 'dark' || (mode === 'auto' && system.matches);
-    meta.content = dark ? '#10141C' : '#F4F5F6';
+    meta.content = dark ? '#0E1115' : '#ECE7DB';
     const index = modes.indexOf(mode);
     button?.setAttribute('aria-label', `Theme is ${labels[index]}. Switch to ${labels[(index + 1) % modes.length]}.`);
   }

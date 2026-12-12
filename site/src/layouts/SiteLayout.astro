@@ -1,9 +1,7 @@
 ---
 import '@misty-step/brand/brand.css';
 import '@misty-step/brand/spine.css';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@misty-step/manaburn/manaburn.css';
 import '../styles/identity.css';
 import '../styles/site.css';
 import { HTML_ATTRS } from '@misty-step/brand/attrs';
@@ -12,6 +10,12 @@ import faviconSvg from '@misty-step/brand/identity/icons/favicon.svg?url';
 import favicon32 from '@misty-step/brand/identity/icons/favicon-32.png?url';
 import appIcon from '@misty-step/brand/identity/icons/app-180-ink.png?url';
 import ogCard from '../assets/og-spellbook.png?url';
+import serifFace from '@misty-step/manaburn/fonts/instrument-serif-latin-400-normal.woff2?url';
+import serifItalicFace from '@misty-step/manaburn/fonts/instrument-serif-latin-400-italic.woff2?url';
+import sansFace from '@misty-step/manaburn/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
+import sansMediumFace from '@misty-step/manaburn/fonts/ibm-plex-sans-latin-500-normal.woff2?url';
+import monoFace from '@misty-step/manaburn/fonts/ibm-plex-mono-latin-400-normal.woff2?url';
+import WorkingSet from '../components/WorkingSet.astro';
 import { home } from '../copy/home.mjs';
 import { canonical, release, repositoryUrl } from '../lib/release.mjs';
 import { getGraph } from '../lib/content.mjs';
@@ -25,18 +29,16 @@ const {
   noindex = false,
 } = Astro.props;
 const nav = [
+  { href: '/find/', label: 'Find' },
   { href: '/library/', label: 'Library' },
-  { href: '/catalog.json', label: 'Catalog' },
-  { href: repositoryUrl, label: 'GitHub' },
+  { href: '/search/', label: 'Search' },
 ];
 const footer = [
-  { href: 'https://mistystep.io', label: 'Misty Step' },
-  { href: repositoryUrl, label: 'GitHub' },
-  { href: '/library/', label: 'Library' },
-  { href: '/library/core/', label: 'Core' },
+  { href: '/library/core/', label: 'Core rules' },
   { href: '/philosophy/', label: 'Philosophy' },
-  { href: '/search/', label: 'Search' },
-  { href: '/find/', label: 'Find a skill' },
+  { href: '/catalog.json', label: 'Catalog' },
+  { href: repositoryUrl, label: 'GitHub' },
+  { href: 'https://mistystep.io', label: 'Misty Step' },
 ];
 const selected = (href) => (href !== '/' && !href.startsWith('/#') && path.startsWith(href) ? 'page' : undefined);
 const externalLinkAttrs = (href) => (
@@ -56,9 +58,10 @@ const url = new URL(path, canonical);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F4F5F6" />
+    <meta name="theme-color" content="#ECE7DB" />
     <script is:inline src="/error-beacon.js"></script>
     <script is:inline src="/theme-init.js"></script>
+    {[serifFace, serifItalicFace, sansFace, sansMediumFace, monoFace].map((face) => <link rel="preload" href={face} as="font" type="font/woff2" crossorigin />)}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta data-pagefind-filter="section[content]" content={section} />
@@ -82,7 +85,7 @@ const url = new URL(path, canonical);
   <body>
     <a class="sp-skip" href="#main">Skip to content</a>
     <header class="masthead" data-pagefind-ignore>
-      <div class="frame masthead-bar">
+      <div class="masthead-bar">
         <Fragment set:html={masthead} />
         <nav class="masthead-links" aria-label="Primary">
           {nav.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)} aria-current={selected(link.href)}>{link.label}</a>)}
@@ -102,14 +105,16 @@ const url = new URL(path, canonical);
         </div>
       </div>
     </header>
-    <main id="main" tabindex="-1" data-pagefind-body={!noindex || undefined} data-pagefind-ignore={noindex ? 'all' : undefined}><slot /></main>
+    <div class="shell">
+      <main id="main" tabindex="-1" data-pagefind-body={!noindex || undefined} data-pagefind-ignore={noindex ? 'all' : undefined}><slot /></main>
+      <WorkingSet />
+    </div>
     <footer class="site-foot" data-pagefind-ignore>
-      <div class="frame site-foot-grid">
-        <p class="site-foot-line">{home.footer.line}</p>
+      <div class="site-foot-bar">
         <nav class="site-foot-links" aria-label="Footer">{footer.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)}>{link.label}</a>)}</nav>
-        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Method package <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href="/release.json">Release record</a></p>
+        <p class="site-foot-release"><span>{home.footer.line}</span> <span>Source <a href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · package <code>{release.version}</code> · <a href="/release.json">release record</a></span></p>
       </div>
     </footer>
-    <script>import '../scripts/site.mjs';</script>
+    <script>import '../scripts/site.mjs'; import '../scripts/working-set.mjs';</script>
   </body>
 </html>
