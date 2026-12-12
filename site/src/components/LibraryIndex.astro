@@ -1,0 +1,105 @@
+---
+// The typeset library: every skill numbered once, grouped by purpose.
+// mode "index" is the home page, "contents" adds each skill's references and the rest of the shelf,
+// "rail" is the compact position marker that stays beside a skill or reference while it is read.
+const { library, mode = 'index', currentUrl = '', currentSkill = null } = Astro.props;
+const refs = (skill) => skill.references.length;
+const refLabel = (n) => `${n} ${n === 1 ? 'reference' : 'references'}`;
+const searchText = (skill) => [skill.name, skill.purpose, skill.description, ...skill.references.flatMap((ref) => [ref.name, ref.title])].join(' ').toLowerCase();
+const matchData = (skill) => JSON.stringify(skill.references.map((ref) => [ref.name, ref.title, ref.url]));
+---
+{mode === 'rail' ? (
+  <nav class="rail-index" aria-label="Library index">
+    {library.purposes.map((purpose) => (
+      <div class="rail-group">
+        <p class="rail-purpose">{purpose.label}</p>
+        <ol class="rail-list" role="list">
+          {purpose.skills.map((skill) => (
+            <li>
+              <a class="rail-link" href={skill.url} aria-current={skill.url === currentUrl ? 'page' : skill.name === currentSkill ? 'true' : undefined}><span class="no">{skill.number}</span><span>{skill.name}</span></a>
+              {skill.name === currentSkill && refs(skill) > 0 && (
+                <ol class="rail-refs" role="list">
+                  {skill.references.map((ref) => <li><a class="rail-link" href={ref.url} aria-current={ref.url === currentUrl ? 'page' : undefined}>{ref.name}</a></li>)}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <div class="rail-group">
+      <p class="rail-purpose">Shelf</p>
+      <ul class="rail-list" role="list">
+        {library.shelf.map((item) => <li><a class="rail-link" href={item.url} aria-current={item.url === currentUrl ? 'page' : undefined}>{item.title}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+) : (
+  <div class="index" data-index>
+    <form class="filter" role="search" action={mode === 'contents' ? '/library/' : '/'} method="get" data-index-filter data-primary-task>
+      <label class="filter-label" for={`${mode}-q`}>Filter by purpose, name or trigger</label>
+      <div class="filter-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <input class="filter-input" id={`${mode}-q`} name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="review, images, evals…" aria-describedby={`${mode}-status`} />
+        <kbd class="filter-key" aria-hidden="true">/</kbd>
+      </div>
+      <div class="purposes" role="group" aria-label="Purpose">
+        <button type="button" class="purpose-chip" data-purpose="" aria-pressed="true">All <span class="no">{library.total}</span></button>
+        {library.purposes.map((purpose) => <button type="button" class="purpose-chip" data-purpose={purpose.id} aria-pressed="false">{purpose.label} <span class="no">{purpose.skills.length}</span></button>)}
+      </div>
+      <p class="filter-status" id={`${mode}-status`} role="status" aria-live="polite" data-index-status>{library.total} skills</p>
+    </form>
+    <div class="index-body">
+      {library.purposes.map((purpose) => (
+        <section class="purpose" aria-labelledby={`${mode}-${purpose.id}`} data-purpose-group={purpose.id}>
+          <h2 class="purpose-title" id={`${mode}-${purpose.id}`}>{purpose.label}</h2>
+          <ol class="entries" role="list">
+            {purpose.skills.map((skill) => (
+              <li class="entry" data-entry data-purpose={purpose.id} data-search={searchText(skill)} data-detail={skill.detail} data-refs={matchData(skill)}>
+                <span class="no entry-no" aria-hidden="true">{skill.number}</span>
+                <div class="entry-main">
+                  <h3 class="entry-name"><a href={skill.url}>{skill.name}</a></h3>
+                  <p class="entry-trigger">{skill.head}</p>
+                  <p class="entry-match" data-entry-match hidden></p>
+                  {mode === 'contents' && refs(skill) > 0 && (
+                    <ul class="entry-refs" role="list">{skill.references.map((ref) => <li><a href={ref.url}>{ref.name}</a></li>)}</ul>
+                  )}
+                </div>
+                <span class="entry-meta">{refs(skill) > 0 ? refLabel(refs(skill)) : 'SKILL.md'}</span>
+                <button class="add" type="button" data-select-skill={skill.name} aria-pressed="false" aria-label={`Add ${skill.name} to selection`}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="add-plus" d="M12 5v14M5 12h14" /><path class="add-check" d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  <span class="add-label">Add</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      {mode === 'contents' && (
+        <section class="purpose" aria-labelledby="contents-shelf">
+          <h2 class="purpose-title" id="contents-shelf">Shelf</h2>
+          <ol class="entries" role="list">
+            {library.shelf.map((item) => (
+              <li class="entry entry-shelf">
+                <span class="no entry-no" aria-hidden="true"></span>
+                <div class="entry-main">
+                  <h3 class="entry-name"><a href={item.url}>{item.title}</a></h3>
+                  <p class="entry-trigger"><code>{item.file}</code></p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <div class="empty" data-index-empty hidden>
+        <p class="empty-title">No skill mentions “<span data-index-term></span>”.</p>
+        <p class="empty-note">The finder reads each skill’s full text against a described task, and search covers every page.</p>
+        <div class="actions">
+          <a class="mb-pill" href="/find/" data-index-find>Ask the finder</a>
+          <a class="mb-pill mb-pill-secondary" href="/search/" data-index-search>Search every page</a>
+          <button class="text-button" type="button" data-index-clear>Clear filter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}

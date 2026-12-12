@@ -14,10 +14,6 @@
     "serve": "wrangler dev --local --var ENVIRONMENT:local"
   },
   "dependencies": {
-    "@fontsource-variable/ibm-plex-sans": "5.3.0",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/instrument-serif": "5.3.0",
-    "@misty-step/brand": "https://github.com/misty-step/aesthetic/releases/download/brand-v0.3.0/misty-step-brand-0.3.0.tgz",
     "astro": "7.4.14",
     "github-slugger": "2.0.0",
     "rehype-raw": "7.0.0",

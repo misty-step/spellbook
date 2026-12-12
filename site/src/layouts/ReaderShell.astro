@@ -1,0 +1,48 @@
+---
+// Reading surface for skills, references, core, philosophy and tools. The library index stays beside the
+// text (a rail on wide screens, one button away on phones) with the current skill marked and the selection under it.
+import SiteLayout from './SiteLayout.astro';
+import LibraryIndex from '../components/LibraryIndex.astro';
+import SelectionPanel from '../components/SelectionPanel.astro';
+const { title, description, section, path, library, position = null, toc = [] } = Astro.props;
+const chevron = (d) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+---
+<SiteLayout {title} {description} {section} {path}>
+  <div class="reader" data-reader>
+    <nav class="position" aria-label="Position in library" data-pagefind-ignore>
+      <button class="position-toggle" type="button" aria-expanded="false" aria-controls="reader-rail" data-rail-toggle>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+        <span>Index</span>
+      </button>
+      {position ? (
+        <p class="position-where">
+          <span class="no">{position.skill.number}<span class="position-total">/{library.total}</span></span>
+          <span class="position-purpose">{position.skill.purpose}</span>
+          {position.reference ? <a href={position.skill.url}>{position.skill.name}</a> : <span class="position-name">{position.skill.name}</span>}
+          {position.reference && <span class="position-ref">{position.reference.name}</span>}
+        </p>
+      ) : (
+        <p class="position-where"><span class="position-purpose">Shelf</span><span class="position-name">{title}</span></p>
+      )}
+      {position && (
+        <div class="position-step">
+          {position.previous ? <a class="step" href={position.previous.url} aria-label={`Previous skill: ${position.previous.name}`}><Fragment set:html={chevron('m15 6-6 6 6 6')} /></a> : <span class="step" aria-hidden="true"></span>}
+          {position.next ? <a class="step" href={position.next.url} aria-label={`Next skill: ${position.next.name}`}><Fragment set:html={chevron('m9 6 6 6-6 6')} /></a> : <span class="step" aria-hidden="true"></span>}
+        </div>
+      )}
+    </nav>
+    <aside class="rail" id="reader-rail" data-rail data-pagefind-ignore>
+      <LibraryIndex {library} mode="rail" currentUrl={path} currentSkill={position?.skill.name} />
+      <SelectionPanel id="selection" heading="h2" />
+    </aside>
+    <article class="doc">
+      <slot />
+    </article>
+    {toc.length > 0 && (
+      <aside class="toc" data-pagefind-ignore>
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list" role="list">{toc.map((heading) => <li data-depth={heading.depth}><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ul>
+      </aside>
+    )}
+  </div>
+</SiteLayout>

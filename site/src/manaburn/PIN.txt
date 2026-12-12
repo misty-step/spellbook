@@ -1,0 +1,20 @@
+Vendored unchanged from misty-step/manaburn src/ at 7b9a23964cee00e191921bbcb4acbefa657a6b55 (manaburn-playground, package 0.2.0).
+public/theme-init.js carries the same bootstrap. Refresh by copying src/ again and regenerating this manifest.
+
+c2c9f14bbb6553ae6cc4a5055fb2c0ca99fa1d1e6b4a962e5ec6db5421845cda  ./field.mjs
+08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7  ./fonts/ibm-plex-mono-latin-400-normal.woff2
+01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22  ./fonts/ibm-plex-mono-latin-500-normal.woff2
+3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e  ./fonts/ibm-plex-sans-latin-400-normal.woff2
+0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203  ./fonts/ibm-plex-sans-latin-500-normal.woff2
+8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f  ./fonts/ibm-plex-sans-latin-600-normal.woff2
+5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7  ./fonts/instrument-serif-latin-400-italic.woff2
+5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31  ./fonts/instrument-serif-latin-400-normal.woff2
+d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd  ./fonts/OFL-IBMPlex.txt
+b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74  ./fonts/OFL-InstrumentSerif.txt
+a3f92abf1e490fb98f5e29e46f25c47e275f645dace79d8d8a73766164b69af5  ./LICENSE
+15c661c6864b1a588535462a549a003cf1764e839617b44a94c3a84c48e05d62  ./manaburn.css
+2058220aedfae80dac0956804d5f1654dea4bd48b03d4d41fd9ae445aa9974bd  ./mark-dark.svg
+f27f294cb387b23a93b1cfbb74a3ce98825a39c415c2dd64276ba5887f4663a1  ./mark.svg
+46419ed1112ac0ed00573465a86537abaeeb02acd14a599bb574edcc23058a33  ./primitives.css
+c9158c2d69e32cc27e0a5a240e62e04407864a664b449b76885a36bab089ab2b  ./springs.mjs
+ee42d127123fa7a7f9824d67a02579ef2cb63491120ec75dda55fab117b899b6  ./theme.mjs

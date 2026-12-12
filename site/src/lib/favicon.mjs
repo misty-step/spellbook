@@ -1,12 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 import { repoRoot } from './release.mjs';
 
 // Browsers request /favicon.ico implicitly on routes with no <link rel="icon">, such as raw Markdown.
-// Wrap the brand's own PNG favicons in an ICO container so that request resolves to the brand icon.
+// Wrap the 16px and 32px Manaburn-mark PNGs (rendered by scripts/render-og-card.mjs) in an ICO container.
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-const BRAND_ICONS = ['favicon-16.png', 'favicon-32.png'];
+const ICONS = ['favicon-16.png', 'favicon-32.png'].map((name) => path.join(repoRoot, 'site/src/assets', name));
 
 export function pngIco(pngs) {
   if (!pngs.length) throw new Error('ICO needs at least one PNG image');
@@ -34,6 +33,5 @@ export function pngIco(pngs) {
 }
 
 export function brandFavicon() {
-  const require = createRequire(path.join(repoRoot, 'site', 'package.json'));
-  return pngIco(BRAND_ICONS.map((name) => readFileSync(require.resolve(`@misty-step/brand/identity/icons/${name}`))));
+  return pngIco(ICONS.map((url) => readFileSync(url)));
 }

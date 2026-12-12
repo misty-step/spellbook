@@ -1,0 +1,10 @@
+---
+// "On this page" for widths without the contents column; placed after the head so the title leads.
+const { toc = [] } = Astro.props;
+---
+{toc.length > 0 && (
+  <details class="toc-inline" data-pagefind-ignore>
+    <summary>On this page</summary>
+    <ul class="toc-list" role="list">{toc.map((heading) => <li data-depth={heading.depth}><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ul>
+  </details>
+)}

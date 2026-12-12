@@ -1,103 +1,42 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import HeadlineText from '../components/HeadlineText.astro';
-import SkillComposer from '../components/SkillComposer.astro';
+import LibraryIndex from '../components/LibraryIndex.astro';
+import SelectionPanel from '../components/SelectionPanel.astro';
 import { getGraph } from '../lib/content.mjs';
 import { getHome } from '../lib/home.mjs';
-import '../styles/home.css';
+import { getLibrary } from '../lib/library.mjs';
 const graph = await getGraph();
 const page = getHome(graph);
-const { hero, sections: { catalog, skills, core, check, install, philosophy } } = page;
-const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0;
+const library = getLibrary(graph);
+const { install } = page.sections;
 ---
-<SiteLayout title={page.title} description={hero.sub}>
-  <section class="hero" aria-labelledby="home-title">
-    <div class="frame hero-grid">
-      <div class="hero-copy">
-        <h1 id="home-title"><span>{hero.headline[0]}</span>{' '}<span><HeadlineText text={hero.headline[1]} /></span></h1>
-        <p class="hero-sub">{hero.sub}</p>
-        <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
-      </div>
-      <div class="hero-stage" id="catalog"><SkillComposer catalog={catalog} /></div>
+<SiteLayout title={page.title} description={page.hero.sub} field>
+  <div class="home">
+    <header class="home-intro" data-calm>
+      <h1 class="home-title">{page.index.title}</h1>
+      <p class="home-sub">{page.index.sub}</p>
+    </header>
+    <div class="home-grid">
+      <LibraryIndex {library} mode="index" />
+      <aside class="home-side">
+        <SelectionPanel id="selection" />
+        <section class="install" id="install" aria-labelledby="install-title">
+          <h2 class="side-title" id="install-title">{page.index.install}</h2>
+          <ul class="install-list" role="list">
+            {install.tabs.map((tab) => (
+              <li class="install-row">
+                <p class="install-name">{tab.name}</p>
+                <div class="command">
+                  <pre class="command-text" tabindex="0" aria-label={`${tab.name} commands`}><code>{tab.lines.join('\n')}</code></pre>
+                  <button class="mb-pill mb-pill-secondary command-copy" type="button" data-copy aria-label={`Copy ${tab.name} commands`}>Copy</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="install-note">{page.index.pluginNote}</p>
+          <p class="mb-sr" role="status" data-copy-status></p>
+        </section>
+      </aside>
     </div>
-  </section>
-  <div class="frame">
-    <section class="home-section" id="skills">
-      <div class="section-head">
-        <h2><HeadlineText text={skills.title} /></h2>
-        <p class="section-intro">{skills.intro}</p>
-        <div class="actions"><a class="sp-link" href={skills.library.href}>{skills.library.label}</a></div>
-      </div>
-      <div class="skill-groups">
-        {skills.groups.map(([category, entries]) => (
-          <div class="skill-group">
-            <h3>{category}</h3>
-            <ul role="list">
-              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a>{refs(skill) > 0 && <span class="skill-ref-count"> · {refs(skill)} {refs(skill) === 1 ? 'reference' : 'references'}</span>}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="home-section home-split" id="core">
-      <div class="section-head">
-        <h2><HeadlineText text={core.title} /></h2>
-        {core.intro && <p class="section-intro">{core.intro}</p>}
-        <div class="actions"><a class="sp-secondary" href={core.source.href}>Read {core.source.label}</a></div>
-      </div>
-      <figure class="core-figure">
-        <pre class="sp-code core-code" tabindex="0"><code>{core.lines.join('\n')}</code></pre>
-        <figcaption>{core.caption} <a class="sp-link" href={core.commitUrl} target="_blank" rel="noopener noreferrer">{core.source.label} at <code>{core.commit}</code></a>.</figcaption>
-      </figure>
-    </section>
-
-    <section class="home-section home-split" id="check">
-      <div class="section-head">
-        <h2><HeadlineText text={check.title} /></h2>
-        <p class="section-intro">{check.intro}</p>
-        <div class="actions">
-          <a class="sp-button" href={check.primary.href}>{check.primary.label}</a>
-          <a class="sp-secondary" href={check.secondary.href}>{check.secondary.label}</a>
-        </div>
-      </div>
-      <figure class="core-figure">
-        <pre class="sp-code check-sample" tabindex="0"><code>{check.sample}</code></pre>
-        <figcaption>Live build-time output of <a class="sp-link" href="/tools/misty-check/"><code>misty-check.mjs</code></a> against this repository.</figcaption>
-      </figure>
-    </section>
-
-    <section class="home-section home-split" id="install">
-      <div class="section-head">
-        <h2><HeadlineText text={install.title} /></h2>
-        <p class="section-intro">{install.intro}</p>
-      </div>
-      <div class="install">
-        <div class="sp-tabs" role="tablist" aria-label="Choose your harness">
-          {install.tabs.map((tab, index) => (
-            <button type="button" role="tab" class="sp-tab" id={`install-tab-${tab.id}`} aria-controls={`install-panel-${tab.id}`} aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1}>{tab.name}</button>
-          ))}
-        </div>
-        {install.tabs.map((tab, index) => (
-          <div class="sp-tabpanel install-panel" role="tabpanel" id={`install-panel-${tab.id}`} aria-labelledby={`install-tab-${tab.id}`} hidden={index !== 0}>
-            <div class="install-command">
-              <pre class="sp-code" tabindex="0" aria-label={`${tab.name} install commands`}><code>{tab.lines.join('\n')}</code></pre>
-              <button class="sp-secondary copy" type="button" data-copied={install.copied} data-failed={install.copyFailed}>{install.copy}</button>
-            </div>
-            <p class="install-note">{tab.note}</p>
-          </div>
-        ))}
-        <span class="sp-sr" role="status" data-copy-status></span>
-      </div>
-    </section>
-
-    <section class="home-section home-close" id="philosophy">
-      <h2><HeadlineText text={philosophy.title} /></h2>
-      <p class="section-intro">{philosophy.body}</p>
-      <div class="actions">
-        <a class="sp-button" href={philosophy.primary.href}>{philosophy.primary.label}</a>
-        <a class="sp-secondary" href={philosophy.secondary.href} target="_blank" rel="noopener noreferrer">{philosophy.secondary.label}</a>
-      </div>
-    </section>
   </div>
 </SiteLayout>

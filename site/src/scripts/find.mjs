@@ -1,7 +1,7 @@
 // The skill finder sends one task to /api/find and shows the ranked reply.
 // Every submission ends in exactly one shown state. A newer submission aborts
 // the older request, so a late reply can never overwrite the page.
-import { setInvalid } from '@misty-step/brand/spine';
+import { knownSkill, syncToggles } from './selection.mjs';
 
 const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : null);
 
@@ -28,6 +28,15 @@ export function resultAnchor(name, value, base = location.href, create = (tag) =
 const form = typeof document !== 'undefined' ? document.querySelector('[data-find-form]') : null;
 if (form) {
 const field = form.elements.namedItem('q');
+const error = document.getElementById(field.getAttribute('aria-describedby'));
+const browse = form.querySelector('[data-find-browse]');
+// The task stays in the field; an inline message under it explains anything it cannot accept.
+function setInvalid(input, message) {
+  if (message) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+  error.textContent = message ?? '';
+  error.hidden = !message;
+}
 const status = document.querySelector('[data-find-status]');
 const elapsed = document.querySelector('[data-find-elapsed]');
 const note = document.querySelector('[data-find-note]');
@@ -35,6 +44,7 @@ const run = document.querySelector('[data-find-run]');
 const list = document.querySelector('[data-find-results]');
 const more = document.querySelector('[data-find-more]');
 const announcer = document.querySelector('[data-find-announce]');
+const rankedFor = document.querySelector('[data-find-for]');
 const templates = new Map([...document.querySelectorAll('template[data-find-template]')].map((node) => [node.dataset.findTemplate, node.content.firstElementChild]));
 
 const MAX_QUERY_LENGTH = Number(field.dataset.maxLength);
@@ -82,13 +92,17 @@ function parse(raw) {
   }
 }
 
+// Recovery that never depends on the finder: the index filtered by the same words.
 function library() {
   const link = document.createElement('a');
-  link.className = 'sp-link';
-  link.href = '/library/';
-  link.textContent = 'Browse the library';
+  link.href = indexFor(field.value.trim());
+  link.textContent = 'Filter the index instead';
   return link;
 }
+const indexFor = (query) => {
+  const word = (query.match(/[\p{L}\p{N}-]+/gu) ?? []).sort((a, b) => b.length - a.length)[0];
+  return word ? `/?${new URLSearchParams({ q: word.toLowerCase() })}` : '/';
+};
 
 function say(tone, ...parts) {
   if (tone) status.dataset.tone = tone;
@@ -106,6 +120,7 @@ function reset() {
   run.hidden = true;
   list.removeAttribute('aria-busy');
   list.replaceChildren();
+  rankedFor.hidden = true;
   announcer.textContent = '';
   setInvalid(field, null);
 }
@@ -212,6 +227,8 @@ function settle(reply, timedOut) {
 // Only scored < total makes a partial ranking. Degraded model or cost metadata alone does not mean skills are missing.
 function show(reply, why) {
   ranked = reply.results;
+  rankedFor.replaceChildren('Ranked for ', Object.assign(document.createElement('q'), { textContent: pending?.query ?? field.value.trim() }));
+  rankedFor.hidden = false;
   page();
   note.hidden = false;
   const scored = reply.scored ?? ranked.length;
@@ -223,6 +240,7 @@ function show(reply, why) {
 function page() {
   const batch = ranked.slice(shown, shown + PAGE_SIZE);
   list.append(...batch.map(entry));
+  syncToggles(list);
   shown += batch.length;
   more.hidden = shown >= ranked.length;
 }
@@ -230,7 +248,9 @@ function page() {
 function entry(result) {
   const item = clone('result');
   const name = text(result.name) ?? text(result.id) ?? '';
-  const link = resultAnchor(name, result.url);
+  const local = knownSkill(name);
+  // A skill this site ships opens here, on this origin, where the selection lives.
+  const link = resultAnchor(name, local?.url ?? result.url);
   const title = slot(item, 'name');
   if (link) title.append(link);
   else title.textContent = name;
@@ -239,6 +259,15 @@ function entry(result) {
   slot(item, 'percent').textContent = closeness === null ? 'Not scored' : `${Math.round(closeness * 100)}%`;
   if (closeness === null) slot(item, 'bar').remove();
   else slot(item, 'bar').value = Math.min(Math.max(closeness, 0), 1);
+
+  const where = slot(item, 'where');
+  if (local) where.textContent = `${local.number} · ${local.purpose} · ${local.refs === 0 ? 'SKILL.md only' : local.refs === 1 ? '1 reference' : `${local.refs} references`}`;
+  else where.remove();
+  const add = slot(item, 'add');
+  if (local) {
+    add.dataset.selectSkill = name;
+    add.setAttribute('aria-label', `Add ${name} to selection`);
+  } else add.remove();
 
   const description = text(result.description);
   if (description) slot(item, 'description').textContent = description;
@@ -310,6 +339,7 @@ form.addEventListener('submit', (event) => {
     reject(`Shorten the task to ${count(MAX_QUERY_LENGTH)} characters or fewer. It has ${count(query.length)}.`);
   } else {
     history.replaceState(null, '', `${location.pathname}?${new URLSearchParams({ q: query })}`);
+    browse.href = indexFor(query);
     find(query);
   }
 });

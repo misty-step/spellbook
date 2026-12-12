@@ -1,50 +1,64 @@
 ---
-import { icon, statusIcon } from '@misty-step/brand/spine';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import HeadlineText from '../../components/HeadlineText.astro';
+import SelectionPanel from '../../components/SelectionPanel.astro';
 import { MAX_QUERY_LENGTH } from '../../lib/skill-search.mjs';
-import '../../styles/find.css';
-const intro = 'Describe a task. Jev ranks every skill spellbook ships or recommends by how well it fits.';
+const intro = 'Describe the task. Jev reads every skill’s trigger and core text and ranks how directly each one helps.';
+const icon = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 ---
 <SiteLayout title="Find a skill" section="Find" description={intro} noindex>
-  <div class="frame tool">
-    <div class="tool-panel">
-      <h1 class="page-title"><HeadlineText text="Find a skill" stop /></h1>
-      <p class="lede">{intro}</p>
-      <form class="sp-card tool-form find-form" action="/find/" method="get" role="search" novalidate data-find-form>
-        <div class="sp-field"><label class="sp-label" for="find-q">Task</label><textarea class="sp-input" id="find-q" name="q" rows="3" autocomplete="off" enterkeyhint="search" data-max-length={MAX_QUERY_LENGTH} placeholder="Try “review a pull request for security issues”"></textarea><p class="sp-field-note" id="find-q-error" hidden></p></div>
-        <button class="sp-button" type="submit">Find skills</button>
+  <div class="tool">
+    <div class="tool-side">
+      <h1 class="tool-title">Find a skill</h1>
+      <p class="tool-lede">{intro}</p>
+      <form class="ask" action="/find/" method="get" role="search" novalidate data-find-form data-primary-task>
+        <label class="filter-label" for="find-q">Task</label>
+        <textarea class="ask-input" id="find-q" name="q" rows="3" autocomplete="off" enterkeyhint="search" aria-describedby="find-q-error" data-max-length={MAX_QUERY_LENGTH} placeholder="Review a pull request for security issues"></textarea>
+        <p class="field-error" id="find-q-error" hidden></p>
+        <div class="ask-actions">
+          <button class="mb-pill" type="submit">Find skills</button>
+          <a class="quiet-link" href="/" data-find-browse>Browse the index</a>
+        </div>
       </form>
-      <noscript><p class="status">The skill finder needs JavaScript. <a class="sp-link" href="/library/">Browse the library</a> instead.</p></noscript>
+      <noscript><p class="tool-status">The skill finder needs JavaScript. <a href="/">Browse the index</a> instead.</p></noscript>
       <div class="find-summary">
-        <p class="status"><span role="status" aria-live="polite" data-find-status></span><span class="find-elapsed" aria-hidden="true" data-find-elapsed></span></p>
-        <p class="status" data-find-note hidden>Closeness is Jev’s judgment of relevance, not of correctness.</p>
-        <p class="status find-run" data-find-run hidden></p>
+        <p class="tool-status"><span role="status" aria-live="polite" data-find-status></span> <span class="find-elapsed mb-meta" aria-hidden="true" data-find-elapsed></span></p>
+        <p class="tool-note" data-find-note hidden>Closeness is Jev’s judgment of fit, not of correctness.</p>
+        <p class="tool-note mb-meta find-run" data-find-run hidden></p>
       </div>
+      <SelectionPanel id="selection" />
     </div>
-    <div class="tool-results find-results">
-      <ol class="sp-ranked" aria-label="Ranked skills" data-find-results></ol>
-      <button class="sp-secondary tool-more" type="button" data-find-more hidden>Show more skills</button>
-      <span class="sp-sr" role="status" data-find-announce></span>
+    <div class="tool-main">
+      <p class="ranked-for" data-find-for hidden></p>
+      <ol class="ranked" role="list" aria-label="Ranked skills" data-find-results></ol>
+      <button class="mb-pill mb-pill-secondary tool-more" type="button" data-find-more hidden>Show more skills</button>
+      <span class="mb-sr" role="status" data-find-announce></span>
+      <SelectionPanel id="selection-after" />
       <template data-find-template="result">
-        <li class="sp-ranked-result">
-          <h2 class="sp-ranked-name" data-slot="name"></h2>
-          <p class="sp-closeness"><meter min="0" max="1" value="0" aria-hidden="true" data-slot="bar"></meter><span><span class="sp-sr">Closeness </span><span data-slot="percent"></span></span></p>
-          <p class="sp-ranked-description" data-slot="description"></p>
-          <div class="sp-ranked-source">
-            <span class="sp-tag find-source" data-slot="source"><span data-slot="pack"></span><code data-slot="pin"></code></span>
-            <div class="find-commands" data-slot="commands"></div>
+        <li class="ranked-item">
+          <div class="ranked-head">
+            <h2 class="ranked-name" data-slot="name"></h2>
+            <p class="closeness"><meter min="0" max="1" value="0" aria-hidden="true" data-slot="bar"></meter><span><span class="mb-sr">Closeness </span><span data-slot="percent"></span></span></p>
           </div>
+          <p class="ranked-where mb-meta" data-slot="where"></p>
+          <p class="ranked-trigger" data-slot="description"></p>
+          <div class="ranked-actions">
+            <button class="add" type="button" data-slot="add" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="add-plus" d="M12 5v14M5 12h14" /><path class="add-check" d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              <span class="add-label">Add</span>
+            </button>
+            <span class="ranked-source mb-meta" data-slot="source"><span data-slot="pack"></span> <code data-slot="pin"></code></span>
+          </div>
+          <div class="ranked-commands" data-slot="commands"></div>
         </li>
       </template>
       <template data-find-template="command">
-        <div class="sp-command find-command"><code data-slot="text"></code><button class="sp-ghost" type="button" data-find-copy><Fragment set:html={icon('copy')} /><span data-slot="label">Copy</span><span class="sp-sr" data-slot="what"></span></button></div>
+        <div class="command"><pre class="command-text" tabindex="0"><code data-slot="text"></code></pre><button class="mb-pill mb-pill-secondary command-copy" type="button" data-find-copy><Fragment set:html={icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')} /><span data-slot="label">Copy</span><span class="mb-sr" data-slot="what"></span></button></div>
       </template>
       <template data-find-template="placeholder">
-        <li class="find-placeholder" aria-hidden="true"><span class="sp-skeleton find-skeleton-title"></span><span class="sp-skeleton find-skeleton-bar"></span><span class="sp-skeleton find-skeleton-short"></span></li>
+        <li class="ranked-placeholder" aria-hidden="true"><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-bar"></span><span class="skeleton skeleton-line"></span></li>
       </template>
-      <template data-find-template="warn"><Fragment set:html={statusIcon('warn')} /></template>
-      <template data-find-template="err"><Fragment set:html={statusIcon('err')} /></template>
+      <template data-find-template="warn"><Fragment set:html={icon('<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/>')} /></template>
+      <template data-find-template="err"><Fragment set:html={icon('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>')} /></template>
     </div>
   </div>
   <script>import '../../scripts/find.mjs';</script>

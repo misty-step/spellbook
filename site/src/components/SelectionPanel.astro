@@ -1,0 +1,26 @@
+---
+// The working set: skills in the order chosen, the exact CLI command for them, and their digests on demand.
+// src/scripts/selection.mjs fills every panel on the page from one stored selection.
+const { id = 'selection', heading = 'h2' } = Astro.props;
+const Heading = heading;
+---
+<section class="selection" id={id} aria-labelledby={`${id}-title`} data-selection>
+  <div class="selection-head">
+    <Heading class="selection-title" id={`${id}-title`}>Selection</Heading>
+    <span class="selection-count" data-selection-count>No skills</span>
+    <button class="text-button" type="button" data-selection-clear hidden>Clear</button>
+  </div>
+  <p class="selection-empty" data-selection-empty>Add skills from the index to build one command.</p>
+  <ol class="selection-list" role="list" data-selection-list></ol>
+  <div class="command" data-selection-command-row hidden>
+    <pre class="command-text" tabindex="0" aria-label="Compose command"><code data-selection-command></code></pre>
+    <button class="mb-pill command-copy" type="button" data-selection-copy>Copy command</button>
+  </div>
+  <p class="selection-status" role="status" aria-live="polite" data-selection-status></p>
+  <details class="digests" data-selection-digests hidden>
+    <summary>File digests</summary>
+    <p class="digests-note">The SHA-256 of each SKILL.md, as <code>file_hashes</code> in the command’s JSON.</p>
+    <pre class="digests-code" tabindex="0"><code data-selection-hashes></code></pre>
+  </details>
+  <noscript><p class="selection-empty">Choosing skills needs JavaScript. Run <code>spellbook compose --skills misty,verify --json</code> with any list.</p></noscript>
+</section>

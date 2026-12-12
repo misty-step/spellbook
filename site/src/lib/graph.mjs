@@ -321,7 +321,7 @@ export async function createGraph(entries) {
     byId: new Map(documents.map((doc) => [doc.id, doc])),
     byUrl: new Map(),
     specialRoutes: new Map([
-      ['/', new Set(['skills', 'core', 'check', 'install', 'philosophy'])],
+      ['/', new Set(['install', 'selection'])],
       ['/library/', new Set()],
       ...TOOL_SCRIPTS.map((tool) => [tool.url, new Set()]),
       ['/search/', new Set()],

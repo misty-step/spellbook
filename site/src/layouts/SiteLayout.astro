@@ -1,71 +1,60 @@
 ---
-import '@misty-step/brand/brand.css';
-import '@misty-step/brand/spine.css';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '../styles/identity.css';
+import '../manaburn/manaburn.css';
+import '../manaburn/primitives.css';
 import '../styles/site.css';
-import { HTML_ATTRS } from '@misty-step/brand/attrs';
-import { MARK_SVG } from '@misty-step/brand/mark';
-import faviconSvg from '@misty-step/brand/identity/icons/favicon.svg?url';
-import favicon32 from '@misty-step/brand/identity/icons/favicon-32.png?url';
-import appIcon from '@misty-step/brand/identity/icons/app-180-ink.png?url';
+import markLight from '../manaburn/mark.svg?url';
+import markDark from '../manaburn/mark-dark.svg?url';
+import favicon32 from '../assets/favicon-32.png?url';
+import appIcon from '../assets/app-180.png?url';
 import ogCard from '../assets/og-spellbook.png?url';
+import serif from '../manaburn/fonts/instrument-serif-latin-400-normal.woff2?url';
+import serifItalic from '../manaburn/fonts/instrument-serif-latin-400-italic.woff2?url';
+import sans from '../manaburn/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
+import sansMedium from '../manaburn/fonts/ibm-plex-sans-latin-500-normal.woff2?url';
+import mono from '../manaburn/fonts/ibm-plex-mono-latin-400-normal.woff2?url';
+import SelectionDock from '../components/SelectionDock.astro';
 import { home } from '../copy/home.mjs';
 import { canonical, release, repositoryUrl } from '../lib/release.mjs';
 import { getGraph } from '../lib/content.mjs';
-import { countFacts } from '../lib/home.mjs';
-const facts = countFacts(await getGraph());
+import { getLibrary } from '../lib/library.mjs';
+const graph = await getGraph();
+const library = getLibrary(graph);
 const {
   title,
-  description = `${facts.Skills} portable skills for coding agents: a sharp trigger, a lean SKILL.md, references on demand, and deterministic scripts.`,
+  description = home.hero.sub,
   section = 'About',
   path = Astro.url.pathname,
   noindex = false,
+  field = false,
 } = Astro.props;
 const nav = [
-  { href: '/library/', label: 'Library' },
-  { href: '/catalog.json', label: 'Catalog' },
-  { href: repositoryUrl, label: 'GitHub' },
-];
-const footer = [
-  { href: 'https://mistystep.io', label: 'Misty Step' },
-  { href: repositoryUrl, label: 'GitHub' },
-  { href: '/library/', label: 'Library' },
-  { href: '/library/core/', label: 'Core' },
-  { href: '/philosophy/', label: 'Philosophy' },
+  { href: '/library/', label: 'Contents' },
+  { href: '/find/', label: 'Find' },
   { href: '/search/', label: 'Search' },
-  { href: '/find/', label: 'Find a skill' },
 ];
-const selected = (href) => (href !== '/' && !href.startsWith('/#') && path.startsWith(href) ? 'page' : undefined);
-const externalLinkAttrs = (href) => (
-  href.startsWith('https://') || href.startsWith('http://')
-    ? { target: '_blank', rel: 'noopener noreferrer' }
-    : {}
-);
+// Contents is the /library/ page itself; skills under /library/ show their place in the reader's own position bar.
+const current = (href) => ((href === '/library/' ? path === href : path.startsWith(href)) ? 'page' : undefined);
 const fullTitle = title === 'spellbook' ? title : `${title} | spellbook`;
-// @misty-step/brand 0.3.0 locks lockup() to "Misty Step" and "mistystack"; compose the same
-// .ms-lockup markup from its mark until the brand package names spellbook.
-const masthead = `<a class="ms-lockup" href="/" aria-label="spellbook home">${MARK_SVG}<span class="ms-name">spellbook</span></a>`;
 const url = new URL(path, canonical);
+const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 <!doctype html>
-<html lang="en" {...HTML_ATTRS} data-theme="auto">
+<html lang="en" class="mb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F4F5F6" />
+    <meta name="theme-color" content="#ECE7DB" data-theme-color />
     <script is:inline src="/error-beacon.js"></script>
     <script is:inline src="/theme-init.js"></script>
+    {[serif, serifItalic, sans, sansMedium, mono].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta data-pagefind-filter="section[content]" content={section} />
     <meta data-pagefind-meta="title[content]" content={title} />
     <link rel="canonical" href={url} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href={faviconSvg} type="image/svg+xml" />
+    <link rel="icon" href={markLight} type="image/svg+xml" />
     <link rel="icon" href={favicon32} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={appIcon} />
     <meta property="og:type" content="website" />
@@ -77,39 +66,45 @@ const url = new URL(path, canonical);
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <slot name="head" />
   </head>
   <body>
-    <a class="sp-skip" href="#main">Skip to content</a>
-    <header class="masthead" data-pagefind-ignore>
-      <div class="frame masthead-bar">
-        <Fragment set:html={masthead} />
-        <nav class="masthead-links" aria-label="Primary">
-          {nav.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)} aria-current={selected(link.href)}>{link.label}</a>)}
-        </nav>
-        <div class="masthead-actions">
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme is System. Switch to Light.">
-            <svg data-theme-icon="auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none" />
-            </svg>
-            <svg data-theme-icon="light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
-            </svg>
-            <svg data-theme-icon="dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.9 13.2A9 9 0 1 1 10.8 3.1a7.1 7.1 0 0 0 10.1 10.1Z" />
-            </svg>
-          </button>
-        </div>
-      </div>
+    <a class="skip" href="#main">Skip to content</a>
+    {field && <div class="mb-field page-field" aria-hidden="true" data-field><canvas></canvas></div>}
+    <header class="bar" data-pagefind-ignore>
+      <a class="lockup" href="/" aria-label="spellbook index">
+        <img class="mark mark-light" src={markLight} alt="" width="28" height="28" />
+        <img class="mark mark-dark" src={markDark} alt="" width="28" height="28" />
+        <span>spellbook</span>
+      </a>
+      <nav class="bar-links" aria-label="Primary">
+        {nav.map((link) => <a href={link.href} aria-current={current(link.href)}>{link.label}</a>)}
+      </nav>
+      <button class="theme" type="button" data-theme-toggle aria-label="Theme is System. Switch to Light.">
+        <svg data-theme-icon="auto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none" />
+        </svg>
+        <svg data-theme-icon="light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
+        </svg>
+        <svg data-theme-icon="dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13.2A9 9 0 1 1 10.8 3.1a7.1 7.1 0 0 0 10.1 10.1Z" />
+        </svg>
+      </button>
     </header>
     <main id="main" tabindex="-1" data-pagefind-body={!noindex || undefined} data-pagefind-ignore={noindex ? 'all' : undefined}><slot /></main>
-    <footer class="site-foot" data-pagefind-ignore>
-      <div class="frame site-foot-grid">
-        <p class="site-foot-line">{home.footer.line}</p>
-        <nav class="site-foot-links" aria-label="Footer">{footer.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)}>{link.label}</a>)}</nav>
-        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Method package <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href="/release.json">Release record</a></p>
-      </div>
+    <footer class="foot" data-pagefind-ignore>
+      <p class="foot-line">{home.footer.line}</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href={repositoryUrl} {...external}>GitHub</a>
+        <a href="/catalog.json">catalog.json</a>
+        <a href="/index.md">index.md</a>
+        <a href="/library/core/">Core rules</a>
+        <a href="/philosophy/">Philosophy</a>
+        <a href="https://mistystep.io" {...external}>Misty Step</a>
+      </nav>
+      <p class="foot-release mb-meta">Source <a href={`${repositoryUrl}/tree/${release.commit}`} {...external}><code>{release.commit.slice(0, 7)}</code></a> · package {release.version} · <a href="/release.json">release.json</a></p>
     </footer>
+    <SelectionDock {library} />
     <script>import '../scripts/site.mjs';</script>
   </body>
 </html>

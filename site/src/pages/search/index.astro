@@ -1,6 +1,5 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import HeadlineText from '../../components/HeadlineText.astro';
 import { getGraph } from '../../lib/content.mjs';
 import { countFacts } from '../../lib/home.mjs';
 const graph = await getGraph();
@@ -8,22 +7,28 @@ const facts = countFacts(graph);
 const sections = [...new Set([...graph.documents.map((document) => document.kind), 'Tools'])].sort();
 ---
 <SiteLayout title="Search" section="Search" noindex>
-  <div class="frame tool">
-    <div class="tool-panel">
-      <h1 class="page-title"><HeadlineText text="Search the method" stop /></h1>
-      <p class="lede">Search across all {facts.skills} skills, the always-on core, deterministic scripts, and philosophy.</p>
-      <form class="sp-card tool-form" action="/search/" method="get" data-search-form>
-        <div class="sp-field"><label class="sp-label" for="search-q">Search</label><input class="sp-input" id="search-q" name="q" type="search" autocomplete="off" placeholder="Try misty-check or real running artifact" /></div>
-        <div class="sp-field"><label class="sp-label" for="search-section">Section</label><select class="sp-input" id="search-section" name="section"><option value="">All sections</option>{sections.map((section) => <option value={section}>{section}</option>)}</select></div>
-        <button class="sp-button" type="submit">Search</button>
+  <div class="tool">
+    <div class="tool-side">
+      <h1 class="tool-title">Search every page</h1>
+      <p class="tool-lede">Full text across the {facts.skills} skills, their references, the core rules, scripts and philosophy at this revision.</p>
+      <form class="ask" action="/search/" method="get" role="search" data-search-form data-primary-task>
+        <label class="filter-label" for="search-q">Words</label>
+        <div class="filter-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+          <input class="filter-input" id="search-q" name="q" type="search" autocomplete="off" placeholder="real running artifact" />
+        </div>
+        <div class="purposes" role="group" aria-label="Section">
+          <button type="button" class="purpose-chip" data-section="" aria-pressed="true">All</button>
+          {sections.map((section) => <button type="button" class="purpose-chip" data-section={section} aria-pressed="false">{section}</button>)}
+        </div>
+        <input type="hidden" name="section" value="" />
       </form>
-      <noscript><p class="status">Search needs JavaScript. All content is readable without it: <a class="sp-link" href="/library/">browse the skills</a> or <a class="sp-link" href="/philosophy/">read Philosophy &amp; Lineage</a>.</p></noscript>
-      <p class="status" role="status" aria-live="polite" data-search-status>Enter a term to search this revision.</p>
+      <noscript><p class="tool-status">Search needs JavaScript. Every page reads without it: <a href="/">browse the index</a>.</p></noscript>
+      <p class="tool-status" role="status" aria-live="polite" data-search-status>Type a word or choose a section.</p>
     </div>
-    <div class="tool-results">
-      <ol class="entries" role="list" data-search-results></ol>
-      <button class="sp-secondary tool-more" type="button" data-search-more hidden>Show more results</button>
-      <p class="status"><a class="sp-link" href="/library/">Browse all skills</a> · <a class="sp-link" href="/tools/misty-check/">Inspect misty-check.mjs</a></p>
+    <div class="tool-main">
+      <ol class="results" role="list" data-search-results></ol>
+      <button class="mb-pill mb-pill-secondary tool-more" type="button" data-search-more hidden>Show more results</button>
     </div>
   </div>
   <script>import '../../scripts/search.mjs';</script>

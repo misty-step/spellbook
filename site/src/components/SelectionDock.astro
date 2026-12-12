@@ -1,0 +1,14 @@
+---
+// One copy of the catalog digests per page, and the docked command shown whenever no panel is in view.
+const { library } = Astro.props;
+const skills = library.skills.map(({ name, path, sha256, url, number, purpose, references }) => ({ name, path, sha256, url, number, purpose, refs: references.length }));
+// Inline JSON is data, not script; escape "<" so no value can close the element.
+const json = JSON.stringify(skills).replaceAll('<', '\\u003c');
+---
+<script is:inline type="application/json" data-skill-data set:html={json}></script>
+<div class="dock" data-selection-dock hidden>
+  <p class="dock-names"><span class="mb-sr">Selected: </span><span data-dock-names></span></p>
+  <button class="mb-pill command-copy" type="button" data-selection-copy>Copy command</button>
+  <a class="mb-pill mb-pill-secondary" href="/#selection" data-dock-edit>Edit</a>
+  <p class="mb-sr" role="status" data-selection-status></p>
+</div>

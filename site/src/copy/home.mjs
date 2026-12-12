@@ -6,8 +6,13 @@ export const home = {
   hero: {
     headline: ['Give agents', 'a craft.'],
     sub: 'Fifteen portable skills for coding agents. Each loads only when its trigger fires.',
-    primary: { label: 'Install', href: '#install' },
   },
+  index: (facts) => ({
+    title: `${facts.Skills} skills for coding agents, indexed by purpose.`,
+    sub: 'Each loads only when its trigger fires. Add what a task needs, then copy one command.',
+    install: 'Install',
+    pluginNote: 'The Claude Code plugin keeps its mistystack@mistystack identifier, so existing installs keep updating.',
+  }),
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,
     intro: 'A one-line trigger decides when a skill loads, a lean SKILL.md says what and why, and references and scripts load only when the task needs them.',
@@ -18,18 +23,9 @@ export const home = {
     intro: '',
     caption: 'Verbatim always-on standing rules from',
   }),
-  check: {
-    title: 'Code beats prose.',
-    intro: 'Run a quick repository health check for project docs, local tests, and deployment basics.',
-    primary: { label: 'Read misty-check.mjs', href: '/tools/misty-check/' },
-    secondary: { label: 'misty skill', href: '/library/misty/' },
-  },
   install: (facts) => ({
     title: 'Works on any harness.',
     intro: 'Standard Agent Skills format for Claude Code, Codex, Cursor, Antigravity and OpenCode.',
-    copy: 'Copy',
-    copied: 'Copied',
-    copyFailed: 'Select the command to copy',
     tabs: [
       {
         id: 'cli',
