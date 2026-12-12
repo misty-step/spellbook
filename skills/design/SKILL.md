@@ -17,6 +17,7 @@ State the user, their one job, the real content and assets, and what success loo
 
 - **Skip to the punch.** Lead with the content. No eyebrow kickers over headings, no page heading that repeats the nav item, no meta-explanatory subline ("This page shows…"). One sharp promise, one supporting line, one 2–3 word action.
 - **Theme control.** One icon-only button that cycles **System → Light → Dark**, drawn as inline SVG (half-disc, sun, moon) with an `aria-label` naming the current state and the next. Never a `<select>`, a bulky switch, or raw Unicode glyphs such as `☾`, `☀` or `◐`.
+- **Plain action labels.** Buttons and link controls say what they do in plain words (`Open live`, `Next`), or carry one crisp icon from the drawn SVG set with an `aria-label`. Never embed Unicode directional arrows such as `→`, `↗` or `»` in button or link text; the label, not a glyph, carries the action.
 - **Workspaces** get a quiet side rail, not a top bar crowded with tabs; each product gets its own distinct mark.
 - **No accent stripes.** Never a coloured left border or `box-shadow: inset 3px 0` stripe on a rounded card or callout. Use a full hairline, a tint, or a leading icon.
 - **No SaaS bento.** Never a grid of same-sized rounded tiles standing in for a project board or feature list. Use rows, a table, or one focal composition.

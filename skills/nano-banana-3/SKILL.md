@@ -17,7 +17,7 @@ Use Nano Banana 3 for earned bespoke visuals per [Foundations lens](../misty/ref
 
 Run the standalone workstation CLI `nano-banana-3` (`bin/nano-banana-3`, zero Overmind dependency) targeting `google/gemini-nano-banana-3` via the scoped `OPENROUTER_IMAGE_API_KEY` (falls back to `OPENROUTER_API_KEY` only when set) or `GEMINI_API_KEY`. Plan ~$0.034–$0.04 per 1K output and ~$0.113–$0.12 per 4K output. [Google pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3)
 
-**D-187 requires explicit human authorization for paid calls.** Check remaining arm balance before generating, pass `--approved` (or `NANO_BANANA_APPROVED=1`) only after human approval, and enforce `--cap` per arm; the CLI appends every call to its JSONL spend ledger and records output SHA-256 hashes (used for 5-Up Deck Diversity verification).
+**D-187 requires explicit human authorization for paid calls.** Check remaining arm balance before generating, pass `--approved` (or `NANO_BANANA_APPROVED=1`) only after human approval, and enforce `--cap` per arm; the CLI appends every call to its JSONL spend ledger and records output SHA-256 hashes (used for Deck Diversity verification).
 
 ```sh
 nano-banana-3 --balance --arm arm-a --json

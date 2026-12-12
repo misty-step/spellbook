@@ -5,16 +5,16 @@
       "name": "design",
       "description": "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) measured on the rendered page by audit.mjs.",
       "path": "skills/design/SKILL.md",
-      "sha256": "6aed851e73f46282daf49fa21811049e0fa4e7b9ec96796907f886a653d726a2",
-      "bytes": 5076,
+      "sha256": "297ce45ebe033b6a5c679b90e7a97f91e71c893630a34c0d289e62caa7df6c5f",
+      "bytes": 5389,
       "category": "design"
     },
     {
       "name": "design-exploration",
-      "description": "Use for new visual surfaces, redesigns or visual-system changes: explicit EXPLORE or REFINE runs in isolated sandboxes, 5-Up Deck Diversity checks, live variant prototypes behind a picker, a blind Design Arena (arena.mjs), and verdict synthesis that carries the winner into a shipped revision.",
+      "description": "Use for new visual surfaces, redesigns or visual-system changes: dispatch sized to blast radius (1 builder for surgical fixes, 3–8 parallel arms for EXPLORE), Deck Diversity checks, live variant prototypes behind a picker, a blind Design Arena (arena.mjs), and verdict synthesis that carries the winner into a shipped revision.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "c3ae3e7705e7f249a13f2e32be518b5249d365b31b0642650337808e15132d5e",
-      "bytes": 4935,
+      "sha256": "a4e749c348a3088ba92b7f0831b8de9a1904f14bc0487dd5624d678a1330a201",
+      "bytes": 5157,
       "category": "design"
     },
     {
@@ -53,8 +53,8 @@
       "name": "nano-banana-3",
       "description": "Use when a surface needs an earned bespoke image or an image edit: the standalone nano-banana-3 CLI with per-arm spend caps, JSONL ledgering and media craft rules.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "031aa6f346e773447dbfe6074a003119ad37400413ac6ea729e532ee34431ee0",
-      "bytes": 3241,
+      "sha256": "184a56b08d90bf95256900a8604d7e1c94dc856b32231ecdd648ba6a6d41e6c1",
+      "bytes": 3236,
       "category": "design"
     },
     {
@@ -77,8 +77,8 @@
       "name": "reflect",
       "description": "Use after a significant session, operator correction or on a maintenance cadence: cold-reader retro of the transcript, trace mining for recurring failures, and five pruning loops that graduate lessons into checks or deletions.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "ac46a61d37369ee4b1a84a74dfd5207fcbb61d836f5e0cf32e496419e258ac0f",
-      "bytes": 2989,
+      "sha256": "7f09c8794c3b50f42fa772b039e664493554a06cfddeb6cf25f48e8e10185808",
+      "bytes": 2974,
       "category": "reflection"
     },
     {

@@ -31,7 +31,7 @@ If there is no project (empty directory, or the user is just exploring), skip to
 
 #### Phase 3 — Choose directions
 
-Default **3 variants**; up to 5 when the user asks or the design space is genuinely wide. More than 5 dilutes the comparison.
+Size the round to the ambiguity: **3 variants** minimum for a divergent run, scaling to 5 or 8 when the user asks or the visual or architectural space is genuinely wide. A surgical fix or a refinement of a settled surface is not a prototype round: one builder makes the change and proves it rendered.
 
 Before code or sandbox dispatch, declare the round’s divergence in a table with one row per candidate.
 
@@ -74,14 +74,14 @@ Take the human operator’s selected survivor traits from the winner and other p
 | Invocation | Behavior |
 | --- | --- |
 | `<description>` | Full workflow: scope → recon → 3 variants → picker → wait for choice |
-| `<description> x5` | Same, with that many variants (capped at 5) |
+| `<description> x5` | Same, with that many variants (3 minimum; 5 or 8 for wide spaces) |
 | `riff <winner>` | Keep the harness and run a Gen 2+ crossover and mutation round |
 | `keep <variant>` | Promote that variant into the codebase and delete the prototype surface |
 | `keep <variant>, leave the picker` | Promote, but keep the prototype surface around |
 
 ### Tone
 
-Sell each variant honestly — one line on when it wins, one on what it costs. Never pre-pick a favorite in the table; if the user asks which you'd choose, answer with a reason rooted in the product's personality and frequency of use, not aesthetics alone. If two variants converged while you built them, cut one and say so: a picker with two truly distinct directions beats one padded to three.
+Sell each variant honestly — one line on when it wins, one on what it costs. Never pre-pick a favorite in the table; if the user asks which you'd choose, answer with a reason rooted in the product's personality and frequency of use, not aesthetics alone. If two variants converged while you built them, cut one and say so: fewer truly distinct directions beat a round padded to its target count.
 
 ## The Picker
 
