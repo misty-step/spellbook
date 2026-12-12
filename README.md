@@ -10,7 +10,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
 
 - **Intent outlives code.** [Intent](intent/overview.md) records observable outcomes and boundaries, and [DESIGN.md](DESIGN.md) records visual intent. Change intent first, reconcile the implementation against it, and use Proof from the running artifact to show that it delivers those outcomes.
 - **Say only what is unique.** Universal and surface-class baselines (Web App, Native/Desktop, CLI/Service, Evidence/Artifact) live in Spellbook, so a repository's Folio states only what makes that product itself.
-- **Proof beats assertion.** Done means verified on the real running artifact, checked by a verifier from a different model family on two axes — real-path proof and simplicity — never mocks, summaries, or green CI alone.
+- **Proof beats assertion.** Done means verified on the real running artifact, by someone acting as the real user and trying to break what the change promises — never mocks, summaries, or green CI alone.
 - **Scripts beat prose.** When a check repeats, it becomes code, not another paragraph.
 
 ## What ships
@@ -30,7 +30,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
   | `design-exploration` | EXPLORE/REFINE runs, live prototypes, blind Design Arena (`arena.mjs`), verdict synthesis |
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
-  | `verify` | Cold cross-family proof, release watch, security review |
+  | `verify` | Goal-driven proof of what the intent promises, delta-scoped blocking, release watch, security review |
   | `eval-engineering` | Evals, paired experiments, harness experiments |
   | `reflect` | Session retros, trace mining, pruning loops |
   | `present` | Reader-first handoffs and project anatomy snapshots |
@@ -42,7 +42,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
 - Standalone workstation CLIs ([`bin/`](bin/)) — zero-dependency Node executables (`nano-banana-3`, `gemini-decision-1`, `voice-distill`, `openrouter-tts`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).
-- [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and how `verify` fixes it.
+- [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and why `verify` is one goal instead of a checklist.
 
 ## Install
 

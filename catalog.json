@@ -5,8 +5,8 @@
       "name": "design",
       "description": "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) enforced by slop-check.mjs and audit.mjs.",
       "path": "skills/design/SKILL.md",
-      "sha256": "6bc0041cb4c141fc6f13bc7ef8757eeef83e79e662cce111104a654406f9b287",
-      "bytes": 5415,
+      "sha256": "1907ba22503755f1ee4cda8d9b35e1c43942e71d0a44ca18de26e15da2f84a61",
+      "bytes": 5436,
       "category": "design"
     },
     {
@@ -45,8 +45,8 @@
       "name": "misty",
       "description": "Use for any nontrivial software change: present-tense Active Folio (PRODUCT.md + DESIGN.md) to code reconciliation, the Six Foundations lens, baseline repo health audited by misty-check.mjs, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline, first-principles redesign on request, and three-family council for consequential decisions.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "d96f1579028bf1cda686a022d08bed344f14f80d5f216e315c5654cb87e12597",
-      "bytes": 3984,
+      "sha256": "62e3f8136ddf2e21d5e95dfe93a2fadc5748fcf0608b614bdf3aecaa786f089d",
+      "bytes": 3986,
       "category": "method"
     },
     {
@@ -93,8 +93,8 @@
       "name": "sci-fi-capabilities-codex",
       "description": "Use when brainstorming what becomes possible if judgment, vision, generation or proof gets 10x cheaper: non-exhaustive capability seeds (decision models, image generation, streaming vision, visual extraction, formal verification, headed proof), always paired with live web discovery.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "22931a8472aa3d0f6e79262de25580659ece3777b122c15301abb2950aee92fa",
-      "bytes": 4875,
+      "sha256": "16b702ee818194f620b9aa2eae4b3fc969b1eea31bb1b9f462d42409b5f68932",
+      "bytes": 4873,
       "category": "research"
     },
     {
@@ -115,10 +115,10 @@
     },
     {
       "name": "verify",
-      "description": "Use before calling any change done: cold cross-family proof on the real running artifact by risk tier, headed 1440/390 light/dark captures, calibrated screening, simplicity grade, post-merge release watch and live smoke, and evidence-backed security review of a trust boundary.",
+      "description": "Use before calling any change done: act as the intent's real user on the live artifact, try to break what this intent promises, and return PASS or FAIL with observed proof; block only on broken promises, security or data flaws, or regressions this change introduced; size the checks to the blast radius; release watch and security review on demand.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "f3d9bd275087702be65526a11c428b0419c6d5df622d3739cc56d1d5dabeddd4",
-      "bytes": 6716,
+      "sha256": "cee6f337e824a64f4f94a56a50c05baa3564f059eab261098270aa044e299762",
+      "bytes": 3218,
       "category": "verification"
     }
   ]

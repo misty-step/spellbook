@@ -49,7 +49,7 @@ variable: <single change | none> · expected: <effect> · cap: <n>
 run: <id> · <date> · <repo> · slice: <one-line intent>
 seats: <role=model/effort> · diff: <lines> lines · <files> files
 wall-clock: boot <s> · build <s> · test <s> · verify <s> · total <s>
-passes: <used>/<cap> · parked: yes|no · verdict: PASS|PASS_WITH_MINOR_FINDINGS|FAIL (<verifier>)
+passes: <used>/<cap> · parked: yes|no · verdict: PASS|FAIL (<verifier>)
 anomaly: <phase + measurement | none> · note: <secret-free line>
 
 ## Critique record

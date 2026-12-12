@@ -46,7 +46,7 @@ A model family other than the builder's and the Sculptor's inspects the four fol
 - **Buried primary task**: in either state, the main job is not the first thing the eye lands on.
 - **Decoration**: gradients, glows, pills, or badges that carry no state; nested cards; or stripes.
 
-Any yes is a veto, whatever the DOM metrics say. Optionally pre-screen with `gemini-decision-1 --boundary design-slop --input <png>` (the calibrated design-slop battery in `bin/gemini-decision-1`). Its verdict, like `audit.mjs`, never replaces this critic or the [cold multimodal vision critic gate](../../verify/SKILL.md#cold-multimodal-vision-critic-gate). Use it alongside the anti-median gate below, not instead of it.
+Any yes is a veto, whatever the DOM metrics say. Optionally pre-screen with `gemini-decision-1 --boundary design-slop --input <png>` (the calibrated design-slop battery in `bin/gemini-decision-1`). Its verdict, like `audit.mjs`, never replaces this critic or [UI verification](../../verify/SKILL.md#size-the-checks-to-the-blast-radius). Use it alongside the anti-median gate below, not instead of it.
 
 ## Anti-median design gate
 
@@ -67,7 +67,7 @@ node skills/design/scripts/audit.mjs <url-or-file> --json --screenshot-dir captu
 
 ### 3. Require cold human-eyes proof at both gates
 
-Before human review and again before production merge, run the [cold multimodal vision critic gate](../../verify/SKILL.md#cold-multimodal-vision-critic-gate) on the exact revision. You may pre-screen candidates with standalone `gemini-decision-1 --boundary design --input <screenshot>` to catch obvious misses early, but clean lint, DOM booleans, or decision-model scores alone never substitute for a fresh cross-family critic inspecting full-page desktop (`1440×900`) and mobile (`390×844`) captures and driving live flows in a headed browser.
+Before human review and again before production merge, run [UI verification](../../verify/SKILL.md#size-the-checks-to-the-blast-radius) on the exact revision. You may pre-screen candidates with standalone `gemini-decision-1 --boundary design --input <screenshot>` to catch obvious misses early, but clean lint, DOM booleans, or decision-model scores alone never substitute for a fresh cross-family critic inspecting full-page desktop (`1440×900`) and mobile (`390×844`) captures and driving live flows in a headed browser.
 
 ### 4. Calibrate review admission
 

@@ -16,7 +16,7 @@ Code is cheap to regenerate; clear present-tense intent is the durable source of
 - **Hillclimbable decision seams.** Put every judgment, score, route or triage behind a pure typed seam (`input → structured decision`) with a small labelled corpus and one scalar metric; route classification to calibrated System 1 decision models per [system1-decisions](../system1-decisions/SKILL.md).
 - **Explicit state.** Model lifecycle, billing, queue or lock logic as total state machines (Quint/TLA+ when state-space bugs are costly). Prefer deterministic simulation testing over mocked unit-test sprawl.
 - **Subtraction-First.** After code works, inline single-use wrappers, flatten nesting, delete dead branches and test-only shims, keep trust boundaries intact. Graduate repeating checks into scripts; turn recurring corrections into checks via [reflect](../reflect/SKILL.md).
-- **Prove it on the real artifact.** Ship tight vertical slices, verify with cold cross-family proof per [verify](../verify/SKILL.md), work within the [Spellbook Constitution](../../CONSTITUTION.md), and close every slice with a short human-first recap per [present](../present/SKILL.md): what changed, what ran, what remains unverified, what needs a decision.
+- **Prove it on the real artifact.** Ship tight vertical slices, try to break what the intent promises per [verify](../verify/SKILL.md), work within the [Spellbook Constitution](../../CONSTITUTION.md), and close every slice with a short human-first recap per [present](../present/SKILL.md): what changed, what ran, what remains unverified, what needs a decision.
 
 ## Baseline audit
 
