@@ -1,3 +1,47 @@
+# [0.5.12](https://github.com/misty-step/spellbook/compare/v0.5.11...v0.5.12) (2026-12-13)
+<!-- landmark:protected-release previous=v0.5.11 source=f5919ad0b219618c903fa9c3228dea20ec58f53428fa1835d09c877a2530ae91 -->
+
+### Features
+
+* **foundations:** add Ousterhout layout guard and .misty-check.allow to misty-check (#754) ([da889ef](https://github.com/misty-step/spellbook/commit/da889ef9f899e75033471ed9c9d707dee9f90f84))
+* **method:** incorporate Parnas (1972) information-hiding decomposition and headed browser proof (#755) ([d264796](https://github.com/misty-step/spellbook/commit/d2647967ff399f325b94360081c087ed0003180a))
+* **brand:** rebrand mistystack to spellbook, philosophy-first (#756) ([52790ad](https://github.com/misty-step/spellbook/commit/52790ad3082f059e744de5785ef462355a571223))
+* **skills:** add portable present skill (show, don't tell) (#757) ([ef54462](https://github.com/misty-step/spellbook/commit/ef54462ef3d1a665b659b155ed8163a4be3ca0c2))
+* **skills:** add design-exploration and trace-mining skills (#758) ([51611df](https://github.com/misty-step/spellbook/commit/51611dff34c2ffb120ce7564db5443af871cc850))
+* observability and auto-triage by default, interactive HTML briefings (#759) ([b1e5fd0](https://github.com/misty-step/spellbook/commit/b1e5fd03e450dfa7dcecd68ff343a620457318c5))
+* **skills:** two-axis verify, research, project-anatomy and reflect skills (#761) ([2d87393](https://github.com/misty-step/spellbook/commit/2d87393d17e4c06754abc766e52eff24dd0becc3))
+* **foundations:** agents as first-class users, wall-clock diagnostics, Unix scope discipline (#763) ([4fdbc6f](https://github.com/misty-step/spellbook/commit/4fdbc6fcfa8fc3d362e28ed616a3ebd0e0936764))
+* **skills:** add pre-design-research checkpoint skill (#764) ([3a171bc](https://github.com/misty-step/spellbook/commit/3a171bcead3225a5a9b8500cda6657eb9dbde94f))
+* **skills:** add harness-experiments skill (#766) ([6bcc05c](https://github.com/misty-step/spellbook/commit/6bcc05cd320c5ebd5f7c51aa602bc8e1fc4d8122))
+* **site:** spellbook.mistystep.io cutover + self-describing apps in foundations (#767) ([fb98561](https://github.com/misty-step/spellbook/commit/fb985616c73628153eae7c8f2c5f3192516acac5))
+* **design:** steer visual craft with exemplars (#776) ([b463d0b](https://github.com/misty-step/spellbook/commit/b463d0b4c59edea3c5a07419935345bedb5b552d))
+* **catalog:** add catalog.json and digest-verified compose CLI (#777) ([f53726c](https://github.com/misty-step/spellbook/commit/f53726c182de6625491fa3c31fcd950cfe96589f))
+* **site:** compose skills in a unified Spellbook hero (#778) ([ce91aa1](https://github.com/misty-step/spellbook/commit/ce91aa157d0440a47f7ce197832922798242ebca))
+* **foundations:** achieve 100% Misty Step Foundations adherence (#781) ([857bff6](https://github.com/misty-step/spellbook/commit/857bff66887de67615dee9508885f4c8fc023d70))
+* **skills:** add design-extract skill with Chromium visual digest, Taste Canvas, and D-192 pixel-audit gate (#785) ([818c88e](https://github.com/misty-step/spellbook/commit/818c88e49b8442aa3bad1c2d874dca3675a838f5))
+* **skills:** Phaedrus-calibrated anti-median design gate & Chrome 151 anti-slop linter (#787) ([a1439e5](https://github.com/misty-step/spellbook/commit/a1439e5e69bb4a8d54aeb6e50278d32be66360c2))
+* require canonical design runs and cold UI proof (#794) ([c8a14a6](https://github.com/misty-step/spellbook/commit/c8a14a667fd88a4c7276856b6e670196ec0966dd))
+* **skills:** vendor gemini-frontend-design and add nano-banana-3 skill (#795) ([21be87d](https://github.com/misty-step/spellbook/commit/21be87daf06ff7b4988590f4284b70c3be56bbb5))
+* **skills:** add Sci-Fi Capabilities Codex & research-depth skill (#796) ([04913aa](https://github.com/misty-step/spellbook/commit/04913aac97220928b7ee0285fea8b122df15102d))
+* Six Foundations lens, media/explore craft laws, standalone workstation CLIs, and subtraction pass (#798) ([3cd3748](https://github.com/misty-step/spellbook/commit/3cd3748269ebe0ddc29498b527d64f62f7874bae))
+* **skills:** vendor Jane Street socratic-tutor (#799) ([7bb8da7](https://github.com/misty-step/spellbook/commit/7bb8da70b358fb9d4d52e5b751b34bfdb0183009))
+* **skills:** sync emilkowalski/skills to fba220c and vendor five motion skills (#803) ([199f09f](https://github.com/misty-step/spellbook/commit/199f09f4e17509a2c4b01aee162490eb8b625917))
+* **freshness:** watch vendored skill pins and group dependency updates (#804) ([beae99b](https://github.com/misty-step/spellbook/commit/beae99be0d48cbb743dce46e4cd6ca1aafcb4aeb))
+* **present:** add Owner Briefing Altitude Law (#809) ([f7f2eff](https://github.com/misty-step/spellbook/commit/f7f2eff1e90188cd3e5f536a6cd2311ab6e99cf6))
+* **skills:** add visual-antislop-gate — rendered structural slop audit, Sculptor pass, screenshot critic (#810) ([02827be](https://github.com/misty-step/spellbook/commit/02827be0cbf5848f8d6809df0bd77b5302c4f39b))
+* **gemini-decision-1:** calibrated --boundary d192 and --boundary design-slop (#811) ([71cd840](https://github.com/misty-step/spellbook/commit/71cd840119fa2aa000aad43963848f5b1700189a))
+* **bin:** openrouter-tts + RADAR provider fallback cascades for decisions and images (#812) ([faf34da](https://github.com/misty-step/spellbook/commit/faf34da278725576523d5b453663923d24b55867))
+* **gemini-decision-1:** promote liquid/d1.3-ultra to text cascade primary (#813) ([b183680](https://github.com/misty-step/spellbook/commit/b18368031fb4083cab624ddaf821b2b5e0d152ac))
+* **bin:** scoped OpenRouter keys per tool + phonetic Marin pronunciation (Wave P1) (#814) ([4805670](https://github.com/misty-step/spellbook/commit/48056708a01c7cc2d2cccaedd4910646d82b7465))
+* **site:** present the 15-skill library without presets; tell the truth in docs ([e6557eb](https://github.com/misty-step/spellbook/commit/e6557ebce9dd1d24e79189bebdc82fd9ba465a72))
+* **verify:** replace ritual checklist with one goal-driven, delta-scoped skill ([cff1ff7](https://github.com/misty-step/spellbook/commit/cff1ff77a2a58df2360c7e50f01a6d28e2bbb0d9))
+* **design:** give designers creative control and check real interactions ([6e11a75](https://github.com/misty-step/spellbook/commit/6e11a75fd3a6bab42fcde928390a7275678c4c7f))
+
+### Bug Fixes
+
+* **misty-check:** fail closed on incomplete observability scans, accept /api/health in the baseline (#760) ([8ac6126](https://github.com/misty-step/spellbook/commit/8ac6126e3f941b4ca90e8bd28c3e88ed51450477))
+* **site:** conform /healthz and /api/health to the observability health contract (#765) ([331218e](https://github.com/misty-step/spellbook/commit/331218e720e066d05960794a0aa7fba6ba610e8f))
+* **gemini-decision-1:** call OpenRouter Decisions API; vendor ayghri/i-have-adhd (#807) ([3badc8f](https://github.com/misty-step/spellbook/commit/3badc8fe79dd10006442d9d2da5fb06ace53ca0e))
 # [0.5.11](https://github.com/misty-step/spellbook/compare/v0.5.10...v0.5.11) (2026-11-23)
 <!-- landmark:protected-release previous=v0.5.10 source=8d77ab92f314b2ce6231476d21a1312291c302e6a430c3c3945b51bfa8a5af93 -->
 
