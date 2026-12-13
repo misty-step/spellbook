@@ -43,7 +43,6 @@ Each answer comes back as `answers.<id> = { "type": "noul", "noul": <p_yes>, "co
 `gemini-decision-1` (in `bin/`) wraps the route with calibrated batteries, cascades, dry-run and mock modes, and exit codes `0` PASS, `1` FAIL, `3` ESCALATE:
 
 ```sh
-gemini-decision-1 --boundary design-slop --input first-screen.png --mode live --json
 gemini-decision-1 --boundary d192 --intent "…" --claim "…" --surface web --input proof.png --mode live --json
 gemini-decision-1 --boundary proof --invariant "Did the CLI exit 0 on the real binary?" --input log.txt --cascade text --mode live
 ```

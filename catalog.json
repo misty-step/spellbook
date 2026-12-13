@@ -3,18 +3,18 @@
   "skills": [
     {
       "name": "design",
-      "description": "Use when building, reviewing or polishing any UI, component, page or motion: DESIGN.md parity, one focus per screen, tactile interaction craft, animation build and audit, anti-slop gates, and instant rejects (eyebrow kickers, <select> or glyph theme pickers, left-stripe cards, SaaS bento boards, generic 404s, small tap targets, horizontal overflow) measured on the rendered page by audit.mjs.",
+      "description": "Design, build or critique an interface, site or interaction. Use for visual direction, product feel and frontend craft. For a choice among alternatives, see design-exploration.",
       "path": "skills/design/SKILL.md",
-      "sha256": "297ce45ebe033b6a5c679b90e7a97f91e71c893630a34c0d289e62caa7df6c5f",
-      "bytes": 5389,
+      "sha256": "0d94a859039d14f252ab91adea39672b498de011019d4a4c8847512a2898dd24",
+      "bytes": 1876,
       "category": "design"
     },
     {
       "name": "design-exploration",
-      "description": "Use for new visual surfaces, redesigns or visual-system changes: dispatch sized to blast radius (1 builder for surgical fixes, 3–8 parallel arms for EXPLORE), Deck Diversity checks, live variant prototypes behind a picker, a blind Design Arena (arena.mjs), and verdict synthesis that carries the winner into a shipped revision.",
+      "description": "Explore a design decision through genuinely different working alternatives. Use for a gallery, prototypes, blind comparison or a new pass on a chosen direction.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "a4e749c348a3088ba92b7f0831b8de9a1904f14bc0487dd5624d678a1330a201",
-      "bytes": 5157,
+      "sha256": "e827c30c93e8bbcd864b2dbc631f9cd46eef874ee38e903bc1e87d96728e487c",
+      "bytes": 1330,
       "category": "design"
     },
     {
@@ -53,16 +53,16 @@
       "name": "nano-banana-3",
       "description": "Use when a surface needs an earned bespoke image or an image edit: the standalone nano-banana-3 CLI with per-arm spend caps, JSONL ledgering and media craft rules.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "184a56b08d90bf95256900a8604d7e1c94dc856b32231ecdd648ba6a6d41e6c1",
-      "bytes": 3236,
+      "sha256": "291f90ab897addea8572573b99d8a7e8e61a5ce493894bdffdea5e03acae3739",
+      "bytes": 3085,
       "category": "design"
     },
     {
       "name": "overmind",
       "description": "Use when writing an Overmind intent, building as Direct Lead, judging a blind Verdict or diagnosing a run from archived traces.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "a34df481bd9ff7f77ae0ce102004a9ebd0e995bc805833fe27a9a55901ce0791",
-      "bytes": 3169,
+      "sha256": "004d8ae490da489fc47a5889426fd697cc38b4ab3547509e9a4e2bb46922e82a",
+      "bytes": 3059,
       "category": "method"
     },
     {
@@ -77,16 +77,16 @@
       "name": "reflect",
       "description": "Use after a significant session, operator correction or on a maintenance cadence: cold-reader retro of the transcript, trace mining for recurring failures, and five pruning loops that graduate lessons into checks or deletions.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "7f09c8794c3b50f42fa772b039e664493554a06cfddeb6cf25f48e8e10185808",
-      "bytes": 2974,
+      "sha256": "9f179e50c3dac3d4d153924e7c1d60a78abc08a7d93bf98be993c048603bbb10",
+      "bytes": 2755,
       "category": "reflection"
     },
     {
       "name": "research",
-      "description": "Use before locking a capability, architecture, dependency, subsystem or visual direction: fold-in / resurrect / start-fresh verdict, primary-source survey of three or more real approaches, agent-first headless contract, and single-vector depth on the make-or-break assumption. Not for small reversible edits.",
+      "description": "Use before locking a capability, architecture, dependency or subsystem: fold-in / resurrect / start-fresh verdict, primary-source survey of three or more real approaches, agent-first headless contract, and single-vector depth on the make-or-break assumption. Not for small reversible edits.",
       "path": "skills/research/SKILL.md",
-      "sha256": "854e83e6d9c72c701ff962534ad8756d9bb5992c53506dbdb991d6002aac0c59",
-      "bytes": 4413,
+      "sha256": "05935395207b667db1bbb9c6d862e264c536a5e1becf74d8e85cc8743a0e4e4c",
+      "bytes": 4401,
       "category": "research"
     },
     {
@@ -109,16 +109,16 @@
       "name": "system1-decisions",
       "description": "Use when a system needs a judgment (classify, triage, route, gate, screen a screenshot or proof bundle): System 1 decision models on OpenRouter POST /api/alpha/decisions (output_tokens = 0) such as liquid/d1.3-ultra, google/gemini-decision-1, cloudflare/clef-* and typesafe/jev-1.14 return calibrated yes-probabilities; truth tables stay in code; only the uncertain mid-band escalates to System 2 agents. Never single-shot chat LLMs for classification.",
       "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "8abe244533ed8c6ff1fc43ca57eb3e7fb90f47cd41f30b1a7545cbdbfef958a3",
-      "bytes": 4493,
+      "sha256": "da3c44829967a89b59df8ba99b772aa9733fa29a67a249e02ac58fbf8a509b1e",
+      "bytes": 4408,
       "category": "method"
     },
     {
       "name": "verify",
       "description": "Use before calling a change done: test the intent on the live artifact, report PASS or FAIL with observed proof and give each finding a Defect Badge. Includes blind review, release watch and security review.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "7c5cf84bc20fafa7ef0b61033ee7a64361406047fca01527f30c1e8974f37acf",
-      "bytes": 2941,
+      "sha256": "6a152a632a8fa7afd8e66595894c5d1e2af7c7c9482dca968ae656c5a5a8d0c6",
+      "bytes": 2914,
       "category": "verification"
     }
   ]

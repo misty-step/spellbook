@@ -17,11 +17,11 @@ Use an independent verifier, ideally from another model family. Start a fresh co
 ## Size the checks to the blast radius
 
 - **Backend, API, scorer, config:** exercise real endpoints or inputs and read the outputs. No browser tour, video or external crawl unless required.
-- **UI and UX:** exercise the changed behavior in light and dark at desktop and mobile widths.
+- **UI and UX:** try the changed experience at meaningful sizes, with the input methods and themes the product supports. Record the walkthrough and screenshots for independent proof.
 - **Docs and copy:** read the rendered text in context.
 - **Auth, billing, migrations, deploys, AI guardrails:** try to get around the boundary on purpose.
 
-Keep repository checks separate from blind review. The builder runs them, including `node skills/design/scripts/audit.mjs` on changed UI surfaces, and checks the same path on the base revision when regression attribution is unclear.
+The builder runs repository checks separately. Compare with the base revision when regression attribution is unclear.
 
 ## Defect Badges
 

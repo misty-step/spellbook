@@ -2,13 +2,13 @@
 
 ## Foundations
 
-Pair these repository-health baselines with the [Foundations lens](foundations-lens.md) (One Thing at a Time, Signal vs. Noise, Simple ≠ Plain, Subtraction-First, Real Human-Eyes Proof, Sci-Fi Seeds). Run `node skills/misty/scripts/misty-check.mjs [path]` for a fast baseline audit (copy sibling `misty-check-observability.mjs` alongside it when running standalone).
+Use the [Foundations lens](foundations-lens.md) to review the purpose of a change. Run `node skills/misty/scripts/misty-check.mjs [path]` for a baseline audit.
 
 ### Baseline project health
 
 - **Active Folio (`PRODUCT.md` + `DESIGN.md`):** Present-tense product-specific intent, domain terms, and visual craft kept in parity with shipped code; omit universal and surface-class baselines so git owns history instead of ticket or ADR sprawl.
 - **Concise agent guide:** One short `AGENTS.md` (or `CLAUDE.md`) naming repository layout, ownership, and exact verify commands.
-- **Headless-first agent parity:** Agents are primary users alongside humans. Every human action has a headless CLI, MCP, or HTTP equivalent with `--json` output and deterministic exit codes — zero UI-only workflows.
+- **Agent access:** Give software operations used in automation a stable machine-readable interface.
 - **Self-describing services & AEO:** Deployed HTTP services serve router-generated public `GET /llms.txt` and `GET /openapi.json`. Public docs and product sites ship clean Markdown equivalents indexed from `/llms.txt`.
 - **Durable searchable logs:** Capture structured traces, prompts, tool calls, decisions, and outcomes — secret-screened at the source and domain-isolated — so history stays searchable without bloating live context.
 - **Unix scope & Subtraction-First:** Decide fold-in, resurrect, or start-fresh with a shown search ([pre-design checkpoint](../../research/references/pre-design.md)); delete dead code and minimal wrappers in the same slice.
@@ -22,18 +22,18 @@ Pair these repository-health baselines with the [Foundations lens](foundations-l
 ### Intent, copy, and proof laws
 
 - **Capability-only product stories:** State who can do what and what is true afterward — never UI copy or click scripts. Name external auth/billing flow owners (Clerk, Stripe) as the sole vendor exception so their widgets are neither rebuilt nor narrated.
-- **Exact-or-absent copy in `DESIGN.md`:** Never write open copy directives ("a subtitle explains…"); specify exact text and length budget, or leave the region copy-free. Record what third-party widgets already render from real screenshots.
+- **Product language:** Record copy in `DESIGN.md` when the precise wording is a product decision. Check how it reads alongside any embedded content.
 - **Behavior-only tests:** Assert behavior, routing, wiring, and state — never UI prose strings.
-- **Semantic rendered proof:** Have a cold cross-family verifier read shipped copy and inspect desktop (`1440×900`) and mobile (`390×844`) captures in context; claim proof only for exercised regions.
+- **Semantic rendered proof:** Have an independent cross-family verifier read the work in context, record a walkthrough and capture relevant screens. Limit claims to what they exercised.
 
 ### Surface-class baselines
 
 Conditional baselines apply by product kind unless opted out in `PRODUCT.md` Non-Goals (audited advisories in `misty-check.mjs`):
 
-- **Web App:** Canonical mark, multi-size favicon and Apple touch icon, `390×844` + `1440×900` ergonomics, light/dark parity, PWA manifest, and clean OG/meta tags.
+- **Web App:** Support the devices and browsing conditions of the audience. Check app identity, installability and alternate themes where relevant.
 - **Native / Desktop App:** OS-native conventions, system theme parity, clean permissions/clipboard hygiene, and a packaged runnable artifact.
 - **CLI / Service:** Crisp `--help`, non-interactive `--json`, and deterministic exit codes.
-- **Evidence / Artifact:** Self-contained interactive HTML briefing ([present](../../present/SKILL.md)) with one focal idea per screen, `<= 4`-column tables, and zero dark-HUD clutter.
+- **Evidence / Artifact:** Choose a [presentation](../../present/SKILL.md) the recipient can open and use.
 
 ### Automated observability and layout guards
 

@@ -22,7 +22,7 @@ Keep one branch per run. Tag commits with model, effort and run ID. Report actua
 
 Each `intent/<slug>.md` states one observable outcome in the present tense, not an edit plan. Split independently testable outcomes so a judge can say exactly what failed. Give shared groundwork its own intent.
 
-`DESIGN.md` is the visual Folio. Explore directions in [design-exploration](../design-exploration/SKILL.md) arenas first. Only promotion after a blind win locks the tokens, type, layout and exact copy into the Folio. Later runs refine that direction.
+`DESIGN.md` records the visual decisions the owner wants to keep. Use [design exploration](../design-exploration/SKILL.md) for open choices.
 
 ## The Recompile Test and 5-layer compression
 

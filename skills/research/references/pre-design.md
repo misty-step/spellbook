@@ -2,7 +2,7 @@
 
 ## Pre-design research
 
-**The cheapest program is the one you do not write.** Apply the [Foundations lens](../../misty/references/foundations-lens.md) (Subtraction-First + Sci-Fi Seeds paired with live web discovery) before locking a new program, subsystem, command surface, or visual direction. Size it to the door (minutes for reversible choices, full pass for one-way doors, skip for minor edits inside an existing design). Use [research](../SKILL.md) for source discipline and [Research depth](depth.md) when one make-or-break assumption decides the verdict.
+**The cheapest program is the one you do not write.** Apply the [Foundations lens](../../misty/references/foundations-lens.md) (Subtraction-First + Sci-Fi Seeds paired with live web discovery) before locking a new program, subsystem or command surface. Size it to the door (minutes for reversible choices, full pass for one-way doors, skip for minor edits inside an existing design). Use [research](../SKILL.md) for source discipline and [Research depth](depth.md) when one make-or-break assumption decides the verdict.
 
 ### 1. Fold, resurrect, or start fresh
 
@@ -14,7 +14,7 @@ Search in order — (1) this repository & Active Folio, (2) deleted history (`gi
 
 ### 2. Reference and prior-art survey
 
-Gather **2–4 concrete references** you actually opened, ran, or read source for (include one smaller than proposed and one outside the obvious category; never rely on vague adjectives or memory). For each, record: **what it is** (name, version/revision, how you inspected it), **why it works** (copyable mechanism), **borrow & leave**, and **where it fails** (real issue, postmortem, or observed limit). Visual directions proceed to [design-exploration](../../design-exploration/SKILL.md).
+Gather **2–4 concrete references** you actually opened, ran, or read source for (include one smaller than proposed and one outside the obvious category; never rely on vague adjectives or memory). For each, record: **what it is** (name, version/revision, how you inspected it), **why it works** (copyable mechanism), **borrow & leave**, and **where it fails** (real issue, postmortem, or observed limit).
 
 ### 3. Agent-first headless contract
 

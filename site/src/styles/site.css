@@ -10,9 +10,9 @@
   literal and names no font family; every value is a brand token, a ratio of
   one, or a structural length.
 
-  Breakpoints: 700px (phone gutters), 1020px (the masthead links fold into
-  Menu, the docs sidebar becomes a disclosure, tools stack) and 1280px (the
-  docs page adds its "On this page" column).
+  Breakpoints: 375px (full wordmark), 700px (phone gutters and reading order),
+  1020px (the docs sidebar becomes a disclosure, tools stack) and 1280px
+  (the docs page adds its "On this page" column).
 */
 
 /* ---- Frame ---- */
@@ -73,9 +73,13 @@ body { --masthead-size: 72px; }
 @media (max-width: 700px) {
   body { --masthead-size: 64px; }
   .masthead-bar { gap: var(--space-sm); }
-  .masthead-links { flex-wrap: nowrap; gap: 0 var(--space-md); }
+  .masthead-links { gap: 0 var(--space-md); }
 }
 
+@media (width < 375px) {
+  .masthead-bar > .ms-lockup { min-inline-size: 44px; }
+  .masthead-bar .ms-name { display: none; }
+}
 
 /* ---- Footer ---- */
 
@@ -291,7 +295,10 @@ h1 > .heading-anchor { font-size: 0.42em; vertical-align: 0.5em; }
   .site-foot { margin-block-start: var(--space-xl); }
   .site-foot-grid { grid-template-columns: minmax(0, 1fr); }
   :is(.site-foot-line, .site-foot-release, .site-foot-links) { grid-column: 1; grid-row: auto; }
-  .skill-metadata { padding-inline: var(--space-md); }
+  /* Browse method also lists every reference, so start with the skill itself. */
+  .docs-content:has(> .skill-metadata) { display: flex; flex-direction: column; reading-flow: flex-visual; }
+  .docs-content > :is(.breadcrumb, .browse-mobile, .doc-header, .toc-mobile, .doc-body) { order: -1; }
+  .skill-metadata { margin-block-start: var(--space-lg); padding-inline: var(--space-md); }
   .skill-metadata dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 

@@ -1,6 +1,6 @@
 # Retire `slop-check.mjs` Regex Linter
 
-Visual craft in Spellbook is enforced by clear taste principles, rendered DOM measurement (`audit.mjs`), and visual/System 1 inspection — never by a 452-line static regex parser over CSS and markup.
+Visual judgment belongs in review of the live work. See [design judgment](design-craft-and-flexible-explore.md).
 
 ## Outcome
 - `skills/design/scripts/slop-check.mjs`, its unit test, its static fixtures (`left-border-slop`, `calm-editorial`), and the `/tools/slop-check/` site page are permanently removed from the repository and generated catalog.
@@ -8,7 +8,7 @@ Visual craft in Spellbook is enforced by clear taste principles, rendered DOM me
 - `skills/design`, `skills/design-exploration`, `skills/verify`, and site/repo checks rely solely on rendered checks (`audit.mjs`, `site/scripts/check.mjs`), prose craft guidance, and real browser/visual proof — zero references or `slop-check-allow` comments remain in live skills, scripts, or docs (historical `intent/*.md` records stay untouched).
 
 ## Boundaries
-- Keep `skills/design/scripts/audit.mjs` and its tests intact (rendered Chrome/Playwright measurements remain).
+- The optional browser audit measures breakage and explicitly requested outcomes.
 - Keep `site/scripts/check.mjs` built-HTML checks and all remaining 15 skills in `catalog.json` intact.
 - Preserve upstream attribution notes in `ATTRIBUTION.md` without referencing the deleted script.
 
