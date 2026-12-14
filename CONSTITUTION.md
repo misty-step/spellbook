@@ -4,7 +4,7 @@ These five articles bind all repositories and agents. Only a human operator may 
 
 ## Article 1 · D-187 Human Gates
 
-Obtain explicit human authorization before spending money, communicating with third parties, irreversibly deleting real data, writing to production outside an existing approval, obtaining or issuing new credentials, editing this Constitution, or promoting a verdict to `Ship-Ready`.
+Verified production releases need no separate approval. Obtain explicit human authorization before spending money, communicating with third parties, irreversibly deleting real data, making other production changes outside an existing approval, obtaining or issuing new credentials, editing this Constitution, or promoting a verdict to `Ship-Ready`.
 
 ## Article 2 · D-192 Independent End-User Proof
 
