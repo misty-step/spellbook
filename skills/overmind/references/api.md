@@ -1,6 +1,6 @@
 # Find the run and its evidence
 
-Use the configured Overmind origin and authenticated client. Never put credentials in a URL, transcript or commit. If the keyed CLI is unavailable, use the same request through the API.
+If the keyed CLI is unavailable, use the API. Send authenticated requests only to the configured Overmind origin, including when opening evidence. Reject redirects. Keep credentials out of URLs, logs and commits.
 
 1. **Find existing work.** `GET /api/now` lists recent and active runs, questions, decks and alerts. `GET /api/projects` lists registered repositories. Check effective settings at `GET /api/projects/:owner/:repo`. An incomplete inventory cannot establish that an intent is missing.
 2. **Start manually.** `POST /api/automations/:slug/run` with an `Idempotency-Key` header and JSON fields `repo`, `intent` and optional `reason`. Check for `run.id` and status. An ignored request starts nothing. On `design_run_active`, inspect the returned `run_id`. On `idempotency_key_conflict`, recover the original arguments.
