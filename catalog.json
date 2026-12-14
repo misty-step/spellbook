@@ -61,8 +61,8 @@
       "name": "overmind",
       "description": "Use when turning a product request into an Overmind run, checking a live product, steering a lead, judging a candidate or recovering a stalled job.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "8be8eddc95ac7574603829f39e8962288180671d8178f97e513b55316e7505a1",
-      "bytes": 3254,
+      "sha256": "ce336f91ff72faeed799089be9f18a1b13ec288d7fb78f85b2b710b75c905d23",
+      "bytes": 3450,
       "category": "method"
     },
     {
