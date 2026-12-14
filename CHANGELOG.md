@@ -1,3 +1,10 @@
+# [0.5.14](https://github.com/misty-step/spellbook/compare/v0.5.13...v0.5.14) (2026-12-14)
+<!-- landmark:protected-release previous=v0.5.13 source=4ce5076199c487a0f0b0b45b7a39240dbf0c7e8665cacff5dcb5fddc97aec908 -->
+
+### Bug Fixes
+
+* teach agents to launch one Overmind job and recover its receipt ([ba4b621](https://github.com/misty-step/spellbook/commit/ba4b621f3e3a9c1e0e32f36db509a9d8f981f142))
+* keep discovery read-only and protect owner receipts ([7d0f9e1](https://github.com/misty-step/spellbook/commit/7d0f9e1bf8e2928930d780f8158df86cad77c9ef))
 # [0.5.13](https://github.com/misty-step/spellbook/compare/v0.5.12...v0.5.13) (2026-12-14)
 <!-- landmark:protected-release previous=v0.5.12 source=c89a50e082c08e89eaf654807895778b7f3b29793cc7444e06616ec1b7a8277d -->
 
