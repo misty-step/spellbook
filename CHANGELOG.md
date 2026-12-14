@@ -1,3 +1,9 @@
+# [0.5.15](https://github.com/misty-step/spellbook/compare/v0.5.14...v0.5.15) (2026-12-14)
+<!-- landmark:protected-release previous=v0.5.14 source=7af472fbcf70c81e564365d92d9334286995f5fbd7a96448f24272dd93749b0e -->
+
+### Bug Fixes
+
+* check Overmind flow and walkthrough target before dispatch ([97b6508](https://github.com/misty-step/spellbook/commit/97b650803b4ac12547d96c3db5468a96560af72b))
 # [0.5.14](https://github.com/misty-step/spellbook/compare/v0.5.13...v0.5.14) (2026-12-14)
 <!-- landmark:protected-release previous=v0.5.13 source=4ce5076199c487a0f0b0b45b7a39240dbf0c7e8665cacff5dcb5fddc97aec908 -->
 
