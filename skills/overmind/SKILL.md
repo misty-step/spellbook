@@ -1,43 +1,38 @@
 ---
 name: overmind
-description: "Use when writing an Overmind intent, building as Direct Lead, judging a blind Verdict or diagnosing a run from archived traces."
+description: "Use when turning a product request into an Overmind run, checking a live product, steering a lead, judging a candidate or recovering a stalled job."
 category: method
-expires: 2027-03-11
+expires: 2027-01-28
 review_on_model_gen: true
 ---
 
 # Overmind
 
-## Direct-Lead execution
+Overmind runs workflows defined in Git. Keep one request attached to one run so the owner can leave, return to a decision and see what actually shipped.
 
-Build directly in the first sandbox. Use native in-process subagents freely for independent modules, parallel explorations and inline checks (`0.0s` spawn, inheriting the approved model). Integrate their work yourself. Inline checks never substitute for independent blind review.
+## Choose the job
 
-- Publish a live preview as soon as it works. Post a short commentary update roughly every 2 minutes: what changed, what the owner can try and what’s next.
-- When a genuine ambiguity changes the outcome, ask the owner asynchronously instead of guessing. Keep moving on unblocked work.
-- Use Tear simulation only for genuine stateful or protocol invariants, such as whether a retry can double-charge. Never model a static visual tweak.
+Check `overmind now` for existing work. Use `overmind projects` to find the repository and `overmind project <owner/repo>` to check its intent files, recent runs and enabled flows. For brainstorming, explore the choice before launching a build.
 
-Keep one branch per run. Tag commits with model, effort and run ID. Report actual command output and any harness friction for [reflect](../reflect/SKILL.md).
+- **New outcome.** Write one observable promise per `intent/<slug>.md`. The Recompile Test asks whether someone starting from scratch could recover the outcome, boundaries, product shape, proof and release authority. Keep chosen visual decisions in root `DESIGN.md`. An authorized intent-only push to the default branch can start `intent-changed` automatically. Check for its run before any manual launch.
+- **Existing intent.** Use `simulacra` to walk the deployed product and record evidence, `reality-drift` to reproduce and repair a reported mismatch, or `intent-changed` to implement the specification. An inspection cannot ship changes.
 
-## One concern per intent
+## Start once
 
-Each `intent/<slug>.md` states one observable outcome in the present tense, not an edit plan. Split independently testable outcomes so a judge can say exactly what failed. Give shared groundwork its own intent.
+For a manual request, substitute the selected flow, actual repository, intent, reason and a unique request key. Save the command before sending it.
 
-`DESIGN.md` records the visual decisions the owner wants to keep. Use [design exploration](../design-exploration/SKILL.md) for open choices.
+```sh
+overmind trigger simulacra --key request-482 --repo example/gallery --intent intent/gallery.md --reason "Check Back after new uploads"
+```
 
-## The Recompile Test and 5-layer compression
+Save `run.id` and follow it with `overmind run <id>` even after it leaves the overview. If the receipt is lost, retry the identical keyed command once. A duplicate returns the original run. If still uncertain, check the project’s run history. Never change the key to force a retry. Changed work needs its own key.
 
-If all code vanished, could a clean-room builder recover every promise from the intent and Folio alone? Drop implementation details and compress what must survive into five layers:
+## Keep the owner in the loop
 
-1. **Outcome** — who can do what, and what is true afterwards.
-2. **Boundaries** — what must stay unchanged: public identifiers, data, contracts, trust gates.
-3. **Shape** — the named surfaces, commands or skills the outcome lives in; never file-by-file steps.
-4. **Proof** — the exact commands and real-path checks that decide done, with zero skips.
-5. **Authority** — who may merge or deploy, and on which verdict.
+Link to `/#runs/<id>` on the Overmind origin. Diagnose failures with `overmind traces <run-id>` and [the run record](references/api.md). Surface the decision and evidence. A saved answer awaiting confirmation needs a delivery check, never another ask. Only the owner answers or steers. **Advice** nudges the lead. **This run** changes the review goal. **Project intent** proposes the linked file in the reviewed commit and governs future runs after merge.
 
-## Factory reconciliation and blind Verdict
+## When assigned as Direct Lead
 
-Make the smallest change that satisfies the intent. If the intent is wrong, a human amends it first. Record unrelated drift as a separate intent.
+Work in the first sandbox. Use native subagents for parallel tasks and Tear for stateful or protocol invariants. Follow the supplied blueprint and report each stage on entry. Share the running preview early and brief progress about every two minutes. Ask consequential questions asynchronously and continue unblocked work.
 
-An independent cross-family judge starts with only the original goal and live preview URL (see [verify](../verify/SKILL.md)). Keep builder identity, model and rationale sealed. Accept only a timely, blind `PASS`. `FAIL` identifies blockers; `ESCALATE` goes to a frontier critic or human. A verdict grants no additional authority.
-
-For diagnosis before a retry, compare the parent trace’s decisions and any child traces’ tool outputs with the promised proof, not the run summary. Keep traces out of blind review. See [the run and trace API](references/api.md) for routes and archived traces; the live contract is at `GET /llms.txt` and `GET /openapi.json` on the Overmind origin.
+Request isolated review of the current goal and preview after any candidate or requirement change. Keep traces and builder identity out of blind review. A vote selects a direction. A pass checks that candidate. Neither grants release authority. Show the owner the actual proof, remaining gaps and deployed revision when known.

@@ -22,7 +22,7 @@ Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spell
   | Skill | Use it for |
   | --- | --- |
   | `misty` | The core method: Active Folio, Six Foundations, baseline repo health (`misty-check.mjs`), council, first-principles redesign |
-  | `overmind` | Writing one-concern intents, reading run traces, blind Verdicts, Factory reconciliation |
+  | `overmind` | Start one job, steer its lead, recover a receipt and check the running result |
   | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation |
   | `research` | Pre-design checkpoint, primary-source surveys, single-vector depth |
   | `sci-fi-capabilities-codex` | Capability seeds paired with live discovery |

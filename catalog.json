@@ -59,10 +59,10 @@
     },
     {
       "name": "overmind",
-      "description": "Use when writing an Overmind intent, building as Direct Lead, judging a blind Verdict or diagnosing a run from archived traces.",
+      "description": "Use when turning a product request into an Overmind run, checking a live product, steering a lead, judging a candidate or recovering a stalled job.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "004d8ae490da489fc47a5889426fd697cc38b4ab3547509e9a4e2bb46922e82a",
-      "bytes": 3059,
+      "sha256": "24dd4c0a388c32530f0c1fce4b2a3f6c5c9c736b9d3cd19e9886c98648eec6ae",
+      "bytes": 3124,
       "category": "method"
     },
     {
