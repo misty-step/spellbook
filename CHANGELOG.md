@@ -1,3 +1,9 @@
+# [0.5.13](https://github.com/misty-step/spellbook/compare/v0.5.12...v0.5.13) (2026-12-14)
+<!-- landmark:protected-release previous=v0.5.12 source=c89a50e082c08e89eaf654807895778b7f3b29793cc7444e06616ec1b7a8277d -->
+
+### Bug Fixes
+
+* allow verified production releases without separate approval (#818) ([1baf72c](https://github.com/misty-step/spellbook/commit/1baf72c6963d45a1114da43b196fcca23e65fc56))
 # [0.5.12](https://github.com/misty-step/spellbook/compare/v0.5.11...v0.5.12) (2026-12-13)
 <!-- landmark:protected-release previous=v0.5.11 source=f5919ad0b219618c903fa9c3228dea20ec58f53428fa1835d09c877a2530ae91 -->
 
