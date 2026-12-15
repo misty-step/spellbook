@@ -1,3 +1,9 @@
+# [0.5.17](https://github.com/misty-step/spellbook/compare/v0.5.16...v0.5.17) (2026-12-15)
+<!-- landmark:protected-release previous=v0.5.16 source=6e21d3bf9d77d1fbfd030c65fa4052a06f1a5dd411dca3719634b4a617aecc63 -->
+
+### Bug Fixes
+
+* allow least-privilege credentials for authorized work ([156cb33](https://github.com/misty-step/spellbook/commit/156cb3397f803af48e862d80cd330e44bb033643))
 # [0.5.16](https://github.com/misty-step/spellbook/compare/v0.5.15...v0.5.16) (2026-12-15)
 <!-- landmark:protected-release previous=v0.5.15 source=2b90b0e32c304d8aa254a29e12e9e44a67ccf182137f75d73f542ee811c26cf3 -->
 
