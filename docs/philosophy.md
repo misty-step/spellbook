@@ -26,4 +26,4 @@ When work stalls, question the goal, give the agent better feedback or take inst
 
 The same principle works in code. Hide decisions that change behind small interfaces. Give state a clear owner. Make costly failures reproducible. Delete the paths that no longer earn their place.
 
-This approach draws on [Unhobble the Agents](https://samim.io/p/2026-12-10-unhobble-the-agents/) and the engineering work credited in [Attribution](../ATTRIBUTION.md).
+This approach draws on [Unhobble the Agents](https://samim.io/p/2026-12-10-unhobble-the-agents/) and the engineering work credited in [Attribution](https://github.com/misty-step/spellbook/blob/master/ATTRIBUTION.md).

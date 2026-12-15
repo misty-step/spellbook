@@ -149,6 +149,7 @@ const QUICKSTART = [
   'curl -s {origin}/release.json',
   `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"review a pull request for security issues"}'`,
   'curl -s {origin}/content-index.json',
+  'curl -s {origin}/source/scripts/compose.mjs',
   'curl -s {origin}/source/CONSTITUTION.md',
   'curl -s {origin}/source/skills/reflect/references/taste.md',
   'curl -s {origin}/source/skills/misty/SKILL.md',
@@ -156,7 +157,7 @@ const QUICKSTART = [
 
 const NOTES = [
   'Home twin: {origin}/index.md serves the Markdown twin of the home page; every document has its raw Markdown at /source/<repository path> and is listed in /content-index.json.',
-  'Catalog & release: {origin}/catalog.json lists the 15 skills with category and SHA-256 digests; {origin}/release.json reports the deployed Git commit and package version. Run node scripts/compose.mjs compose --skills misty,verify --json from the repository to verify and record the skill bytes read. Each skill keeps on-demand references at /source/skills/<name>/references/<file>.md.',
+  'Catalog & release: {origin}/catalog.json lists the 15 skills with category and SHA-256 digests; {origin}/release.json reports the deployed Git commit and package version. Fetch only the desired files at {origin}/source/<path>. References live at /source/skills/<name>/references/<file>.md. Save {origin}/source/scripts/compose.mjs as scripts/compose.mjs beside the matching skills tree and catalog.json. Run node scripts/compose.mjs compose --skills misty,verify --json to verify the selected files.',
   'Errors: JSON bodies carry a machine-readable "reason"; 429 responses carry Retry-After. Optional SENTRY_DSN Worker secret forwards server and same-origin client/CSP errors without loosening CSP.',
   'Legacy host: stack.mistystep.io permanently redirects to this host (301 for GET and HEAD, 308 otherwise; path and query kept); only /healthz and /api/health answer there directly.',
   'Source: https://github.com/misty-step/spellbook',

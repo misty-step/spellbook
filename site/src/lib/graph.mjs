@@ -65,6 +65,7 @@ export const TOOL_SCRIPTS = [
 // Public companions may be fetched next to a single raw skill. Keep HTML inert.
 export const publicTools = [
   ...TOOL_SCRIPTS.flatMap((tool) => [tool.path, ...(tool.modules ?? [])]),
+  'scripts/compose.mjs',
   'skills/design/scripts/audit.mjs',
   'skills/design-extract/measure.mjs',
   'skills/design-extract/canvas/index.html',
