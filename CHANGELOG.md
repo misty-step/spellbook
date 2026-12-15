@@ -1,3 +1,14 @@
+# [0.5.16](https://github.com/misty-step/spellbook/compare/v0.5.15...v0.5.16) (2026-12-15)
+<!-- landmark:protected-release previous=v0.5.15 source=2b90b0e32c304d8aa254a29e12e9e44a67ccf182137f75d73f542ee811c26cf3 -->
+
+### Features
+
+* **skills:** pull focused cleanup, UI and taste guidance into a task ([f775478](https://github.com/misty-step/spellbook/commit/f7754787f67389542128b13947a331636df1f86c))
+
+### Bug Fixes
+
+* let agents work within budgets and verify outcomes without owner rituals ([4664f15](https://github.com/misty-step/spellbook/commit/4664f1521434459fccf0361bdaf78230ab87f0b2))
+* **reflect:** make mistakes and commandments discoverable from the library ([a00aa5c](https://github.com/misty-step/spellbook/commit/a00aa5c7a996d3f3b529e9c9b1c718755ddf88d1))
 # [0.5.15](https://github.com/misty-step/spellbook/compare/v0.5.14...v0.5.15) (2026-12-14)
 <!-- landmark:protected-release previous=v0.5.14 source=7af472fbcf70c81e564365d92d9334286995f5fbd7a96448f24272dd93749b0e -->
 
