@@ -3,8 +3,6 @@ name: design
 description: "Design, build or critique an interface, site or interaction. Use for visual direction, product feel and frontend craft. For a choice among alternatives, see design-exploration."
 metadata:
   category: design
-  expires: 2027-01-26
-  review_on_model_gen: true
 ---
 
 # Design

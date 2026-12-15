@@ -1,7 +1,6 @@
 ---
 trigger: always_on
 alwaysApply: true
-expires: 2027-01-20
 ---
 # Spellbook core
 

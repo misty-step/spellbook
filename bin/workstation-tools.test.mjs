@@ -56,52 +56,50 @@ test('all standalone workstation CLIs are directly executable and respond to --h
   }
 });
 
-test('nano-banana-3 enforces D-187 approval, per-arm cap, dry-run, and append-only JSONL ledger', async () => {
+test('nano-banana-3 generates and edits within a shared arm cap and appends each output to JSONL', async () => {
   const dir = makeTmp();
   const ledger = path.join(dir, 'spend.jsonl');
-  const outImg = path.join(dir, 'hero.png');
+  const src = path.join(dir, 'hero.png');
+  const out = path.join(dir, 'edit.png');
+  const arm = ['--arm', 'arm-a', '--cap', '0.10', '--ledger', ledger, '--json'];
+  const generate = [...arm, '--prompt', 'Coastal trail at dawn', '--out', src];
 
-  const dry = await run(NB3, ['--prompt', 'Coastal trail at dawn', '--out', outImg, '--arm', 'arm-a', '--cap', '0.10', '--ledger', ledger, '--dry-run', '--json']);
-  assert.equal(dry.status, 0, dry.stderr);
-  const plan = JSON.parse(dry.stdout);
-  assert.equal(plan.status, 'dry_run');
-  assert.equal(plan.estimated_usd, 0.04);
-  assert.equal(plan.remaining_after_usd, 0.06);
+  await withImageServer(() => ({}), async (env, requests, png) => {
+    const dry = await run(NB3, [...generate, '--dry-run'], { env });
+    assert.equal(dry.status, 0, dry.stderr);
+    const plan = JSON.parse(dry.stdout);
+    assert.equal(plan.status, 'dry_run');
+    assert.equal(plan.estimated_usd, 0.04);
+    assert.equal(plan.remaining_after_usd, 0.06);
+    const legacy = await run(NB3, [...generate, '--dry-run', '--approved'], { env });
+    assert.deepEqual(JSON.parse(legacy.stdout), plan);
+    assert.equal(requests.length, 0);
+    assert.equal(fs.existsSync(ledger), false);
 
-  const unapproved = await run(NB3, ['--prompt', 'Test', '--out', outImg, '--arm', 'arm-a', '--cap', '0.10', '--ledger', ledger], { env: { NANO_BANANA_APPROVED: '' } });
-  assert.equal(unapproved.status, 1);
-  assert.match(unapproved.stderr, /D-187/);
-
-  const pngBytes = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
-  const server = http.createServer((_req, res) => {
-    res.writeHead(200, { 'Content-Type': 'application/json', Connection: 'close' });
-    res.end(JSON.stringify({ choices: [{ message: { images: [{ image_url: { url: `data:image/png;base64,${pngBytes.toString('base64')}` } }] } }] }));
-  });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
-  try {
-    const live = await run(NB3, ['--prompt', 'Editorial plate', '--out', outImg, '--arm', 'arm-a', '--cap', '0.05', '--ledger', ledger, '--approved', '--provider', 'openrouter', '--json'], {
-      env: { OPENROUTER_API_KEY: 'test-key', OPENROUTER_BASE_URL: `http://127.0.0.1:${port}/chat` },
-    });
+    const live = await run(NB3, generate, { env });
     assert.equal(live.status, 0, live.stderr);
     const result = JSON.parse(live.stdout);
     assert.equal(result.status, 'ok');
-    assert.equal(result.bytes, pngBytes.length);
-    assert.match(result.sha256, /^[0-9a-f]{64}$/);
-    assert.deepEqual(fs.readFileSync(outImg), pngBytes);
+    assert.equal(result.bytes, png.length);
+    assert.deepEqual(fs.readFileSync(src), png);
+    const edit = await run(NB3, [...arm, '--edit', src, '--prompt', 'Warmer light', '--out', out], { env });
+    assert.equal(edit.status, 0, edit.stderr);
+    assert.deepEqual(fs.readFileSync(out), png);
 
-    const capped = await run(NB3, ['--prompt', 'Second image', '--out', outImg, '--arm', 'arm-a', '--cap', '0.05', '--ledger', ledger, '--approved', '--json'], {
-      env: { OPENROUTER_API_KEY: 'test-key', OPENROUTER_BASE_URL: `http://127.0.0.1:${port}/chat` },
-    });
+    const capped = await run(NB3, [...generate, '--approved'], { env });
     assert.equal(capped.status, 1);
     assert.equal(JSON.parse(capped.stdout).error, 'cap_exceeded');
+    assert.equal(requests.length, 2);
+    const rows = fs.readFileSync(ledger, 'utf8').trim().split('\n').map(JSON.parse);
+    assert.deepEqual(rows.map(row => row.mode), ['generate', 'edit']);
+    assert.equal(rows[0].sha256, result.sha256);
+    for (const row of rows) assert.match(row.sha256, /^[0-9a-f]{64}$/);
 
-    const bal = await run(NB3, ['--balance', '--arm', 'arm-a', '--cap', '0.05', '--ledger', ledger, '--json']);
+    const bal = await run(NB3, [...arm, '--balance'], { env });
     assert.equal(bal.status, 0);
-    assert.equal(JSON.parse(bal.stdout).spent_usd, 0.04);
-  } finally {
-    server.close();
-  }
+    assert.equal(JSON.parse(bal.stdout).spent_usd, 0.08);
+    assert.equal(JSON.parse(bal.stdout).remaining_usd, 0.02);
+  });
 });
 
 test('gemini-decision-1 supports dispatch|design|proof boundaries, dry-run, mock verdicts, and live mode', async () => {
@@ -924,7 +922,7 @@ test('nano-banana-3 keeps Nano Banana 3 primary and falls back along the image c
 
   const replies = { 'google/gemini-nano-banana-3': { status: 503, message: 'overloaded' }, 'black-forest-labs/flux-3-1-image': { status: 429, message: 'slow down' } };
   await withImageServer((body) => replies[body.model] || {}, async (env, requests, _png, imagesPng) => {
-    const res = await run(NB3, ['--prompt', 'Coastal trail', '--out', out, '--ledger', ledger, '--approved', '--json'], { env });
+    const res = await run(NB3, ['--prompt', 'Coastal trail', '--out', out, '--ledger', ledger, '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.deepEqual(requests.map((r) => [r.model, r._url]), [
       ['google/gemini-nano-banana-3', '/api/v1/chat/completions'], ['black-forest-labs/flux-3-1-image', '/api/v1/images'], ['recraft/recraft-v2', '/api/v1/images'],
@@ -941,19 +939,19 @@ test('nano-banana-3 keeps Nano Banana 3 primary and falls back along the image c
 
   // Implicit mode does not hop on a 400 (a prompt rejection is not a capacity failure); --cascade does.
   await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 400, message: 'bad aspect' } : {}), async (env, requests) => {
-    const implicit = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved'], { env });
+    const implicit = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5'], { env });
     assert.equal(implicit.status, 1);
     assert.equal(requests.length, 1);
     assert.match(implicit.stderr, /^error: OpenRouter HTTP 400: bad aspect/);
-    const explicit = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--cascade', '--json'], { env });
+    const explicit = await run(NB3, ['--approved', '--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--cascade', '--json'], { env });
     assert.equal(explicit.status, 0, explicit.stderr);
     assert.equal(JSON.parse(explicit.stdout).model, 'black-forest-labs/flux-3-1-image');
-    const pinned = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--fallbacks', 'microsoft/mai-image-2.7', '--json'], { env });
+    const pinned = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--fallbacks', 'microsoft/mai-image-2.7', '--json'], { env });
     assert.equal(pinned.status, 0, pinned.stderr);
     assert.deepEqual(requests.slice(-2).map((r) => r.model), ['google/gemini-nano-banana-3', 'microsoft/mai-image-2.7']);
   });
   await withImageServer(() => ({ status: 502, message: 'down' }), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--fallbacks', 'none'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--fallbacks', 'none'], { env });
     assert.equal(res.status, 1);
     assert.equal(requests.length, 1);
   });
@@ -1018,24 +1016,24 @@ test('nano-banana-3 never risks a second charge: no fallback after a 200 without
   const ledger = path.join(dir, 'spend.jsonl');
   const out = path.join(dir, 'a.png');
   await withImageServer(() => ({ noImage: true }), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '0.04', '--approved', '--cascade'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '0.04', '--cascade'], { env });
     assert.equal(res.status, 1);
     assert.equal(requests.length, 1, 'a 200 may be billed, so the cascade must stop');
     assert.match(res.stderr, /did not contain an inline base64 image/);
   });
   await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: `echo ${OR_KEY}` } : {}), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--approved', '--json'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.equal(requests.length, 2);
     for (const text of [res.stdout, res.stderr, fs.readFileSync(ledger, 'utf8')]) assert.equal(text.includes(OR_KEY), false);
   });
   // Custom google/gemini-* slugs stay on chat/completions with image + text; any other slug uses /api/v1/images.
   await withImageServer(() => ({}), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--approved', '--model', 'google/gemini-custom-image', '--fallbacks', 'none'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--model', 'google/gemini-custom-image', '--fallbacks', 'none'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.equal(requests[0]._url, '/api/v1/chat/completions');
     assert.deepEqual(requests[0].modalities, ['image', 'text']);
-    const other = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--approved', '--model', 'black-forest-labs/custom', '--fallbacks', 'none'], { env });
+    const other = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '1', '--model', 'black-forest-labs/custom', '--fallbacks', 'none'], { env });
     assert.equal(other.status, 0, other.stderr);
     assert.equal(requests[1]._url, '/api/v1/images');
     assert.equal(requests[1].modalities, undefined);
@@ -1052,7 +1050,7 @@ test('verifier pass 2: TTS redacts a key reflected in content-type; image cascad
   });
   const dir = makeTmp();
   await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: 'late failure', cost: 0.04 } : {}), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', path.join(dir, 'a.png'), '--ledger', path.join(dir, 'l.jsonl'), '--cap', '0.04', '--approved'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', path.join(dir, 'a.png'), '--ledger', path.join(dir, 'l.jsonl'), '--cap', '0.04'], { env });
     assert.equal(res.status, 1);
     assert.equal(requests.length, 1, 'a failure that reports a charge must not trigger a second billable call');
     assert.match(res.stderr, /reported cost \$0\.04/);
@@ -1129,7 +1127,7 @@ test('nano-banana-3 routes Images-API-only fallbacks to POST /api/v1/images and 
   const ledger = path.join(dir, 'spend.jsonl');
   const out = path.join(dir, 'hero.png');
   await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: 'overloaded' } : {}), async (env, requests, _png, imagesPng) => {
-    const res = await run(NB3, ['--prompt', 'Coastal trail', '--out', out, '--ledger', ledger, '--size', '2K', '--aspect', '4:3', '--approved', '--json'], { env });
+    const res = await run(NB3, ['--prompt', 'Coastal trail', '--out', out, '--ledger', ledger, '--size', '2K', '--aspect', '4:3', '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.deepEqual(requests.map((r) => [r.model, r._url]), [
       ['google/gemini-nano-banana-3', '/api/v1/chat/completions'], ['black-forest-labs/flux-3-1-image', '/api/v1/images'],
@@ -1141,7 +1139,7 @@ test('nano-banana-3 routes Images-API-only fallbacks to POST /api/v1/images and 
   });
   // recraft-v2 / mai-image-2.7 do not advertise a resolution tier: send aspect_ratio only.
   await withImageServer(() => ({}), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--approved', '--model', 'recraft/recraft-v2', '--fallbacks', 'none'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', out, '--ledger', ledger, '--cap', '5', '--model', 'recraft/recraft-v2', '--fallbacks', 'none'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.equal(requests[0]._url, '/api/v1/images');
     assert.equal(requests[0].size, undefined);
@@ -1149,7 +1147,7 @@ test('nano-banana-3 routes Images-API-only fallbacks to POST /api/v1/images and 
   });
   // A 200 from /api/v1/images without data[0] may be billed: fail closed and do not advance.
   await withImageServer((body) => (body.model === 'black-forest-labs/flux-3-1-image' ? { noImage: true } : {}), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'p', '--out', path.join(dir, 'none.png'), '--ledger', ledger, '--cap', '5', '--approved', '--model', 'black-forest-labs/flux-3-1-image', '--cascade'], { env });
+    const res = await run(NB3, ['--prompt', 'p', '--out', path.join(dir, 'none.png'), '--ledger', ledger, '--cap', '5', '--model', 'black-forest-labs/flux-3-1-image', '--cascade'], { env });
     assert.equal(res.status, 1);
     assert.equal(requests.length, 1);
     assert.match(res.stderr, /did not contain data\[0\]\.b64_json or data\[0\]\.url/);
@@ -1170,7 +1168,7 @@ test('nano-banana-3 --edit fallback sends input_references to /api/v1/images and
   fs.writeFileSync(src, srcBytes);
   const out = path.join(dir, 'edited.png');
   await withImageServer((body) => (body.model === 'google/gemini-nano-banana-3' ? { status: 503, message: 'overloaded' } : {}), async (env, requests, _png, imagesPng) => {
-    const res = await run(NB3, ['--prompt', 'warmer light', '--out', out, '--ledger', path.join(dir, 'l.jsonl'), '--edit', src, '--approved', '--json'], { env });
+    const res = await run(NB3, ['--prompt', 'warmer light', '--out', out, '--ledger', path.join(dir, 'l.jsonl'), '--edit', src, '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.deepEqual(requests.map((r) => [r.model, r._url]), [
       ['google/gemini-nano-banana-3', '/api/v1/chat/completions'], ['black-forest-labs/flux-3-1-image', '/api/v1/images'],
@@ -1181,7 +1179,7 @@ test('nano-banana-3 --edit fallback sends input_references to /api/v1/images and
   });
   // When flux also fails, the edit cascade goes straight to mai-image-2.7 (recraft-v2 is never tried).
   await withImageServer((body) => (body.model === 'microsoft/mai-image-2.7' ? {} : { status: 503, message: 'overloaded' }), async (env, requests) => {
-    const res = await run(NB3, ['--prompt', 'warmer light', '--out', out, '--ledger', path.join(dir, 'l.jsonl'), '--cap', '5', '--edit', src, '--approved'], { env });
+    const res = await run(NB3, ['--prompt', 'warmer light', '--out', out, '--ledger', path.join(dir, 'l.jsonl'), '--cap', '5', '--edit', src], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.deepEqual(requests.map((r) => r.model), ['google/gemini-nano-banana-3', 'black-forest-labs/flux-3-1-image', 'microsoft/mai-image-2.7']);
     assert.equal(requests[2]._url, '/api/v1/images');
@@ -1284,7 +1282,7 @@ test('openrouter-tts respells Marin, San Rafael and Petaluma in --dry-run --json
 
 test('nano-banana-3 prefers OPENROUTER_IMAGE_API_KEY, fails closed naming it, and redacts both keys', async () => {
   const dir = makeTmp();
-  const args = (n, ledger = path.join(dir, 'l.jsonl')) => ['--prompt', 'p', '--out', path.join(dir, `${n}.png`), '--ledger', ledger, '--approved', '--model', 'google/gemini-nano-banana-3'];
+  const args = (n, ledger = path.join(dir, 'l.jsonl')) => ['--prompt', 'p', '--out', path.join(dir, `${n}.png`), '--ledger', ledger, '--model', 'google/gemini-nano-banana-3'];
   await withImageServer(() => ({}), async (env, requests) => {
     const scopedOnly = { ...env, OPENROUTER_IMAGE_API_KEY: IMAGE_KEY, OPENROUTER_API_KEY: undefined };
     const only = await run(NB3, args('a'), { env: scopedOnly });

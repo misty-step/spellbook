@@ -1,13 +1,8 @@
 # Baseline project health
 
-## Foundations
-
 Use the [Foundations lens](foundations-lens.md) to review the purpose of a change. Run `node skills/misty/scripts/misty-check.mjs [path]` for a baseline audit.
 
-### Baseline project health
-
-- **Active Folio (`PRODUCT.md` + `DESIGN.md`):** Present-tense product-specific intent, domain terms, and visual craft kept in parity with shipped code; omit universal and surface-class baselines so git owns history instead of ticket or ADR sprawl.
-- **Concise agent guide:** One short `AGENTS.md` (or `CLAUDE.md`) naming repository layout, ownership, and exact verify commands.
+- **Active Folio:** Record product outcomes in `intent/*.md` or `PRODUCT.md` and visual decisions in `DESIGN.md`. The auditor accepts any non-empty intent file, without prescribing headings.
 - **Agent access:** Give software operations used in automation a stable machine-readable interface.
 - **Self-describing services & AEO:** Deployed HTTP services serve router-generated public `GET /llms.txt` and `GET /openapi.json`. Public docs and product sites ship clean Markdown equivalents indexed from `/llms.txt`.
 - **Durable searchable logs:** Capture structured traces, prompts, tool calls, decisions, and outcomes — secret-screened at the source and domain-isolated — so history stays searchable without bloating live context.
@@ -17,25 +12,23 @@ Use the [Foundations lens](foundations-lens.md) to review the purpose of a chang
 - **Truthful health & authenticated production smoke:** Expose a real `/healthz` or `/api/health` returning readiness and deployed commit/version. After every production deploy, smoke live URLs with real auth/service tokens and verify `/healthz` identity, HTTP 200 primary routes, and rendered UI before closing verification.
 - **Observability & auto-triage by default:** Forward server errors (Sentry or platform telemetry such as Cloudflare `observability.enabled`) and browser `error`, `unhandledrejection`, and `securitypolicyviolation` events (preferring a zero-SDK same-origin beacon under strict `connect-src 'self'` CSP) into automated incident triage.
 - **Deep modules, state machines & DST:** Hide likely-to-change decisions behind minimal acyclic module boundaries; model lifecycle/billing/queue logic as explicit total state machines (backed by Quint/TLA+ when costly); prefer Deterministic Simulation Testing over mocked unit-test sprawl.
-- **Real-path proof & clean teardown:** Verify on the real running artifact with zero mocks-as-proof ([verify](../../verify/SKILL.md)), then stop temporary servers and clean scratch directories.
 
-### Intent, copy, and proof laws
+## Intent, copy, and proof laws
 
 - **Capability-only product stories:** State who can do what and what is true afterward — never UI copy or click scripts. Name external auth/billing flow owners (Clerk, Stripe) as the sole vendor exception so their widgets are neither rebuilt nor narrated.
 - **Product language:** Record copy in `DESIGN.md` when the precise wording is a product decision. Check how it reads alongside any embedded content.
 - **Behavior-only tests:** Assert behavior, routing, wiring, and state — never UI prose strings.
-- **Semantic rendered proof:** Have an independent cross-family verifier read the work in context, record a walkthrough and capture relevant screens. Limit claims to what they exercised.
+- **Article 2:** Follow [verify](../../verify/SKILL.md) for independent proof and evidence appropriate to the change.
 
-### Surface-class baselines
+## Surface-class baselines
 
-Conditional baselines apply by product kind unless opted out in `PRODUCT.md` Non-Goals (audited advisories in `misty-check.mjs`):
+Conditional baselines apply by product kind unless opted out in the product intent (audited advisories in `misty-check.mjs`):
 
 - **Web App:** Support the devices and browsing conditions of the audience. Check app identity, installability and alternate themes where relevant.
 - **Native / Desktop App:** OS-native conventions, system theme parity, clean permissions/clipboard hygiene, and a packaged runnable artifact.
 - **CLI / Service:** Crisp `--help`, non-interactive `--json`, and deterministic exit codes.
 - **Evidence / Artifact:** Choose a [presentation](../../present/SKILL.md) the recipient can open and use.
 
-### Automated observability and layout guards
+## Automated observability
 
-- **Observability guard:** `misty-check.mjs` flags missing `/healthz` or `/api/health`, missing server telemetry, and missing client error/CSP capture on web apps, workers, and services. Pass `--strict-observability` to fail closed (exit `1`) on unallowed gaps or incomplete scans (`> 2,000` files or unreadable entries). Opt out in `.misty-check.allow` using `observability:health`, `observability:config`, `observability:client-errors`, or `observability:*` with a justification comment.
-- **Structural layout guard:** Flags source directories with `> 15` files and source files `> 2,000` LOC (pass `--strict-layout` to exit `1`). Grandfather justified legacy paths in `.misty-check.allow` (optional `wide-directory:` or `long-file:` prefix). For Rust dependency-graph checks, pair with [`deslop-please`](https://github.com/deterministic-machines/deslop-please).
+`misty-check.mjs` flags missing `/healthz` or `/api/health`, missing server telemetry, and missing client error/CSP capture on web apps, workers, and services. Pass `--strict-observability` to fail closed (exit `1`) on unallowed gaps or incomplete scans (`> 2,000` files or unreadable entries). Opt out in `.misty-check.allow` using `observability:health`, `observability:config`, `observability:client-errors`, or `observability:*` with a justification comment.

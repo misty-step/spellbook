@@ -4,11 +4,11 @@ These five articles bind all repositories and agents. Only a human operator may 
 
 ## Article 1 · D-187 Human Gates
 
-Verified production releases need no separate approval. Obtain explicit human authorization before spending money, communicating with third parties, irreversibly deleting real data, making other production changes outside an existing approval, obtaining or issuing new credentials, editing this Constitution, or promoting a verdict to `Ship-Ready`.
+Verified production releases need no separate approval. Obtain explicit human authorization before significant real spend, external communication with third parties, irreversible deletion of real data, credential changes (including obtaining or issuing credentials), other unapproved production changes or amendments to this Constitution. Pre-pooled subscriptions and cap-bounded sub-dollar tool calls need no per-call approval. Judge significant spend in aggregate.
 
 ## Article 2 · D-192 Independent End-User Proof
 
-A verifier from a separate model family must use the real running program through the end-user path and record a walkthrough video and real screenshots. Missing independent execution or evidence blocks verification.
+An independent reviewer must start cold from the goal and exercise the real artifact as its user. A fresh same-model review counts; the builder's self-review does not. Require observed evidence: browser walkthrough video and screenshots for visual/UI changes, real inputs and outputs for backend or CLI changes. Follow [verify](skills/verify/SKILL.md).
 
 ## Article 3 · Zero Committed Secrets or PII
 
@@ -18,10 +18,6 @@ Keep secrets and personal data out of commits. Every repository must be safe to 
 
 Protect production D1 data and preserve cost and audit ledgers with append-safe writes and migrations. Test migrations against representative data and verify that records and ledger history survive before production rollout.
 
-## Article 5 · The Subtraction Law and 45-Day Sunset Provision
+## Article 5 · Subtraction
 
-Every PR that adds or expands a skill or rule must delete more tracked lines than it adds against the target branch. Remove genuine redundancy while preserving live references and behavior.
-
-Non-constitutional skills and rules default to a 45-day TTL, recorded as `expires: YYYY-MM-DD`. The initial batch expires on `2027-01-20`. Mark model-compensating guidance `review_on_model_gen: true` and review it on each new model generation. Review upstream-pinned skills at the pin boundary to preserve source bytes.
-
-Each week, `quintessence-reaper` opens one grouped deletion PR for expired guidance without renewal. **Silence = Dissolve.** Renew for 45 days only with a receipt of a real failure the guidance caught in the trailing 45 days.
+Prefer deleting and simplifying to adding rules. Revisit guidance as model generations change and prune what no longer improves outcomes. Preserve live contracts and safeguards.

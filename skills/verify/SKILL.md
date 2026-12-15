@@ -1,8 +1,6 @@
 ---
 name: verify
 description: "Use before calling a change done: test the intent on the live artifact, report PASS or FAIL with observed proof and give each finding a Defect Badge. Includes blind review, release watch and security review."
-expires: 2027-01-20
-review_on_model_gen: true
 category: verification
 ---
 
@@ -10,9 +8,9 @@ category: verification
 
 Act as the real user. Try to break **what this intent promises** on the running artifact. Mocks, summaries, green CI and the builder’s account are not proof.
 
-## Blind review on the same VM
+## Blind review
 
-Use an independent verifier, ideally from another model family. Start a fresh conversation with **only the original goal and the hosted live preview URL**. Work in a new `/tmp/verify-<id>` directory and launch Chrome with an isolated profile (`--user-data-dir=/tmp/verify-<id>/chrome`). Inspect only the live preview against the goal. Never read builder transcripts, private steering notes or the builder’s workspace.
+Give an independent reviewer **only the current goal and running preview**. A fresh conversation with the same model counts. Default to `fast` on the same VM with a private working directory and separate browser profile. Use an isolated VM for explicit isolation, amended requirements, unattended production or auto-merge, or high-confidence sensitive boundaries. Never consult builder notes, transcripts or the builder’s workspace. A pass applies only to the reviewed candidate and grants no release authority.
 
 ## Size the checks to the blast radius
 

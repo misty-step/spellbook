@@ -5,32 +5,32 @@
       "name": "design",
       "description": "Design, build or critique an interface, site or interaction. Use for visual direction, product feel and frontend craft. For a choice among alternatives, see design-exploration.",
       "path": "skills/design/SKILL.md",
-      "sha256": "0d94a859039d14f252ab91adea39672b498de011019d4a4c8847512a2898dd24",
-      "bytes": 1876,
+      "sha256": "3abb8c0f7f550abaf5c6c7054f5570eedf004aacfaa162bb613b110913894d18",
+      "bytes": 1826,
       "category": "design"
     },
     {
       "name": "design-exploration",
       "description": "Explore a design decision through genuinely different working alternatives. Use for a gallery, prototypes, blind comparison or a new pass on a chosen direction.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "e827c30c93e8bbcd864b2dbc631f9cd46eef874ee38e903bc1e87d96728e487c",
-      "bytes": 1330,
+      "sha256": "2395ce27025e68fa17ef1f1aff27aad067a6799c260675ce6100ea77901a5a74",
+      "bytes": 1280,
       "category": "design"
     },
     {
       "name": "design-extract",
-      "description": "Use when given a URL, screenshot, video or design artifact to learn a visual system from: measure rendered evidence with measure.mjs, write numeric craft rules, rebuild it in the live Taste Canvas, pixel-audit both viewports, and prove transfer.",
+      "description": "Use when learning a visual system from a URL, screenshot, video or design artifact. Measure the source with measure.mjs and test what transfers in an editable Taste Canvas.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "2893b9a45d3ef35fa9d12e74548857a99667db16142fd584a97b7727bdb11514",
-      "bytes": 2948,
+      "sha256": "31f87e3b0704faf94ba7c8c1930c5721d3b47214a752b64b297ec55ae4b2c79c",
+      "bytes": 1379,
       "category": "design"
     },
     {
       "name": "eval-engineering",
-      "description": "Use when designing, calibrating or running evals or A/B comparisons: error analysis before rubrics, binary trajectory and state grading, judge calibration, mutation testing, paired single-variable experiments, and treating harness rules and skills as falsifiable hypotheses.",
+      "description": "Use to design or calibrate evals and paired experiments: diagnose real failures, grade behavior, test judges and measure whether a harness change helps.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "e053d27997d3a7fd3fd1a7a56d82f34d00dbd622938ce93ce9af02ca90f808ea",
-      "bytes": 5865,
+      "sha256": "6c05ef8972686834b7ed67c687419b2e26fbc5e187b5aa0096fa2b77809c6989",
+      "bytes": 1642,
       "category": "verification"
     },
     {
@@ -43,58 +43,58 @@
     },
     {
       "name": "misty",
-      "description": "Use for any nontrivial software change: present-tense Active Folio (PRODUCT.md + DESIGN.md) to code reconciliation, the Six Foundations lens, baseline repo health audited by misty-check.mjs, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline, first-principles redesign on request, and three-family council for consequential decisions.",
+      "description": "Use for any nontrivial software change: present-tense Active Folio (intent/*.md or PRODUCT.md, plus DESIGN.md for UI) to code reconciliation, the Six Foundations lens, baseline repo health audited by misty-check.mjs, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline, first-principles redesign on request, and three-family council for consequential decisions.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "62e3f8136ddf2e21d5e95dfe93a2fadc5748fcf0608b614bdf3aecaa786f089d",
-      "bytes": 3986,
+      "sha256": "d2f38b65a5c9e8466d0a9c458777cb06a3daaf0edf38923cd6dd3469df460c5d",
+      "bytes": 3983,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
       "description": "Use when a surface needs an earned bespoke image or an image edit: the standalone nano-banana-3 CLI with per-arm spend caps, JSONL ledgering and media craft rules.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "291f90ab897addea8572573b99d8a7e8e61a5ce493894bdffdea5e03acae3739",
-      "bytes": 3085,
+      "sha256": "337ea50a1ef3e0f72a55e1de437579414d4e129bb8eedf073899bdca9bf747b2",
+      "bytes": 2781,
       "category": "design"
     },
     {
       "name": "overmind",
       "description": "Use when turning a product request into an Overmind run, checking a live product, steering a lead, judging a candidate or recovering a stalled job.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "ce336f91ff72faeed799089be9f18a1b13ec288d7fb78f85b2b710b75c905d23",
-      "bytes": 3450,
+      "sha256": "beea6f8ca1155a715824fd84b89654835817604f2ad167f9e9a7b3a10cac375f",
+      "bytes": 2066,
       "category": "method"
     },
     {
       "name": "present",
-      "description": "Use when handing work back to a human: Reader-First Medium Ladder, one-focus progressive disclosure, self-contained interactive HTML briefings, media craft, and on-demand interactive snapshots of a repository's real anatomy.",
+      "description": "Use when handing work back to a human: concise decisions, visual comparisons, self-contained interactive briefings and repository snapshots.",
       "path": "skills/present/SKILL.md",
-      "sha256": "02663ea0cf854d63085ee682be1224bceb5b1516336cb71dc046af615667b178",
-      "bytes": 4367,
+      "sha256": "38dca3e4ea03404f27852ac2df7ae1b1735e0394c3eb60228b5ab91c5eedbe10",
+      "bytes": 1211,
       "category": "communication"
     },
     {
       "name": "reflect",
       "description": "Use after a significant session, operator correction or on a maintenance cadence: cold-reader retro of the transcript, trace mining for recurring failures, and five pruning loops that graduate lessons into checks or deletions.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "9f179e50c3dac3d4d153924e7c1d60a78abc08a7d93bf98be993c048603bbb10",
-      "bytes": 2755,
+      "sha256": "c6509d6510dd23faba0b5a12d25ef72b134319d0234ce27950337183fafe915c",
+      "bytes": 2709,
       "category": "reflection"
     },
     {
       "name": "research",
-      "description": "Use before locking a capability, architecture, dependency or subsystem: fold-in / resurrect / start-fresh verdict, primary-source survey of three or more real approaches, agent-first headless contract, and single-vector depth on the make-or-break assumption. Not for small reversible edits.",
+      "description": "Use before committing to a capability, architecture or dependency: verify primary sources, compare real alternatives and test the assumption that could change the decision.",
       "path": "skills/research/SKILL.md",
-      "sha256": "05935395207b667db1bbb9c6d862e264c536a5e1becf74d8e85cc8743a0e4e4c",
-      "bytes": 4401,
+      "sha256": "2f6f408899a9e2f4b605c70acb96941de212917ce01378c3715ada2a387d87a9",
+      "bytes": 1174,
       "category": "research"
     },
     {
       "name": "sci-fi-capabilities-codex",
       "description": "Use when brainstorming what becomes possible if judgment, vision, generation or proof gets 10x cheaper: non-exhaustive capability seeds (decision models, image generation, streaming vision, visual extraction, formal verification, headed proof), always paired with live web discovery.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "16b702ee818194f620b9aa2eae4b3fc969b1eea31bb1b9f462d42409b5f68932",
-      "bytes": 4873,
+      "sha256": "80425eda8b2cc7cced6895f117d65074b7d7b2bf9437de00f862d8b10b07cf00",
+      "bytes": 4851,
       "category": "research"
     },
     {
@@ -109,16 +109,16 @@
       "name": "system1-decisions",
       "description": "Use when a system needs a judgment (classify, triage, route, gate, screen a screenshot or proof bundle): System 1 decision models on OpenRouter POST /api/alpha/decisions (output_tokens = 0) such as liquid/d1.3-ultra, google/gemini-decision-1, cloudflare/clef-* and typesafe/jev-1.14 return calibrated yes-probabilities; truth tables stay in code; only the uncertain mid-band escalates to System 2 agents. Never single-shot chat LLMs for classification.",
       "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "da3c44829967a89b59df8ba99b772aa9733fa29a67a249e02ac58fbf8a509b1e",
-      "bytes": 4408,
+      "sha256": "e4737970dbfcf5be9ad58e501f8baa1141537398e5a25e34bbb411bd3a28517a",
+      "bytes": 4362,
       "category": "method"
     },
     {
       "name": "verify",
       "description": "Use before calling a change done: test the intent on the live artifact, report PASS or FAIL with observed proof and give each finding a Defect Badge. Includes blind review, release watch and security review.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "6a152a632a8fa7afd8e66595894c5d1e2af7c7c9482dca968ae656c5a5a8d0c6",
-      "bytes": 2914,
+      "sha256": "888fcdfbd8166cfdd707dc6734498e1ca9bedc10405e2b10bf91f65e03a38a79",
+      "bytes": 2947,
       "category": "verification"
     }
   ]

@@ -2,7 +2,6 @@
 name: sci-fi-capabilities-codex
 description: "Use when brainstorming what becomes possible if judgment, vision, generation or proof gets 10x cheaper: non-exhaustive capability seeds (decision models, image generation, streaming vision, visual extraction, formal verification, headed proof), always paired with live web discovery."
 category: research
-expires: "2027-01-22"
 ---
 
 # Sci-Fi Capabilities Codex

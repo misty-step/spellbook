@@ -38,7 +38,7 @@ const BOUNDARIES = Object.freeze({
   proof: [
     { id: 'real_artifact_run', question: 'Was the change exercised on the real running artifact rather than mocks, stubs, or unit tests alone?' },
     { id: 'dual_viewport_evidence', question: 'Are desktop 1440x900 and mobile 390x844 full-page screenshots plus a walkthrough video recorded with 0px horizontal overflow?' },
-    { id: 'interactive_and_media_clean', question: 'Do modals close via X, backdrop, and Escape, do headers stay steady across routes, and is media free of raw FFmpeg zoompan jitter and Marin mispronunciation?' },
+    { id: 'interactive_and_media_clean', question: 'Do modals close via X, backdrop, and Escape, do headers stay steady across routes, and is media free of raw FFmpeg zoompan jitter?' },
     { id: 'simplicity_and_honesty', question: 'Are all claims backed by observed evidence, with follow-up debt or bloat flagged honestly?' },
   ],
 });

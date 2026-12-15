@@ -1,8 +1,6 @@
 ---
 name: reflect
 description: "Use after a significant session, operator correction or on a maintenance cadence: cold-reader retro of the transcript, trace mining for recurring failures, and five pruning loops that graduate lessons into checks or deletions."
-expires: 2027-01-20
-review_on_model_gen: true
 category: reflection
 ---
 

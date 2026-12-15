@@ -3,8 +3,6 @@ name: design-exploration
 description: "Explore a design decision through genuinely different working alternatives. Use for a gallery, prototypes, blind comparison or a new pass on a chosen direction."
 metadata:
   category: design
-  expires: 2027-01-26
-  review_on_model_gen: true
 ---
 
 # Design exploration

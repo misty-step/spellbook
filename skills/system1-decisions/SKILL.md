@@ -2,8 +2,6 @@
 name: system1-decisions
 description: "Use when a system needs a judgment (classify, triage, route, gate, screen a screenshot or proof bundle): System 1 decision models on OpenRouter POST /api/alpha/decisions (output_tokens = 0) such as liquid/d1.3-ultra, google/gemini-decision-1, cloudflare/clef-* and typesafe/jev-1.14 return calibrated yes-probabilities; truth tables stay in code; only the uncertain mid-band escalates to System 2 agents. Never single-shot chat LLMs for classification."
 category: method
-expires: 2027-03-11
-review_on_model_gen: true
 ---
 
 # System 1 decisions

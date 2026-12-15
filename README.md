@@ -80,8 +80,8 @@ Verify on `PATH`:
 ```sh
 nano-banana-3 --balance --arm arm-a --json
 gemini-decision-1 --boundary proof --mode dry-run --json
-voice-distill --transcript - --check-tts --json <<< "Notes from Marin (muh-RIN) County."
-openrouter-tts --text "Welcome to Marin (muh-RIN) County." --out brief.mp3 --dry-run --json
+voice-distill --transcript - --check-tts --json <<< "Send the brief after review."
+openrouter-tts --text "Welcome to the library." --out brief.mp3 --dry-run --json
 ```
 
 Run `misty-check` directly:
@@ -89,13 +89,12 @@ Run `misty-check` directly:
 ```sh
 node skills/misty/scripts/misty-check.mjs /path/to/repo            # scorecard
 node skills/misty/scripts/misty-check.mjs /path/to/repo --json     # machine-readable
-node skills/misty/scripts/misty-check.mjs /path/to/repo --strict-layout
 node skills/misty/scripts/misty-check.mjs /path/to/repo --strict-observability
 ```
 
 To run it standalone in another repository, copy `misty-check.mjs` together with its sibling `misty-check-observability.mjs`: the script imports that module and will not start without it.
 
-List intentional legacy exceptions in a repo-root `.misty-check.allow` (one path or glob per line, `#` comments allowed). The observability audit applies to web apps, workers, and services; opt a repository out of a rule that does not fit with an `observability:` line such as `observability:client-errors` or `observability:*`. `--strict-observability` also exits `1` when its scan is incomplete (more than 2,000 scannable files, or an unreadable directory or file), and the baseline health check accepts `/healthz` or `/api/health`.
+The product check accepts any non-empty `intent/*.md` or `PRODUCT.md`. The legacy `--strict-layout` flag has no effect. The observability audit applies to web apps, workers, and services; opt a repository out of a rule that does not fit with an entry in the repo-root `.misty-check.allow` such as `observability:client-errors` or `observability:*`. `--strict-observability` also exits `1` when its scan is incomplete (more than 2,000 scannable files, or an unreadable directory or file), and the baseline health check accepts `/healthz` or `/api/health`.
 
 ## Stable names
 

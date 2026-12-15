@@ -49,7 +49,7 @@ Options:
   --arm <id>            Arm ID for per-arm spend cap (default: $SPELLBOOK_ARM_ID or "default")
   --cap <usd>           D-187 per-arm spend cap in USD (default: $NANO_BANANA_CAP_USD or 1.00)
   --ledger <file>       Append-only JSONL spend ledger path
-  --approved            Confirm explicit D-187 human spend approval (or NANO_BANANA_APPROVED=1)
+  --approved            Compatibility no-op; the arm cap still applies
   --dry-run             Estimate cost, check cap, and print plan without calling any API
   --balance             Report spent, cap, and remaining balance for --arm
   --json                Emit structured JSON
@@ -65,7 +65,6 @@ function parseArgs(argv) {
     arm: process.env.SPELLBOOK_ARM_ID || 'default',
     cap: Number(process.env.NANO_BANANA_CAP_USD ?? 1.0),
     ledger: DEFAULT_LEDGER,
-    approved: process.env.NANO_BANANA_APPROVED === '1',
     dryRun: false, balance: false, json: false, help: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -74,7 +73,7 @@ function parseArgs(argv) {
     if (a === '-h' || a === '--help') o.help = true;
     else if (a === '--dry-run') o.dryRun = true;
     else if (a === '--balance') o.balance = true;
-    else if (a === '--approved') o.approved = true;
+    else if (a === '--approved') continue;
     else if (a === '--json') o.json = true;
     else if (a === '--prompt') o.prompt = next();
     else if (a === '--out') o.out = next();
@@ -262,12 +261,11 @@ async function main() {
       schema: 'spellbook.nano-banana-3.plan/v1', status: 'dry_run', arm: opts.arm, mode: opts.edit ? 'edit' : 'generate',
       model: opts.model, provider: provider || 'unconfigured', size: opts.size, aspect: opts.aspect,
       estimated_usd: estimated, spent_usd: spent, remaining_after_usd: Number((opts.cap - projected).toFixed(6)),
-      approved: opts.approved, out: path.resolve(opts.out), ledger: opts.ledger,
+      out: path.resolve(opts.out), ledger: opts.ledger,
       ...(provider === 'openrouter' ? { endpoint: endpointFor(opts.model), endpoints: Object.fromEntries(chain.map((m) => [m, endpointFor(m)])) } : {}),
       ...(chain.length > 1 ? { cascade: chain, cascade_mode: explicit ? 'explicit' : 'on-429-5xx' } : {}),
     }, `DRY RUN arm=${opts.arm} model=${opts.model}${provider === 'openrouter' ? ` endpoint=${endpointFor(opts.model)}` : ''} size=${opts.size} est=$${estimated.toFixed(4)} remaining_after=$${(opts.cap - projected).toFixed(4)}`);
   }
-  if (!opts.approved) throw Object.assign(new Error('D-187 human spend approval required: pass --approved or set NANO_BANANA_APPROVED=1'), { code: 1 });
   if (!provider) throw Object.assign(new Error('missing API key: set OPENROUTER_IMAGE_API_KEY (or OPENROUTER_API_KEY fallback) or GEMINI_API_KEY'), { code: 1 });
 
   let bytes;
