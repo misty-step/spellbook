@@ -5,8 +5,8 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "9b67cc20b2c0eaf5557fa9640faa205d37aac05e3eb95d1888ec64c47b25fd95",
-      "bytes": 1160,
+      "sha256": "aba393d55dd8005e8b8636ab37855c39a39056e43e2b2b3c82d92db656c50704",
+      "bytes": 1188,
       "category": "design"
     },
     {
@@ -21,8 +21,8 @@
       "name": "design-extract",
       "description": "Extract the visual system behind a URL, screenshot or video. Measure it and test what transfers in an editable Taste Canvas.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "4c11450685b714a2b4bb4b3a0ae733b85b73f3cba046c383213a593b9955b6a6",
-      "bytes": 854,
+      "sha256": "b286c43a39745faa1cf346cd97f439312efc86a955fd441f8f4dc90c1bea8c3c",
+      "bytes": 936,
       "category": "design"
     },
     {
@@ -45,16 +45,16 @@
       "name": "misty",
       "description": "Build or rethink a product from first principles. Use the master prompt, run a codebase cleanup, simplify its architecture or check repo health with misty-check.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "d01f936c1f3608e8c38b7d40a584406f8bd111b3a1b9de2de816007e847248a9",
-      "bytes": 1038,
+      "sha256": "c7d9f70adf2eb2e46636dad5278c18bce8bb409aa9e984beac7281e4a209c55e",
+      "bytes": 1139,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, a spending cap and a cost ledger.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "27c2c7f13af4844b3155d441ea4ceb80cc1504d46586f1000a770f2870e9701f",
-      "bytes": 866,
+      "sha256": "e713a5987b474ce46abd99dab07c8259615e6194d2943e8e12f7c2244e8da7d7",
+      "bytes": 909,
       "category": "design"
     },
     {
@@ -69,8 +69,8 @@
       "name": "present",
       "description": "Make the result clear to its reader. Use for decisions, handoffs, visual comparisons, interactive briefings and project maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "d794dd72c86e5e6a9669db13e8efd74fdb8765cc484f3c8203aba52d53bd607f",
-      "bytes": 658,
+      "sha256": "8306d0f8fec2f4c1a36c633b8427b9bec9c570eb5981c1043a4795c932a66013",
+      "bytes": 716,
       "category": "communication"
     },
     {

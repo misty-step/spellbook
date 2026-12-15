@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import astroConfig from '../astro.config.mjs';
 import { CANONICAL_ORIGIN, LEGACY_HOSTS } from '../src/lib/hosts.mjs';
 import { PERSONAL_NAMES } from '../src/lib/portable-voice.mjs';
-import { TOOL_SCRIPTS } from '../src/lib/graph.mjs';
+import { TOOL_SCRIPTS, downloadPath, publicTools } from '../src/lib/graph.mjs';
 
 // Check the built static artifact: links, fragments, CSP, redirects, raw sources, sitemap, worker, and Pagefind.
 const site = fileURLToPath(new URL('..', import.meta.url));
@@ -154,7 +154,7 @@ function publicSource(source) {
   if (source === 'CONSTITUTION.md' || source === 'rules/core.md' || source === 'docs/philosophy.md') return true;
   if (/^skills\/[^/]+\/SKILL\.md$/.test(source)) return true;
   if (/^skills\/[^/]+\/references\/[a-zA-Z0-9._-]+\.md$/.test(source)) return true;
-  if (/^skills\/[^/]+\/scripts\/[a-zA-Z0-9._-]+\.(mjs|py)$/.test(source)) return true;
+  if (publicTools.includes(source)) return true;
   return false;
 }
 
@@ -278,6 +278,7 @@ async function main() {
   required('philosophy/index.html');
   required('library/constitution/index.html');
   required('source/CONSTITUTION.md');
+  for (const file of publicTools) required(`source/${downloadPath(file)}`);
   required('find/index.html');
 
   const worker = required('.worker/index.js')?.toString('utf8') ?? '';
@@ -357,7 +358,7 @@ async function main() {
 
   for (const [file, bytes] of files) {
     if (!file.startsWith('source/')) continue;
-    const source = file.slice(7);
+    const source = publicTools.find((tool) => downloadPath(tool) === file.slice(7)) ?? file.slice(7);
     if (!publicSource(source)) { fail(`${file}: unexpected non-public raw projection`); continue; }
     try { expect(bytes.equals(await readFile(path.join(root, source))), `${file}: raw projection differs from canonical repository bytes`); }
     catch (error) { fail(`${file}: cannot read canonical source: ${error.message}`); }

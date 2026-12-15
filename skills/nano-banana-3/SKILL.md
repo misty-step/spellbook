@@ -8,6 +8,8 @@ category: design
 
 What image would make this work impossible to mistake for anyone else’s? Start with approved art. Compose for its actual setting. Inspect it there and refine what matters.
 
+[Standalone CLI](../../bin/nano-banana-3)
+
 ```sh
 nano-banana-3 --arm <id> --cap <dollars> --balance --json
 nano-banana-3 --arm <id> --cap <dollars> --prompt "<brief>" --out <file>

@@ -212,6 +212,10 @@ export function createWorker({ index, version, sendSentry = fetch }) {
         headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       });
     }
+    // Relative links in raw Markdown use the repository name. Serve the HTML template as text.
+    if (pathname === '/source/skills/design-extract/canvas/index.html') {
+      return env.ASSETS.fetch(new Request(new URL(pathname + '.txt', request.url), request));
+    }
     return env.ASSETS.fetch(request);
   }
 

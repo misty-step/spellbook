@@ -49,6 +49,14 @@ async function assertHealth(response, method = 'GET') {
 }
 
 function suite(label, load) {
+  test(`${label}: a raw skill can fetch its HTML starter as inert source`, async () => {
+    const worker = await load();
+    const store = assets();
+    const file = '/source/skills/design-extract/canvas/index.html';
+    await worker.fetch(new Request(SPELLBOOK + file), env(store));
+    assert.deepEqual(store.seen, [file + '.txt']);
+  });
+
   test(`${label}: stack.mistystep.io 301-redirects to spellbook.mistystep.io keeping path and query`, async () => {
     const worker = await load();
     const store = assets();

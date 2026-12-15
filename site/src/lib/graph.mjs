@@ -62,6 +62,17 @@ export const TOOL_SCRIPTS = [
   },
 ];
 
+// Public companions may be fetched next to a single raw skill. Keep HTML inert.
+export const publicTools = [
+  ...TOOL_SCRIPTS.flatMap((tool) => [tool.path, ...(tool.modules ?? [])]),
+  'skills/design/scripts/audit.mjs',
+  'skills/design-extract/measure.mjs',
+  'skills/design-extract/canvas/index.html',
+  'skills/design-extract/canvas/canvas.js',
+  'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-1',
+];
+export const downloadPath = (file) => file.endsWith('.html') ? file + '.txt' : file;
+
 const rootRoutes = {
   'rules/core.md': '/library/core/',
   'CONSTITUTION.md': '/library/constitution/',
@@ -211,6 +222,7 @@ function resolveTarget(doc, href, node, graph, image = false) {
     if (statSync(absolute).isDirectory()) {
       return `${repositoryUrl}/tree/${release.commit}/${encodePath(target)}${fragment ? `#${fragment}` : ''}`;
     }
+    if (publicTools.includes(target)) return `/source/${encodePath(downloadPath(target))}`;
     targetDoc = graph.byId.get(target);
     if (!targetDoc) {
       return image
@@ -274,7 +286,11 @@ export async function createGraph(entries) {
     const kind = kindFor(id);
     const raw = readFileSync(path.join(repoRoot, id), 'utf8');
     const parsed = parseSource(id, raw);
-    const ast = markdown.parse(parsed.body);
+    // The original master prompt uses single line breaks for paragraph boundaries.
+    // Keep the raw prompt intact while avoiding lazy list continuations in the reader.
+    const ast = markdown.parse(id === 'skills/misty/references/be-delusional.md'
+      ? parsed.body.replace(/\n(?=\S)/g, '\n\n')
+      : parsed.body);
     const h1 = ast.children.find((node) => node.type === 'heading' && node.depth === 1);
     if (!h1) throw new Error(`${id}: a document needs an H1 title`);
     const doc = {

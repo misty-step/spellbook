@@ -8,7 +8,7 @@ Give the project a fast, repeatable way to start and check itself. Test the beha
 
 ## Audit
 
-Run `node skills/misty/scripts/misty-check.mjs [path]`. Keep `misty-check-observability.mjs` alongside it. Use `--json` for automation and `--strict` for baseline failures.
+Run `node misty-check.mjs [path]` with [the script](../scripts/misty-check.mjs) and [its companion](../scripts/misty-check-observability.mjs) together. Use `--json` for automation and `--strict` for baseline failures.
 
 For services, workers and web apps, check readiness at `/healthz` or `/api/health`, deployed identity, server telemetry and browser error, rejection and CSP reports. [Try the deployed product](../../verify/references/release-watch.md).
 

@@ -17,4 +17,4 @@ Try the result in the conditions people use it. Make the hard parts effortless a
 
 [Interaction](references/interaction-craft.md) · [Motion](references/motion.md) · [Motion review](references/motion-audit.md) · [References](references/exemplars.md) · [Vocabulary](references/vocabulary.md)
 
-`node skills/design/scripts/audit.mjs <url-or-file> --screenshot-dir <dir>` checks the running page.
+[audit.mjs](scripts/audit.mjs) checks a running page with Playwright. Run `node audit.mjs <url-or-file> --screenshot-dir <dir>`.

@@ -14,6 +14,8 @@ Recover the [user’s intent](references/define-product.md) from their words and
 
 [Six Foundations](references/foundations-lens.md) · [Project health](references/foundations.md) · [Council](references/council.md)
 
+Run [misty-check.mjs](scripts/misty-check.mjs) with [its companion](scripts/misty-check-observability.mjs) alongside it.
+
 ```sh
-node skills/misty/scripts/misty-check.mjs [path] [--json] [--strict] [--strict-observability]
+node misty-check.mjs [path] [--json] [--strict] [--strict-observability]
 ```

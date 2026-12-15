@@ -9,7 +9,7 @@ const facts = countFacts(graph);
 const documents = graph.documents.filter((document) => catalogKinds.includes(document.kind));
 const searchable = ({ title, skill }) => [
   title, skill?.name, skill?.description,
-  ...(skill?.references?.map((ref) => ref.title) ?? []),
+  ...(skill?.references ?? []).flatMap(({ id }) => graph.byId.get(id).headings.map(({ label }) => label)),
 ].join(' ').toLowerCase();
 ---
 <SiteLayout title="Skills" section="Skills">

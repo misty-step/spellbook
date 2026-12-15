@@ -1,34 +1,34 @@
 # AI for UI prompts
 
-Choose one original. For plain text, take the corresponding fenced block from the [publisher’s Markdown](https://aiforui.dev/prompts.md) unchanged.
+Choose one original. The numbers follow the source order. Take the matching text block from the [publisher’s Markdown](https://aiforui.dev/prompts.md) unchanged.
 
 ## Interaction
 
-- [Polish](https://aiforui.dev/prompts#polish-pass)
-- [Layout shifts](https://aiforui.dev/prompts#layout-shift)
-- [Loading skeletons](https://aiforui.dev/prompts#skeleton-sizes)
-- [Keyboard access](https://aiforui.dev/prompts#keyboard-only)
+1. [Polish](https://aiforui.dev/prompts#polish-pass)
+2. [Layout shifts](https://aiforui.dev/prompts#layout-shift)
+3. [Loading skeletons](https://aiforui.dev/prompts#skeleton-sizes)
+4. [Keyboard access](https://aiforui.dev/prompts#keyboard-only)
 
 ## Simplicity
 
-- [Excess copy](https://aiforui.dev/prompts#cut-extra-words)
-- [Clutter](https://aiforui.dev/prompts#remove-the-slop)
-- [Visual hierarchy and scale](https://aiforui.dev/prompts#rebuild-on-a-scale)
+5. [Excess copy](https://aiforui.dev/prompts#cut-extra-words)
+6. [Clutter](https://aiforui.dev/prompts#remove-the-slop)
+7. [Visual hierarchy and scale](https://aiforui.dev/prompts#rebuild-on-a-scale)
 
-## Architecture
+## Architecture and implicit state machines
 
-- [Hidden state](https://aiforui.dev/prompts#implicit-state-machines)
-- [Recent bugs](https://aiforui.dev/prompts#last-week-of-bugfixes)
+8. [Implicit state machines](https://aiforui.dev/prompts#implicit-state-machines)
+9. [Recent bugs](https://aiforui.dev/prompts#last-week-of-bugfixes)
 
 ## Speed
 
-- [Tenfold gains](https://aiforui.dev/prompts#missing-10x)
-- [Initial JavaScript](https://aiforui.dev/prompts#smaller-bundle)
-- [Font delivery](https://aiforui.dev/prompts#faster-web-fonts)
+10. [Tenfold gains](https://aiforui.dev/prompts#missing-10x)
+11. [Initial JavaScript](https://aiforui.dev/prompts#smaller-bundle)
+12. [Font delivery](https://aiforui.dev/prompts#faster-web-fonts)
 
 ## Review
 
-- [Verifiability](https://aiforui.dev/prompts#fully-verifiable)
-- [Fresh project audit](https://aiforui.dev/prompts#everything-broken)
-- [Simplification](https://aiforui.dev/prompts#could-this-be-simpler)
-- [Radical goals](https://aiforui.dev/prompts#a-little-delusional)
+13. [Verifiability](https://aiforui.dev/prompts#fully-verifiable)
+14. [Fresh project audit](https://aiforui.dev/prompts#everything-broken)
+15. [Simplification](https://aiforui.dev/prompts#could-this-be-simpler)
+16. [Radical goals](https://aiforui.dev/prompts#a-little-delusional)
