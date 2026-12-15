@@ -1,6 +1,6 @@
 ---
 name: misty
-description: "Use for any nontrivial software change: present-tense Active Folio (intent/*.md or PRODUCT.md, plus DESIGN.md for UI) to code reconciliation, the Six Foundations lens, baseline repo health audited by misty-check.mjs, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline, first-principles redesign on request, and three-family council for consequential decisions."
+description: "Use for software design, codebase cleanup or a first-principles rethink of a project. Recover intent, audit repo health with misty-check, simplify state and architecture, and prove behavior survived."
 category: method
 ---
 
@@ -14,7 +14,7 @@ Code is cheap to regenerate; clear present-tense intent is the durable source of
 - **Hide likely-to-change decisions.** Identify volatile decisions (storage, protocol, auth, wire format, scheduling) and put each behind one minimal acyclic boundary. Never split by flowchart steps that share raw structs.
 - **Hillclimbable decision seams.** Put every judgment, score, route or triage behind a pure typed seam (`input → structured decision`) with a small labelled corpus and one scalar metric; route classification to calibrated System 1 decision models per [system1-decisions](../system1-decisions/SKILL.md).
 - **Explicit state.** Model lifecycle, billing, queue or lock logic as total state machines (Quint/TLA+ when state-space bugs are costly). Prefer deterministic simulation testing over mocked unit-test sprawl.
-- **Subtraction-First.** After code works, inline single-use wrappers, flatten nesting, delete dead branches and test-only shims, keep trust boundaries intact. Graduate repeating checks into scripts; turn recurring corrections into checks via [reflect](../reflect/SKILL.md).
+- **Simplify.** [Find the simplest equivalent implementation](references/simplify.md). Try removing a state, wrapper or handoff and replay the same task. [Trace recurring fixes](../reflect/references/trace-mining.md) back to the decision that invites them.
 - **Prove it on the real artifact.** Ship tight vertical slices, try to break what the intent promises per [verify](../verify/SKILL.md), work within the [Spellbook Constitution](../../CONSTITUTION.md), and close every slice with a short human-first recap per [present](../present/SKILL.md): what changed, what ran, what remains unverified, what needs a decision.
 
 ## Baseline audit
@@ -30,5 +30,5 @@ Zero dependencies; copy `misty-check-observability.mjs` alongside when running i
 - [`references/foundations-lens.md`](references/foundations-lens.md) — the Six Foundations craft and evaluation lens; load for any design, audit or evaluation.
 - [`references/foundations.md`](references/foundations.md) — baseline project health, intent/copy/proof laws, surface-class baselines and what `misty-check.mjs` audits.
 - [`references/define-product.md`](references/define-product.md) — bootstrapping or reconciling product intent: headless-first, capability-only stories, scope verdicts.
-- [`references/be-delusional.md`](references/be-delusional.md) — only on explicit request: first-principles redesign without weakening proof.
+- [Rethink a project from first principles](references/be-delusional.md) when asked to challenge the goal, recover intent from history or find a radically cheaper approach.
 - [`references/council.md`](references/council.md) — consequential decisions: three model families plan cold, one coordinator merges, the same seats review the diff.

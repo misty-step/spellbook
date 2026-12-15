@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Design, build or critique an interface, site or interaction. Use for visual direction, product feel and frontend craft. For a choice among alternatives, see design-exploration."
+description: "Design, build or critique an interface, site or interaction. Use for visual direction, polish, layout shifts, keyboard use and first-load performance. For a choice among alternatives, see design-exploration."
 metadata:
   category: design
 ---
@@ -15,11 +15,12 @@ Find something particular to this subject worth building around. It might be the
 
 Build enough to feel it. Try it at the sizes people use, with real content. Where does your eye go? What feels interchangeable? What gets in the way? Change the underlying idea if polish won't fix it. Preserve the detail that gives the work its character.
 
-Use it again with touch, keyboard and relevant accessibility settings. Check the awkward cases and [verify](../verify/SKILL.md) the result. Keep settled product decisions in the project's design brief.
+Try a [polish pass](references/polish.md) with touch, keyboard and relevant accessibility settings. [Verify](../verify/SKILL.md) the result. Keep settled product decisions in the project's design brief.
 
 ## When useful
 
 - [Compare directions](../design-exploration/SKILL.md) when the owner has a meaningful choice.
 - [Interaction](references/interaction-craft.md), [motion](references/motion.md) and [motion review](references/motion-audit.md) for details you can feel.
-- [Critique](references/anti-slop.md), [examples](references/exemplars.md) and [vocabulary](references/vocabulary.md) when something feels off.
+- [First load](references/first-load.md) for JavaScript and font costs. [Simplify](../misty/references/simplify.md) when state or rendering work keeps growing.
+- [Critique](references/anti-slop.md) for cutting clutter and making hierarchy consistent. See [examples](references/exemplars.md) and [vocabulary](references/vocabulary.md) when something feels off.
 - Run `node skills/design/scripts/audit.mjs <url-or-file> --screenshot-dir <dir>` for browser diagnostics and captures. Judge the design by using it.

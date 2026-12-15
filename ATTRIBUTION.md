@@ -28,6 +28,14 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
 | UI Design Vocabulary taxonomy (`skills/design/references/vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
 
+## Prompt inspirations
+
+Original exercises in `misty`, `design` and `reflect` draw on the following ideas. The source prompts and private examples are not bundled.
+
+- The contributed master prompt, simplification note and commandments prompt informed the project rethink, behavior-preserving simplification and taste references.
+- [Jakub Krehel](https://x.com/jakubkrehel) on codebase cleanup and [Eric Zakariasson](https://x.com/ericzakariasson) on treating a repository like a commercial kitchen informed the simplification and agent feedback exercises.
+- [Emil Kowalski’s AI for UI prompt collection](https://aiforui.dev/prompts) (14 December 2026) credits the original sources. The interface exercises draw on the polish, keyboard, placeholder, layout, editing, scale, bundle and font prompts. The project and retrospective exercises draw on the state, bug history, performance, verification, review and simplification prompts.
+
 ## Source map
 
 | Upstream revision | Material adapted here | Licence |

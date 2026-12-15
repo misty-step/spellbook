@@ -3,10 +3,10 @@
   "skills": [
     {
       "name": "design",
-      "description": "Design, build or critique an interface, site or interaction. Use for visual direction, product feel and frontend craft. For a choice among alternatives, see design-exploration.",
+      "description": "Design, build or critique an interface, site or interaction. Use for visual direction, polish, layout shifts, keyboard use and first-load performance. For a choice among alternatives, see design-exploration.",
       "path": "skills/design/SKILL.md",
-      "sha256": "3abb8c0f7f550abaf5c6c7054f5570eedf004aacfaa162bb613b110913894d18",
-      "bytes": 1826,
+      "sha256": "6750b68df97753bed56b4f00aa8b027e222d035a2e901b99642f7df11da04aeb",
+      "bytes": 2074,
       "category": "design"
     },
     {
@@ -43,10 +43,10 @@
     },
     {
       "name": "misty",
-      "description": "Use for any nontrivial software change: present-tense Active Folio (intent/*.md or PRODUCT.md, plus DESIGN.md for UI) to code reconciliation, the Six Foundations lens, baseline repo health audited by misty-check.mjs, information-hiding modules, hillclimbable decision seams, explicit state machines, deterministic simulation testing, subtract-and-inline, first-principles redesign on request, and three-family council for consequential decisions.",
+      "description": "Use for software design, codebase cleanup or a first-principles rethink of a project. Recover intent, audit repo health with misty-check, simplify state and architecture, and prove behavior survived.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "d2f38b65a5c9e8466d0a9c458777cb06a3daaf0edf38923cd6dd3469df460c5d",
-      "bytes": 3983,
+      "sha256": "7b40d42eeb19e5fedfee05eb231a9bd4a871a3e0104220ab63ee325a40ec4460",
+      "bytes": 3747,
       "category": "method"
     },
     {
@@ -75,10 +75,10 @@
     },
     {
       "name": "reflect",
-      "description": "Use after a significant session, operator correction or on a maintenance cadence: cold-reader retro of the transcript, trace mining for recurring failures, and five pruning loops that graduate lessons into checks or deletions.",
+      "description": "Learn from user corrections, choices and logs. Infer taste, review a session, trace recurring bugs or make a repository easier for the next agent to change and verify.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "c6509d6510dd23faba0b5a12d25ef72b134319d0234ce27950337183fafe915c",
-      "bytes": 2709,
+      "sha256": "8e834be872fe37eb3da8d607936938d430040821d3d3e7c0135939976a00cde0",
+      "bytes": 1114,
       "category": "reflection"
     },
     {
