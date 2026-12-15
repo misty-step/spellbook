@@ -12,7 +12,6 @@ import { auditRepo, formatScorecard } from '../../../../../skills/misty/scripts/
 const graph = await getGraph();
 const tool = TOOL_SCRIPTS.find((item) => item.id === 'misty-check');
 const source = readFileSync(path.join(repoRoot, tool.path), 'utf8');
-const lineCount = source.split('\n').length - (source.endsWith('\n') ? 1 : 0);
 const audit = auditRepo(repoRoot);
 const sampleOutput = formatScorecard({ ...audit, target: './spellbook' });
 ---
@@ -25,25 +24,24 @@ const sampleOutput = formatScorecard({ ...audit, target: './spellbook' });
       <header class="doc-header">
         <h1 class="page-title"><HeadlineText text="misty-check.mjs" stop /></h1>
         <p class="doc-lede">{tool.summary}</p>
-        <p class="doc-note">{tool.language} · {lineCount} lines plus one sibling module · Zero npm dependencies.</p>
       </header>
-      <div class="source-provenance" data-pagefind-ignore>
-        <p><code class="sp-code-inline">{tool.path}</code></p>
-        <a class="sp-link" href={blobUrl(tool.path)} target="_blank" rel="noopener noreferrer">Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`/source/${encodePath(tool.path)}`}>Raw script</a> · <a class="sp-link" href="/library/skills/foundations/">Foundations skill</a>
-      </div>
       <div class="doc-body prose">
         <h2 id="usage">Usage</h2>
-        <pre class="sp-code" tabindex="0"><code>{`node ${tool.path} .
-node ${tool.path} /path/to/repo --json
-node ${tool.path} /path/to/repo --strict
-node ${tool.path} /path/to/repo --strict-observability`}</code></pre>
-        <p>The script imports one sibling module, so copy both files together: {tool.modules.map((file) => <a class="sp-link" href={`/source/${encodePath(file)}`}><code class="sp-code-inline">{file.split('/').at(-1)}</code></a>)} holds the observability audit.</p>
+        <pre class="sp-code" tabindex="0"><code class="usage">{`node ${tool.path} .`}</code></pre>
+        <p>Run from the Spellbook root. Replace <code class="sp-code-inline">.</code> with another repository’s path, or add <code class="sp-code-inline">--json</code> for machine-readable results.</p>
         <p><code class="sp-code-inline">--strict</code> fails on baseline gaps. <code class="sp-code-inline">--strict-observability</code> fails on missing production signals or an incomplete scan. Use <code class="sp-code-inline">.misty-check.allow</code> for exceptions such as <code class="sp-code-inline">observability:client-errors</code> on a service without a browser client.</p>
         <h2 id="sample-output">Sample output</h2>
         <pre class="sp-code" tabindex="0"><code>{sampleOutput}</code></pre>
         <h2 id="source">Full source</h2>
+        <p>To run standalone, copy the script and {tool.modules.map((file) => <a class="sp-link" href={`/source/${encodePath(file)}`}><code class="sp-code-inline">{file.split('/').at(-1)}</code></a>)} together. No npm dependencies are needed.</p>
+        <div class="source-provenance" data-pagefind-ignore>
+          <a class="sp-link" href={blobUrl(tool.path)} target="_blank" rel="noopener noreferrer">Source at <code class="sp-code-inline">{release.commit.slice(0, 7)}</code></a> · <a class="sp-link" href={`/source/${encodePath(tool.path)}`}>Raw script</a>
+        </div>
         <pre class="sp-code source-viewer" tabindex="0"><code>{source}</code></pre>
       </div>
     </article>
   </div>
 </SiteLayout>
+<style>
+  .usage { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
