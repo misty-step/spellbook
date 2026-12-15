@@ -6,4 +6,6 @@ An agent anywhere can pick one question to ask of its work and use it without lo
 
 Design extraction turns a visual reference into measured evidence and a portable Taste Canvas. Builders can compare the reconstructed signature and a new application against the source before carrying its rules into a product or Design Arena deck.
 
-An agent uses Overmind to turn one product intent into one traceable run. The operator can steer, judge working alternatives and inspect the evidence from that run. Verified production releases proceed without a separate approval request. Other actions bundled with a release remain subject to their own human gates.
+An agent uses Overmind to turn one product intent into one traceable run. The operator can steer, judge working alternatives and inspect the evidence from that run.
+
+Agents can ship verified releases and provision the minimum credentials needed for authorized work without another approval round. The operator controls who gets access, to what, and when existing access can be disrupted.
