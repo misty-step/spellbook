@@ -1,3 +1,14 @@
+# [0.5.18](https://github.com/misty-step/spellbook/compare/v0.5.17...v0.5.18) (2026-12-15)
+<!-- landmark:protected-release previous=v0.5.17 source=dd97c6b0da25b25d9dc37489b5c28c9f43624e6d49ad56f2eae0b40cc770d1c9 -->
+
+### Features
+
+* preserve original prompts and let agents choose how to deliver ambitious outcomes ([129c5ce](https://github.com/misty-step/spellbook/commit/129c5ce2c39c90417a1227d7da87387e7cf3346f))
+
+### Bug Fixes
+
+* let agents retrieve tools alongside any standalone prompt ([a24d755](https://github.com/misty-step/spellbook/commit/a24d755fba1622837af439607e88f97c54aa4a34))
+* make the composer and source credits reachable without a checkout ([d087b80](https://github.com/misty-step/spellbook/commit/d087b804890dbabe676f0e2cf5ab6b036e41bfb0))
 # [0.5.17](https://github.com/misty-step/spellbook/compare/v0.5.16...v0.5.17) (2026-12-15)
 <!-- landmark:protected-release previous=v0.5.16 source=6e21d3bf9d77d1fbfd030c65fa4052a06f1a5dd411dca3719634b4a617aecc63 -->
 
