@@ -17,6 +17,7 @@ const openSkill = document?.parentId ?? document?.id;
     <ul class="doc-nav-list" role="list">
       <li><a href="/library/" aria-current={currentUrl === '/library/' ? 'page' : undefined}>All skills ({skills.length})</a></li>
       <li><a href="/library/core/" aria-current={currentUrl === '/library/core/' ? 'page' : undefined}>Always-on core</a></li>
+      <li><a href="/library/constitution/" aria-current={currentUrl === '/library/constitution/' ? 'page' : undefined}>Constitution</a></li>
       {TOOL_SCRIPTS.map((tool) => (
         <li><a href={tool.url} aria-current={currentUrl === tool.url ? 'page' : undefined}>{tool.name}</a></li>
       ))}

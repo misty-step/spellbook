@@ -1,34 +1,19 @@
 ---
 name: misty
-description: "Use for software design, codebase cleanup or a first-principles rethink of a project. Recover intent, audit repo health with misty-check, simplify state and architecture, and prove behavior survived."
+description: "Build or rethink a product from first principles. Use the master prompt, run a codebase cleanup, simplify its architecture or check repo health with misty-check."
 category: method
 ---
 
 # Misty
 
-Code is cheap to regenerate; clear present-tense intent is the durable source of truth. Keep an **Active Folio** — `intent/*.md` or `PRODUCT.md` for observable user outcomes and boundaries, `DESIGN.md` for product-specific UI tokens and craft — and let git own history instead of ADR sprawl and ad-hoc tickets. Universal and surface-class baselines live here, so a repository's Folio records only what is unique to it. Bootstrap a missing Folio before large changes, update it first when intent shifts, reconcile code against it, and periodically prove completeness with a clean-room recompile.
+If we started over today, how much of this project could disappear while the product got better?
 
-## Method
+Recover the [user’s intent](references/define-product.md) from their words and the working product. Challenge the decision that makes everything else complicated. Try the simplest design that could deliver the whole ambition. Hide changing decisions behind small interfaces. Give each fact one owner. [Prove it in use](../verify/SKILL.md).
 
-- **Look before building.** Inspect real code, the Folio and failing runs directly. Before a one-way door, run the [research](../research/SKILL.md) checkpoint: fold in, resurrect, or start fresh, with the headless contract first.
-- **Hide likely-to-change decisions.** Identify volatile decisions (storage, protocol, auth, wire format, scheduling) and put each behind one minimal acyclic boundary. Never split by flowchart steps that share raw structs.
-- **Hillclimbable decision seams.** Put every judgment, score, route or triage behind a pure typed seam (`input → structured decision`) with a small labelled corpus and one scalar metric; route classification to calibrated System 1 decision models per [system1-decisions](../system1-decisions/SKILL.md).
-- **Explicit state.** Model lifecycle, billing, queue or lock logic as total state machines (Quint/TLA+ when state-space bugs are costly). Prefer deterministic simulation testing over mocked unit-test sprawl.
-- **Simplify.** [Find the simplest equivalent implementation](references/simplify.md). Try removing a state, wrapper or handoff and replay the same task. [Trace recurring fixes](../reflect/references/trace-mining.md) back to the decision that invites them.
-- **Prove it on the real artifact.** Ship tight vertical slices, try to break what the intent promises per [verify](../verify/SKILL.md), work within the [Spellbook Constitution](../../CONSTITUTION.md), and close every slice with a short human-first recap per [present](../present/SKILL.md): what changed, what ran, what remains unverified, what needs a decision.
+[Master prompt](references/be-delusional.md) · [Codebase cleanup](references/cleanup.md) · [Simplification](references/simplify.md)
 
-## Baseline audit
+[Six Foundations](references/foundations-lens.md) · [Project health](references/foundations.md) · [Council](references/council.md)
 
 ```sh
 node skills/misty/scripts/misty-check.mjs [path] [--json] [--strict] [--strict-observability]
 ```
-
-Zero dependencies; copy `misty-check-observability.mjs` alongside when running it elsewhere. Use `--strict` for baseline gaps and `--strict-observability` for production visibility gaps or incomplete scans. Record `observability:<rule>` opt-outs in a repo-root `.misty-check.allow`.
-
-## References (load on demand)
-
-- [`references/foundations-lens.md`](references/foundations-lens.md) — the Six Foundations craft and evaluation lens; load for any design, audit or evaluation.
-- [`references/foundations.md`](references/foundations.md) — baseline project health, intent/copy/proof laws, surface-class baselines and what `misty-check.mjs` audits.
-- [`references/define-product.md`](references/define-product.md) — bootstrapping or reconciling product intent: headless-first, capability-only stories, scope verdicts.
-- [Rethink a project from first principles](references/be-delusional.md) when asked to challenge the goal, recover intent from history or find a radically cheaper approach.
-- [`references/council.md`](references/council.md) — consequential decisions: three model families plan cold, one coordinator merges, the same seats review the diff.

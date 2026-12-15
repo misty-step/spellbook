@@ -64,6 +64,7 @@ export const TOOL_SCRIPTS = [
 
 const rootRoutes = {
   'rules/core.md': '/library/core/',
+  'CONSTITUTION.md': '/library/constitution/',
   'skills/misty/SKILL.md': '/library/misty/',
   'docs/philosophy.md': '/philosophy/',
 };
@@ -78,7 +79,7 @@ function routeFor(id) {
 }
 
 function kindFor(id) {
-  if (id === 'rules/core.md') return 'Core';
+  if (id === 'rules/core.md' || id === 'CONSTITUTION.md') return 'Core';
   if (/^skills\/[^/]+\/SKILL\.md$/.test(id)) return 'Skills';
   if (/^skills\/[^/]+\/references\/[^/]+\.md$/.test(id)) return 'References';
   if (id === 'docs/philosophy.md') return 'Philosophy';
@@ -87,6 +88,7 @@ function kindFor(id) {
 
 function orderFor(id) {
   if (id === 'rules/core.md') return 0;
+  if (id === 'CONSTITUTION.md') return 0.5;
   const skill = /^skills\/([^/]+)\/SKILL\.md$/.exec(id);
   if (skill) {
     const idx = SKILL_ORDER.indexOf(skill[1]);
@@ -296,7 +298,7 @@ export async function createGraph(entries) {
       outboundLinks: new Set(),
       backlinks: new Set(),
     };
-    if (doc.kind === 'Core') {
+    if (id === 'rules/core.md') {
       doc.lineCounts = {
         total: doc.source.lineRange[1],
         body: parsed.body.trim().split('\n').length,

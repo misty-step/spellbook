@@ -55,6 +55,8 @@ export async function GET() {
     '',
     `${core.intro ? `${core.intro} ` : ''}([reader](${canonical}${core.source.href}) · [raw Markdown](${canonical}/source/rules/core.md))`,
     '',
+    `[Constitution](${canonical}/source/CONSTITUTION.md)`,
+    '',
     ...core.lines,
     '',
     '## Deterministic scripts',

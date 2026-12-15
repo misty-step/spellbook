@@ -5,12 +5,12 @@ export const home = {
   title: 'spellbook',
   hero: {
     headline: ['Give agents', 'a craft.'],
-    sub: 'Fifteen portable skills for coding agents. Each loads only when its trigger fires.',
+    sub: 'Pick a prompt or combine skills. Give your agent the goal and room to find a better way.',
     primary: { label: 'Install', href: '#install' },
   },
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,
-    intro: 'A one-line trigger decides when a skill loads, a lean SKILL.md says what and why, and references and scripts load only when the task needs them.',
+    intro: 'Scan the triggers, open a short skill or go straight to an original prompt, reference or tool.',
     library: { label: 'Open the library', href: '/library/' },
   }),
   core: (facts) => ({

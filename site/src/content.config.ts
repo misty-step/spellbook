@@ -8,6 +8,7 @@ const repository = defineCollection({
     pattern: [
       'skills/*/SKILL.md',
       'skills/*/references/*.md',
+      'CONSTITUTION.md',
       'rules/core.md',
       'docs/philosophy.md',
     ],

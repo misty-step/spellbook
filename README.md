@@ -2,27 +2,29 @@
 
 Portable craft and philosophy for coding agents. Formerly `mistystack`.
 
-Models keep getting better; procedures rot. Spellbook keeps only what compounds as capability grows: **present-tense intent**, a few **standing invariants**, short skills that state **what and why**, and **deterministic scripts** for anything a machine can check. Everything else is left to the model.
+Maximize ambition, always. Keep prompts exceedingly simple. Give the agent the goal, the real constraints and a way to tell whether it worked.
 
-Read it at <https://spellbook.mistystep.io> (agents: [`/llms.txt`](https://spellbook.mistystep.io/llms.txt)) · the reasoning lives in [`docs/philosophy.md`](docs/philosophy.md).
+[Browse the library](https://spellbook.mistystep.io/library/) · [Read the philosophy](docs/philosophy.md) · [Agent index](https://spellbook.mistystep.io/llms.txt)
 
 ## Take one piece
 
-[Start over from the goal](skills/misty/references/be-delusional.md) or [simplify the implementation while keeping the experience](skills/misty/references/simplify.md). For a particular symptom, go straight to [a moving button](skills/design/references/polish.md), [a slow first load](skills/design/references/first-load.md) or [a mistake every new agent repeats](skills/reflect/references/commercial-kitchen.md). To learn a user's preferences, [compare their choices](skills/reflect/references/taste.md).
+- [The master prompt](skills/misty/references/be-delusional.md)
+- [Keeping codebases clean](skills/misty/references/cleanup.md)
+- [Simplification](skills/misty/references/simplify.md)
+- [Commercial kitchen](skills/reflect/references/commercial-kitchen.md)
+- [100 commandments](skills/reflect/references/taste.md)
+- [All 16 AI for UI originals](skills/design/references/ai-for-ui.md)
 
-Without an install, find a title or heading in the [content index](https://spellbook.mistystep.io/content-index.json) and fetch just that document at `/source/<id>`, for example [the raw polish guide](https://spellbook.mistystep.io/source/skills/design/references/polish.md).
+The [content index](https://spellbook.mistystep.io/content-index.json) lists every skill, reference, [core rule set](rules/core.md) and the [Constitution](CONSTITUTION.md). Fetch just the Markdown at `/source/<id>`. No install needed.
 
-## The idea
-
-- **Intent outlives code.** [Intent](intent/overview.md) records observable outcomes and boundaries, and [DESIGN.md](DESIGN.md) records visual intent. Change intent first, reconcile the implementation against it, and use Proof from the running artifact to show that it delivers those outcomes.
-- **Say only what is unique.** Universal and surface-class baselines (Web App, Native/Desktop, CLI/Service, Evidence/Artifact) live in Spellbook, so a repository's Folio states only what makes that product itself.
-- **Proof beats assertion.** Done means verified on the real running artifact, by someone acting as the real user and trying to break what the change promises — never mocks, summaries, or green CI alone.
-- **Scripts beat prose.** When a check repeats, it becomes code, not another paragraph.
+```sh
+curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste.md
+```
 
 ## What ships
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
-- [`rules/core.md`](rules/core.md) — six always-on standing rules.
+- [`rules/core.md`](rules/core.md) — the short always-on guidance.
 - [`skills/`](skills/) — fifteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   | Skill | Use it for |
@@ -30,8 +32,8 @@ Without an install, find a title or heading in the [content index](https://spell
   | `misty` | The core method: Active Folio, Six Foundations, repo health (`misty-check.mjs`), council, cleanup and first-principles redesign |
   | `overmind` | Start one job, steer its lead, recover a receipt and check the running result |
   | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation |
-  | `research` | Pre-design checkpoint, primary-source surveys, single-vector depth |
-  | `sci-fi-capabilities-codex` | Capability seeds paired with live discovery |
+  | `research` | Prior art, primary evidence and decisive experiments |
+  | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
   | `design-exploration` | Working alternatives, galleries and optional blind comparison (`arena.mjs`) |
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |

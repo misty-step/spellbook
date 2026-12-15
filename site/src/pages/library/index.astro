@@ -7,6 +7,10 @@ import { countFacts } from '../../lib/home.mjs';
 const graph = await getGraph();
 const facts = countFacts(graph);
 const documents = graph.documents.filter((document) => catalogKinds.includes(document.kind));
+const searchable = ({ title, skill }) => [
+  title, skill?.name, skill?.description,
+  ...(skill?.references?.map((ref) => ref.title) ?? []),
+].join(' ').toLowerCase();
 ---
 <SiteLayout title="Skills" section="Skills">
   <div class="frame tool">
@@ -14,7 +18,7 @@ const documents = graph.documents.filter((document) => catalogKinds.includes(doc
       <h1 class="page-title"><HeadlineText text="Skills" stop /></h1>
       <p class="lede">The standing rules and {facts.skills} portable skills. <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a> lists every skill with its SHA-256 digest.</p>
       <form class="sp-card tool-form" action="/library/" method="get" data-catalog-controls hidden>
-        <div class="sp-field"><label class="sp-label" for="catalog-q">Filter entries</label><input class="sp-input" id="catalog-q" type="search" name="q" placeholder="Name or trigger" /></div>
+        <div class="sp-field"><label class="sp-label" for="catalog-q">Filter entries</label><input class="sp-input" id="catalog-q" type="search" name="q" placeholder="Name, trigger or prompt" /></div>
         <div class="sp-field"><label class="sp-label" for="catalog-section">Section</label><select class="sp-input" id="catalog-section" name="section"><option value="">All sections ({documents.length})</option>{catalogKinds.map((kind) => <option value={kind}>{kind} ({documents.filter((document) => document.kind === kind).length})</option>)}</select></div>
         <button class="sp-button" type="submit">Filter</button>
       </form>
@@ -23,7 +27,7 @@ const documents = graph.documents.filter((document) => catalogKinds.includes(doc
     </div>
     <div class="tool-results">
       <ul class="entries" role="list">{documents.map((document) => (
-        <li class="entry" data-catalog-item data-section={document.kind} data-search={`${document.title} ${document.skill?.name ?? ''} ${document.skill?.description ?? ''}`.toLowerCase()}>
+        <li class="entry" data-catalog-item data-section={document.kind} data-search={searchable(document)}>
           <div class="entry-meta">
             <span class="sp-tag">{document.kind}</span>
             {document.skill?.script && <a class="sp-link" href={document.skill.script.url}>+ {document.skill.script.name}</a>}

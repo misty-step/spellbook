@@ -25,21 +25,21 @@ const DECISIONS_MODEL_RE = /^[^/]+\/(?:jev-\d|[\w.-]*decisions?(?:$|[-.])|[\w.-]
 const BOUNDARIES = Object.freeze({
   dispatch: [
     { id: 'single_scope', question: 'Does this dispatch target one clear user outcome without mixing unrelated changes?' },
-    { id: 'explicit_proof_plan', question: 'Does the brief name a real-path proof check and target viewports or commands?' },
+    { id: 'explicit_proof_plan', question: 'Could an independent user tell whether the goal was achieved on the real artifact?' },
     { id: 'gates_respected', question: 'Does the plan respect human approval, secret hygiene, and isolation boundaries?' },
-    { id: 'subtraction_checked', question: 'Did the brief check whether existing code or tools can be reused or simplified before adding scaffolding?' },
+    { id: 'subtraction_checked', question: 'Does the brief leave room for a simpler way to achieve the full outcome?' },
   ],
   design: [
-    { id: 'one_thing_at_a_time', question: 'Does each screen or step focus on one primary job without crowding prior context?' },
-    { id: 'signal_over_noise', question: 'Does every visible label, badge, control, and explanation pass the four-question signal-vs-noise audit?' },
-    { id: 'simple_not_plain', question: 'Is the interface dummy-simple with purposeful hierarchy, icons, tactile motion, and earned visuals rather than generic AI slop?' },
-    { id: 'explore_diversity_or_fidelity', question: 'In EXPLORE mode are visuals and typography distinct with only brand marks and facts locked; in REFINE mode does it preserve the accepted direction?' },
+    { id: 'one_thing_at_a_time', question: 'Can the intended user tell what matters here?' },
+    { id: 'signal_over_noise', question: 'Does the visible detail help people understand or act?' },
+    { id: 'simple_not_plain', question: 'Does the experience feel distinctive to this subject and audience?' },
+    { id: 'explore_diversity_or_fidelity', question: 'Do open choices offer meaningful alternatives and settled choices preserve the agreed direction?' },
   ],
   proof: [
-    { id: 'real_artifact_run', question: 'Was the change exercised on the real running artifact rather than mocks, stubs, or unit tests alone?' },
-    { id: 'dual_viewport_evidence', question: 'Are desktop 1440x900 and mobile 390x844 full-page screenshots plus a walkthrough video recorded with 0px horizontal overflow?' },
-    { id: 'interactive_and_media_clean', question: 'Do modals close via X, backdrop, and Escape, do headers stay steady across routes, and is media free of raw FFmpeg zoompan jitter?' },
-    { id: 'simplicity_and_honesty', question: 'Are all claims backed by observed evidence, with follow-up debt or bloat flagged honestly?' },
+    { id: 'real_artifact_run', question: 'Did someone exercise the actual change on the running artifact?' },
+    { id: 'dual_viewport_evidence', question: 'For a visual change, do screenshots and walkthrough video show it working at the sizes its users need? Answer yes if no visual change is in scope.' },
+    { id: 'interactive_and_media_clean', question: 'Does the evidence show the user can finish the intended task without breakage?' },
+    { id: 'simplicity_and_honesty', question: 'Do the claims fit the observed evidence and acknowledge gaps?' },
   ],
 });
 

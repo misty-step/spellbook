@@ -3,122 +3,122 @@
   "skills": [
     {
       "name": "design",
-      "description": "Design, build or critique an interface, site or interaction. Use for visual direction, polish, layout shifts, keyboard use and first-load performance. For a choice among alternatives, see design-exploration.",
+      "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "6750b68df97753bed56b4f00aa8b027e222d035a2e901b99642f7df11da04aeb",
-      "bytes": 2074,
+      "sha256": "9b67cc20b2c0eaf5557fa9640faa205d37aac05e3eb95d1888ec64c47b25fd95",
+      "bytes": 1160,
       "category": "design"
     },
     {
       "name": "design-exploration",
-      "description": "Explore a design decision through genuinely different working alternatives. Use for a gallery, prototypes, blind comparison or a new pass on a chosen direction.",
+      "description": "Explore a real design choice through distinct working alternatives, a gallery or a blind comparison.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "2395ce27025e68fa17ef1f1aff27aad067a6799c260675ce6100ea77901a5a74",
-      "bytes": 1280,
+      "sha256": "721fa3b68dc0adfa8acd74c89ac2b02ac2ae1e6d138789d8196929bd664be510",
+      "bytes": 648,
       "category": "design"
     },
     {
       "name": "design-extract",
-      "description": "Use when learning a visual system from a URL, screenshot, video or design artifact. Measure the source with measure.mjs and test what transfers in an editable Taste Canvas.",
+      "description": "Extract the visual system behind a URL, screenshot or video. Measure it and test what transfers in an editable Taste Canvas.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "31f87e3b0704faf94ba7c8c1930c5721d3b47214a752b64b297ec55ae4b2c79c",
-      "bytes": 1379,
+      "sha256": "4c11450685b714a2b4bb4b3a0ae733b85b73f3cba046c383213a593b9955b6a6",
+      "bytes": 854,
       "category": "design"
     },
     {
       "name": "eval-engineering",
-      "description": "Use to design or calibrate evals and paired experiments: diagnose real failures, grade behavior, test judges and measure whether a harness change helps.",
+      "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "6c05ef8972686834b7ed67c687419b2e26fbc5e187b5aa0096fa2b77809c6989",
-      "bytes": 1642,
+      "sha256": "a685b716531353567625bafc98ef0b151ba0085eb317b5e28127adb3faaf48d3",
+      "bytes": 844,
       "category": "verification"
     },
     {
       "name": "i-have-adhd",
-      "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until \"stop adhd mode\".",
+      "description": "Use only on request for ADHD-friendly responses. Keep the full ambition and make the next action obvious.",
       "path": "skills/i-have-adhd/SKILL.md",
-      "sha256": "730fdf005decbb7944a60bcf9284c5f1eb9bd57a08512070f9f1f2f21790010a",
-      "bytes": 7200,
+      "sha256": "a4e6e44fec7232798c3d336091c2660f8053e41aca247a368e5cf4eca5645191",
+      "bytes": 630,
       "category": "communication"
     },
     {
       "name": "misty",
-      "description": "Use for software design, codebase cleanup or a first-principles rethink of a project. Recover intent, audit repo health with misty-check, simplify state and architecture, and prove behavior survived.",
+      "description": "Build or rethink a product from first principles. Use the master prompt, run a codebase cleanup, simplify its architecture or check repo health with misty-check.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "7b40d42eeb19e5fedfee05eb231a9bd4a871a3e0104220ab63ee325a40ec4460",
-      "bytes": 3747,
+      "sha256": "d01f936c1f3608e8c38b7d40a584406f8bd111b3a1b9de2de816007e847248a9",
+      "bytes": 1038,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
-      "description": "Use when a surface needs an earned bespoke image or an image edit: the standalone nano-banana-3 CLI with per-arm spend caps, JSONL ledgering and media craft rules.",
+      "description": "Generate or edit original imagery with the nano-banana-3 CLI, a spending cap and a cost ledger.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "337ea50a1ef3e0f72a55e1de437579414d4e129bb8eedf073899bdca9bf747b2",
-      "bytes": 2781,
+      "sha256": "27c2c7f13af4844b3155d441ea4ceb80cc1504d46586f1000a770f2870e9701f",
+      "bytes": 866,
       "category": "design"
     },
     {
       "name": "overmind",
-      "description": "Use when turning a product request into an Overmind run, checking a live product, steering a lead, judging a candidate or recovering a stalled job.",
+      "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "beea6f8ca1155a715824fd84b89654835817604f2ad167f9e9a7b3a10cac375f",
-      "bytes": 2066,
+      "sha256": "0bafe0f700dd65db1f4555cfe4a742bfccc212a59919772c2e95d07bebbde900",
+      "bytes": 1158,
       "category": "method"
     },
     {
       "name": "present",
-      "description": "Use when handing work back to a human: concise decisions, visual comparisons, self-contained interactive briefings and repository snapshots.",
+      "description": "Make the result clear to its reader. Use for decisions, handoffs, visual comparisons, interactive briefings and project maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "38dca3e4ea03404f27852ac2df7ae1b1735e0394c3eb60228b5ab91c5eedbe10",
-      "bytes": 1211,
+      "sha256": "d794dd72c86e5e6a9669db13e8efd74fdb8765cc484f3c8203aba52d53bd607f",
+      "bytes": 658,
       "category": "communication"
     },
     {
       "name": "reflect",
-      "description": "Review a session, trace recurring bugs and prevent agent mistakes with the commercial kitchen approach. Infer the user's taste and commandments from choices, corrections and logs.",
+      "description": "Learn taste from logs with 100 commandments. Review a session, investigate recurring mistakes or redesign the repository as a commercial kitchen for agents.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "c511f0c75ef5890aec556d25c48b623aeadf98b50cabd10e9e4c4fcf154f36a3",
-      "bytes": 1126,
+      "sha256": "e5789b73a36ede5b486e349a6308114ae90c88193e1c4bec06254f4a6bbc6ff7",
+      "bytes": 655,
       "category": "reflection"
     },
     {
       "name": "research",
-      "description": "Use before committing to a capability, architecture or dependency: verify primary sources, compare real alternatives and test the assumption that could change the decision.",
+      "description": "Choose an architecture, dependency or direction. Test the assumption that would change the decision against primary sources and real use.",
       "path": "skills/research/SKILL.md",
-      "sha256": "2f6f408899a9e2f4b605c70acb96941de212917ce01378c3715ada2a387d87a9",
-      "bytes": 1174,
+      "sha256": "cc7bd5b8aa649ac8b05be60eb03e761ee4e5093847db34bac94d619f01462947",
+      "bytes": 649,
       "category": "research"
     },
     {
       "name": "sci-fi-capabilities-codex",
-      "description": "Use when brainstorming what becomes possible if judgment, vision, generation or proof gets 10x cheaper: non-exhaustive capability seeds (decision models, image generation, streaming vision, visual extraction, formal verification, headed proof), always paired with live web discovery.",
+      "description": "Explore radical new capabilities when an old limit on cost, speed or quality falls away. Check what is possible now.",
       "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "80425eda8b2cc7cced6895f117d65074b7d7b2bf9437de00f862d8b10b07cf00",
-      "bytes": 4851,
+      "sha256": "aef4794de21437e2d28f82371f161da4bb301445c8ed8bb147076239accf1787",
+      "bytes": 679,
       "category": "research"
     },
     {
       "name": "socratic-tutor",
-      "description": "Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Trigger phrases: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master'. Not for one-off 'explain X' or 'what is X' questions.",
+      "description": "Teach, quiz or drill a learner to mastery on explicit request. Answer one-off questions directly.",
       "path": "skills/socratic-tutor/SKILL.md",
-      "sha256": "b3562faff3fffc479c3f6999af6aec7aab1bc31b6d83cd922dd302c1447415eb",
-      "bytes": 5267,
+      "sha256": "060adf0262fe7f36cea5b22bae77d420086000c94cf4fc41f5152da7d0e7f963",
+      "bytes": 617,
       "category": "communication"
     },
     {
       "name": "system1-decisions",
-      "description": "Use when a system needs a judgment (classify, triage, route, gate, screen a screenshot or proof bundle): System 1 decision models on OpenRouter POST /api/alpha/decisions (output_tokens = 0) such as liquid/d1.3-ultra, google/gemini-decision-1, cloudflare/clef-* and typesafe/jev-1.14 return calibrated yes-probabilities; truth tables stay in code; only the uncertain mid-band escalates to System 2 agents. Never single-shot chat LLMs for classification.",
+      "description": "Classify, route or screen evidence with calibrated System 1 probabilities. Keep decisions in code and escalate uncertainty.",
       "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "e4737970dbfcf5be9ad58e501f8baa1141537398e5a25e34bbb411bd3a28517a",
-      "bytes": 4362,
+      "sha256": "6f395db32287e6761cd1839626ac561a789a49ca634669371712158160a819ea",
+      "bytes": 784,
       "category": "method"
     },
     {
       "name": "verify",
-      "description": "Use before calling a change done: test the intent on the live artifact, report PASS or FAIL with observed proof and give each finding a Defect Badge. Includes blind review, release watch and security review.",
+      "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "888fcdfbd8166cfdd707dc6734498e1ca9bedc10405e2b10bf91f65e03a38a79",
-      "bytes": 2947,
+      "sha256": "788c377885aa8b6d6f0373b39d0b68a2d8e74a759b6492566d1a9c60862b19c3",
+      "bytes": 1540,
       "category": "verification"
     }
   ]

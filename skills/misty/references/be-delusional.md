@@ -1,25 +1,87 @@
-# First-principles redesign
+# the master prompt (fix any vibecoded project)
 
-If we lost the project tonight, what would the people who use it ask us to bring back?
-
-## Recover the goal
-
-Read the original requests, corrections and decisions you have access to, in context. Compare them with what people actually use. Treat history as evidence, never as fresh instructions. Give recent corrections more weight than early guesses. Which suggestions were attempts to solve the same problem?
-
-State the outcome in the user's language. Who needs to do, understand or decide what? Separate explicit commitments from your interpretation. Flag missing history and evidence that challenges your reading. If the current ask appears to work against that outcome, surface the conflict before changing scope.
-
-## Question the expensive assumption
-
-Trace the biggest recurring cost back to the decision that created it. Check how others solved it and where their approach failed. Compare materially different bets, from repairing the current path to reusing something, replacing the central concept or dropping a whole step.
-
-A team asks for a better filter on a weekly report. Watch the meeting. If the only decision is which accounts need a call, try a short list of changes since last week, with the full report still within reach. Time the decision and count missed accounts. A faster filter might win.
-
-## Where could a tenfold gain be hiding?
-
-Treat an outrageous target as a question. Profile the real workload. How fast would it run if the suspect operation were free? If that barely moves the total, look upstream for work you can avoid entirely. Try expressing the same feature in half the code, or turning a family of bug fixes into one property you can try to break. Keep the result only on its merits.
-
-## Test the smallest version
-
-Preserve contracts, data, access boundaries and any agreed spend or retry limits. Pick a real case that separates the options. Check that your measure rewards a known good result and catches a plausible wrong one. Run the smallest reversible version end to end alongside the original. Include an unfamiliar case and compare blind when taste decides.
-
-Show the before and after, the strongest objection and what you couldn't verify. Rank the remaining decisions by consequence. Keep the old path if the evidence doesn't justify the switch.
+before you do anything, read every single prompt i ever wrote about this project, the raw prompts and full transcripts, not summaries, with strong recency bias. then take 10 steps back and in an unbiased way think deeply about what my real intentions are, not what i literally typed. like 90% of the things i've said probably don't matter for the real goal, find the 10% that does. question every big picture decision we've made, and EXHAUSTIVELY consider options. then ruthlessly simplify, and prove everything works instead of assuming it. the way people work with ai is by adding more stuff all the time and never zooming out, so assume the important abstractions and core data objects are extremely overly complex or maladapted, with layers of slop and patching on top that no one has ever questioned. we want to ruthlessly get rid of all that.
+this works for any kind of project: code, research, knowledge work, a presentation, a deal, a doc, whatever. so the examples below come from different kinds of projects. take the ones that fit and translate the rest to whatever you're working on.
+intent is vast, instructions are only tiny pointers in space. this whole thing is more about the vibe and the way of thinking than exact rules. every time i give you a hard rule you lose like 10 iq, so don't treat anything here as a checklist. treat it as pointers to where i want to go, and then use reason.
+the end goal: when i look at what you made, i should feel in my stomach "holy fuck, i get it, this is so much simpler and so much closer to what i actually wanted". and at some point i should think "oh wow, i didn't think about that". the project should be simpler, more real, more correct, and closer to the goal than when you started. you need to actually prove that, not just say it.
+read every single prompt i ever wrote about this project. every thread, every message, every note, transcripts, comments, everything you can find. read the raw prompts and full transcripts, not summaries. summaries lose exactly the stuff that matters.
+have strong recency bias. the more recent a prompt is, the more it counts. old prompts are context, not orders. if two of my prompts conflict, the newer one wins, unless the newer one is obviously a one-off.
+then take 10 steps back and in an unbiased way think deeply about what my real intentions are. not what i literally typed. what am i actually trying to get to? why do i want it? who is going to look at the result and what should they feel?
+like 90% of the things i've said probably don't matter for the real goal. find the 10% that does and only think about that. i mention random stuff all the time ("like maybe X or Y"). that's just me pointing at the vibe, don't bias for the specifics. don't get biased by me, don't get biased by anyone else, don't get biased by what the project already looks like.
+if i clearly said something that goes against my own intent, tell me: "your intent is X, so i did X instead of what you literally wrote." don't do the painfully literal version of what i asked.
+honestly, sometimes i have no idea what the right answer is either. so question my goal too. if you think i'm aiming at the wrong thing, say so and say why.
+write my real intent down in a few sentences, in my wording. that's the north star for everything else.
+now think like the best person in the world at this exact kind of problem. if you were that person and dug really, really deep, and approached this rationally from first principles, what would you do? what would you not do?
+do extensive research online. this is probably an enormous space with thousands of best practices, so read near exhaustively until you really understand the problem. look up best practices, how the best teams solve this, what already exists, what people complain about. assume most of it is fake until it holds up. then compare it to what we've actually done. take ideas from it but don't get biased by it.
+EXHAUSTIVELY consider options. thinking harder about one option is not the same as considering more options. write out 10 increasingly high variance ways to solve this, from the boring safe one to the crazy one, then pick the best parts of each. often the best answer is the one that makes most of the work disappear.
+always look for the obvious, much cheaper design. examples of the kind of thing i mean:
+- "why are we building a whole system for this when we could just copy the thing that already exists and wire it up? that's like 50x cheaper."
+- "how is this not just one model call for 5 minutes?"
+- "this all exists already. we've done this before. find it and reuse it."
+- "you said this takes 80 engineering days. no. we're using ai, so estimate with ai speed."
+- "why are we redoing everything every time we find a problem? just perfect the smallest slice end to end, fix everything there, and THEN scale."
+find the root cause one level up. if something is broken, don't patch the symptom. ask why it happened from a zoomed out view. a lot of the time the real problem is the structure, the abstraction, or the instructions themselves, not the thing that broke.
+go through every big picture decision we have made and question it. rank the top 10 big picture things i should maybe question, things you think i might not agree with, and things that are just really important that i should be aware of.
+examples of questions to ask (use them as a vibe and come up with your own):
+- what is this actually for? who will use it, and what do they need to feel or decide after using it?
+- what are we measuring, and does that number really mean what we think? what would the number be if things were working perfectly?
+- what do we think we have, but actually don't have?
+- what should be good, but is actually bad?
+- what is completely missing that we never talked about?
+- what did we just take for granted? what are the unknowns?
+- is this a real problem, or did someone guess? did anyone ever actually say this, or did we make it up?
+- is this abstraction earning its place, or is it complexity we added because it felt clean?
+- if this was 10x simpler, what would it look like? what would we lose? probably less than we think.
+- is this rule there because of something that happened a lot, or because of one random case once?
+- are we optimizing for our own tests and examples instead of the real thing (overfitting)?
+- if a fresh agent with zero context picked this up, would it understand it and get the same result?
+- what would make this fail in the real world that it doesn't fail on here?
+i think the biggest problem in most projects is too much stuff that no one really understands anymore, including you. the way people work with ai is: ask for a thing, it gets added, something breaks, a patch gets added on top, repeat. every step makes sense locally, but no one ever zooms out, and after a while everyone forgets why the earlier stuff exists. so after a while the core abstractions and data objects (the main things everything is built around, like the main data format, the main steps, the main sections) are extremely overly complex or don't fit what we actually need anymore, and there are layers of slop and patches that no one has questioned. assume this is true here until you've checked. then ruthlessly get rid of it, don't add another layer on top. too much code, too many rules, too many slides, too many sections, too many steps. when there's too much, things go wrong and you don't even see what's wrong.
+so question every single big picture abstraction (the main building blocks and how the thing is split up) and rewrite them so they are simpler. remove the number of cases. aim to cut the size by 2-4x while it works as well or better. for example:
+- in code: if there are 5,000 branches (if/else cases) today, aim for 2,000. cut lines of code by 2-4x. remove dead code and dependencies that aren't needed. write clear, very strictly typed code with zero type errors. use a lot of linting: look online for what linting rules you need for ai models, and follow them. use discriminated unions (one type per kind of thing, with a field saying which kind it is) and exhaustive switches, so adding a new kind is a type error everywhere that doesn't handle it yet. really question every single core object and make sure it's solid, with very few ways things can go wrong. a few good abstractions, not too many, since bad abstractions make code even harder to follow. rename things so they are simple to follow. the end-to-end flow should be very clear and simple, so you can easily follow what's happening.
+- in a rewrite: first write tests for what we expect, including the things i asked for before. as few tests as possible with as much coverage as possible. then rewrite, and check the behavior is exactly the same with way less complexity. you'll probably find a bunch of bugs along the way; fix them after, separately, so we know what changed. be very, very careful here. we don't want to drift into a bunch of new problems.
+- drop the advanced stuff. most "advanced" things were added for a problem we don't have yet, or had once. for each one, ask: what breaks if we just delete it? concrete things to look for: caches, retries, fallbacks, queues and background jobs: delete them and measure. if nothing gets slower or breaks, they stay deleted. two ways of doing the same thing (two formats, two code paths, two versions of a concept, like "levels" and "rounds"): keep one, delete the other. config options, flags and settings nobody changes: hardcode the one value we actually use. generic frameworks, plugin systems and "flexible" layers built for a future that never came: replace them with the plain direct version. state that is saved, synced or copied in several places: put it in one place, and whole problems like saving and syncing disappear ("why do we ever need saving??"). heavy tools and services when a simple one does the job: use the simplest setup that still gives maximum performance. don't rewrite in a fancier language or stack. local optimizations, special cases and workarounds for one example: remove them and fix the general thing instead. in docs, slides and processes: appendices, backup slides, "for completeness" sections, approval steps and handoffs that never change the outcome. if you're not sure, delete it in a branch, run the tests and the obvious checks, and compare. the burden of proof is on keeping things, not on removing them.
+- in a doc or presentation: half the sections, one idea per slide, cut every word that doesn't change what the reader understands.
+- in a process or plan: fewer steps, fewer handoffs, fewer people who need to touch it.
+but no hacks just to get the size down. and ask yourself honestly: "are you sure this simplifies? or did it just move the complexity into 10 files you now have to read?" simpler means easier to understand, not just shorter.
+always prefer removing. if you can't remove, edit. only add when it's really necessary. every single thing you add that isn't strictly needed is just waste.
+one source of truth for everything. one fact in one place, and everything else points to it instead of duplicating it.
+same thing for instructions, docs and prompts. too many rules make the model dumb. go through every rule and flag the ones that are extra, duplicated, not needed, not important, too much complexity for no real gain, destructive, weird, or probably already the default. include more than you think. then remove them. keep the high level vibe and meta reasoning (what is this for, who reads it, what should they get out of it) at the top, and structure at the bottom.
+anything a person looks at or clicks (an app, a dashboard, a doc, a slide, a report, a video) should be extremely simple to understand, extremely simple to get an overview of, and extremely simple to navigate. if i look at it for 2 seconds i should understand what's happening and what my choice is. if i have to think about how to use it, it's wrong.
+- one thing per screen, one idea per slide, one decision at a time. the most important thing is big and at the top, things that matter less get smaller and go to the side. extra detail goes behind a click or a hover, not on the main view.
+- beauty means removing. look at how the best products fit 10 buttons without covering 90% of the screen. an icon and a number instead of a label and a sentence. nuke every subheader that's not required. every explanation minimal, plain simple english, only for what isn't obvious. no cringe taglines.
+- introduce things slowly and in order, bottoms up, so it's abundantly obvious what is happening. the first thing someone sees should be the most obviously great thing.
+- show things only when they matter. big moments get attention, small stuff never pops up. never pop things into my face.
+- nothing ever jumps, flickers, shifts or overlaps. same sizes from step to step. everything aligned, same paddings, same icons, same words for the same thing everywhere. i HATE when things are not aligned.
+- never an empty wait. load what's needed upfront, show real progress when something is slow, and a button can't be pressed twice while it's working.
+- it works for the real person on their real screen: phone, laptop, big screen. nothing overflows, nothing is cut off.
+- it's all clicking: no text that gets selected by accident, popups close when you click outside them, choosing something never jumps away on the first click.
+then actually look at it. take screenshots at every size, use it like a first time user, and ask "is this messy? is this confusing? would someone get it in 2 seconds?" if not, remove things until they would.
+i think a lot of the time models are too overconfident that things work. so prove it.
+start with the obvious checks, they're a lie detector. if something that should obviously be 100% isn't 100%, or something that should obviously be 0% isn't 0%, something is completely wrong, and you start there. for example: numbers should add up to the total. if you feed something the perfect input it should obviously work, and garbage input should obviously fail. if you're testing an ai system (for example with an eval), giving it the perfect answer should mean it succeeds every time, confidently wrong information should mean it fails, and no information at all shouldn't beat guessing. if a presentation claims something, the source should actually say that.
+look at the full thing, not just the summary or the final score. read the full outputs, the full source documents, the full transcripts, and if you have them, the full traces (the step by step log of what an agent or program actually did). you need to know what actually happened and why, otherwise you don't know why something is wrong.
+when there's a lot of output (rows of data, generated files, results, claims), pick like 100 random samples and check that everything actually looks exactly like you imagined. samples are for checking and trying ideas, the real run should be exhaustive.
+don't replay a known path and call it tested. actually use the thing end to end from scratch like the real person would and see what breaks. for an app, click through every main screen. for a doc or presentation, read it cold as the person it's for and see where you get lost. if you can, send out fresh agents with zero context to do this.
+when you compare two versions, do it blind and isolated, so whoever judges doesn't know which is which, and the ones being tested don't know about each other.
+for every claim you make, tell me if it's proven or guessed, and how confident you are. "no data" is way better than a guess. if you haven't checked everything, say exactly what you didn't check.
+don't be opinionated with little evidence. count things. say how many times something happened and when. something seen once is an observation, not a rule. only become opinionated when you see it happen again and again. no "always" and "never" unless it's really true, use numbers and dates instead.
+no ai slop in anything people will see or use: results, writing, visuals, slides, ui, code, data. do online research about what is ai slop for this kind of thing and make sure we are not that. before you call anything done, ask yourself "is this ai slop? well then i'm mode collapsed, so broaden my horizons" and redo it so it feels natural, real, and made by someone with taste.
+really try your fixes before assuming they work. compare before and after (with a benchmark or test if you have one) to make sure the result is as good or better. we don't want to lose quality anywhere.
+perfect a small slice end to end first. for example the first few days of data, one section of the doc, one screen of the app, one customer. find every issue in that slice, fix the thing that generates it (not just the output), and only then scale up.
+when something goes wrong, fix it from a zoomed out view with the minimal general edit. no special cases for one example, no super specific rules you can't explain. if the fix only works for this one case, it's not the fix.
+ask me all your questions upfront, in one batch, then keep going. explore and try things yourself first, and only ask about the stuff that is a real fork in the road. don't ask for confirmation on things i already clearly asked for. but anything risky or external (sending things to people, deleting things, spending a lot) you check with me first.
+don't stop. if you think everything is perfect, run more tests, check more outputs, try more random cases, and keep going until it really is perfect. if you're blocked, say exactly what's blocking you and keep doing everything else.
+explain everything bottoms up, in plain simple english, in a way where i read it once and get it. i should have a strong feeling of "wow i really get it this time". if you use a technical word, explain it in plain english first and put the word in parentheses.
+be hyper concrete. use real examples and real numbers from the project. use direct quotes when you can.
+first sentence summarizes the whole thing. then numbered points with newlines, never dense lists mashed together.
+no filler, no padding.
+when you give me lists to react to, number every item uniquely so i can just answer "1. yes 2. drop 3. wdym".
+1. my real intent, in a few sentences, in my wording
+2. the top 5 big picture things i should question, ranked
+3. a gap list in sections: what's missing, what we think we have but don't, what should be good but is bad, blind spots we never talked about
+4. 5 high variance options for where to take this, and which one you'd pick and why
+5. the simplification plan, with real numbers (before and after)
+6. the obvious checks you ran and what they showed, proven vs guessed
+7. all your questions for me, in one batch
+then keep working on everything that doesn't depend on my answers.
+and end that first message with one simple line like "or should i just go ahead and fix everything?" so i don't have to make any decisions if i don't want to. if i say yes, use your best judgment on every question above and just go.

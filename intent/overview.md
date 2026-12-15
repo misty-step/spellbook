@@ -2,7 +2,9 @@
 
 Spellbook distributes fifteen portable, domain-cohesive skills for coding agents. Each skill discloses itself in three levels: a one-line trigger that decides when it loads, a lean `SKILL.md`, and flat references and deterministic scripts loaded only when the task needs them. The static reader lets people browse the library and each skill's references, select any skills, and copy a command that reproduces that selection with the local CLI. The catalog and CLI share that inventory and composition workflow. The composer previews the selected files’ SHA-256 digests. The CLI verifies local bytes and emits Markdown or a JSON manifest.
 
-An agent anywhere can pick one question to ask of its work and use it without loading the rest of the library. It can recover the goal from project history, simplify without changing the experience, investigate a specific interface problem, prevent a recurring failure or infer taste from the user's choices. Each reference stands on its own and makes the result observable. Personal examples stay with the user.
+An agent anywhere can take a single prompt, skill or reference and get to work. Spellbook preserves a contributed prompt in the author’s words, including its ambition. Long originals stay available by choice. A remote agent can reach the Constitution and each piece directly as Markdown.
+
+Give agents the full outcome, how to tell whether it worked, the real limits and the freedom to surprise us. Make the work easy to try, measure and improve without waiting on a human for routine decisions. When work stalls, question the premise and cut instructions before adding any. This applies across the library and supersedes older procedural quotas, templates and examples as defaults.
 
 Design extraction turns a visual reference into measured evidence and a portable Taste Canvas. Builders can compare the reconstructed signature and a new application against the source before carrying its rules into a product or Design Arena deck.
 

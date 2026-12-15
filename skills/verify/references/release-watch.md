@@ -1,9 +1,7 @@
 # Release watch
 
-## Release watch
+Follow the change until the intended release is live. Match the deployed revision to the change. Do the affected job on the real service and check its health.
 
-A merged pull request is not a live release; follow the change through the repository's deployment or publication pipeline until the target environment updates. Confirm the live build identity — commit SHA, package version, or `/healthz` metadata — matches the merged change rather than assuming a green workflow deployed new bytes. Exercise at least one real user journey on the live surface affected by the change and check relevant error or health signals for regressions.
+For a web experience, use a real browser. Check visible integrations, console errors, failed requests and policy violations. Investigate surprises.
 
-For every web app deploy, run **Live-Route Browser Verification** on real live or preview routes in a real headed browser before calling the release done: assert `0` `securitypolicyviolation` events, `0` `console.error` / `pageerror` events, `0` unexpected `4xx`/`5xx` network responses, and real visible mounting (`boundingBox.height > 0`) of critical third-party embeds (payment elements, auth widgets, bot/captcha challenges, etc.) — never relying on `/healthz` or fake-billing/stubbed dev mode alone.
-
-If deployment, identity readback, or the live journey fails, recover through the repository's safe rollback path and escalate immediately to the human operator before any mutation that risks live user data. Report the exact verified state — distinguishing `merged`, `deployed`, and `live verified` — along with what ran and any unverified gaps.
+If the journey fails, use the safe recovery path. Protect live data. Say exactly what merged, what deployed and what you verified.

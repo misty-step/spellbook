@@ -1,7 +1,7 @@
 # Choosing a direction
 
-For a blind comparison, give the reviewer the brief and equally usable versions with neutral labels. Hide authors, tools, cost and recommendations until they choose. Ask what they would keep and where they hesitated.
+Show the brief and comparable working versions under neutral labels. Hide authors, price and recommendations until the choice is recorded. What made the difference?
 
-For a recorded vote, use the local [arena tool](../scripts/arena.mjs). Open with a brief ID and a `--config` per direction. Keep its mapping private. Record the verdict by slot before revealing the mapping. A preference in one brief is evidence about that brief.
+For a recorded vote, [arena.mjs](../scripts/arena.mjs) takes a brief ID and a `--config` per direction. Keep the mapping private until the slot verdict is saved.
 
-Carry the reason for the choice forward. If someone liked how quickly they found their place, preserve that behavior as the design evolves. Record settled intent and verify the integrated result. Follow the owner's scope for adoption and release.
+Preserve the reason for the choice. Verify it survived integration. Release authority stays separate.

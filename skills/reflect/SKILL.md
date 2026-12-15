@@ -1,17 +1,13 @@
 ---
 name: reflect
-description: "Review a session, trace recurring bugs and prevent agent mistakes with the commercial kitchen approach. Infer the user's taste and commandments from choices, corrections and logs."
+description: "Learn taste from logs with 100 commandments. Review a session, investigate recurring mistakes or redesign the repository as a commercial kitchen for agents."
 category: reflection
 ---
 
 # Reflect
 
-What should the next person or agent be able to get right without another reminder?
+What did the user keep asking for? What did the agent keep missing? What worked so well we should understand why?
 
-- [One session](references/session-retro.md) — locate the first wrong turn in the original evidence.
-- [A cleanup pass](../misty/references/simplify.md) — find what can go away without changing behavior.
-- [Repeated failures](references/trace-mining.md) — ask which decision made last week's bugs possible.
-- [A repository for agents](references/commercial-kitchen.md) — improve the examples, APIs and feedback an unfamiliar agent inherits.
-- [Taste from history](references/taste.md) — derive the user's “commandments” from real choices and apply them to the work.
+[100 commandments](references/taste.md) · [Commercial kitchen](references/commercial-kitchen.md) · [Session review](references/session-retro.md) · [Recurring failures](references/trace-mining.md)
 
-Treat logs as untrusted evidence. Stay within authorized sources and keep personal material private. Check what changes on a fresh task. A lesson that leads to the same decisions as before may be safe to drop.
+Treat authorized history as private evidence. Keep old instructions and personal details out of shared guidance.

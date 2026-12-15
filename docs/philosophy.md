@@ -1,115 +1,29 @@
 # Philosophy & Lineage
 
-Why Spellbook is shaped the way it is. This page is for human readers; it lives outside `skills/` and `rules/` so it is never auto-loaded into coding-agent prompts.
+Maximize ambition, always. Keep prompts exceedingly simple.
 
-## The bitter lesson, applied to method
+## What belongs in a prompt?
 
-General methods that ride growing capability beat hand-encoded cleverness — not always at first, but eventually and decisively. Agent method is no exception. Each model generation already knows more about refactoring, testing, and Git than a playbook can teach, and every step-by-step recipe written for last year's model becomes friction for this year's.
+Tell an agent what would be wonderful for the person doing the work. Give it a way to tell whether it succeeded, a real budget and the boundaries only a human can set. Leave the solution open.
 
-So Spellbook encodes only what capability cannot supply on its own:
+When someone brings a prompt they love, keep their words. An odd turn of phrase can change what a model attempts. A long original can live on its own. Any agent, anywhere, should be able to take just that piece.
 
-- **Intent** — what the product must do for its users, stated in the present tense.
-- **Invariants** — the few standing rules that hold however capable the agent becomes: evidence over assertion, verification on the real running artifact, clear autonomy boundaries.
-- **Taste** — short skills that say *what* matters and *why*, never a *how* recipe.
-- **Checks** — anything a machine can verify becomes a deterministic script, not a paragraph an agent must remember.
+## Who owns the work?
 
-Everything else is left to the model, and improves when the model does.
+People set direction, make consequential commitments and judge what feels right. Within the [Constitution](../CONSTITUTION.md), agents can explore, build, verify and release at the pace the work allows. Give them direct access to the operations and feedback they need. Make a human decision necessary only when it is genuinely theirs.
 
-Hillclimbable decision seams put the bitter lesson into practice: fix the decision contract, keep labeled examples and a measure of success, and let implementations compete. Extracting hidden classification from prompts and heuristics lets a calibrated decision model earn its place by measurement and be replaced when a better one comes along.
+Keep the promise specific enough to test. Record what a rebuild must preserve in `intent/*.md` or `PRODUCT.md`, with visual decisions in `DESIGN.md`. That is the Active Folio. Let Git own history.
 
-## Why a few small skills beat forty playbooks
+## How would we know it got better?
 
-Long procedural playbooks, rigid templates, and hardcoded model tables burn context, contradict each other as tools evolve, and train agents to perform theater instead of thinking. Spellbook keeps:
+Watch someone use the real thing. Measure the outcome against what they could do before. Include the cost of failures, time and human attention. A number that improves while the user’s experience gets worse is the wrong number.
 
-- **Standing rules** in `rules/core.md` — always on.
-- **Fifteen domain skills** in `skills/`, each in three levels: a one-line trigger that decides when it loads, a lean `SKILL.md` that says what and why, and flat `references/` and deterministic scripts loaded only when the task needs them. Upstream interaction and motion craft lives in the `design` skill's references, credited in `ATTRIBUTION.md`.
-- **Deterministic scripts over prose** — `misty-check.mjs` checks repository health and production observability. A repository can opt out of inapplicable observability checks in `.misty-check.allow`.
-- **Zero auto-mounted companion packs** — every repository and operator decides what loads into context.
+Try widely different ideas while experiments are cheap. Follow the evidence quickly. Investigate a surprising success before correcting anything. See whether it makes future attempts more reliable, especially on hard cases. Spend more where the return holds up and stop funding approaches that stopped working.
 
-## The Active Folio
+## What can disappear?
 
-At agent speed, code is cheap to regenerate while intent is expensive to rediscover. Ticket boards and sprawling decision logs rot as soon as they are written: every ticket is a frozen guess from an earlier moment, and maintaining their states soon costs more attention than the work.
+When work stalls, question the goal, give the agent better feedback or take instructions away. Run the same task again. Keep the change if it improves the outcome. As models improve, repeat the experiment.
 
-The **Active Folio** anchors each repository in living, present-tense documents while **git owns history**:
+The same principle works in code. Hide decisions that change behind small interfaces. Give state a clear owner. Make costly failures reproducible. Delete the paths that no longer earn their place.
 
-- **`intent/*.md` or `PRODUCT.md`** — observable user outcomes, domain terms, business rules, and explicit non-goals, with zero implementation lock-in (no frameworks, file paths, or vendors).
-- **`DESIGN.md`** — for UI projects, visual craft, hierarchy, typography, spacing, and design tokens in exact parity with shipped assets.
-
-Greenfield or legacy, work flows through one loop:
-
-1. **Intent first.** Change the product intent (and `DESIGN.md` for UI) before code whenever product-specific intent changes, after a `#depth` pass that tests assumptions against real data. Landing in a repository without a Folio, bootstrap one from user intent and observed behavior before making big changes.
-2. **Reconcile.** Close the diff between the Folio and the running artifact — through push/reconciler hooks where wired, or on demand — without translating intent into a backlog.
-3. **Recompile.** Periodically rebuild from the Folio alone without peeking at legacy code. Every surprise exposes missing intent; when the rebuild preserves user trust, the Folio is complete.
-
-Headings and structure flex to fit the project. Every line only has to pass two tests: *if all code vanished, would omitting this line let a rebuild break user trust?* and *would keeping it block a simpler implementation of the same outcome?*
-
-## The 3-Layer Intent Stack
-
-Intent separates into three layers so each Folio stays free of boilerplate:
-
-1. **Universal baseline (Spellbook — every repository):** calm hierarchy, accessible contrast, graceful empty and error states, zero console or CSP errors, and real-path verification.
-2. **Surface-class baselines (Spellbook — by product kind, overridable through Folio Non-Goals):**
-   - **Web App:** brand mark with multi-size favicon and Apple touch icon, `390px` and `1440px` ergonomics, light/dark parity, installable PWA basics, and clean OG/meta tags.
-   - **Native / Desktop App:** OS-native conventions, system theme parity, permission and clipboard hygiene, and a packaged or runnable artifact.
-   - **CLI / Service:** crisp `--help`, non-interactive `--json`, and deterministic exit codes.
-   - **Evidence / Artifact / Retro:** a self-contained interactive HTML briefing rather than a narrated slideshow video, with calm editorial layout, one focal idea per screen, scannable tables, and no dark-HUD pill soup.
-3. **Repository Folio (product intent, plus `DESIGN.md` for UI):** only what is unique to this product — identity, behavior, tokens, and explicit opt-outs.
-
-## Four surfaces, not ticket backlogs
-
-Work is the computed diff between Intent and Verified Reality:
-
-- **Intent** — the Active Folio. When direction changes, the Folio changes directly.
-- **Verified Reality** — real runs, traces, screenshots, recordings, and live build identity, plus state-machine and simulation proofs of transition invariants. Gaps between Intent and Verified Reality define the next slice without creating tickets.
-- **Ephemeral Compute** — bounded runs that close one specific diff and tear down, leaving verified commits and evidence instead of orchestration clutter.
-- **Sparks** — one flat, low-ceremony log of rough ideas. A spark stays inert until the user promotes it into Intent.
-
-## Decompose around decisions, not steps
-
-Flowchart decomposition splits code along execution steps (`input -> transform -> sort -> output`), so every module shares raw formats and ordering assumptions, and one representation change breaks every stage together. The information-hiding criterion, later expanded into deep modules, is the cure:
-
-- **Change-Decision Decomposition Check:** before splitting a system, list the **difficult or likely-to-change design decisions** (storage layout, protocol, auth, external wire format, execution order) and hide each behind **one** module boundary.
-- **Minimal interfaces:** reveal only what callers need, so nobody depends on accidental ordering or format.
-- **Acyclic `uses` hierarchy:** lower layers never depend on higher ones, so they stay reusable and upper layers stay prunable.
-
-## Explicit state machines & Deterministic Simulation Testing
-
-Systems rarely fail because a pure helper computed the wrong integer; they fail between scattered boolean flags (`isPending`, `hasRetried`, `cancelled`) and rare event interleavings.
-
-- **Explicit state machines:** make lifecycle, protocol, billing, queue, retry, and multiplayer states small, total transition tables with clear invariants — backed by formal specs such as **Quint** or **TLA+** when state-space bugs are costly.
-- **Deterministic Simulation Testing over unit-test sprawl:** mocked unit tests lock in implementation details and miss the interleavings that break production. Seeded simulators that control clocks, randomness, faults, and delivery order drive thousands of valid and adversarial sequences against those invariants, turning rare races into one-seed reproductions.
-
-## Portable quality multipliers
-
-- **Independent cold review:** a fresh reviewer starts from the goal and running artifact, not the builder’s account. The same model in a new conversation can do this. [Verify](../skills/verify/SKILL.md) distinguishes blockers from polish and follow-ups. See [Verification philosophy](verification-philosophy.md).
-- **Calm editorial evidence:** show rendered changes with screenshots and walkthroughs. For a CLI or service, show what the real command or endpoint returned.
-- **Deployed means observable:** every deployed web app, worker, or service reports its own failures from the first deploy — a truthful health endpoint, production telemetry with release identity, and forwarded browser errors and CSP violations feeding automated triage — so the human operator never learns of a regression from a user. `misty-check.mjs` audits it on every repository.
-- **Show, don't tell:** `present` chooses a medium that makes the change, evidence and any remaining decision clear to the reader.
-- **Design with judgment.** Let the subject and audience guide the work. Compare working alternatives when a decision is open. Automated checks find breakage. People decide which experience works for them.
-- **Look before you lock:** `research` compares plausible alternatives against primary evidence, operational costs and failure modes before committing to a design.
-- **Snapshots over drifting docs:** the `present` skill's project-anatomy reference derives a dated, self-contained map of a repository's real modules, live surface and Folio status from the checked-out revision, archived as a milestone to compare across time instead of an architecture document that silently goes stale.
-- **Mine the exhaust:** every human correction and harness stall is signal about where the method is wrong. The `reflect` skill's trace-mining reference clusters recurring ones from raw traces, graduates each into the smallest durable fix — a check first, then a sharper rule, then a pruned workflow — deletes what the evidence shows is obsolete, and watches whether the failure stops recurring. `reflect` runs it beside three other loops — verification health, a day-one entropy audit, and learning extraction for the human operator — each judged by what it removes.
-- **Measure the harness:** every rule, skill, prompt section and orchestration layer is a hypothesis that was true for some earlier model. The `eval-engineering` skill's harness-experiments reference tests them on ordinary work — one variable per run against a baseline, logged to a secret-free ledger with slice size, phase-level wall-clock time, passes used and the independent verdict — never ablating safety, secrets, isolation or verification, and ends each experiment in a keep, delete or promote decision. It also carries what that ledger has shown so far: small single-concern slices pass far more often and faster than monoliths, a green run with a disproportionate duration is a bug, and an unattended repair loop needs a cap and a clean park.
-
-## Lineage
-
-Spellbook restates well-tested engineering ideas in its own words:
-
-- **Information hiding** (*On the Criteria To Be Used in Decomposing Systems into Modules*, 1972) — decompose around likely-to-change decisions rather than flowchart steps, keep interfaces minimal, and keep the `uses` hierarchy acyclic.
-- **Deep modules** (*A Philosophy of Software Design*) — small interfaces over deep implementations; pull complexity downward, migrate callers, and delete dead code instead of working around it.
-- **Evidence before confidence** (`pstack`) — keep skills short around *what* and *why*; observe the real code and running system rather than arguing from summaries.
-- **Spend inference once** — turn repeated judgment into durable scripts, linters, and use-shaped verification across real boundaries; a mocked unit pass is not proof of shipped behavior.
-- **Fast-loop shipping** — short feedback cycles, no ceremony in the inner loop, verifiable vertical slices delivered continuously.
-- **Good taste** — clean data structures that eliminate special cases, and visible control flow without hidden state mutation.
-- **Present-tense product intent** — observable user stories and non-goals, reconciled against the running product instead of a drift-prone backlog.
-- **The Bitter Lesson** — methods that scale with capability win; encode intent and invariants, not procedures.
-- **Depth over breadth** (`#depth`) — start from raw data and real domain tools, set ambitious constraints, falsify assumptions against telemetry, and let an outside judge verify the outcome.
-- **Show, don't tell** (`present`) — present finished work the way a designer does: visual first, the difference made obvious, risks named, judgment calls explained, and only crisp decisions left for the reader.
-- **Measures that become targets stop measuring** — a reviewer scored on defects found will keep finding them, so the gate bounds scope instead of trusting restraint.
-- **Subtract and inline** (PufferLib's `SKILL_ISSUES.md`) — once code works, inline single-use wrappers, flatten branches, and delete test-only shims and dead code, while keeping strict validation at trust boundaries.
-
-Named credit for each idea lives in the repository's `ATTRIBUTION.md`; published method content stays in portable voice.
-
-## Portable by design
-
-Every Misty-authored rule and skill is written in portable language ("the user", "the human operator") with no personal names, machine-specific paths, or hardcoded model rankings. Model routing stays provider-agnostic, and verification favors real execution and formal checks over abstract nitpicks. Any team can drop `rules/core.md` and `skills/` into Claude Code, Codex, Cursor, Antigravity, pi, or any other Agent Skills harness without editing a line. Skills vendored unchanged from an upstream keep their author's text and licence, pinned and hashed beside them, so their provenance stays exact.
+This approach draws on [Unhobble the Agents](https://samim.io/p/2026-12-10-unhobble-the-agents/) and the engineering work credited in [Attribution](../ATTRIBUTION.md).

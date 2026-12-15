@@ -151,7 +151,7 @@ function checkLink(value, base, label) {
 
 function publicSource(source) {
   if (!nonempty(source) || source.includes('\\') || source.split('/').some((part) => !part || part === '.' || part === '..' || part.startsWith('.'))) return false;
-  if (source === 'rules/core.md' || source === 'docs/philosophy.md') return true;
+  if (source === 'CONSTITUTION.md' || source === 'rules/core.md' || source === 'docs/philosophy.md') return true;
   if (/^skills\/[^/]+\/SKILL\.md$/.test(source)) return true;
   if (/^skills\/[^/]+\/references\/[a-zA-Z0-9._-]+\.md$/.test(source)) return true;
   if (/^skills\/[^/]+\/scripts\/[a-zA-Z0-9._-]+\.(mjs|py)$/.test(source)) return true;
@@ -276,6 +276,8 @@ async function main() {
   required('tools/misty-check/index.html');
   required('tools/arena/index.html');
   required('philosophy/index.html');
+  required('library/constitution/index.html');
+  required('source/CONSTITUTION.md');
   required('find/index.html');
 
   const worker = required('.worker/index.js')?.toString('utf8') ?? '';

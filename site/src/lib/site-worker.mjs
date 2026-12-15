@@ -149,6 +149,8 @@ const QUICKSTART = [
   'curl -s {origin}/release.json',
   `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"review a pull request for security issues"}'`,
   'curl -s {origin}/content-index.json',
+  'curl -s {origin}/source/CONSTITUTION.md',
+  'curl -s {origin}/source/skills/reflect/references/taste.md',
   'curl -s {origin}/source/skills/misty/SKILL.md',
 ];
 

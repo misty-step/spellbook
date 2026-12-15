@@ -2,7 +2,7 @@
 
 Spellbook (formerly Mistystack) vendors and adapts the material listed below. Misty Step owns the method, and upstream authors do not endorse this plugin. Reference-only reading is listed in [docs/exemplars.md](docs/exemplars.md).
 
-Misty-authored skills keep a short source identity and pointer in `metadata.source`; [Skill provenance](#skill-provenance) owns their complete directory-level source records. Supporting files carry no frontmatter. Retain contributing upstreams, required copyright and licence notices and identify modifications; moving a file does not remove attribution.
+Misty-authored skills keep a short source identity and pointer in `metadata.source`; [Skill provenance](#skill-provenance) owns their complete directory-level source records. Original source files may include their own frontmatter. Retain contributing upstreams, required copyright and licence notices and identify modifications; moving a file does not remove attribution.
 
 pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)). From 2026-11-02 to 2026-11-10 mistystack installed the pstack tree at `cursor/plugins@c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack`; Git history holds those bytes and their lock. The current method page, its principles and several task skills were shaped by pstack's structure and ideas and restate some of them in our own words, so the MIT notice below is retained.
 
@@ -28,21 +28,21 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
 | UI Design Vocabulary taxonomy (`skills/design/references/vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
 
-## Prompt inspirations
+## Original prompts and sources
 
-Original exercises in `misty`, `design` and `reflect` draw on the following ideas. The source prompts and private examples are not bundled.
-
-- The contributed master prompt, simplification note and commandments prompt informed the project rethink, behavior-preserving simplification and taste references.
-- [Jakub Krehel](https://x.com/jakubkrehel) on codebase cleanup and [Eric Zakariasson](https://x.com/ericzakariasson) on treating a repository like a commercial kitchen informed the simplification and agent feedback exercises.
-- [Emil Kowalski’s AI for UI prompt collection](https://aiforui.dev/prompts) (14 December 2026) credits the original sources. The interface exercises draw on the polish, keyboard, placeholder, layout, editing, scale, bundle and font prompts. The project and retrospective exercises draw on the state, bug history, performance, verification, review and simplification prompts.
+- The contributor supplied the [master prompt](skills/misty/references/be-delusional.md), [simplification](skills/misty/references/simplify.md) and [100 commandments](skills/reflect/references/taste.md). We retained the wording, including the screenshot transcription.
+- [Jakub Krehel](https://x.com/jakubkrehel) wrote the [cleanup prompt](skills/misty/references/cleanup.md). [Eric Zakariasson](https://x.com/ericzakariasson) wrote [Commercial kitchen](skills/reflect/references/commercial-kitchen.md). We separated the supplied prompt text from the surrounding posts and formatted headings and lists.
+- The [AI for UI index](skills/design/references/ai-for-ui.md) links to all 16 entries in [Emil Kowalski’s collection](https://aiforui.dev/prompts) as of 14 December 2026. The publisher hosts the text, credits and source links.
+- [Samim’s Unhobble the Agents](https://samim.io/p/2026-12-10-unhobble-the-agents/) informed the focus on ambitious outcomes, agent discretion and rapid experiments.
+- [Socratic Tutor](skills/socratic-tutor/references/original.md) and [i-have-adhd](skills/i-have-adhd/references/original.md) match the original upstream hashes below. Spellbook provides short entry points for both.
 
 ## Source map
 
 | Upstream revision | Material adapted here | Licence |
 | --- | --- | --- |
 | [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) | Inspired the visual-reference-to-canvas workflow in `design-extract`. Spellbook implements its own measurement tool, viewer and pixel-audit workflow. | MIT, Ibelick |
-| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | `socratic-tutor` (`SKILL.md`), vendored into `skills/socratic-tutor/` (2026-12-08); Spellbook added one `category` frontmatter line (2026-12-11). The upstream root `LICENSE.md` ships byte for byte as [skills/socratic-tutor/LICENSE](skills/socratic-tutor/LICENSE). Pin and original file hash: [Upstream pins](#upstream-pins). | MIT, Jane Street Group, LLC |
-| [ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd) | `i-have-adhd` (`SKILL.md`), vendored into `skills/i-have-adhd/` (2026-12-09); Spellbook set its `metadata.category` to `communication` (2026-12-11). The upstream root `LICENSE` ships byte for byte as [skills/i-have-adhd/LICENSE](skills/i-have-adhd/LICENSE). Upstream hooks, extensions and harness adapters are not bundled. | MIT, Ayoub Ghriss |
+| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | Original in `skills/socratic-tutor/references/original.md`. Spellbook wrote the current entry point. The upstream root `LICENSE.md` ships byte for byte as [skills/socratic-tutor/LICENSE](skills/socratic-tutor/LICENSE). Pin and original file hash: [Upstream pins](#upstream-pins). | MIT, Jane Street Group, LLC |
+| [ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd) | Original in `skills/i-have-adhd/references/original.md`. Spellbook wrote the current entry point. The upstream root `LICENSE` ships byte for byte as [skills/i-have-adhd/LICENSE](skills/i-have-adhd/LICENSE). Upstream hooks, extensions and harness adapters are not bundled. | MIT, Ayoub Ghriss |
 | [OpenAI’s GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?site_locale=en) | Test removing broad instructions while retaining product requirements. | Guidance only |
 | [Gemini frontend design](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) and [Emil Kowalski’s skills](https://github.com/emilkowalski/skills/tree/main/skills) | The design rewrite draws on subject-specific art direction, attention throughout a visit, interruption testing and working alternatives. The older integrations below record provenance. | Independent synthesis |
 | [google-gemini/demolab@482f4ef68d6faf4daca4443aca7a63d073f8f21d](https://github.com/google-gemini/demolab) | `gemini-frontend-design`, with Misty Step brand and image-spend guidance, formerly adapted in [skills/design/references/interaction-craft.md](skills/design/references/interaction-craft.md) (2026-12-11). The Apache-2.0 licence ships in [skills/design/LICENSE](skills/design/LICENSE). | Apache-2.0, Google Gemini |

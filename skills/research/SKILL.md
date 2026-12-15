@@ -1,15 +1,13 @@
 ---
 name: research
-description: "Use before committing to a capability, architecture or dependency: verify primary sources, compare real alternatives and test the assumption that could change the decision."
+description: "Choose an architecture, dependency or direction. Test the assumption that would change the decision against primary sources and real use."
 category: research
 ---
 
 # Research
 
-Start with the decision. What would make the current favorite wrong? Skip ceremony for reversible edits. Before adding a subsystem, [check whether to reuse, revive or build](references/pre-design.md) and define what a headless client must be able to do.
+What could change our minds?
 
-Read the code that runs, the contract for the deployed version and reports of real failures. Treat benchmarks, articles and memory as leads. Cite the revision or source beside the claim and flag what you couldn't verify.
+Find the strongest alternative, including [a way to make the work unnecessary](references/pre-design.md). Read primary sources and the code that runs. Find where it failed. [Test the decisive assumption](references/depth.md) under the conditions that matter here.
 
-Compare credible alternatives, including the smallest change that would work. Who operates each one? How would they detect failure, recover or back out? If an assumption could reverse the choice, [try to falsify it](references/depth.md) before committing.
-
-Stop when the evidence supports a decision. Explain why the recommendation beats its strongest rival and what would change your mind. Put the resulting intent in the Folio, not the research trail.
+Recommend a direction. Cite the evidence beside each claim. Make clear what you measured, what you inferred and what could overturn the decision.
