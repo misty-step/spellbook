@@ -16,7 +16,7 @@ For a retryable transfer, can any ordering of cancellation, timeout and success 
 
 ## Test the guidance
 
-Remove a questionable rule in a private copy. Compare the same task with and without it, with tools and model held fixed. Can a blind reader tell which outcome is better? Repeat on other tasks before dropping guidance that still protects a real boundary.
+Try omitting a disputed style or workflow rule in a private copy. Keep safety and permission boundaries intact. Compare the same task with and without it, with tools and model held fixed. Can a blind reader tell which outcome is better? Repeat on other tasks before deciding what to retire.
 
 ## Close one loop
 

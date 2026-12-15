@@ -75,10 +75,10 @@
     },
     {
       "name": "reflect",
-      "description": "Learn from user corrections, choices and logs. Infer taste, review a session, trace recurring bugs or make a repository easier for the next agent to change and verify.",
+      "description": "Review a session, trace recurring bugs and prevent agent mistakes with the commercial kitchen approach. Infer the user's taste and commandments from choices, corrections and logs.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "8e834be872fe37eb3da8d607936938d430040821d3d3e7c0135939976a00cde0",
-      "bytes": 1114,
+      "sha256": "c511f0c75ef5890aec556d25c48b623aeadf98b50cabd10e9e4c4fcf154f36a3",
+      "bytes": 1126,
       "category": "reflection"
     },
     {

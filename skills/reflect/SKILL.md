@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Learn from user corrections, choices and logs. Infer taste, review a session, trace recurring bugs or make a repository easier for the next agent to change and verify."
+description: "Review a session, trace recurring bugs and prevent agent mistakes with the commercial kitchen approach. Infer the user's taste and commandments from choices, corrections and logs."
 category: reflection
 ---
 

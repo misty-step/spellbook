@@ -1,6 +1,6 @@
 # Simplify without changing the experience
 
-Pick a feature. What could we delete without anyone using it noticing? Capture its behavior first, including errors, keyboard use, motion and timing where they matter. Keep bug fixes and changes to the experience separate so differences have an explanation.
+Pick a feature. What could we delete without the user noticing? Capture its behavior first, including errors, keyboard use, motion and timing where they matter. Keep bug fixes and changes to the experience separate so differences have an explanation.
 
 ## Can the platform replace this code?
 
