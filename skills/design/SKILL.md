@@ -13,7 +13,7 @@ Work with the real material. Find the idea that could only belong here. Carry it
 
 Try the result in the conditions people use it. Make the hard parts effortless and keep what gives it character. [Prove it](../verify/SKILL.md). Keep settled decisions in `DESIGN.md`.
 
-[AI for UI originals](references/ai-for-ui.md) · [Explore directions](../design-exploration/SKILL.md) · [Critique](references/anti-slop.md) · [Polish](references/polish.md) · [First load](references/first-load.md)
+[AI for UI originals](references/ai-for-ui.md) · [Explore directions](../design-exploration/SKILL.md) · [Critique](references/anti-slop.md) · [Spacing and polish](references/polish.md) · [First load](references/first-load.md)
 
 [Interaction](references/interaction-craft.md) · [Motion](references/motion.md) · [Motion review](references/motion-audit.md) · [References](references/exemplars.md) · [Vocabulary](references/vocabulary.md)
 

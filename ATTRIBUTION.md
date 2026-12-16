@@ -27,6 +27,7 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Deep modules as counter-pressure (`reflect` entropy audit) | John Ousterhout, *A Philosophy of Software Design* |
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
 | UI Design Vocabulary taxonomy (`skills/design/references/vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
+| [Semantic spacing](skills/design/references/polish.md) and nested surfaces, [thumbnail and skin-swap critiques](skills/design/references/anti-slop.md) | Michael Barsky (Rogo) and [Tone UI](https://tonenote.chendahuang.com/packs/tone/SKILL.md), adapted |
 
 ## Original prompts and sources
 
