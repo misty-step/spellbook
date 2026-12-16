@@ -11,3 +11,9 @@ Design extraction turns a visual reference into measured evidence and a portable
 An agent uses Overmind to turn one product intent into one traceable run. The operator can steer, judge working alternatives and inspect the evidence from that run.
 
 Agents can ship verified releases and provision the minimum credentials needed for authorized work without another approval round. The operator controls who gets access, to what, and when existing access can be disrupted.
+
+Ground every user-facing design, briefing, and verification in the actual person reading or using it (with zero checklists, persona schemas, or duplicate lawbooks):
+- In `skills/design/SKILL.md`: speak in the user's mental model rather than the machine's internals; show only what is needed upfront and keep citations, controls, and secondary detail behind progressive disclosure.
+- In `skills/present/SKILL.md`: write for a smart reader outside the domain — explain what something is in plain language before using shorthand or acronyms, break prose with visual structure, and keep citations and raw depth on demand.
+- In `skills/verify/SKILL.md` (`## Proof`): read every screen as a smart outsider seeing it cold — unexplained jargon, leaked implementation internals, or unreadable copy is a `BLOCKING` defect alongside broken flows and visual glitches.
+- Keep `skills/overmind/SKILL.md` unchanged. Rebuild the catalog and static site digests, pass tests and isolated verification, merge to `master`, deploy live to `https://spellbook.mistystep.io`, and verify `/release.json` and the updated skill routes.
