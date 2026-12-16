@@ -29,8 +29,8 @@
       "name": "eval-engineering",
       "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "a685b716531353567625bafc98ef0b151ba0085eb317b5e28127adb3faaf48d3",
-      "bytes": 844,
+      "sha256": "8e9d3a480eef6215ca7f1352b6dd01f1e65345d527f48339bacfb428fad01425",
+      "bytes": 869,
       "category": "verification"
     },
     {
