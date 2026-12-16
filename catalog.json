@@ -29,8 +29,8 @@
       "name": "eval-engineering",
       "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "8e9d3a480eef6215ca7f1352b6dd01f1e65345d527f48339bacfb428fad01425",
-      "bytes": 869,
+      "sha256": "7fcf194d83be58200b9b47141861fa05275d4aaaff1b265a4d65f468569d0bfe",
+      "bytes": 778,
       "category": "verification"
     },
     {
@@ -77,8 +77,8 @@
       "name": "reflect",
       "description": "Learn taste from logs with 100 commandments. Review a session, investigate recurring mistakes or redesign the repository as a commercial kitchen for agents.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "e5789b73a36ede5b486e349a6308114ae90c88193e1c4bec06254f4a6bbc6ff7",
-      "bytes": 655,
+      "sha256": "2ac515d053c3fb5e18d7420a1e02e3f2d1b6e5528b845079c2084b8010d66ab8",
+      "bytes": 672,
       "category": "reflection"
     },
     {

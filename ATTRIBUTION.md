@@ -31,6 +31,8 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 
 ## Original prompts and sources
 
+- The [framing experiment](skills/eval-engineering/references/harness-experiments.md) tests a short excerpt from Matt Shumer’s ambition prompt, “Be as ambitious as John Carmack.” The [collaboration audit](skills/reflect/references/session-retro.md) adapts Varun Srinivasan’s idea in our own words.
+
 - The contributor supplied the [master prompt](skills/misty/references/be-delusional.md), [simplification](skills/misty/references/simplify.md) and [100 commandments](skills/reflect/references/taste.md). We retained the wording, including the screenshot transcription.
 - [Jakub Krehel](https://x.com/jakubkrehel) wrote the [cleanup prompt](skills/misty/references/cleanup.md). [Eric Zakariasson](https://x.com/ericzakariasson) wrote [Commercial kitchen](skills/reflect/references/commercial-kitchen.md). We separated the supplied prompt text from the surrounding posts and formatted headings and lists.
 - The [AI for UI index](skills/design/references/ai-for-ui.md) links to all 16 entries in [Emil Kowalski’s collection](https://aiforui.dev/prompts) as of 14 December 2026. The publisher hosts the text, credits and source links.
