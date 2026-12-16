@@ -14,7 +14,7 @@ Give an independent reviewer only the current goal and running candidate. A fres
 
 ## Proof
 
-Exercise real inputs and inspect the outputs. Read copy in context. For visual or UI work, capture screenshots and a browser walkthrough video in the conditions people use. Check changed trust boundaries. A green build alone proves none of this.
+Exercise real inputs and inspect the outputs. Read every screen as a smart outsider seeing it cold: unexplained jargon, leaked implementation internals or unreadable copy is a `BLOCKING` defect, just like a broken flow or a visual glitch. For visual or UI work, capture screenshots and a browser walkthrough video in the conditions people use. Check changed trust boundaries. A green build alone proves none of this.
 
 ## Defect Badges
 

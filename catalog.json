@@ -5,8 +5,8 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "0edb5f638b89373766ae9c5d740ad1faae769b738f1a52c021a6221983863021",
-      "bytes": 1200,
+      "sha256": "25651cceeb91df843b3b0f3e2f7ebbbcb2a557a76aea1d8f66ab69d53da404ae",
+      "bytes": 1484,
       "category": "design"
     },
     {
@@ -69,8 +69,8 @@
       "name": "present",
       "description": "Make the result clear to its reader. Use for decisions, handoffs, visual comparisons, interactive briefings and project maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "8306d0f8fec2f4c1a36c633b8427b9bec9c570eb5981c1043a4795c932a66013",
-      "bytes": 716,
+      "sha256": "b3ad75ee2c0836f569d7d52a38fecc0b84ab7b388377bafadf3ce614fc7b4a56",
+      "bytes": 959,
       "category": "communication"
     },
     {
@@ -117,8 +117,8 @@
       "name": "verify",
       "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "16f76c2a3b88174683e41b8e3b652d79c97baf538107181718e5e0e8d00cabe4",
-      "bytes": 1590,
+      "sha256": "bc94b8fadfec3e1b7b73dde28184f56724a786c52d75b3e41cbc48a68769dbef",
+      "bytes": 1761,
       "category": "verification"
     }
   ]
