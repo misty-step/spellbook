@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
@@ -176,6 +176,15 @@ test('the repository catalog lists exactly the fifteen domain skills, each with 
     const lines = readFileSync(path.join(REPO, skill.path), 'utf8').split('\n').length;
     assert.ok(lines < 300, `${skill.path} has ${lines} lines`);
     assert.match(skill.category, /^(?:method|research|design|verification|reflection|communication)$/);
+  }
+});
+
+test('the npm package ships the references and attribution needed after composition', () => {
+  const pack = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: REPO, encoding: 'utf8' });
+  assert.equal(pack.status, 0, pack.stderr);
+  const shipped = new Set(JSON.parse(pack.stdout)[0].files.map(file => file.path));
+  for (const file of ['ATTRIBUTION.md', ...globSync('skills/*/references/*.md', { cwd: REPO })]) {
+    assert.ok(shipped.has(file), `missing from npm package: ${file}`);
   }
 });
 
