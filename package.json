@@ -1,6 +1,6 @@
 {
   "name": "@misty-step/spellbook",
-  "version": "0.5.18",
+  "version": "0.5.19",
   "description": "Spellbook: portable agent craft and philosophy for coding agents.",
   "scripts": {
     "test": "./scripts/check fast"

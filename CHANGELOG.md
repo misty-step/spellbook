@@ -1,3 +1,13 @@
+# [0.5.19](https://github.com/misty-step/spellbook/compare/v0.5.18...v0.5.19) (2026-12-16)
+<!-- landmark:protected-release previous=v0.5.18 source=0f3c0881ae21c53b8f7c17a2c28558484bfdfbf2f38df5402406d6ccb0deb24c -->
+
+### Features
+
+* **design:** choose spacing by relationship and test visual hierarchy ([c91dd1a](https://github.com/misty-step/spellbook/commit/c91dd1afcfe65a61bd256eda0e6d7aab096349bb))
+* **verify:** publish one commit-pinned GitHub PR proof card ([2812915](https://github.com/misty-step/spellbook/commit/28129153348d2f3ceb4874190e2e27a0ecebb861))
+* **eval-engineering:** replay historical reviews against healthy controls ([092dd14](https://github.com/misty-step/spellbook/commit/092dd14d28ebddcce17cc7039a36b321e5e541ba))
+* **skills:** test ambition framing and reflect on collaboration ([64e4b3c](https://github.com/misty-step/spellbook/commit/64e4b3c1338b6309a78e95a14b99b63d6df37a7c))
+* **skills:** ground design, briefings and proof in the cold reader ([e66f8bc](https://github.com/misty-step/spellbook/commit/e66f8bcd1967ad020fbdcc85fa0bd5437c8af3ed))
 # [0.5.18](https://github.com/misty-step/spellbook/compare/v0.5.17...v0.5.18) (2026-12-15)
 <!-- landmark:protected-release previous=v0.5.17 source=dd97c6b0da25b25d9dc37489b5c28c9f43624e6d49ad56f2eae0b40cc770d1c9 -->
 
