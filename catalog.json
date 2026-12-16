@@ -117,8 +117,8 @@
       "name": "verify",
       "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "788c377885aa8b6d6f0373b39d0b68a2d8e74a759b6492566d1a9c60862b19c3",
-      "bytes": 1540,
+      "sha256": "16f76c2a3b88174683e41b8e3b652d79c97baf538107181718e5e0e8d00cabe4",
+      "bytes": 1590,
       "category": "verification"
     }
   ]

@@ -24,4 +24,4 @@ Exercise real inputs and inspect the outputs. Read copy in context. For visual o
 
 Give `VERDICT: FAIL` for a blocker and `VERDICT: PASS` otherwise. Include observed evidence for each promise. Label each finding with `Defect Badge:` or state `Defect Badges: none`. The verdict applies only to this candidate. Release authority is separate.
 
-[Release watch](references/release-watch.md) · [Security review](references/security-audit.md)
+[GitHub PR proof card](references/pr-proof.md) · [Release watch](references/release-watch.md) · [Security review](references/security-audit.md)
