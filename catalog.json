@@ -5,8 +5,8 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "aba393d55dd8005e8b8636ab37855c39a39056e43e2b2b3c82d92db656c50704",
-      "bytes": 1188,
+      "sha256": "0edb5f638b89373766ae9c5d740ad1faae769b738f1a52c021a6221983863021",
+      "bytes": 1200,
       "category": "design"
     },
     {
@@ -29,8 +29,8 @@
       "name": "eval-engineering",
       "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "a685b716531353567625bafc98ef0b151ba0085eb317b5e28127adb3faaf48d3",
-      "bytes": 844,
+      "sha256": "7fcf194d83be58200b9b47141861fa05275d4aaaff1b265a4d65f468569d0bfe",
+      "bytes": 778,
       "category": "verification"
     },
     {
@@ -77,8 +77,8 @@
       "name": "reflect",
       "description": "Learn taste from logs with 100 commandments. Review a session, investigate recurring mistakes or redesign the repository as a commercial kitchen for agents.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "e5789b73a36ede5b486e349a6308114ae90c88193e1c4bec06254f4a6bbc6ff7",
-      "bytes": 655,
+      "sha256": "2ac515d053c3fb5e18d7420a1e02e3f2d1b6e5528b845079c2084b8010d66ab8",
+      "bytes": 672,
       "category": "reflection"
     },
     {
@@ -117,8 +117,8 @@
       "name": "verify",
       "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "788c377885aa8b6d6f0373b39d0b68a2d8e74a759b6492566d1a9c60862b19c3",
-      "bytes": 1540,
+      "sha256": "16f76c2a3b88174683e41b8e3b652d79c97baf538107181718e5e0e8d00cabe4",
+      "bytes": 1590,
       "category": "verification"
     }
   ]

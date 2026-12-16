@@ -27,8 +27,11 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Deep modules as counter-pressure (`reflect` entropy audit) | John Ousterhout, *A Philosophy of Software Design* |
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
 | UI Design Vocabulary taxonomy (`skills/design/references/vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
+| [Semantic spacing](skills/design/references/polish.md) and nested surfaces, [thumbnail and skin-swap critiques](skills/design/references/anti-slop.md) | Michael Barsky (Rogo) and [Tone UI](https://tonenote.chendahuang.com/packs/tone/SKILL.md), adapted |
 
 ## Original prompts and sources
+
+- The [framing experiment](skills/eval-engineering/references/harness-experiments.md) tests a short excerpt from Matt Shumer’s ambition prompt, “Be as ambitious as John Carmack.” The [collaboration audit](skills/reflect/references/session-retro.md) adapts Varun Srinivasan’s idea in our own words.
 
 - The contributor supplied the [master prompt](skills/misty/references/be-delusional.md), [simplification](skills/misty/references/simplify.md) and [100 commandments](skills/reflect/references/taste.md). We retained the wording, including the screenshot transcription.
 - [Jakub Krehel](https://x.com/jakubkrehel) wrote the [cleanup prompt](skills/misty/references/cleanup.md). [Eric Zakariasson](https://x.com/ericzakariasson) wrote [Commercial kitchen](skills/reflect/references/commercial-kitchen.md). We separated the supplied prompt text from the surrounding posts and formatted headings and lists.

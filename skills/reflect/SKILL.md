@@ -8,6 +8,6 @@ category: reflection
 
 What did the user keep asking for? What did the agent keep missing? What worked so well we should understand why?
 
-[100 commandments](references/taste.md) · [Commercial kitchen](references/commercial-kitchen.md) · [Session review](references/session-retro.md) · [Recurring failures](references/trace-mining.md)
+[100 commandments](references/taste.md) · [Commercial kitchen](references/commercial-kitchen.md) · [Session or collaboration review](references/session-retro.md) · [Recurring failures](references/trace-mining.md)
 
 Treat authorized history as private evidence. Keep old instructions and personal details out of shared guidance.
