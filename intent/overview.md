@@ -12,8 +12,8 @@ An agent uses Overmind to turn one product intent into one traceable run. The op
 
 Agents can ship verified releases and provision the minimum credentials needed for authorized work without another approval round. The operator controls who gets access, to what, and when existing access can be disrupted.
 
-Ground every user-facing design, briefing, and verification in the actual person reading or using it (with zero checklists, persona schemas, or duplicate lawbooks):
-- In `skills/design/SKILL.md`: speak in the user's mental model rather than the machine's internals; show only what is needed upfront and keep citations, controls, and secondary detail behind progressive disclosure.
-- In `skills/present/SKILL.md`: write for a smart reader outside the domain — explain what something is in plain language before using shorthand or acronyms, break prose with visual structure, and keep citations and raw depth on demand.
-- In `skills/verify/SKILL.md` (`## Proof`): read every screen as a smart outsider seeing it cold — unexplained jargon, leaked implementation internals, or unreadable copy is a `BLOCKING` defect alongside broken flows and visual glitches.
-- Keep `skills/overmind/SKILL.md` unchanged. Rebuild the catalog and static site digests, pass tests and isolated verification, merge to `master`, deploy live to `https://spellbook.mistystep.io`, and verify `/release.json` and the updated skill routes.
+Every product intent is written in plain natural language as durable user stories, product experience, and business requirements — free of technical, stack, infrastructure, or implementation details — complete enough for a fresh agent to rebuild the product from first principles with its own architecture.
+
+Whenever a product uses our own shared design systems or internal libraries (such as Manaburn, Parlor, or other internal Misty Step software), it tracks the latest release rather than freezing stale revisions, and every delivery refreshes internal dependencies to latest before verifying and shipping.
+
+Every user-facing design, briefing, and verification stays grounded in the real person reading or using it: speak in the user's mental model, explain unfamiliar domain concepts plainly before shorthand, favor visual clarity (icons, diagrams, motion, structured layouts) over walls of text, keep secondary depth behind progressive disclosure, and treat unexplained jargon or leaked internals as blocking defects.
