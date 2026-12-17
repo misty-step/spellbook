@@ -5,16 +5,16 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "26c3b3ac8a5c3a3a14e4a7a23bf797a56501856523aac548fab6e70b849a4f04",
-      "bytes": 1600,
+      "sha256": "c478dd8e6a308d8ec8f3f62ec26ccac93e4b4ce29937a835d94e216598f2842d",
+      "bytes": 2062,
       "category": "design"
     },
     {
       "name": "design-exploration",
       "description": "Explore a real design choice through distinct working alternatives, a gallery or a blind comparison.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "721fa3b68dc0adfa8acd74c89ac2b02ac2ae1e6d138789d8196929bd664be510",
-      "bytes": 648,
+      "sha256": "5e92c98b8e2037a6f753a81f2cf54c4ab250d53dc0879414bb66ad1ce59c9bd1",
+      "bytes": 1113,
       "category": "design"
     },
     {
@@ -61,8 +61,8 @@
       "name": "overmind",
       "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "ebaaeed766e17fa9c5c5cc45691157d01bc363fdc84b495d851a30f723174f25",
-      "bytes": 2132,
+      "sha256": "95b23938c5da1a3b311da91c63f0ca10d3696ee522f19d6992992aa87e1ee2bb",
+      "bytes": 2349,
       "category": "method"
     },
     {
@@ -117,8 +117,8 @@
       "name": "verify",
       "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "f4b20a38ee2151c65dc671721fd2c9807a857f34595f6e7edb4938b052ffe783",
-      "bytes": 2133,
+      "sha256": "67cac84487543de328fd5dedd92b18a34b64a660d26b8948cd99237a32b7e09d",
+      "bytes": 2590,
       "category": "verification"
     }
   ]

@@ -12,7 +12,9 @@ Check [project state and existing runs](references/api.md) first. For advice or 
 
 Write every `intent/*.md` in plain natural language as durable user stories, product experience, and business requirements — zero technical, stack, infrastructure, or endpoint details — complete enough for a fresh agent to rebuild the product from first principles.
 
-For internal Misty Step software (Manaburn, Parlor, and other internal organization-scoped packages), declare default-branch specifiers (never hardcoded commit hashes); every build refreshes internal dependencies to latest `master`, commits the updated lockfile, and verifies against latest `master` before merging.
+Use a studio’s house design system only for its own products. For clients and independent ventures, honor their existing identity or invent a bespoke one.
+
+Track internal packages on their default branch, not pinned commits. Refresh to latest `master` on every build, commit lockfile changes and recheck before merging.
 
 Default to strongly typed languages with fast compilers as an agent harness: use Go for backend services, control planes, and CLIs, and TypeScript for web UIs and JavaScript-runtime edge surfaces — avoid untyped JavaScript.
 
@@ -23,3 +25,5 @@ Use `intent-changed` to build, `reality-drift` to repair a discrepancy or `simul
 As Direct Lead, build in the first sandbox. Use native subagents for parallel work and Tear for stateful or protocol invariants. Share live previews and progress. Keep working while genuine owner decisions are open.
 
 [Review](../verify/SKILL.md) each changed candidate independently. A vote chooses a direction. A pass verifies a candidate. Neither authorizes release. Show the live revision, evidence and gaps.
+
+**Ship-Then-Remediate:** Once authorized, ship working code with zero blockers promptly. Automatically dispatch actionable nits as follow-up work immediately after release, with screenshots and specific fixes.

@@ -9,16 +9,20 @@ metadata:
 
 What would make this feel made for the person using it?
 
-Work with the real material. Find the idea that could only belong here. Carry it through the entire experience. If polish can’t save it, change the idea.
+Start with the audience, their task and the real material. What do they already know? What should they notice first? Speak their language, not the system’s internals.
 
-Speak in the user’s mental model, not the machine’s internals: name things for what people are trying to do, not for the tables, IDs or pipeline stages behind them. Show only what each moment needs and keep citations, controls and secondary detail behind progressive disclosure.
+Follow the product’s established voice. A studio’s house system belongs only on its own products. For a client or independent venture, invent a bespoke identity rooted in its domain when one is needed: typography, color, composition, imagery and voice.
 
-Consume latest Manaburn `master` and favor clear visual hierarchy, icons, diagrams, and motion over walls of text.
+For greenfield interfaces and full redesigns, [explore divergent directions](../design-exploration/SKILL.md) before converging (default 5–8). Give each a real focal point: bespoke photography, [generated art](../nano-banana-3/SKILL.md), custom vector work or the material itself. A live score can own the screen. No crude placeholders or interchangeable walls of text cards.
 
-Try the result in the conditions people use it. Make the hard parts effortless and keep what gives it character. [Prove it](../verify/SKILL.md). Keep settled decisions in `DESIGN.md`.
+**Swap Test:** Would another brand’s name and logo fit just as well? Discard that direction and rebuild around something only this product does.
 
-[AI for UI originals](references/ai-for-ui.md) · [Explore directions](../design-exploration/SKILL.md) · [Critique](references/anti-slop.md) · [Spacing and polish](references/polish.md) · [First load](references/first-load.md)
+Try the hardest moment in real conditions, including by keyboard. What draws attention away from the task? Change it and [show the result in use](../verify/SKILL.md). Keep settled choices in `DESIGN.md`.
+
+Consult only what helps with the decision:
+
+[AI for UI originals](references/ai-for-ui.md) · [Critique](references/anti-slop.md) · [Spacing and polish](references/polish.md) · [First load](references/first-load.md)
 
 [Interaction](references/interaction-craft.md) · [Motion](references/motion.md) · [Motion review](references/motion-audit.md) · [References](references/exemplars.md) · [Vocabulary](references/vocabulary.md)
 
-[audit.mjs](scripts/audit.mjs) checks a running page with Playwright. Run `node audit.mjs <url-or-file> --screenshot-dir <dir>`.
+[audit.mjs](scripts/audit.mjs) catches breakage and checks requested interactions, not layout, style or pace. Try `node audit.mjs <url-or-file> --toggle "Open chart" --expect "#chart"`.
