@@ -4,6 +4,8 @@ Spellbook distributes fifteen portable, domain-cohesive skills for coding agents
 
 An agent anywhere can take a single prompt, skill or reference and get to work. Spellbook preserves a contributed prompt in the author’s words, including its ambition. Long originals stay available by choice. A remote agent can reach the Constitution and each piece directly as Markdown.
 
+Intent is the absolute authority, always. I decide what success means and can change my mind. When an agent changes how it checks the work, I can see which promise the check protects and what would now pass that used to fail.
+
 Give agents the full outcome, how to tell whether it worked, the real limits and the freedom to surprise us. Make the work easy to try, measure and improve without waiting on a human for routine decisions. When work stalls, question the premise and cut instructions before adding any. This applies across the library and supersedes older procedural quotas, templates and examples as defaults.
 
 Design extraction turns a visual reference into measured evidence and a portable Taste Canvas. Builders can compare the reconstructed signature and a new application against the source before carrying its rules into a product or Design Arena deck.

@@ -16,6 +16,10 @@ Give an independent reviewer only the current goal and running candidate. A fres
 
 Exercise real inputs and inspect the outputs. Read every screen as a smart outsider seeing it cold: unexplained jargon, leaked implementation internals or unreadable copy is a `BLOCKING` defect, just like a broken flow or a visual glitch. For visual or UI work, capture screenshots and a browser walkthrough video in the conditions people use. Check changed trust boundaries. A green build alone proves none of this.
 
+## Changed expectations
+
+After the blind exercise, independently compare changed or removed checks with their predecessors and the user’s intent. What would now pass that used to fail? Trace any relaxed expectation to the user’s direction. If intent is unchanged, show that the original promise still holds. A lost promise is `BLOCKING` even when every check passes.
+
 ## Defect Badges
 
 - `BLOCKING` means a broken or unproven promise, a regression introduced here, or a security, authorization, secret or data flaw. Show how to reproduce it.
