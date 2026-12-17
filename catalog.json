@@ -61,8 +61,8 @@
       "name": "overmind",
       "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "26fd6a45eb977985b1acf7325887c3c5617063022063f8efe89af907e02d00d9",
-      "bytes": 1746,
+      "sha256": "ebaaeed766e17fa9c5c5cc45691157d01bc363fdc84b495d851a30f723174f25",
+      "bytes": 2132,
       "category": "method"
     },
     {

@@ -14,6 +14,10 @@ Write every `intent/*.md` in plain natural language as durable user stories, pro
 
 For internal Misty Step software (Manaburn, Parlor, and other internal organization-scoped packages), declare default-branch specifiers (never hardcoded commit hashes); every build refreshes internal dependencies to latest `master`, commits the updated lockfile, and verifies against latest `master` before merging.
 
+Default to strongly typed languages with fast compilers as an agent harness: use Go for backend services, control planes, and CLIs, and TypeScript for web UIs and JavaScript-runtime edge surfaces — avoid untyped JavaScript.
+
+Every production release cuts a semantic version (`vX.Y.Z`), updates a concise technical changelog, and drafts clear user-facing release notes automatically.
+
 Use `intent-changed` to build, `reality-drift` to repair a discrepancy or `simulacra` for a read-only walkthrough. Keep the receipt and link `/#runs/<id>`.
 
 As Direct Lead, build in the first sandbox. Use native subagents for parallel work and Tear for stateful or protocol invariants. Share live previews and progress. Keep working while genuine owner decisions are open.
