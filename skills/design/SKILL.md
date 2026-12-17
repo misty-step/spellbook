@@ -13,6 +13,8 @@ Work with the real material. Find the idea that could only belong here. Carry it
 
 Speak in the user’s mental model, not the machine’s internals: name things for what people are trying to do, not for the tables, IDs or pipeline stages behind them. Show only what each moment needs and keep citations, controls and secondary detail behind progressive disclosure.
 
+Consume latest Manaburn `master` and favor clear visual hierarchy, icons, diagrams, and motion over walls of text.
+
 Try the result in the conditions people use it. Make the hard parts effortless and keep what gives it character. [Prove it](../verify/SKILL.md). Keep settled decisions in `DESIGN.md`.
 
 [AI for UI originals](references/ai-for-ui.md) · [Explore directions](../design-exploration/SKILL.md) · [Critique](references/anti-slop.md) · [Spacing and polish](references/polish.md) · [First load](references/first-load.md)

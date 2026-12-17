@@ -5,8 +5,8 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "25651cceeb91df843b3b0f3e2f7ebbbcb2a557a76aea1d8f66ab69d53da404ae",
-      "bytes": 1484,
+      "sha256": "26c3b3ac8a5c3a3a14e4a7a23bf797a56501856523aac548fab6e70b849a4f04",
+      "bytes": 1600,
       "category": "design"
     },
     {
@@ -61,8 +61,8 @@
       "name": "overmind",
       "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "0bafe0f700dd65db1f4555cfe4a742bfccc212a59919772c2e95d07bebbde900",
-      "bytes": 1158,
+      "sha256": "26fd6a45eb977985b1acf7325887c3c5617063022063f8efe89af907e02d00d9",
+      "bytes": 1746,
       "category": "method"
     },
     {
