@@ -1,3 +1,15 @@
+# [0.5.20](https://github.com/misty-step/spellbook/compare/v0.5.19...v0.5.20) (2026-12-17)
+<!-- landmark:protected-release previous=v0.5.19 source=8bdfc5ef85cf7527909ad079fe52149f17ad1769acf7f7f4d5cfc5d464c00e52 -->
+
+### Features
+
+* **skills:** codify pure non-technical intents and always-latest internal packages ([00d9d17](https://github.com/misty-step/spellbook/commit/00d9d17795b26144b6a7dbb66a281fcdded2641b))
+* **skills:** codify strong-typing default and automated SemVer/release-notes standards ([999520d](https://github.com/misty-step/spellbook/commit/999520d5ecb462e520ad2ef49d654ebbace74cac))
+* **design:** follow each product’s identity and separate polish from release blockers ([64f823c](https://github.com/misty-step/spellbook/commit/64f823c357f780efa98f9b4d42eaafdc4603133b))
+
+### Bug Fixes
+
+* **verify:** make user intent authoritative when expectations change ([7b38f77](https://github.com/misty-step/spellbook/commit/7b38f77aba7d67a867f47fe84e38e1fb9e3c5d1b))
 # [0.5.19](https://github.com/misty-step/spellbook/compare/v0.5.18...v0.5.19) (2026-12-16)
 <!-- landmark:protected-release previous=v0.5.18 source=0f3c0881ae21c53b8f7c17a2c28558484bfdfbf2f38df5402406d6ccb0deb24c -->
 
