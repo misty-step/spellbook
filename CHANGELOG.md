@@ -1,3 +1,9 @@
+# [0.5.22](https://github.com/misty-step/spellbook/compare/v0.5.21...v0.5.22) (2026-12-18)
+<!-- landmark:protected-release previous=v0.5.21 source=33b8318efb27c0484d1b99c21e98b19578f71862dc3664c8a3c64edcb1784de6 -->
+
+### Features
+
+* **design:** give each product its own look, keep showcase images out of apps and footers below the fold ([a490dbd](https://github.com/misty-step/spellbook/commit/a490dbd34d7910b87a26d96ae7c184f158f16311))
 # [0.5.21](https://github.com/misty-step/spellbook/compare/v0.5.20...v0.5.21) (2026-12-18)
 <!-- landmark:protected-release previous=v0.5.20 source=f0e8fe4a5e306f3843e6cba618d05f7f2a3f0c3b09039ff75812eab47f5b9076 -->
 
