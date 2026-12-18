@@ -1,3 +1,9 @@
+# [0.5.21](https://github.com/misty-step/spellbook/compare/v0.5.20...v0.5.21) (2026-12-18)
+<!-- landmark:protected-release previous=v0.5.20 source=f0e8fe4a5e306f3843e6cba618d05f7f2a3f0c3b09039ff75812eab47f5b9076 -->
+
+### Features
+
+* **design:** pair creative freedom with honest imagery, direct browsing and clearer copy ([9853dc2](https://github.com/misty-step/spellbook/commit/9853dc245d44aae0144ab97833321b9dac1c4c49))
 # [0.5.20](https://github.com/misty-step/spellbook/compare/v0.5.19...v0.5.20) (2026-12-17)
 <!-- landmark:protected-release previous=v0.5.19 source=8bdfc5ef85cf7527909ad079fe52149f17ad1769acf7f7f4d5cfc5d464c00e52 -->
 
