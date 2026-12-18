@@ -23,6 +23,12 @@ Never design by prohibition alone. It breeds defensive mediocrity. Name the effe
 - Keep primary browsing, catalog exploration and workflow steps out of modals. Reveal details inline or use dedicated views.
 - **Never** pass AI-generated photorealistic portraits off as real living people or synthetic street photos as a business’s actual address. Use authentic photography, atmospheric landscapes or illustration.
 
+## Permanent craft
+
+- **Inherit structure, invent the register.** On a house system such as Manaburn, keep its interaction mechanics, accessibility, System-first Light/Dark parity and layout shells. Give each product its own unmistakable aesthetic. Never clone Overmind or repeat one default skin across distinct products.
+- **Showcase assets are specimens.** Never copy a design system's showcase images into an app. Make new brand-specific visuals or lead with typography and clean interface craft.
+- **The footer stays below the fold.** On desktop and phone, a full-viewport shell keeps it there: `min-height: 100dvh` (`min-h-dvh`) with flex or grid, never JavaScript.
+
 **Swap Test:** Would another brand’s name and logo fit just as well? Discard that direction and rebuild around something only this product does.
 
 Try the hardest moment in real conditions, including by keyboard. What draws attention away from the task? Change it and [show the result in use](../verify/SKILL.md). Keep settled choices in `DESIGN.md`.

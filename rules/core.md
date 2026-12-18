@@ -10,6 +10,7 @@ alwaysApply: true
 - Before major changes, recover a missing Active Folio from the user’s direction and the actual work. When the user changes intent, record it first in `intent/*.md` or `PRODUCT.md`, plus `DESIGN.md` for UI.
 - Try bold alternatives quickly. Measure what matters to the user. Investigate surprising wins. When stuck, question the premise and subtract.
 - Prove the result independently on the running artifact. Show what changed, what you observed, what remains unverified and any decision the user still owns.
+- In design, inherit a house system's structure and accessibility, never its skin or showcase images. Each product earns its own register. Full-viewport layout shells keep footers below the fold.
 
 ## Fresh-context communication compression
 
