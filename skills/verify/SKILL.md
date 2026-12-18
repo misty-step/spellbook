@@ -16,7 +16,11 @@ Give an independent reviewer only the current goal and running candidate. A fres
 
 Exercise real inputs, inspect outputs and check changed trust boundaries. For UI work, capture screenshots and a walkthrough video on the devices people use. Try keyboard access and read the flow cold. Can someone tell what to do without knowing the internals?
 
-Review craft against the brief: alignment, hierarchy and authentic visual anchors. Flag crude placeholders and monotonous walls of text boxes. Apply the Swap Test: would another brand’s name and logo fit just as well? A rendered audit can catch breakage and check requested outcomes, not judge layout, style or pace.
+Review craft against the brief: alignment, hierarchy and authentic visual anchors. Flag crude placeholders and monotonous walls of text boxes. Apply the Swap Test: would another brand’s name and logo fit just as well?
+
+Check for fake newspaper layouts, kitschy skeuomorphism, eyebrows or kickers above headings (including pills), and modals interrupting primary browsing, catalog exploration or workflow steps. Flag goofy professional styling and B2B tools dressed like their customers’ storefronts. Check photo sources: never accept AI-faked likenesses of living people or street views posing as real business locations.
+
+A rendered audit can catch breakage and check requested outcomes, not judge layout, style or pace.
 
 ## Changed expectations
 

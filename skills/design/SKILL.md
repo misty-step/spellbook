@@ -13,7 +13,15 @@ Start with the audience, their task and the real material. What do they already 
 
 Follow the product’s established voice. A studio’s house system belongs only on its own products. For a client or independent venture, invent a bespoke identity rooted in its domain when one is needed: typography, color, composition, imagery and voice.
 
-For greenfield interfaces and full redesigns, [explore divergent directions](../design-exploration/SKILL.md) before converging (default 5–8). Give each a real focal point: bespoke photography, [generated art](../nano-banana-3/SKILL.md), custom vector work or the material itself. A live score can own the screen. No crude placeholders or interchangeable walls of text cards.
+Field observation: all frontier models can excel at visual craft when freed from templates, given [3–8 divergent directions](../design-exploration/SKILL.md) and a nonzero creative budget for [nano-banana-3](../nano-banana-3/SKILL.md) and other multimedia tools. Respect the brief and authorized spend.
+
+Never design by prohibition alone. It breeds defensive mediocrity. Name the effect you want and give it a focal point. A live score can own the screen; a dispatch desk can put the next late shipment first. Skip crude placeholders and interchangeable walls of text cards.
+
+- Design for the operator. Never dress a B2B tool like its customer’s consumer product. No childish or goofy styling for professional services or B2B.
+- No fake newspaper layouts or kitschy skeuomorphism. Let real material carry the identity, not parchment, banknotes or station boards.
+- Lead with the heading. No eyebrows or kickers above it, especially rounded pills.
+- Keep primary browsing, catalog exploration and workflow steps out of modals. Reveal details inline or use dedicated views.
+- **Never** pass AI-generated photorealistic portraits off as real living people or synthetic street photos as a business’s actual address. Use authentic photography, atmospheric landscapes or illustration.
 
 **Swap Test:** Would another brand’s name and logo fit just as well? Discard that direction and rebuild around something only this product does.
 

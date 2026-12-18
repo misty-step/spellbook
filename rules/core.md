@@ -10,3 +10,7 @@ alwaysApply: true
 - Before major changes, recover a missing Active Folio from the user’s direction and the actual work. When the user changes intent, record it first in `intent/*.md` or `PRODUCT.md`, plus `DESIGN.md` for UI.
 - Try bold alternatives quickly. Measure what matters to the user. Investigate surprising wins. When stuck, question the premise and subtract.
 - Prove the result independently on the running artifact. Show what changed, what you observed, what remains unverified and any decision the user still owns.
+
+## Fresh-context communication compression
+
+For important user-facing copy, reports, briefs and external messages, start with the recipient. What do they know? What do they need? What will they infer? Keep private deliberations private by default. Give a fresh reader only what they’ll receive. Ask what it means and what to do next. Revise and retest until unambiguous. Then maximize clarity per character without losing warmth or natural phrasing.
