@@ -11,6 +11,7 @@ alwaysApply: true
 - Try bold alternatives quickly. Measure what matters to the user. Investigate surprising wins. When stuck, question the premise and subtract.
 - Prove the result independently on the running artifact. Show what changed, what you observed, what remains unverified and any decision the user still owns.
 - In design, inherit a house system's structure and accessibility, never its skin or showcase images. Each product earns its own register. Full-viewport layout shells keep footers below the fold.
+- When someone offers visual inspiration, follow their [reference library](../skills/design/references/exemplars.md) policy even on a capture-only turn. Honor opt-outs. Ordinary attachments stay out.
 
 ## Fresh-context communication compression
 

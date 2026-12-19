@@ -8,6 +8,8 @@ category: design
 
 What image would make this work impossible to mistake for anyone else’s? Start with approved art. Compose for its actual setting. Inspect it there and refine what matters.
 
+For art direction, [open relevant work in the configured reference library](../design/references/exemplars.md). Translate a specific observation into the brief. Keep private reference files out of external prompts and uploads.
+
 [Standalone CLI](../../bin/nano-banana-3)
 
 ```sh

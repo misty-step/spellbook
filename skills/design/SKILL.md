@@ -11,6 +11,8 @@ What would make this feel made for the person using it?
 
 Start with the audience, their task and the real material. What do they already know? What should they notice first? Speak their language, not the system’s internals.
 
+Before choosing or critiquing a visual direction, [search the configured reference library](references/exemplars.md). Open relevant work and name the particular detail worth trying. Save new inspiration under the owner's capture policy.
+
 Follow the product’s established voice. A studio’s house system belongs only on its own products. For a client or independent venture, invent a bespoke identity rooted in its domain when one is needed: typography, color, composition, imagery and voice.
 
 Field observation: all frontier models can excel at visual craft when freed from templates, given [3–8 divergent directions](../design-exploration/SKILL.md) and a nonzero creative budget for [nano-banana-3](../nano-banana-3/SKILL.md) and other multimedia tools. Respect the brief and authorized spend.

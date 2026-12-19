@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// Read a pinned remote snapshot. Only a configured owner can opt into writing.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { extname, isAbsolute, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const digest = data => createHash("sha256").update(data).digest("hex");
+const scratch = () => mkdtempSync(join(tmpdir(), "design-references-"));
+const safePath = path => typeof path === "string" && path.split("/").every(p => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(p));
+const text = value => typeof value === "string" && value.trim() && !/[\x00-\x1f]/.test(value);
+const escape = value => value.replace(/[\\<>[\]`*_]/g, "\\$&");
+
+function git(cwd, ...args) {
+  return execFileSync("git", args, { cwd, maxBuffer: 100 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
+}
+
+function link(value) {
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password ||
+      [...url.searchParams.keys()].some(key => /token|auth|key|sign|secret|credential|password/i.test(key))) {
+    throw Error("Use a clean public HTTPS reference URL");
+  }
+  return url.href;
+}
+
+function attachment(file) {
+  if (!isAbsolute(file) || !lstatSync(file).isFile()) throw Error("Supply an absolute regular image file");
+  const data = readFileSync(file);
+  const type = execFileSync("file", ["-b", "-"], { input: data.subarray(0, 32768), encoding: "utf8" });
+  const ext = type.startsWith("JPEG image") ? "jpg" : type.startsWith("PNG image") ? "png" :
+    type.startsWith("GIF image") ? "gif" : type.startsWith("RIFF ") && /Web\/?P image/.test(type) ? "webp" : null;
+  if (!ext) throw Error("Expected PNG, JPEG, GIF or WebP originals");
+  const dimensions = type.match(/, (\d+) ?x ?(\d+)(?:,|\s|$)/);
+  return { data, ext, sha256: digest(data), width: Number(dimensions?.[1]), height: Number(dimensions?.[2]) };
+}
+
+function collect(index, batch, base, directory) {
+  if (!Array.isArray(batch) || !batch.length) throw Error("Expected a nonempty JSON array");
+  const additions = [];
+  const now = new Date().toISOString();
+  const receipts = batch.map(({ title, tags, note, file, url, width, height }) => {
+    if (!text(title) || !text(note) || !Array.isArray(tags) || !tags.length || !tags.every(text) || !!file === !!url)
+      throw Error("Supply title, tags, note and exactly one of file or url");
+    const image = file ? attachment(file) : null;
+    const source = url && link(url);
+    const prior = index.items.find(item => image ? item.sha256 === image.sha256 : new URL(item.url).href === source);
+    if (prior) return { id: prior.id, status: "already present", url: prior.url, sha256: prior.sha256 };
+
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 45).replace(/^-|-$/g, "") || "reference";
+    const id = slug + "-" + (image?.sha256 ?? digest(source)).slice(0, 16);
+    if (index.items.some(item => item.id === id)) throw Error("Reference ID collision");
+    const path = image && "assets/collected/originals/" + id + "." + image.ext;
+    const entry = {
+      id, title, url: source || base + "/" + path, note, tags, palette: [], fonts: [],
+      status: "reference", provenance: "owner_anchor", source: directory + "/collected.md",
+      assets: {}, addedAt: now, updatedAt: now,
+    };
+    if (image) {
+      // The v1 display-asset gate excludes GIF and images at or below 2 KiB.
+      if (image.ext === "gif" || image.data.length <= 2048) entry.original = path;
+      else entry.assets.image = path;
+      entry.sha256 = image.sha256;
+      entry.bytes = image.data.length;
+      entry.width = image.width || width || undefined;
+      entry.height = image.height || height || undefined;
+    }
+    index.updatedAt = now;
+    index.items.push(entry);
+    additions.push({ entry, path, data: image?.data });
+    return { id, status: "saved", url: entry.url, sha256: entry.sha256 };
+  });
+  return { additions, receipts };
+}
+
+function publish({ checkout, directory, branch }, revision, index, additions) {
+  const temp = scratch();
+  const tree = join(temp, "snapshot");
+  git(checkout, "worktree", "add", "--quiet", "--detach", tree, revision);
+  try {
+    const dir = join(tree, directory);
+    // Never follow a repository symlink while writing in the disposable checkout.
+    for (const target of [directory, directory + "/index.json", directory + "/collected.md",
+                          directory + "/assets/collected/originals"]) {
+      let current = tree;
+      for (const part of target.split("/")) {
+        current = join(current, part);
+        if (lstatSync(current, { throwIfNoEntry: false })?.isSymbolicLink()) throw Error("Unexpected library symlink");
+      }
+    }
+    const files = ["index.json", "collected.md"];
+    const gallery = join(dir, "collected.md");
+    if (!existsSync(gallery)) writeFileSync(gallery, "# Collected references\n", { flag: "wx" });
+    for (const { entry, path, data } of additions) {
+      if (path) {
+        mkdirSync(join(dir, "assets/collected/originals"), { recursive: true });
+        writeFileSync(join(dir, path), data, { flag: "wx" });
+        files.push(path);
+      }
+      appendFileSync(gallery, "\n- [" + escape(entry.title) + "](<" + (path || entry.url) + ">) — " + escape(entry.note) + "\n");
+    }
+    writeFileSync(join(dir, "index.json"), JSON.stringify(index, null, 2) + "\n");
+    git(dir, "add", "--", ...files);
+    git(dir, "commit", "-m", "docs: collect shared design references");
+    git(dir, "push", "origin", "HEAD:refs/heads/" + branch);
+  } finally {
+    git(checkout, "worktree", "remove", "--force", tree);
+    rmSync(temp, { recursive: true });
+  }
+}
+
+function original(item) {
+  const path = item.original || item.assets?.image || item.assets?.desktop || item.assets?.preview;
+  if (path && (!safePath(path) || !path.startsWith("assets/") || !/\.(webp|jpe?g|png|gif)$/i.test(path))) {
+    throw Error("Unsafe asset");
+  }
+  return path;
+}
+
+function search(items, args, read) {
+  const words = args.join(" ").toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = items.map(item => {
+    const tags = item.tags?.map(tag => tag.toLowerCase()) ?? [];
+    const fields = [item.id, item.title, item.note, ...tags].join(" ").toLowerCase();
+    const score = words.reduce((n, word) => n + (tags.includes(word) ? 3 : Number(fields.includes(word))), 0);
+    return { item, score };
+  }).filter(hit => !words.length || hit.score).sort((a, b) => b.score - a.score).slice(0, 5);
+  let temp;
+  return matches.map(({ item }, i) => {
+    const { id, title, note, tags, assets, url, sha256 } = item;
+    const result = { id, title, note, tags, url };
+    const path = original(item);
+    if (path) {
+      const bytes = read(path);
+      if (sha256 && digest(bytes) !== sha256) throw Error("Original checksum mismatch");
+      temp ??= scratch();
+      result.file = join(temp, i + extname(path));
+      writeFileSync(result.file, bytes, { flag: "wx", mode: 0o600 });
+    } else if (assets?.gallery || assets?.images) result.hosted = assets.gallery || assets.images;
+    return result;
+  });
+}
+
+export function run(config, [action, ...args], batch) {
+  if (process.env.GIT_DIR || process.env.GIT_WORK_TREE || process.env.GIT_INDEX_FILE) {
+    throw Error("Run outside an inherited Git operation");
+  }
+  const { checkout, origin, branch, directory, allowSave } = config;
+  if (!isAbsolute(checkout) || !safePath(directory) || !safePath(branch)) throw Error("Invalid library configuration");
+  if (action === "save" && allowSave !== true) throw Error("Library capture is disabled");
+  if (action !== "save" && action !== "find") throw Error("Expected find <terms> or save");
+  const repo = (...args) => git(checkout, ...args).toString().trim();
+  for (const flags of [[], ["--push"]]) {
+    if (repo("remote", "get-url", ...flags, "--all", "origin") !== origin) throw Error("Library origin mismatch");
+  }
+  const ref = "refs/remotes/origin/" + branch;
+  let revision;
+  const read = path => git(checkout, "show", revision + ":" + directory + "/" + path);
+  function refresh() {
+    repo("fetch", "--quiet", "--no-tags", "origin", "refs/heads/" + branch + ":" + ref);
+    revision = repo("rev-parse", "--verify", ref);
+    const index = JSON.parse(read("index.json"));
+    if (index.version !== 1 || !Array.isArray(index.items)) throw Error("Expected a version 1 reference index");
+    return index;
+  }
+  let index = refresh();
+  if (action === "find") return search(index.items, args, read);
+  const base = origin.replace(/\.git$/, "") + "/blob/" + branch + "/" + directory;
+  const { additions, receipts } = collect(index, batch, base, directory);
+  if (additions.length) {
+    publish(config, revision, index, additions);
+    index = refresh();
+  }
+  for (const { id, url, sha256 } of receipts) {
+    const item = index.items.find(item => item.id === id);
+    if (!item || item.url !== url || (sha256 && (item.sha256 !== sha256 || digest(read(original(item))) !== sha256)))
+      throw Error("Cannot verify reference " + id);
+  }
+  return { revision, library: base + "/index.json", receipts };
+}
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const path = join(homedir(), ".config/spellbook/references.json");
+    if (!existsSync(path)) throw Error("No reference library configured");
+    const config = JSON.parse(readFileSync(path, "utf8"));
+    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\.git$/.test(config.origin)) throw Error("Check library origin");
+    const args = process.argv.slice(2);
+    console.log(JSON.stringify(run(config, args, args[0] === "save" ? JSON.parse(readFileSync(0)) : undefined), null, 2));
+  } catch (error) {
+    console.error(error.status != null ? "Library operation failed. Check Git, hooks and concurrent pushes." : error.message);
+    process.exitCode = 1;
+  }
+}
