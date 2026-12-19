@@ -78,7 +78,9 @@ test("no partial saves, implicit grants or alternate push destinations", t => {
   const before = shared("rev-parse", "main");
   assert.throws(() => run({ ...config, allowSave: false }, ["save"], [site]), /disabled/);
   assert.throws(() => run(config, ["save"], [site, { ...picture, file: path }]), /originals/);
-  assert.throws(() => run(config, ["save"], [{ ...site, url: site.url + "?token=private" }]), /clean/);
+  for (const suffix of ["?token=private", "?sig=sample", "#access_token=sample", "#/view?%73ig=sample"]) {
+    assert.throws(() => run(config, ["save"], [{ ...site, url: site.url + suffix }]), /clean/);
+  }
   assert.throws(() => run({ ...config, directory: "../other" }, ["save"], [site]), /configuration/);
   local("remote", "set-url", "--push", "origin", config.origin + ".other");
   assert.throws(() => run(config, ["save"], [site]), /origin mismatch/);

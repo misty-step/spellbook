@@ -19,8 +19,10 @@ function git(cwd, ...args) {
 
 function link(value) {
   const url = new URL(value);
+  const fragment = new URLSearchParams(url.hash.slice(1).replaceAll("?", "&"));
+  const keys = [...url.searchParams.keys(), ...fragment.keys()];
   if (url.protocol !== "https:" || url.username || url.password ||
-      [...url.searchParams.keys()].some(key => /token|auth|key|sign|secret|credential|password/i.test(key))) {
+      keys.some(key => /token|auth|key|signature|secret|credential|password|session|(?:^|[-_])sig(?:n|ned)?$/i.test(key))) {
     throw Error("Use a clean public HTTPS reference URL");
   }
   return url.href;
