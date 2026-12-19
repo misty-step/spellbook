@@ -5,16 +5,16 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "29f0d556b403d7c4f9671a84d8f9e50d5c450b876f11936b7235e2abfca77466",
-      "bytes": 3880,
+      "sha256": "5470563d1771b1e50ff4b0f326b4c8650e61f269f52b4239699d745781752adb",
+      "bytes": 3813,
       "category": "design"
     },
     {
       "name": "design-exploration",
-      "description": "Explore a real design choice through distinct working alternatives, a gallery or a blind comparison.",
+      "description": "Explore a real design choice through 5–8 distinct working directions, a gallery or a blind comparison.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "3ebb94a78755e7fe2fa3c43f343bc27df70df4db82c47969dad6189ef32d7a23",
-      "bytes": 1315,
+      "sha256": "13e25dd1f854076c0d5407029f1549b36aa167370cc250a4865877031b153490",
+      "bytes": 1538,
       "category": "design"
     },
     {

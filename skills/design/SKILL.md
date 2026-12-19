@@ -15,7 +15,7 @@ Before choosing or critiquing a visual direction, [search the configured referen
 
 Follow the product’s established voice. A studio’s house system belongs only on its own products. For a client or independent venture, invent a bespoke identity rooted in its domain when one is needed: typography, color, composition, imagery and voice.
 
-Field observation: all frontier models can excel at visual craft when freed from templates, given [3–8 divergent directions](../design-exploration/SKILL.md) and a nonzero creative budget for [nano-banana-3](../nano-banana-3/SKILL.md) and other multimedia tools. Respect the brief and authorized spend.
+For every [design exploration](../design-exploration/SKILL.md), present 5–8 distinct directions. Give each a different answer to the brief. Use [original imagery](../nano-banana-3/SKILL.md) when it helps, within the authorized budget.
 
 Never design by prohibition alone. It breeds defensive mediocrity. Name the effect you want and give it a focal point. A live score can own the screen; a dispatch desk can put the next late shipment first. Skip crude placeholders and interchangeable walls of text cards.
 
