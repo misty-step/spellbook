@@ -11,7 +11,7 @@ Baseline: rewritten for the 15-skill progressive-disclosure library (2026-12-11)
 | Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | Fifteen skills in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
 | Core | `rules/core.md` | Always-on standing rules injected by each harness. |
 | Catalog and compose | `catalog.json`, `scripts/compose.mjs` | `catalog --write/--check` index every `SKILL.md` by name, description, frontmatter `category`, SHA-256 and bytes. `compose --skills a,b [--json]` re-hashes each file and fails closed on unknown names or digest drift. |
-| Workstation CLIs | `bin/` | Zero-dependency Node tools (`gemini-decision-1`, `nano-banana-3`, `openrouter-tts`, `voice-distill`) exposed through `package.json` `bin`. |
+| Workstation CLIs | `bin/` | Zero-dependency Node tools (`gemini-decision-2`, `nano-banana-3`, `openrouter-tts`, `voice-distill`) exposed through `package.json` `bin`. |
 | Claude adapter | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | The `mistystack@mistystack` plugin: `./skills` plus a SessionStart hook that prints `rules/core.md`. |
 | Agents manifests | `.agents/skills.json`, `.agents/rules.json` | Point harnesses that read them at `skills/` and `rules/`. |
 | Checks | `scripts/check` → `scripts/verify` → `scripts/check-runner.ts`, `scripts/verify-plugin.ts` | `doctor`, `fast` and `verify` selections. |

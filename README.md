@@ -47,7 +47,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
 - Deterministic scripts — [`misty-check.mjs`](skills/misty/scripts/misty-check.mjs) (a zero-dependency baseline auditor), [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes) and [`arena.mjs`](skills/design-exploration/scripts/arena.mjs).
-- Standalone workstation CLIs ([`bin/`](bin/)) — zero-dependency Node executables (`nano-banana-3`, `gemini-decision-1`, `voice-distill`, `openrouter-tts`) that run directly on `PATH` without Overmind CLI.
+- Standalone workstation CLIs ([`bin/`](bin/)) — zero-dependency Node executables (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).
 - [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and why `verify` is one goal instead of a checklist.
@@ -73,7 +73,7 @@ The plugin keeps its original `mistystack@mistystack` identifier: Claude Code ke
 
 ### Standalone workstation tools (`workstation-v1`)
 
-Install the standalone CLIs (`nano-banana-3`, `gemini-decision-1`, `voice-distill`, `openrouter-tts`) onto `PATH` in `workstation-v1` (Node 22+, zero external dependencies):
+Install the standalone CLIs (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`) onto `PATH` in `workstation-v1` (Node 22+, zero external dependencies):
 
 ```sh
 # Option 1: install from this checkout onto global PATH
@@ -87,10 +87,12 @@ Verify on `PATH`:
 
 ```sh
 nano-banana-3 --balance --arm arm-a --json
-gemini-decision-1 --boundary proof --mode dry-run --json
+gemini-decision-2 --boundary proof --mode dry-run --json
 voice-distill --transcript - --check-tts --json <<< "Send the brief after review."
 openrouter-tts --text "Welcome to the library." --out brief.mp3 --dry-run --json
 ```
+
+Both `gemini-decision-2` and the compatible `gemini-decision-1` command default to `google/gemini-decision-2` for text and screenshots. Use `--model liquid/d1.3-ultra`, `--model cloudflare/clef-2` or a versioned `typesafe/jev-*` slug for supported inputs. The [calibrated checks](skills/system1-decisions/references/api.md) stay on their fitted model.
 
 Run `misty-check` directly:
 

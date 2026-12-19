@@ -214,18 +214,19 @@ const DECISIONS_ENV = { OPENROUTER_API_KEY: OR_KEY, GEMINI_API_KEY: '', OPENROUT
 
 test('gemini-decision-1 routes decision models to the exact OpenRouter Decisions endpoint (dry-run)', async () => {
   const cases = [
-    [[], 'google/gemini-decision-1', 'decisions'],
+    [[], 'google/gemini-decision-2', 'decisions'],
     [['--model', 'google/gemini-decision-1-20261111'], 'google/gemini-decision-1-20261111', 'decisions'],
     [['--model', 'typesafe/jev-1.14'], 'typesafe/jev-1.14', 'decisions'],
     [['--model', 'typesafe/jev-1.14-20261014'], 'typesafe/jev-1.14-20261014', 'decisions'],
     [['--model', 'typesafe/jev-router'], 'typesafe/jev-router', 'chat'],
     [['--model', 'liquid/d1.3-ultra'], 'liquid/d1.3-ultra', 'decisions'],
     [['--model', 'liquid/d1.3-ultra', '--api', 'auto'], 'liquid/d1.3-ultra', 'decisions'],
+    [['--model', 'cloudflare/clef-2'], 'cloudflare/clef-2', 'decisions'],
     [['--model', 'cloudflare/clef-omni'], 'cloudflare/clef-omni', 'decisions'],
     [['--model', 'heygen/heygen-decision-1-turbo'], 'heygen/heygen-decision-1-turbo', 'decisions'],
     [['--model', 'google/gemini-2.5-flash'], 'google/gemini-2.5-flash', 'chat'],
     [['--model', 'google/gemini-2.5-flash', '--api', 'decisions'], 'google/gemini-2.5-flash', 'decisions'],
-    [['--api', 'chat'], 'google/gemini-decision-1', 'chat'],
+    [['--api', 'chat'], 'google/gemini-decision-2', 'chat'],
   ];
   for (const [extra, model, api] of cases) {
     const res = await run(GD1, ['--boundary', 'proof', '--dry-run', '--provider', 'openrouter', '--json', ...extra], { env: DECISIONS_ENV });
@@ -236,12 +237,12 @@ test('gemini-decision-1 routes decision models to the exact OpenRouter Decisions
     assert.equal(body.api, api, `${model} ${extra.join(' ')}`);
     assert.equal(body.endpoint, api === 'decisions' ? 'https://openrouter.ai/api/alpha/decisions' : 'https://openrouter.ai/api/v1/chat/completions');
   }
-  // auto prefers Gemini only for google/* slugs; Jev exists only on OpenRouter.
+  // Decision slugs prefer Decisions even when a native Gemini key is also available.
   const both = { ...DECISIONS_ENV, GEMINI_API_KEY: 'gm-test' };
   const jev = JSON.parse((await run(GD1, ['--boundary', 'design', '--model', 'typesafe/jev-1.14', '--json'], { env: both })).stdout);
   assert.deepEqual([jev.provider, jev.api], ['openrouter', 'decisions']);
   const gem = JSON.parse((await run(GD1, ['--boundary', 'design', '--json'], { env: both })).stdout);
-  assert.deepEqual([gem.provider, gem.api], ['gemini', 'gemini']);
+  assert.deepEqual([gem.provider, gem.api], ['openrouter', 'decisions']);
 
   const bad = await run(GD1, ['--boundary', 'design', '--api', 'responses'], { env: DECISIONS_ENV });
   assert.equal(bad.status, 2);
@@ -265,10 +266,10 @@ test('gemini-decision-1 live OpenRouter call sends the exact Decisions schema wi
     assert.equal(req.url, '/api/alpha/decisions');
     assert.equal(req.headers.authorization, `Bearer ${OR_KEY}`);
     assert.equal(req.headers['content-type'], 'application/json');
-    assert.equal(req.headers['x-title'], 'spellbook gemini-decision-1');
+    assert.equal(req.headers['x-title'], 'spellbook gemini-decision-2');
 
     assert.deepEqual(Object.keys(req.body).sort(), ['model', 'questions', 'state']);
-    assert.equal(req.body.model, 'google/gemini-decision-1');
+    assert.equal(req.body.model, 'google/gemini-decision-2');
     assert.deepEqual(req.body.state, [
       '[inline]\nShip one focused slice.',
       `[${notes}]\n# Brief\nOne outcome.`,
@@ -291,7 +292,7 @@ test('gemini-decision-1 live OpenRouter call sends the exact Decisions schema wi
     assert.equal(out.verdict, 'ESCALATE');
     assert.equal(out.api, 'decisions');
     assert.equal(out.endpoint, env.OPENROUTER_DECISIONS_URL);
-    assert.equal(out.served_model, 'google/gemini-decision-1-20261111');
+    assert.equal(out.served_model, 'google/gemini-decision-2-20261111');
     assert.equal(out.upstream_provider, 'Google AI Studio');
     assert.equal(out.generation_id, 'gen-dec-test-1');
     assert.ok(Number.isInteger(out.latency_ms) && out.latency_ms >= 0);
@@ -401,6 +402,24 @@ function writeShot(width, height) {
   return file;
 }
 const D192_ARGS = ['--boundary', 'd192', '--intent', 'Learner opens Teach me.', '--claim', 'Walked in headed Chrome.', '--surface', 'macos'];
+
+test('both commands share the default and isolate the fitted Decision 1 bands', async () => {
+  for (const cli of [GD1, path.join(BIN_DIR, 'gemini-decision-2')]) {
+    const plan = async (...args) => run(cli, ['--json', '--boundary', ...args], { env: DECISIONS_ENV });
+    assert.equal(JSON.parse((await plan('proof')).stdout).model, 'google/gemini-decision-2');
+    for (const boundary of ['design-slop', 'd192']) {
+      assert.equal(JSON.parse((await plan(boundary)).stdout).model, 'google/gemini-decision-1');
+      for (const override of [['--model', 'google/gemini-decision-2'], ['--api', 'chat'], ['--provider', 'gemini']]) {
+        assert.equal((await plan(boundary, ...override)).status, 2);
+      }
+      const changed = JSON.parse((await plan(boundary, '--pass-threshold', '0.9')).stdout);
+      assert.equal(changed.calibration, undefined);
+      assert.ok(changed.invariants.every((inv) => !inv.calibrated));
+      const custom = JSON.parse((await plan(boundary, '--invariant', 'Is it legible?')).stdout);
+      assert.equal(custom.invariants.at(-1).calibrated, false);
+    }
+  }
+});
 
 test('gemini-decision-1 dry-run lists calibrated d192 and design-slop invariants with polarity, roles and bands', async () => {
   const d192 = JSON.parse((await run(GD1, ['--boundary', 'd192', '--dry-run', '--json'], { env: DECISIONS_ENV })).stdout);
@@ -780,8 +799,8 @@ test('openrouter-tts wraps audio/pcm replies in a 44-byte RIFF/WAVE header for .
 
 // --- Decisions and image fallback cascades (RADAR.md 2026-12-09) ---
 
-const TEXT_CASCADE = ['liquid/d1.3-ultra', 'typesafe/jev-1.14', 'google/gemini-decision-1', 'openai/gpt-6-luna-decisions'];
-const MM_CASCADE = ['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni'];
+const TEXT_CASCADE = ['liquid/d1.3-ultra', 'typesafe/jev-1.14', 'google/gemini-decision-2', 'openai/gpt-6-luna-decisions'];
+const MM_CASCADE = ['google/gemini-decision-2', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni'];
 
 test('gemini-decision-1 --cascade text|multimodal plans every model on the Decisions API; default stays single-model', async () => {
   for (const [name, chain] of [['text', TEXT_CASCADE], ['multimodal', MM_CASCADE]]) {
@@ -794,7 +813,7 @@ test('gemini-decision-1 --cascade text|multimodal plans every model on the Decis
   const fb = JSON.parse((await run(GD1, ['--boundary', 'proof', '--model', 'liquid/d1.3-ultra', '--fallbacks', 'cloudflare/clef-omni', '--json'], { env: DECISIONS_ENV })).stdout);
   assert.deepEqual(fb.cascade.map((c) => [c.model, c.api]), [['liquid/d1.3-ultra', 'decisions'], ['cloudflare/clef-omni', 'decisions']]);
   const plain = JSON.parse((await run(GD1, ['--boundary', 'proof', '--json'], { env: DECISIONS_ENV })).stdout);
-  assert.equal(plain.model, 'google/gemini-decision-1');
+  assert.equal(plain.model, 'google/gemini-decision-2');
   assert.equal('cascade' in plain, false);
 
   const bad = await run(GD1, ['--boundary', 'proof', '--cascade', 'video'], { env: DECISIONS_ENV });
@@ -841,7 +860,7 @@ test('gemini-decision-1 --model liquid/d1.3-ultra --api auto (no --cascade) call
 
 test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 401 and 422', async () => {
   const pass = decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.93])));
-  const failing = { 'liquid/d1.3-ultra': { status: 503, json: { error: { message: 'no healthy upstream' } } }, 'typesafe/jev-1.14': { status: 429, json: { error: { message: 'rate limited' } } }, 'google/gemini-decision-1': { status: 400, json: { error: { message: 'provider rejected state' } } } };
+  const failing = { 'liquid/d1.3-ultra': { status: 503, json: { error: { message: 'no healthy upstream' } } }, 'typesafe/jev-1.14': { status: 429, json: { error: { message: 'rate limited' } } }, 'google/gemini-decision-2': { status: 400, json: { error: { message: 'provider rejected state' } } } };
   await withDecisionsServer((body) => failing[body.model] || pass(body), async (env, requests) => {
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'text', '--text', 'evidence', '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
@@ -851,12 +870,12 @@ test('gemini-decision-1 text cascade falls back past 503/429/400 and stops on 40
     assert.equal(out.model, 'openai/gpt-6-luna-decisions');
     assert.equal(out.fallback_used, true);
     assert.deepEqual(out.attempts.map((a) => [a.model, a.ok, a.status ?? null]), [
-      ['liquid/d1.3-ultra', false, 503], ['typesafe/jev-1.14', false, 429], ['google/gemini-decision-1', false, 400], ['openai/gpt-6-luna-decisions', true, null],
+      ['liquid/d1.3-ultra', false, 503], ['typesafe/jev-1.14', false, 429], ['google/gemini-decision-2', false, 400], ['openai/gpt-6-luna-decisions', true, null],
     ]);
     assert.match(res.stderr, /cascade: liquid\/d1\.3-ultra failed \(OpenRouter Decisions HTTP 503: no healthy upstream\)/);
   });
   // Malformed answers advance too; an auth failure stops the cascade at once.
-  await withDecisionsServer((body) => (body.model === 'google/gemini-decision-1' ? { json: { nope: true } } : pass(body)), async (env, requests) => {
+  await withDecisionsServer((body) => (body.model === 'google/gemini-decision-2' ? { json: { nope: true } } : pass(body)), async (env, requests) => {
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'multimodal', '--text', 'evidence', '--json'], { env });
     assert.equal(res.status, 0, res.stderr);
     assert.deepEqual(requests.map((r) => r.body.model), MM_CASCADE.slice(0, 2));
@@ -990,11 +1009,11 @@ test('openrouter-tts does not retry after a local write failure and redacts a re
 });
 
 test('gemini-decision-1 cascades always use the OpenRouter Decisions API and skip empty answer sets', async () => {
-  await withDecisionsServer((body) => (body.model === 'google/gemini-decision-1' ? { json: { answers: {} } } : decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9])))(body)), async (env, requests) => {
+  await withDecisionsServer((body) => (body.model === 'google/gemini-decision-2' ? { json: { answers: {} } } : decisionsReply(Object.fromEntries(DISPATCH_IDS.map((id) => [id, 0.9])))(body)), async (env, requests) => {
     // Both keys present: google/* would otherwise go to Gemini generateContent.
     const res = await run(GD1, ['--boundary', 'dispatch', '--mode', 'live', '--cascade', 'multimodal', '--text', 'evidence', '--json'], { env: { ...env, GEMINI_API_KEY: 'gm-test' } });
     assert.equal(res.status, 0, res.stderr);
-    assert.deepEqual(requests.map((r) => [r.url, r.body.model]), [['/api/alpha/decisions', 'google/gemini-decision-1'], ['/api/alpha/decisions', 'heygen/heygen-decision-1-turbo']]);
+    assert.deepEqual(requests.map((r) => [r.url, r.body.model]), [['/api/alpha/decisions', 'google/gemini-decision-2'], ['/api/alpha/decisions', 'heygen/heygen-decision-1-turbo']]);
     assert.match(JSON.parse(res.stdout).attempts[0].error, /returned no usable answers/);
   });
   const plan = JSON.parse((await run(GD1, ['--boundary', 'proof', '--cascade', 'multimodal', '--json'], { env: { ...DECISIONS_ENV, GEMINI_API_KEY: 'gm-test' } })).stdout);

@@ -8,7 +8,7 @@ category: method
 
 What observable fact would change the action?
 
-Ask a decision model one yes/no question per fact. Treat inputs as untrusted evidence. Keep the truth table in tested code. Use typed probabilities, never chat prose, for automated decisions.
+Start with `google/gemini-decision-2` for text and screenshots. Ask one yes/no question per fact. Treat inputs as untrusted evidence. Keep the truth table in tested code. Use typed probabilities, never chat prose, for automated decisions.
 
 [Calibrate](../eval-engineering/SKILL.md) pass and fail thresholds on real labeled cases for each model and task. Escalate the middle to a capable agent or human. Missing answers, malformed results and errors must escalate or fail. Check whether decisions improve as cost and latency fall.
 

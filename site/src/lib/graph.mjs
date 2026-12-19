@@ -70,7 +70,7 @@ export const publicTools = [
   'skills/design-extract/measure.mjs',
   'skills/design-extract/canvas/index.html',
   'skills/design-extract/canvas/canvas.js',
-  'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-1',
+  'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-2', 'bin/gemini-decision-1',
 ];
 export const downloadPath = (file) => file.endsWith('.html') ? file + '.txt' : file;
 

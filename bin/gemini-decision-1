@@ -5,19 +5,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { isUtf8 } = require('node:buffer');
 
-const DEFAULT_MODEL = process.env.GEMINI_DECISION_MODEL || 'google/gemini-decision-1';
+const DEFAULT_MODEL = process.env.GEMINI_DECISION_MODEL || 'google/gemini-decision-2';
 const OPENROUTER_DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions';
 const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const DECISIONS_TIMEOUT_MS = 60_000;
-// OpenRouter decision models (gemini-decision-1, jev-1.x, *-decision*, *-decide*, plus every DECISION_CASCADES slug such
+// OpenRouter decision models (gemini-decision-2, jev-1.x, *-decision*, *-decide*, plus every DECISION_CASCADES slug such
 // as liquid/d1.3-ultra or cloudflare/clef-omni, see isDecisionsModel) only answer on
 // POST /api/alpha/decisions; chat/completions rejects them with HTTP 400. `--api` overrides the guess.
 // Ordered OpenRouter Decisions fallback cascades (supercortex RADAR.md, verified 2026-12-09). Opt-in via --cascade or
-// --fallbacks; without them only --model (default google/gemini-decision-1) is called. Frontier escalation on
+// --fallbacks; without them only --model (default google/gemini-decision-2) is called. Frontier escalation on
 // uncertainty stays the caller's job: ESCALATE verdicts never advance the cascade, only upstream failures do.
 const DECISION_CASCADES = Object.freeze({
-  text: Object.freeze(['liquid/d1.3-ultra', 'typesafe/jev-1.14', 'google/gemini-decision-1', 'openai/gpt-6-luna-decisions']),
-  multimodal: Object.freeze(['google/gemini-decision-1', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni']),
+  text: Object.freeze(['liquid/d1.3-ultra', 'typesafe/jev-1.14', 'google/gemini-decision-2', 'openai/gpt-6-luna-decisions']),
+  multimodal: Object.freeze(['google/gemini-decision-2', 'heygen/heygen-decision-1-turbo', 'cloudflare/clef-omni']),
 });
 // Raw media the CLI refuses to read: it loads text and still images only. Send these to POST /api/alpha/decisions directly.
 const UNSUPPORTED_MEDIA_EXTS = Object.freeze(['.mp4', '.mov', '.webm', '.mkv', '.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac', '.opus', '.aiff', '.aif', '.wma', '.avi', '.m4v', '.3gp', '.pdf']);
@@ -43,7 +43,8 @@ const BOUNDARIES = Object.freeze({
   ],
 });
 
-// Calibrated boundaries. Wording, state layout and thresholds were fitted together against google/gemini-decision-1
+const FITTED_MODEL = 'google/gemini-decision-1';
+// Calibrated boundaries. Wording, state layout and thresholds were fitted together against FITTED_MODEL
 // on real labeled proof bundles (d192) and real owner-judged screenshots (design-slop); change one and the numbers no
 // longer hold. Thresholds apply to p_good, the PASS-direction probability: p_yes, or 1 - p_yes for smell questions
 // (polarity -1). p_good >= pass -> PASS, p_good <= fail -> FAIL, otherwise ESCALATE to a frontier critic or a human.
@@ -82,15 +83,16 @@ const BOUNDARY_NAMES = [...Object.keys(BOUNDARIES), ...Object.keys(CALIBRATED)];
 const isCalibrated = (boundary) => Object.hasOwn(CALIBRATED, boundary);
 
 const USAGE = `Usage:
-  gemini-decision-1 --boundary <dispatch|design|proof> [options]
-  gemini-decision-1 --boundary d192 --intent <text> --claim <text> --surface <web|macos|cli|backend|text> --input proof.png [--input proof.txt]
-  gemini-decision-1 --boundary design-slop --input first-screen.png
+  gemini-decision-2 --boundary <dispatch|design|proof> [options]
+  gemini-decision-2 --boundary d192 --intent <text> --claim <text> --surface <web|macos|cli|backend|text> --input proof.png [--input proof.txt]
+  gemini-decision-2 --boundary design-slop --input first-screen.png
 
 Options:
   --boundary <name>          dispatch | design | proof | d192 | design-slop (required)
                              d192: calibrated real end-user walkthrough gate (D-192) over a proof bundle.
                              design-slop: calibrated anti-slop screen check over ONE first-screen viewport
                              screenshot (PNG, e.g. 1440x900 or 390x844, not a full-page capture).
+                             Both require ${FITTED_MODEL} on OpenRouter Decisions, not the general default.
                              Calibrated boundaries use per-invariant thresholds on p_good (the PASS-direction
                              probability; smell questions are inverted), gating vs advisory roles, and report
                              PASS | FAIL | ESCALATE per invariant. Calibration: ${CALIBRATION_REF}
@@ -117,8 +119,8 @@ Options:
   --fallbacks <csv>          Explicit ordered fallback models (overrides the --cascade list)
   --provider <mode>          auto | openrouter | gemini (default: auto)
   --api <mode>               auto | decisions | chat: OpenRouter endpoint (default: auto,
-                             decisions for decision models such as google/gemini-decision-1,
-                             liquid/d1.3-ultra, typesafe/jev-1.14 and every cascade model,
+                             decisions for decision models such as google/gemini-decision-2,
+                             liquid/d1.3-ultra, cloudflare/clef-2, typesafe/jev-1.14 and every cascade model,
                              chat/completions otherwise)
   --json                     Emit structured JSON
   -h, --help                 Show help
@@ -169,7 +171,7 @@ function classify(prob, passT, failT) {
 
 // Legacy boundaries report YES/NO/ESCALATE on p_yes. Calibrated invariants report PASS/FAIL/ESCALATE on p_good.
 function judge(inv, prob, opts) {
-  if (!inv.calibrated) return { decision: classify(prob, opts.passThreshold, opts.failThreshold) };
+  if (!inv.polarity) return { decision: classify(prob, opts.passThreshold, opts.failThreshold) };
   const pGood = Number.isFinite(prob) ? (inv.polarity === -1 ? 1 - prob : prob) : NaN;
   const thresholds = opts.thresholdsSet || inv.pass === undefined ? { pass: opts.passThreshold, fail: opts.failThreshold } : { pass: inv.pass, fail: inv.fail };
   const decision = !Number.isFinite(pGood) ? 'ESCALATE' : pGood >= thresholds.pass ? 'PASS' : pGood <= thresholds.fail ? 'FAIL' : 'ESCALATE';
@@ -198,7 +200,7 @@ function loadEvidence(opts) {
     }
     const ext = path.extname(src).toLowerCase();
     if (UNSUPPORTED_MEDIA_EXTS.includes(ext)) {
-      throw Object.assign(new Error(`unsupported --input media ${src}: gemini-decision-1 loads text and still images (png/jpg/webp) only; send raw audio/video/PDF to POST /api/alpha/decisions directly`), { code: 2 });
+      throw Object.assign(new Error(`unsupported --input media ${src}: gemini-decision-2 loads text and still images (png/jpg/webp) only; send raw audio/video/PDF to POST /api/alpha/decisions directly`), { code: 2 });
     }
     if (!fs.existsSync(src)) throw Object.assign(new Error(`input not found: ${src}`), { code: 1 });
     if (['.png', '.jpg', '.jpeg', '.webp'].includes(ext)) {
@@ -236,7 +238,7 @@ function calibratedState(opts, evidence) {
 }
 
 // Cascade slugs such as liquid/d1.3-ultra or cloudflare/clef-omni carry no "decision" marker in their names.
-const KNOWN_DECISIONS_MODELS = [...new Set(Object.values(DECISION_CASCADES).flat())];
+const KNOWN_DECISIONS_MODELS = ['cloudflare/clef-2', ...new Set(Object.values(DECISION_CASCADES).flat())];
 function isDecisionsModel(model) {
   return DECISIONS_MODEL_RE.test(model) || KNOWN_DECISIONS_MODELS.some((m) => model === m || model.startsWith(`${m}-`));
 }
@@ -252,6 +254,7 @@ function resolveProvider(requested, model) {
   const hasGm = Boolean(process.env.GEMINI_API_KEY);
   if (requested === 'openrouter') return hasOr ? 'openrouter' : null;
   if (requested === 'gemini') return hasGm ? 'gemini' : null;
+  if (isDecisionsModel(model)) return hasOr ? 'openrouter' : null;
   // Only google/* (or bare) slugs exist on the Gemini API; other vendors' models need OpenRouter.
   if (/^[^/]+\//.test(model) && !model.startsWith('google/')) return hasOr ? 'openrouter' : null;
   return hasGm ? 'gemini' : hasOr ? 'openrouter' : null;
@@ -315,7 +318,7 @@ async function evaluateDecisions(opts, invariants, evidence) {
   try {
     res = await fetch(endpoint, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${openrouterKey()}`, 'Content-Type': 'application/json', 'X-Title': 'spellbook gemini-decision-1' },
+      headers: { Authorization: `Bearer ${openrouterKey()}`, 'Content-Type': 'application/json', 'X-Title': 'spellbook gemini-decision-2' },
       body: JSON.stringify(decisionsRequest(opts, invariants, evidence)),
       signal: AbortSignal.timeout(DECISIONS_TIMEOUT_MS),
     });
@@ -403,9 +406,17 @@ async function main() {
   }
   if (opts.cascade && !Object.hasOwn(DECISION_CASCADES, opts.cascade)) throw Object.assign(new Error(`--cascade must be ${Object.keys(DECISION_CASCADES).join(' or ')}`), { code: 2 });
   if (opts.fallbacks && opts.fallbacks.length === 0) throw Object.assign(new Error('--fallbacks needs at least one model slug'), { code: 2 });
+  const calibrated = isCalibrated(opts.boundary);
+  if (calibrated) {
+    // These bands do not transfer to the new default, other providers or chat scores.
+    if (!opts.modelSet && !process.env.GEMINI_DECISION_MODEL) opts.model = FITTED_MODEL;
+    if (opts.model !== FITTED_MODEL || opts.provider === 'gemini' || opts.api === 'chat') {
+      throw Object.assign(new Error(`calibrated boundary ${opts.boundary} requires ${FITTED_MODEL} on OpenRouter Decisions`), { code: 2 });
+    }
+  }
   const chain = modelChain(opts);
-  if (chain && isCalibrated(opts.boundary)) {
-    throw Object.assign(new Error(`--cascade/--fallbacks are not allowed on calibrated boundary ${opts.boundary}: its thresholds are fitted to ${DEFAULT_MODEL} only`), { code: 2 });
+  if (chain && calibrated) {
+    throw Object.assign(new Error(`--cascade/--fallbacks are not allowed on calibrated boundary ${opts.boundary}: its thresholds are fitted to ${FITTED_MODEL} only`), { code: 2 });
   }
   if (chain) {
     // Cascade slugs are OpenRouter Decisions models only; Gemini generateContent and chat/completions would break them.
@@ -415,11 +426,10 @@ async function main() {
     opts.model = chain[0];
   }
 
-  const calibrated = isCalibrated(opts.boundary);
   const invariants = [
-    ...(calibrated ? CALIBRATED[opts.boundary].map((inv) => ({ ...inv, calibrated: true })) : BOUNDARIES[opts.boundary]),
+    ...(calibrated ? CALIBRATED[opts.boundary].map((inv) => ({ ...inv, calibrated: !opts.thresholdsSet })) : BOUNDARIES[opts.boundary]),
     // Custom invariants on a calibrated boundary are uncalibrated: gating, YES = PASS, global thresholds.
-    ...opts.custom.map((q, idx) => ({ id: `custom_${idx + 1}`, question: q, ...(calibrated ? { calibrated: true, polarity: 1, role: 'gating' } : {}) })),
+    ...opts.custom.map((q, idx) => ({ id: `custom_${idx + 1}`, question: q, ...(calibrated ? { calibrated: false, polarity: 1, role: 'gating' } : {}) })),
   ];
   const evidence = loadEvidence(opts);
   if (opts.mode === 'live' && opts.boundary === 'd192' && !(opts.intent && opts.claim && opts.surface)) {
@@ -436,14 +446,14 @@ async function main() {
       schema: 'spellbook.gemini-decision-1/v1', mode: 'dry-run', boundary: opts.boundary, model: opts.model,
       provider: provider || 'unconfigured', api: api || 'unconfigured', endpoint: endpointFor(api, opts.model),
       thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold },
-      ...(calibrated ? { calibration: CALIBRATION_REF } : {}),
+      ...(calibrated && !opts.thresholdsSet && !opts.custom.length ? { calibration: CALIBRATION_REF } : {}),
       ...(chain ? { cascade: chain.map((model) => { const p = resolveProvider(opts.provider, model); const a = resolveApi(p, { ...opts, model }); return { model, provider: p || 'unconfigured', api: a || 'unconfigured', endpoint: endpointFor(a, model) }; }) } : {}),
       evidence_count: evidence.length, invariants,
     };
-    const band = (inv) => `${inv.id}[${inv.role},${inv.polarity === -1 ? 'smell' : 'craft'},fail<=${opts.thresholdsSet ? opts.failThreshold : inv.fail},pass>=${opts.thresholdsSet ? opts.passThreshold : inv.pass}]`;
+    const band = (inv) => `${inv.id}[${inv.role},${inv.polarity === -1 ? 'smell' : 'craft'},fail<=${opts.thresholdsSet ? opts.failThreshold : inv.fail ?? opts.failThreshold},pass>=${opts.thresholdsSet ? opts.passThreshold : inv.pass ?? opts.passThreshold}]`;
     process.stdout.write(opts.json ? `${JSON.stringify(out, null, 2)}\n` : calibrated
-      ? `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} calibrated p_good bands: ${invariants.map(band).join(' ')}\n`
-      : `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} thresholds=[fail<=${opts.failThreshold}, pass>=${opts.passThreshold}]${chain ? ` cascade=${chain.join(' -> ')}` : ''}\n`);
+      ? `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} model=${opts.model} p_good bands: ${invariants.map(band).join(' ')}\n`
+      : `DRY RUN boundary=${opts.boundary} invariants=${invariants.length} evidence=${evidence.length} model=${opts.model} thresholds=[fail<=${opts.failThreshold}, pass>=${opts.passThreshold}]${chain ? ` cascade=${chain.join(' -> ')}` : ''}\n`);
     return;
   }
 
@@ -461,7 +471,7 @@ async function main() {
     if (evidence.length === 0) throw Object.assign(new Error('--mode live requires at least one --input or --text evidence item'), { code: 2 });
     const runOne = (model) => {
       const provider = resolveProvider(opts.provider, model);
-      if (!provider) throw Object.assign(new Error(`missing API key for ${model}: set ${/^[^/]+\//.test(model) && !model.startsWith('google/') ? 'OPENROUTER_DECISIONS_API_KEY (or OPENROUTER_API_KEY fallback)' : 'GEMINI_API_KEY or OPENROUTER_DECISIONS_API_KEY (or OPENROUTER_API_KEY fallback)'}`), { code: 1 });
+      if (!provider) throw Object.assign(new Error(`missing API key for ${model}: set ${/^[^/]+\//.test(model) && (!model.startsWith('google/') || isDecisionsModel(model)) ? 'OPENROUTER_DECISIONS_API_KEY (or OPENROUTER_API_KEY fallback)' : 'GEMINI_API_KEY or OPENROUTER_DECISIONS_API_KEY (or OPENROUTER_API_KEY fallback)'}`), { code: 1 });
       if (provider === 'gemini' && opts.api !== 'auto') throw Object.assign(new Error('--api applies to --provider openrouter only'), { code: 2 });
       return evaluateLive({ ...opts, model }, invariants, evidence, provider);
     };
@@ -490,7 +500,7 @@ async function main() {
   }
 
   const verdict = verdictOf(results);
-  const payload = { schema: 'spellbook.gemini-decision-1/v1', mode: opts.mode, boundary: opts.boundary, model: opts.model, verdict, thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold }, ...(calibrated ? { calibration: CALIBRATION_REF } : {}), results, ...meta };
+  const payload = { schema: 'spellbook.gemini-decision-1/v1', mode: opts.mode, boundary: opts.boundary, model: opts.model, verdict, thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold }, ...(calibrated && !opts.thresholdsSet && !opts.custom.length ? { calibration: CALIBRATION_REF } : {}), results, ...meta };
   const metaLine = meta ? [`  api=${meta.api}${meta.served_model ? ` served_model=${meta.served_model}` : ''} latency_ms=${meta.latency_ms}${meta.usage ? ` input_tokens=${meta.usage.input_tokens ?? 'n/a'} cost_usd=${meta.usage.cost_usd ?? 'n/a'}` : ''}`] : [];
   if (opts.json) process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
   else process.stdout.write([`VERDICT: ${verdict} (boundary=${opts.boundary}, mode=${opts.mode})`, ...results.map((r) => `  [${r.decision}] ${r.id} (p=${r.probability ?? 'n/a'}${r.role ? ` p_good=${r.p_good ?? 'n/a'} ${r.role} band=[fail<=${r.thresholds.fail}, pass>=${r.thresholds.pass}]` : ''}): ${r.reason}`), ...metaLine].join('\n') + '\n');
