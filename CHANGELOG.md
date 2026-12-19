@@ -1,3 +1,13 @@
+# [0.5.23](https://github.com/misty-step/spellbook/compare/v0.5.22...v0.5.23) (2026-12-19)
+<!-- landmark:protected-release previous=v0.5.22 source=0d5eacd394f6db5d332bbcce6ef65be5db672e9ca7735a0ae2912591da744022 -->
+
+### Features
+
+* **design:** save shared inspiration and consult the original references ([267bfa4](https://github.com/misty-step/spellbook/commit/267bfa4864077420154ad30b28815c6795224bc3))
+
+### Bug Fixes
+
+* **design:** keep signed links and access tokens out of reference records ([7040b42](https://github.com/misty-step/spellbook/commit/7040b422714d223563df6e14a5016cad50a4d121))
 # [0.5.22](https://github.com/misty-step/spellbook/compare/v0.5.21...v0.5.22) (2026-12-18)
 <!-- landmark:protected-release previous=v0.5.21 source=33b8318efb27c0484d1b99c21e98b19578f71862dc3664c8a3c64edcb1784de6 -->
 
