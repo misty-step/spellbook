@@ -1,3 +1,9 @@
+# [0.5.24](https://github.com/misty-step/spellbook/compare/v0.5.23...v0.5.24) (2026-12-19)
+<!-- landmark:protected-release previous=v0.5.23 source=20121bae001ced25a450aed6308f46641a89ae0577453bad5a8ecb1acc2832a9 -->
+
+### Features
+
+* **verify,overmind:** reject fake-AI heuristics; require real intelligence ([1d0073e](https://github.com/misty-step/spellbook/commit/1d0073e087f28c2511760011f52b934ec0da0b9e))
 # [0.5.23](https://github.com/misty-step/spellbook/compare/v0.5.22...v0.5.23) (2026-12-19)
 <!-- landmark:protected-release previous=v0.5.22 source=0d5eacd394f6db5d332bbcce6ef65be5db672e9ca7735a0ae2912591da744022 -->
 
