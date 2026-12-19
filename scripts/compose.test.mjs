@@ -12,6 +12,15 @@ const SCRIPT = fileURLToPath(new URL('./compose.mjs', import.meta.url));
 const REPO = path.resolve(path.dirname(SCRIPT), '..');
 const created = [];
 
+test('both design entry points deliver the same exploration range to installed prompts', () => {
+  for (const name of ['design', 'design-exploration']) {
+    const result = run(['compose', '--skills', name], REPO);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /present 5–8 distinct directions/i);
+    assert.doesNotMatch(result.stdout, /3[–-]8/);
+  }
+});
+
 after(() => {
   for (const dir of created) rmSync(dir, { recursive: true, force: true });
 });
