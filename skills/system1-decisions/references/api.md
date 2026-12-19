@@ -1,15 +1,29 @@
 # Decision CLI and API
 
+Preview a check without sending evidence:
+
 ```sh
-gemini-decision-2 --boundary proof --mode dry-run --json
+gemini-decision-2 \
+  --boundary proof \
+  --dry-run --json
 ```
 
-For text and screenshots the default is `google/gemini-decision-2`. The old command name still works. For other models use `--model liquid/d1.3-ultra`, `--model cloudflare/clef-2` or a versioned `typesafe/jev-*` slug such as `typesafe/jev-1.14`. Check input support before sending images.
+[Download the CLI](../../../bin/gemini-decision-2) or use the existing `gemini-decision-1` command. Both default to `google/gemini-decision-2` for text and screenshots.
 
-The `d192` and `design-slop` thresholds were fitted on `google/gemini-decision-1` only. These checks stay on that model via OpenRouter Decisions and reject substitutions. Custom questions and threshold overrides have no such calibration.
+## Choose a model
 
-Use [gemini-decision-2](../../../bin/gemini-decision-2) with `--help` for inputs and boundaries. Exit codes are `0` for PASS, `1` for FAIL and `3` for ESCALATE. A fallback needs its own calibration.
+Check input support before sending images. Examples:
 
-For direct requests, `POST /api/alpha/decisions` on OpenRouter with the scoped decisions key. Supply `model`, evidence in `state` and keyed `questions` of type `noul` with instructions and true/false criteria. Read the yes probability from `answers.<id>.noul`. Decision models return zero output tokens.
+- `--model liquid/d1.3-ultra`
+- `--model cloudflare/clef-2`
+- `--model typesafe/jev-1.14` or another versioned `typesafe/jev-*` model
 
-Use supported media only. Stop on authorization, billing or validation failures. Recheck calibration when the question, model or evidence changes.
+## Which thresholds apply?
+
+The walkthrough check (`d192`) and screenshot check (`design-slop`) keep their fitted model, `google/gemini-decision-1` on OpenRouter Decisions. They reject substitutions. Calibrate custom questions, overrides and fallbacks separately.
+
+Exit codes: `0` pass or dry run, `1` failure or error, `2` usage error, `3` escalate for review.
+
+## Direct requests
+
+Use the scoped decisions key to `POST /api/alpha/decisions` on OpenRouter. Supply `model`, evidence in `state` and keyed `questions` of type `noul` with true/false criteria. Read the yes probability from `answers.<id>.noul`. Expect zero output tokens. Stop on authorization, billing or validation failures.
