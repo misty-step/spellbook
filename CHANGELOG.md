@@ -1,3 +1,9 @@
+# [0.5.25](https://github.com/misty-step/spellbook/compare/v0.5.24...v0.5.25) (2026-12-19)
+<!-- landmark:protected-release previous=v0.5.24 source=31e88e0b207d573ec6b7f0a58b273c01bc1c44fc5187af463714ec495c5c044c -->
+
+### Features
+
+* **design:** show five to eight distinct directions and review motion in use (#830) ([14be3e9](https://github.com/misty-step/spellbook/commit/14be3e91b042d87d1ed2802060975c47605e76f5))
 # [0.5.24](https://github.com/misty-step/spellbook/compare/v0.5.23...v0.5.24) (2026-12-19)
 <!-- landmark:protected-release previous=v0.5.23 source=20121bae001ced25a450aed6308f46641a89ae0577453bad5a8ecb1acc2832a9 -->
 
