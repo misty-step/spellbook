@@ -9,6 +9,8 @@ metadata:
 
 What’s the most interesting choice still open?
 
+[Consult the configured reference library](../design/references/exemplars.md) before sketching. Inspect contrasting examples and test a different observation in each direction. Capture new references the owner offers.
+
 For an open brief, try 3–8 divergent directions before choosing which to develop. Let the brief decide how many proposals, which artists or models and what assets to share. Respect an explicit scope.
 
 Change the experience, not just the skin. Would someone plan a journey by tracing a map or by choosing a departure? Where identity is open, vary typography, color worlds, spatial rhythm and art direction. Keep established identity where it belongs.
