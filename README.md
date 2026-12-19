@@ -14,6 +14,7 @@ Maximize ambition, always. Keep prompts exceedingly simple. Give the agent the g
 - [Commercial kitchen](skills/reflect/references/commercial-kitchen.md)
 - [100 commandments](skills/reflect/references/taste.md)
 - [All 16 AI for UI originals](skills/design/references/ai-for-ui.md)
+- [Blind comparison: Moneyball Stats](skills/design/references/anti-slop.md#blind-comparison-moneyball-stats)
 
 The [content index](https://spellbook.mistystep.io/content-index.json) lists every skill, reference, [core rule set](rules/core.md) and the [Constitution](CONSTITUTION.md). Fetch just the Markdown at `/source/<id>`. No install needed.
 

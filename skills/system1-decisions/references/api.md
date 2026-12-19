@@ -20,10 +20,10 @@ Check input support before sending images. Examples:
 
 ## Which thresholds apply?
 
-The walkthrough check (`d192`) and screenshot check (`design-slop`) keep their fitted model, `google/gemini-decision-1` on OpenRouter Decisions. They reject substitutions. Calibrate custom questions, overrides and fallbacks separately.
+Use `--boundary d192` to check a walkthrough against its stated goal or `--boundary design-slop` to check one screenshot. Both checks keep their fitted model, `google/gemini-decision-1` on OpenRouter Decisions. They reject substitutions. Calibrate custom questions, overrides and fallbacks separately.
 
 Exit codes: `0` pass or dry run, `1` failure or error, `2` usage error, `3` escalate for review.
 
 ## Direct requests
 
-Use the scoped decisions key to `POST /api/alpha/decisions` on OpenRouter. Supply `model`, evidence in `state` and keyed `questions` of type `noul` with true/false criteria. Read the yes probability from `answers.<id>.noul`. Expect zero output tokens. Stop on authorization, billing or validation failures.
+Use the scoped decisions key to `POST /api/alpha/decisions` on OpenRouter. Supply `model`, evidence in `state` and keyed yes/no `questions` with true/false criteria. Set `type` to `noul` to request a probability rather than prose. Read the yes probability from `answers.<id>.noul`. Expect zero output tokens. Stop on authorization, billing or validation failures.

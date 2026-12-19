@@ -20,3 +20,6 @@
 
 https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+/source/bin/gemini-decision-2
+  Content-Disposition: attachment; filename="gemini-decision-2"

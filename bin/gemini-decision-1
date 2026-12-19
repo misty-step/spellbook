@@ -5,6 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { isUtf8 } = require('node:buffer');
 
+// The invoked name (not the model selected) determines the public JSON contract.
+const OUTPUT_SCHEMA = path.basename(process.argv[1] || '') === 'gemini-decision-1'
+  ? 'spellbook.gemini-decision-1/v1' : 'spellbook.gemini-decision-2/v1';
 const DEFAULT_MODEL = process.env.GEMINI_DECISION_MODEL || 'google/gemini-decision-2';
 const OPENROUTER_DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions';
 const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
@@ -443,7 +446,7 @@ async function main() {
     const provider = resolveProvider(opts.provider, opts.model);
     const api = resolveApi(provider, opts);
     const out = {
-      schema: 'spellbook.gemini-decision-1/v1', mode: 'dry-run', boundary: opts.boundary, model: opts.model,
+      schema: OUTPUT_SCHEMA, mode: 'dry-run', boundary: opts.boundary, model: opts.model,
       provider: provider || 'unconfigured', api: api || 'unconfigured', endpoint: endpointFor(api, opts.model),
       thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold },
       ...(calibrated && !opts.thresholdsSet && !opts.custom.length ? { calibration: CALIBRATION_REF } : {}),
@@ -500,7 +503,7 @@ async function main() {
   }
 
   const verdict = verdictOf(results);
-  const payload = { schema: 'spellbook.gemini-decision-1/v1', mode: opts.mode, boundary: opts.boundary, model: opts.model, verdict, thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold }, ...(calibrated && !opts.thresholdsSet && !opts.custom.length ? { calibration: CALIBRATION_REF } : {}), results, ...meta };
+  const payload = { schema: OUTPUT_SCHEMA, mode: opts.mode, boundary: opts.boundary, model: opts.model, verdict, thresholds: calibrated && !opts.thresholdsSet ? 'per-invariant' : { pass: opts.passThreshold, fail: opts.failThreshold }, ...(calibrated && !opts.thresholdsSet && !opts.custom.length ? { calibration: CALIBRATION_REF } : {}), results, ...meta };
   const metaLine = meta ? [`  api=${meta.api}${meta.served_model ? ` served_model=${meta.served_model}` : ''} latency_ms=${meta.latency_ms}${meta.usage ? ` input_tokens=${meta.usage.input_tokens ?? 'n/a'} cost_usd=${meta.usage.cost_usd ?? 'n/a'}` : ''}`] : [];
   if (opts.json) process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
   else process.stdout.write([`VERDICT: ${verdict} (boundary=${opts.boundary}, mode=${opts.mode})`, ...results.map((r) => `  [${r.decision}] ${r.id} (p=${r.probability ?? 'n/a'}${r.role ? ` p_good=${r.p_good ?? 'n/a'} ${r.role} band=[fail<=${r.thresholds.fail}, pass>=${r.thresholds.pass}]` : ''}): ${r.reason}`), ...metaLine].join('\n') + '\n');

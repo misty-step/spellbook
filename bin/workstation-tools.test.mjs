@@ -406,7 +406,11 @@ const D192_ARGS = ['--boundary', 'd192', '--intent', 'Learner opens Teach me.', 
 test('both commands share the default and isolate the fitted Decision 1 bands', async () => {
   for (const cli of [GD1, path.join(BIN_DIR, 'gemini-decision-2')]) {
     const plan = async (...args) => run(cli, ['--json', '--boundary', ...args], { env: DECISIONS_ENV });
-    assert.equal(JSON.parse((await plan('proof')).stdout).model, 'google/gemini-decision-2');
+    const dry = JSON.parse((await plan('proof')).stdout);
+    assert.equal(dry.model, 'google/gemini-decision-2');
+    assert.equal(dry.schema, `spellbook.${path.basename(cli)}/v1`);
+    const mock = await run(cli, ['--boundary', 'proof', '--mode', 'mock', '--json'], { env: DECISIONS_ENV });
+    assert.equal(JSON.parse(mock.stdout).schema, dry.schema);
     for (const boundary of ['design-slop', 'd192']) {
       assert.equal(JSON.parse((await plan(boundary)).stdout).model, 'google/gemini-decision-1');
       for (const override of [['--model', 'google/gemini-decision-2'], ['--api', 'chat'], ['--provider', 'gemini']]) {
