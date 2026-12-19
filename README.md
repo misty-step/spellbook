@@ -25,7 +25,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the short always-on guidance.
-- [`skills/`](skills/) — fifteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — seventeen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   | Skill | Use it for |
   | --- | --- |

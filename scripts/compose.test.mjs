@@ -174,10 +174,10 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the fifteen domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists exactly the seventeen domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
-    'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'misty', 'nano-banana-3',
+    'animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'misty', 'nano-banana-3',
     'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'system1-decisions', 'verify',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);

@@ -2,6 +2,22 @@
   "schema": "spellbook.catalog/v1",
   "skills": [
     {
+      "name": "animation-direction",
+      "description": "Plan or generate an animated scene, anime fight or motion test. Use for choreography, visual continuity, key poses, motion references, shot prompts and budgeted experiments.",
+      "path": "skills/animation-direction/SKILL.md",
+      "sha256": "ee88c37b6e105349589726b903ffa104bd46dec602a8df3df4c6ce0c3b7c181e",
+      "bytes": 3148,
+      "category": "design"
+    },
+    {
+      "name": "animation-review",
+      "description": "Review an animated clip, anime fight, animatic or generated video for legibility, speed, contact errors, character drift and edit decisions. Use to compare takes or diagnose a failed shot.",
+      "path": "skills/animation-review/SKILL.md",
+      "sha256": "c0709a47032aa30eea8d49904d14e51a4d287d31aefb6231b9ea95529680d342",
+      "bytes": 2103,
+      "category": "verification"
+    },
+    {
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",

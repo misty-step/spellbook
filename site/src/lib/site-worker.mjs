@@ -157,7 +157,7 @@ const QUICKSTART = [
 
 const NOTES = [
   'Home twin: {origin}/index.md serves the Markdown twin of the home page; every document has its raw Markdown at /source/<repository path> and is listed in /content-index.json.',
-  'Catalog & release: {origin}/catalog.json lists the 15 skills with category and SHA-256 digests; {origin}/release.json reports the deployed Git commit and package version. Fetch only the desired files at {origin}/source/<path>. References live at /source/skills/<name>/references/<file>.md. Save {origin}/source/scripts/compose.mjs as scripts/compose.mjs beside the matching skills tree and catalog.json. Run node scripts/compose.mjs compose --skills misty,verify --json to verify the selected files.',
+  'Catalog & release: {origin}/catalog.json lists the 17 skills with category and SHA-256 digests; {origin}/release.json reports the deployed Git commit and package version. Fetch only the desired files at {origin}/source/<path>. References live at /source/skills/<name>/references/<file>.md. Save {origin}/source/scripts/compose.mjs as scripts/compose.mjs beside the matching skills tree and catalog.json. Run node scripts/compose.mjs compose --skills misty,verify --json to verify the selected files.',
   'Errors: JSON bodies carry a machine-readable "reason"; 429 responses carry Retry-After. Optional SENTRY_DSN Worker secret forwards server and same-origin client/CSP errors without loosening CSP.',
   'Legacy host: stack.mistystep.io permanently redirects to this host (301 for GET and HEAD, 308 otherwise; path and query kept); only /healthz and /api/health answer there directly.',
   'Source: https://github.com/misty-step/spellbook',
