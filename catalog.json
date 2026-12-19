@@ -61,8 +61,8 @@
       "name": "overmind",
       "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "95b23938c5da1a3b311da91c63f0ca10d3696ee522f19d6992992aa87e1ee2bb",
-      "bytes": 2349,
+      "sha256": "54d3e596107fd5a34b5780f42f7cbace98506249bcd968d4e40284b3754b08e9",
+      "bytes": 2967,
       "category": "method"
     },
     {
@@ -117,8 +117,8 @@
       "name": "verify",
       "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "0c45763a2e86a7e109013930f39f04b826c03a78d6b4a2f6b18daf93ddb19728",
-      "bytes": 2997,
+      "sha256": "17fefaabb63d9e913596531a2fc045540a86bbc03a50cf5b750156cf6a3d4fa1",
+      "bytes": 4051,
       "category": "verification"
     }
   ]

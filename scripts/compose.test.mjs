@@ -267,3 +267,17 @@ test('catalog, composer, and the fully composed library carry zero private data'
     assert.ok(!email.test(text), `${source} contains an email address`);
   }
 });
+
+test('builders and blind reviewers read the real-intelligence standard: fake AI heuristics block', () => {
+  const read = (file) => readFileSync(path.join(REPO, file), 'utf8');
+  const verify = read('skills/verify/SKILL.md');
+  assert.match(verify, /## Claimed intelligence/);
+  assert.match(verify, /KataGo/);
+  assert.match(verify, /fake intelligence\. Report them as `BLOCKING`/);
+  assert.match(verify, /`BLOCKING` means[^\n]*promised intelligence faked with heuristics or canned text/);
+  const overmind = read('skills/overmind/SKILL.md');
+  assert.match(overmind, /Real intelligence, never fake AI/);
+  assert.match(overmind, /System 1 decision models\]\(\.\.\/system1-decisions\/SKILL\.md\)/);
+  assert.match(overmind, /treat fake intelligence as a blocker/);
+  assert.match(read('rules/core.md'), /Promised intelligence must be real/);
+});

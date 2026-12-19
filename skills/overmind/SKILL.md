@@ -18,6 +18,8 @@ Track internal packages on their default branch, not pinned commits. Refresh to 
 
 Default to strongly typed languages with fast compilers as an agent harness: use Go for backend services, control planes, and CLIs, and TypeScript for web UIs and JavaScript-runtime edge surfaces — avoid untyped JavaScript.
 
+**Real intelligence, never fake AI:** When a product promises AI judgment, coaching, classification, game play or semantic understanding, back it with a genuine domain engine (such as KataGo for Go), calibrated [System 1 decision models](../system1-decisions/SKILL.md) or System 2 frontier reasoning. Never ship hardcoded if/else heuristics, canned phrase lists or toy rule-bots posing as a coach, opponent or classifier, not even as a placeholder. If the real engine or model is unavailable, report the gap instead of a pretend one. Blind review and the Bitter-Lesson close-out treat fake intelligence as a blocker.
+
 Every production release cuts a semantic version (`vX.Y.Z`), updates a concise technical changelog, and drafts clear user-facing release notes automatically.
 
 Use `intent-changed` to build, `reality-drift` to repair a discrepancy or `simulacra` for a read-only walkthrough. Keep the receipt and link `/#runs/<id>`.
