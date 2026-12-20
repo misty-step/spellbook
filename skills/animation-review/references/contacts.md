@@ -20,6 +20,14 @@ Measure the delivered frame count even when duration was explicit. Do not trim a
 
 If sharpening makes a missing feature easier to imagine, reopen the source frame. Repair line damage across the affected range. Redraw or restage missing anatomy. Check the final delivery at ordinary viewing size after export. Avoid interpolation across designed holds or single-frame impacts.
 
+## What changed
+
+Keep the untouched take. Compare three versions when available. First watch the source, then the same timing with the finish, then the edit. Repeat the comparison at equal picture height with the aspect ratio intact. Look for a readable face, a rigid tool and a visible gap after release. Record any differences in framing, sound, cast or generation settings that prevent a causal claim.
+
+Clock contact, the target's first recoil, the first clear view of its destination and the first break there. For example, at 30 fps a hit at F80, a wide at F86 and a breaking beam at F98 put the destination 0.20 s after contact and the break 0.60 s after it. Those are different events. Test that the audience can trace the force through all three. Treat the numbers as an example.
+
+Trim empty travel between readable poses. Keep the planted foot, change of grip, flash, release and time to feel the damage. Step both sides of each splice. Listen for stray comedy in the effects. Separate the sound of contact from the later crash. Save source-to-edit frame ranges and intentional holds so a new editor can reproduce the result. Recheck the whole exchange cold.
+
 ## Handoff
 
 For each take write the viewing method, literal first reading, source clock, event evidence, earliest defect, usable in/out points and cost. Label an isolated good pose separately from a usable cut. When accepted duration is zero, report spend and zero accepted seconds. Otherwise divide the entire experiment cost, including rejects, by unique accepted seconds. Flag a tiny sample and untested explanations.

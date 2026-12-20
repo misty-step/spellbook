@@ -5,16 +5,16 @@
       "name": "animation-direction",
       "description": "Plan or generate an animated scene, anime fight or motion test. Use for choreography, visual continuity, key poses, motion references, shot prompts and budgeted experiments.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "00d4def3617cf31edb648fbbad0652bab0e706ec4b3eaa7d873f1be85da9a243",
-      "bytes": 3105,
+      "sha256": "d0fbff81b8ac4b75227af1f0d0ad37ac936cb86e779ec025357375a111a1602b",
+      "bytes": 3635,
       "category": "design"
     },
     {
       "name": "animation-review",
       "description": "Review an animated clip, anime fight, animatic or generated video for legibility, speed, contact errors, character drift and edit decisions. Use to compare takes or diagnose a failed shot.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "ecd05016bc344bdfab24fcb2e5fad27023bd62bab205d1e70a69026ffd83291a",
-      "bytes": 2090,
+      "sha256": "9e4e555962d0927bfac3b4ce4f714406196bd7624369b0c95d8cb6434f30e698",
+      "bytes": 2275,
       "category": "verification"
     },
     {
