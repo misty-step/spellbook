@@ -1,3 +1,13 @@
+# [0.6.0](https://github.com/misty-step/spellbook/compare/v0.5.26...v0.6.0) (2026-12-20)
+<!-- landmark:protected-release previous=v0.5.26 source=feb2af9c23047a14c12f56fd23536d7c4f67ba0bfcfea0417014451db5c1939b -->
+
+### BREAKING CHANGES
+
+* retire the repository checker and teach reviewers to catch layout jumps ([e6afb75](https://github.com/misty-step/spellbook/commit/e6afb759917063126520a73aa2e51bd166f402c4))
+
+### Bug Fixes
+
+* put the guide before file details on every screen ([90a4744](https://github.com/misty-step/spellbook/commit/90a4744986ac3599f748511cdf54e43e68533d87))
 # [0.5.26](https://github.com/misty-step/spellbook/compare/v0.5.25...v0.5.26) (2026-12-20)
 <!-- landmark:protected-release previous=v0.5.25 source=fc6e446f18cb406e09c032797a89c9a0355f4dbb0f8041b312902d68a33ec832 -->
 
