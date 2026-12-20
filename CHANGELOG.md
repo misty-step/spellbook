@@ -1,3 +1,10 @@
+# [0.6.1](https://github.com/misty-step/spellbook/compare/v0.6.0...v0.6.1) (2026-12-20)
+<!-- landmark:protected-release previous=v0.6.0 source=2bda09d30f498e53aff4a83c1f88019fd357847dc1377ae5d302b1e69389c28d -->
+
+### Bug Fixes
+
+* **site:** restore privacy and terms pages with footer links ([4f76e2d](https://github.com/misty-step/spellbook/commit/4f76e2d122fcde7457dd8332dfc369bb7a489f16))
+* **site:** make the contact address a full-size email target on both pages ([9a66cbb](https://github.com/misty-step/spellbook/commit/9a66cbb23237e61ee7ea6db2b937f98e3e99a669))
 # [0.6.0](https://github.com/misty-step/spellbook/compare/v0.5.26...v0.6.0) (2026-12-20)
 <!-- landmark:protected-release previous=v0.5.26 source=feb2af9c23047a14c12f56fd23536d7c4f67ba0bfcfea0417014451db5c1939b -->
 
