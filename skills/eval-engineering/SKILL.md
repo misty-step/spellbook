@@ -8,6 +8,10 @@ category: verification
 
 Would this score reward a result the user would hate?
 
-Start from real wins and failures. Check outcomes directly. Prove the evaluator accepts a working control and catches a plausible defect. Compare subjective judgments blind against held-out human decisions. For code review, [measure recall and noise on past PRs](references/review-replay.md).
+Calibrate on real wins and failures. Predict tries to success, count every attempt and investigate surprises. Ban shortcuts explicitly: reject hard-coded answers, skipped steps and grader edits.
 
-[Run a fair comparison](references/experiment-designer.md). Count failures, cost and time. [Test prompt framing](references/harness-experiments.md) and remove instructions when agents do as well without them.
+Give a canonical example to copy for form. Score outcomes against an independent reference. Inject a plausible bug into a working control: the same grader must pass the original, fail on that bug and pass again when restored.
+
+Compare subjective judgments blind against held-out human decisions. For code review, [measure recall and noise on past PRs](references/review-replay.md).
+
+[Run a fair comparison](references/experiment-designer.md). Track cost and time. [Test prompt framing](references/harness-experiments.md) and remove instructions when agents do as well without them.

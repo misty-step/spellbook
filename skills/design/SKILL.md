@@ -29,6 +29,14 @@ Who’s here, what do they know, and what must they see first? Make the decisive
 | Sections in a region? | 24px |
 | Separate page regions? | 40px |
 
-[Show the hardest interaction](../verify/SKILL.md). Record choices in `DESIGN.md`. Use [audit.mjs](scripts/audit.mjs) for behavior.
+## Post-build blind visual polish pass
+
+After a clean build, start a fresh subagent with only the user’s goal and running preview. No builder notes.
+
+1. Capture the same real task on desktop and mobile in Light and Dark. Arrange all four screenshots on one contact sheet.
+2. Before reading code, identify what most impedes the task: clipped text, weak hierarchy, uneven spacing or misalignment. Fix the biggest obstacle, if any.
+3. Rebuild, [recheck behavior](scripts/audit.mjs) and recapture all four views. Keep only visible improvements without regressions. Hand off only a clean build.
+
+[Show the hardest interaction](../verify/SKILL.md) with before/after sheets. Record choices in `DESIGN.md`.
 
 [AI for UI](references/ai-for-ui.md) · [Interaction](references/interaction-craft.md) · [Motion](references/motion.md) · [Review](references/motion-audit.md) · [Vocabulary](references/vocabulary.md)

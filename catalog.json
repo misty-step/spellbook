@@ -21,8 +21,8 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "794e6688b8e391fc895e13e2d1c9e4a44d5d39093c3f7f9159b4f5484dc7d9bb",
-      "bytes": 2194,
+      "sha256": "eae0537a530705dca703576587ab8af2439c750f0e928119323c3af0c2d1a54a",
+      "bytes": 2763,
       "category": "design"
     },
     {
@@ -45,8 +45,8 @@
       "name": "eval-engineering",
       "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "7fcf194d83be58200b9b47141861fa05275d4aaaff1b265a4d65f468569d0bfe",
-      "bytes": 778,
+      "sha256": "7d455166350d93f41201f08aa2fa5149c5e0fa88e8c3598fd779a8a0dda939d9",
+      "bytes": 1053,
       "category": "verification"
     },
     {
@@ -133,8 +133,8 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "b47cf0964fdec424d4693635511f97461c0cff92e759748a5b31cffb91d9879a",
-      "bytes": 3924,
+      "sha256": "d8321bf06f69fd75135f62186fc3a8be9b96106a2f03e0016072967904e42a90",
+      "bytes": 4197,
       "category": "verification"
     },
     {
