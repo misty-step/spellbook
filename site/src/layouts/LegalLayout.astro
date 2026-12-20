@@ -10,6 +10,14 @@ const { title, description, updated } = Astro.props;
       <p class="status">Last updated {updated}</p>
       <p class="lede">{description}</p>
       <slot name="contact" />
+      <div class="actions">
+        <a class="sp-button" href="mailto:hello@mistystep.io">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="3" /><path d="m3 7 9 6 9-6" />
+          </svg>
+          hello@mistystep.io
+        </a>
+      </div>
     </header>
     <div class="prose"><slot /></div>
   </article>
