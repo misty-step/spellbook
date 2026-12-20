@@ -325,7 +325,7 @@ async function main() {
     expect(/404|not found/i.test(notFound), '404.html: must explain the missing page');
     const recovery = pages.get('404.html')?.links.some(({ value }) => /^\/(search|library)\/(?:[?#]|$)/.test(value));
     expect(recovery, '404.html: must link to search or library recovery');
-    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/(?:skills\/[^/]+\/|misty\/)$/.test(value)).length ?? 0) >= 17, '404.html: must be the bespoke torn-page 404 with a route to every skill');
+    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/(?:skills\/[^/]+\/|misty\/)$/.test(value)).length ?? 0) >= 18, '404.html: must be the bespoke torn-page 404 with a route to every skill');
   }
 
   const index = json('content-index.json');

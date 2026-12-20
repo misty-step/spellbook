@@ -133,9 +133,17 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "ffba085355138316335262d757929f5ec4566f0d1ebf42604b9889330e7f4559",
-      "bytes": 3657,
+      "sha256": "b47cf0964fdec424d4693635511f97461c0cff92e759748a5b31cffb91d9879a",
+      "bytes": 3924,
       "category": "verification"
+    },
+    {
+      "name": "video-craft",
+      "description": "Make a product launch video, promo or teaser that feels human-edited. Use to pair real product footage with frontier video models, cut picture and sound as one flow, and pass each render through a blind audio-and-video critique before release.",
+      "path": "skills/video-craft/SKILL.md",
+      "sha256": "3b9ea866a400a8ee948f4354674284094726fab74a8487b278c6cc2f86773fef",
+      "bytes": 2626,
+      "category": "design"
     }
   ]
 }

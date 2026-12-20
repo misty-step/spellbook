@@ -14,6 +14,8 @@ Give an independent reviewer only the current goal and running candidate. A fres
 
 Exercise real inputs, inspect outputs and probe changed trust boundaries. Test APIs directly. For UI work, capture screenshots and a walkthrough on the devices people use. Try the keyboard. What does a newcomer see first, and can they act on it?
 
+For launch videos, product walkthroughs and Simulacra recordings, give `gpt-6.3-astra` the MP4 itself so it watches and hears the whole run at once. Judge pacing, sound, motion continuity and where a real user hesitates from playback, not from isolated screenshots.
+
 ## Interaction stability
 
 Follow a fixed edge through the recording. Switch tabs and chapters between short and long content. Open, change and close a modal. Interrupt a transition. Aim for **zero layout shift** throughout: compare container width and height, nearby controls and scroll position frame by frame. A one-frame jump counts even when the final screenshots match.

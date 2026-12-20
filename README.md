@@ -26,7 +26,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the short always-on guidance.
-- [`skills/`](skills/) — seventeen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — eighteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   | Skill | Use it for |
   | --- | --- |
@@ -41,7 +41,8 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `nano-banana-3` | Earned bespoke images with spend caps |
   | `animation-direction` | Plan a scene, stage contact and run a motion test |
   | `animation-review` | Compare takes and find the first broken frame |
-  | `verify` | Independent proof, interaction stability, release watch and security review |
+  | `video-craft` | Launch videos and promos that pair real product footage with frontier video models, cut as one flow and pass a blind audio-and-video critique |
+  | `verify` | Independent proof, native audio-and-video review, interaction stability, release watch and security review |
   | `eval-engineering` | Evals, paired experiments, harness experiments |
   | `reflect` | Session retros, recurring failures, repository feedback and taste from history |
   | `present` | Reader-first handoffs and project anatomy snapshots |
