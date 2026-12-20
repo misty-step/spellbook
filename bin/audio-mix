@@ -12,7 +12,8 @@ const usage = `Usage: audio-mix --voice take.wav [--music bed.wav] [--foley cues
   Outputs: new 48 kHz stereo WAV (-14 LUFS, -1 dBTP ceiling), measured JSON on stdout.
   --beats writes onset and estimated beat times in seconds from music (otherwise voice).
   No clear pulse? beats is empty. Check against the performance before cutting.
-  Requires FFmpeg with loudnorm and deesser. Use -h or --help for this message.`;
+  Voice: 90 Hz high-pass, warm 200 Hz body, 5–8 kHz de-essing, -2.5 dB high shelf at 7.5 kHz.
+  Requires FFmpeg with loudnorm and acrossover. Use -h or --help for this message.`;
 
 function ffmpeg(...args) {
   const r = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-nostats', '-y', ...args], { maxBuffer: 64 << 20 });
@@ -22,7 +23,7 @@ function ffmpeg(...args) {
 }
 
 const stereo = 'aformat=sample_rates=48000:channel_layouts=stereo:sample_fmts=fltp';
-const clean = stereo + ',highpass=f=90,deesser=i=0.25:m=0.35';
+const clean = stereo + ',highpass=f=90,equalizer=f=200:t=q:w=1:g=1.5,highshelf=f=7500:t=q:w=0.707:g=-2.5';
 
 function measure(file, filters = stereo) {
   const log = ffmpeg('-i', file, '-af', filters + ',loudnorm=I=-14:TP=-1:LRA=8:print_format=json', '-f', 'null', '-').stderr.toString();
@@ -37,7 +38,12 @@ function mix({ voice, music, foley }, file) {
   const inputs = [voice, music, foley].filter(Boolean).flatMap(f => ['-i', f]);
   // Compress only the voice, never duck the bed twice via a mix-bus compressor.
   const dynamics = speech.lra_lu > 8 ? ',acompressor=threshold=0.05:ratio=1.5:attack=20:release=250' : '';
-  const graph = [`[0:a]${clean},volume=${-18 - speech.lufs}dB${dynamics}[v]`];
+  // De-ess after level matching. Only loud 5–8 kHz consonants drive the band compressor.
+  const graph = [
+    `[0:a]${clean},volume=${-18 - speech.lufs}dB,acrossover=split=5000 8000:order=8th[body][ess][air]`,
+    '[ess]acompressor=threshold=0.02:ratio=3:attack=2:release=80:mix=0.55[soft]',
+    `[body][soft][air]amix=inputs=3:normalize=0${dynamics}[v]`,
+  ];
   const stems = [];
   if (music) {
     // Limit the wet fraction, not the voice: even a fully closed sidechain leaves 55% (-5.2 dB).

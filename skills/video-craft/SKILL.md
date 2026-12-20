@@ -10,9 +10,9 @@ Who is watching, what are they trying to finish, and what would they have to see
 
 ## Say it first
 
-Write the line a customer would say to a colleague. Read it aloud at ~145 words per minute (25–30 seconds: 60–75 words max). Cut internal names, specs and roadmap language. Show a problem, prove one change, ask for one action.
+Lead with what the buyer gets back: money recovered, hours saved, a risk gone. Never narrate a feature tour. Write the line a customer would say to a colleague. Read it aloud at ~145 words per minute (25–30 seconds: 60–75 words max). Cut internal names, specs and roadmap language. Prove the benefit on screen, then ask for one action. Cut any claim you can’t substantiate.
 
-At **0.0s** lock three things together: the real artifact already moving, a 5–7 word caption and the opening spoken line verbatim. “Find every unpaid invoice in seconds” starts on unpaid invoices coming into view. No logo preamble.
+At **0.0s** lock three things together: the real artifact already moving, a 5–7 word caption and the opening spoken line verbatim. “Get paid before rent is due” opens on the deposit arriving before the due date, not the payments menu. No logo preamble.
 
 ## Lock sound before animating a frame
 
@@ -26,6 +26,8 @@ audio-mix --voice voice.wav --music bed.wav --out mix.wav --beats beats.json
 
 [Word timing](../../bin/openrouter-tts) adds a paid transcription. Check words against the take and restore caption spelling. Tap through the [music onsets](../../bin/audio-mix); correct the beat grid by ear. Mark the stressed word and downbeat for each reveal. Lock both maps before picture.
 
+Listen for sharp S sounds and thin vowels. `audio-mix` de-esses 5–8 kHz on voice alone, eases highs above 7.5 kHz by 2.5 dB and adds body at 200 Hz. Check that consonants stay clear.
+
 ## Move the eye, not the whole browser
 
 Compose native product captures or DOM recordings in Remotion or an equivalent motion-design tool. Use Stageshow-style framing: one consistent stage, a spring cursor glide to the action, auto-zoom into the proof, then settle so the result reads. Never generate UI with diffusion or intercut static full-screen recordings with unrelated AI B-roll.
@@ -36,6 +38,6 @@ Master the final mix including Foley. Duck music 3–6 dB under speech. Aim for 
 
 ## Blind release gate
 
-Give an isolated, fresh `gpt-6.3-astra` session only the final MP4, audience and intended takeaway. Require native playback with sound, not frames or a transcript. Ask what landed in three seconds, the first timestamp that broke attention and a 1–10 score for each: **Vocal Naturalness**, **Copy Persuasion**, **Cut Rhythm & Mix**, **Proof Legibility**.
+Give an isolated, fresh `gpt-6.3-astra` session only the final MP4, audience and intended takeaway. Require native playback with sound, not frames or a transcript. Ask which buyer benefit landed in three seconds, the first timestamp that broke attention and a 1–10 score for each: **Vocal Naturalness**, **Copy Persuasion**, **Cut Rhythm & Mix**, **Proof Legibility**.
 
 Any score below **8.5/10** rejects the cut. Never average away a miss. Repair the earliest break, recut and repeat blind with a fresh reviewer. Save each render, critique and decision. No complete native review, no release.

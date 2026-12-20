@@ -1472,3 +1472,21 @@ test('audio-mix ducks music by 3–6 dB under voice and releases into silence', 
   assert.ok(before - during >= 3 && before - during <= 6, JSON.stringify({ before, during }));
   assert.ok(Math.abs(before - after) < 0.2);
 });
+
+test('audio-mix warms the voice and de-esses loud consonants without dulling quiet ones', async () => {
+  const dir = makeTmp();
+  const voice = path.join(dir, 'tones.wav');
+  const out = path.join(dir, 'master.wav');
+  // One second each at equal amplitude, then repeat the sibilant tone 20 dB quieter.
+  await ffmpeg('-f', 'lavfi', '-i',
+    "aevalsrc='if(lt(t,4),0.1,0.01)*sin(2*PI*if(lt(t,1),200,if(lt(t,2),1000,if(between(t,3,4),14000,6400)))*t)':d=5:s=48000", voice);
+  const r = await run(MIX, ['--voice', voice, '--out', out]);
+  assert.equal(r.status, 0, r.stderr);
+  const [body, mid, ess, air, soft] = await Promise.all([0, 1, 2, 3, 4].map(async second => {
+    const log = await ffmpeg('-ss', String(second + 0.3), '-t', '0.5', '-i', out, '-af', 'volumedetect', '-f', 'null', '-');
+    return +log.match(/mean_volume: ([\d.-]+)/)[1];
+  }));
+  assert.ok(body - mid > 0.8 && body - mid < 2);
+  assert.ok(mid - air >= 2 && mid - air <= 3);
+  assert.ok(mid - ess > 3 && soft + 20 - ess > 2);
+});
