@@ -202,9 +202,9 @@ test('the quickstart composes simplification and interaction review from the shi
   assert.equal(result.code, 0, result.stderr);
   const { skills, prompt_markdown } = JSON.parse(result.stdout);
   assert.deepEqual(skills.map(s => s.name), ['misty', 'verify']);
-  for (const { path } of skills) {
-    const body = readFileSync(join(REPO, path), 'utf8').split('---\n').at(-1).trim();
-    assert.ok(prompt_markdown.includes(body), path);
+  for (const skill of skills) {
+    const body = readFileSync(path.join(REPO, skill.path), 'utf8').split('---\n').at(-1).trim();
+    assert.ok(prompt_markdown.includes(body), skill.path);
   }
   assert.match(prompt_markdown, /zero layout shift/i);
   assert.match(prompt_markdown, /reduced motion/i);
