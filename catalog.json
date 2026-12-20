@@ -3,18 +3,18 @@
   "skills": [
     {
       "name": "animation-direction",
-      "description": "Plan or generate an animated scene, anime fight or motion test. Use for choreography, visual continuity, key poses, motion references, shot prompts and budgeted experiments.",
+      "description": "Direct an animated scene, from dialogue timing and character acting to action choreography, continuity and motion tests.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "d0fbff81b8ac4b75227af1f0d0ad37ac936cb86e779ec025357375a111a1602b",
-      "bytes": 3635,
+      "sha256": "0d76e7ec00daa558d5e1ea1ee6fb81137fd11975780f2ad5e104261dc87d2770",
+      "bytes": 3930,
       "category": "design"
     },
     {
       "name": "animation-review",
-      "description": "Review an animated clip, anime fight, animatic or generated video for legibility, speed, contact errors, character drift and edit decisions. Use to compare takes or diagnose a failed shot.",
+      "description": "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "9e4e555962d0927bfac3b4ce4f714406196bd7624369b0c95d8cb6434f30e698",
-      "bytes": 2275,
+      "sha256": "e4650246fec4a2a6489d1dbfeb77eb51b62beb276d42a204fd271cf630cc4fdd",
+      "bytes": 2413,
       "category": "verification"
     },
     {

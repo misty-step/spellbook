@@ -1,6 +1,6 @@
 ---
 name: animation-review
-description: "Review an animated clip, anime fight, animatic or generated video for legibility, speed, contact errors, character drift and edit decisions. Use to compare takes or diagnose a failed shot."
+description: "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions."
 metadata:
   category: verification
 ---
@@ -14,6 +14,8 @@ Start with the movie alone. Keep the intended choreography and model labels out 
 3. Read the brief and compare with the approved designs and benchmark. Step through the lead-in, contact and recoil. Use [the contact review](references/contacts.md) for timing, failure cases and evidence. Name visible motion separately from inferred intent.
 4. Judge story, force, continuity and finish separately. Reject a lost reversal even in the prettier take. A smear can be right for one frame when both adjacent poses support it. A changing blade, sliding plant, unexplained duplicate or missing consequence needs a repair.
 5. Recommend keep, trim, repair, restage or replace for each span. Name the exact first failing frame or bound the uncertainty. Preserve a strong opening when a pickup can own the broken ending. Check that exit and entry poses join before calling a span usable.
+
+For dialogue or apparent stutter, [check speech, drawings and playback separately](references/playback.md). A face can be listening while a line continues. A perfectly timed export can still repeat a moving shot.
 
 When speed or crispness improves, [compare the source, finish and cut](references/contacts.md#what-changed). Say which discovery travels to the next shot and which still needs a test.
 
