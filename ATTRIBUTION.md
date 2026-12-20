@@ -101,7 +101,7 @@ Forty-two skills became fifteen. Each retired skill's text, and its attribution 
 
 | Retired skill | New home |
 | --- | --- |
-| `foundations-lens`, `foundations`, `define-product`, `be-delusional`, `council` | `skills/misty/references/` (`misty-check.mjs` moved to `skills/misty/scripts/`) |
+| `define-product`, `be-delusional`, `council` | `skills/misty/references/` |
 | `pre-design-research`, `research-depth` | `skills/research/references/pre-design.md`, `depth.md` |
 | `emil-design-eng`, `gemini-frontend-design` | `skills/design/references/interaction-craft.md` |
 | `animate`, `interrupt-ui`, `animation-performance` | `skills/design/references/motion.md` |

@@ -17,6 +17,6 @@ nano-banana-3 --arm <id> --cap <dollars> --balance --json
 nano-banana-3 --arm <id> --cap <dollars> --prompt "<brief>" --out <file>
 ```
 
-Use `--dry-run` to preview and `--edit <file>` to refine. Keep the same arm, cap and JSONL ledger across attempts. Use a configured image key. Never bypass the ledger or the [spend limits](../../CONSTITUTION.md).
+Use `--dry-run` to preview and `--edit <file>` to refine. Use a configured image key. Keep every attempt on the same arm and JSONL ledger, within the approved [spend limits](../../CONSTITUTION.md).
 
 Serve the finished asset locally. Check crop, contrast, alt text and loading at delivery size. For moving crops use subpixel positioning to avoid jitter.

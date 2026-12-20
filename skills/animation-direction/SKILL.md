@@ -21,7 +21,7 @@ Read the project's latest decision and open its approved designs and last compar
 
 ## Prepare the references
 
-Keep a small cast and location record for the project. Lock silhouette, palette, relative height, handedness, props, wound state and lighting direction. Check two figures together at delivery size. A facial close-up cannot guarantee a readable distant ankle.
+Keep a small cast and location record for the project. Lock silhouette, palette, relative height, handedness, props, wound state and lighting direction. Check both figures at delivery size, down to the planted foot.
 
 Give the model clean unlettered color frames, one clear job per reference. Separate character identity, pose, lighting and motion. When exporting panels, check the seams and each grip. Verify that a reference meant to guide motion can actually enter that model's current mode. A provider's saved cast is useful only when those assets are really bound to this job.
 

@@ -13,7 +13,7 @@ What’s the most interesting choice still open?
 
 Always present 5–8 distinct directions. Name the choice each one offers. Count palette swaps, crops, themes and breakpoints as variations of the same direction. If two answers feel interchangeable, replace one before presenting the set.
 
-Change the experience, not just the skin. Would someone plan a journey by tracing a map or by choosing a departure? Where identity is open, vary typography, color worlds, spatial rhythm and art direction. Keep established identity where it belongs.
+Vary the first decision. Would someone plan a journey by tracing a map or by choosing a departure? Where identity is open, vary typography, color worlds, spatial rhythm and art direction. Keep established identity where it belongs.
 
 Give each answer comparable finish, real material and room to make its case. Let people [try the same task and switch between alternatives](references/prototype.md). What does each make easier, and at what cost?
 

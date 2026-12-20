@@ -1,6 +1,6 @@
 product:
   name: spellbook
-  description: Portable agent craft. Always-on rules, fifteen progressive-disclosure skills and deterministic scripts around the Active Folio.
+  description: Portable agent craft. Always-on rules, skills and references for building and testing products.
 audience: general
 voice: clear, specific, user-facing
 changelog:

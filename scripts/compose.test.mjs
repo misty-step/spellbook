@@ -197,6 +197,19 @@ test('the npm package ships the references and attribution needed after composit
   }
 });
 
+test('the quickstart composes simplification and interaction review from the shipped skills', () => {
+  const result = run(['compose', '--skills', 'misty,verify', '--json'], REPO);
+  assert.equal(result.code, 0, result.stderr);
+  const { skills, prompt_markdown } = JSON.parse(result.stdout);
+  assert.deepEqual(skills.map(s => s.name), ['misty', 'verify']);
+  for (const { path } of skills) {
+    const body = readFileSync(join(REPO, path), 'utf8').split('---\n').at(-1).trim();
+    assert.ok(prompt_markdown.includes(body), path);
+  }
+  assert.match(prompt_markdown, /zero layout shift/i);
+  assert.match(prompt_markdown, /reduced motion/i);
+});
+
 test('compose fails closed on unknown, duplicate or empty skill lists', () => {
   const root = makeFixture();
   assert.equal(run(['catalog', '--write'], root).code, 0);

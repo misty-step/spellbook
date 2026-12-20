@@ -131,8 +131,8 @@ test('skill-finder result anchors open external GitHub URLs in a new tab with no
     assert.equal(anchor.rel, 'noopener noreferrer');
     assert.equal(anchor.textContent, indexed.name);
   }
-  const local = resultAnchor('foundations', '/library/skills/foundations/', base, create);
-  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/foundations/');
+  const local = resultAnchor('verify', '/library/skills/verify/', base, create);
+  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/verify/');
   assert.equal(local.target, undefined);
   assert.equal(local.rel, undefined);
   assert.equal(resultAnchor('unsafe', 'javascript:alert(1)', base, create), null);

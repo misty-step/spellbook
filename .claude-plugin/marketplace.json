@@ -11,7 +11,7 @@
     {
       "name": "mistystack",
       "source": "./",
-      "description": "Spellbook Active Folio method: twenty-four lean skills, six always-on rules, and deterministic repo scripts.",
+      "description": "Spellbook: portable skills, always-on rules and references for coding agents.",
       "homepage": "https://spellbook.mistystep.io",
       "repository": "https://github.com/misty-step/spellbook",
       "license": "MIT"

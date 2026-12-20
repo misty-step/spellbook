@@ -53,12 +53,12 @@ jobs:
           legacy=https://stack.mistystep.io
           for i in $(seq 1 30); do
             if curl -fsSL "$canonical/?v=$BUILT" | grep -q "$BUILT"; then
-              for path in /library/misty/ /library/skills/foundations/ /tools/misty-check/ /philosophy/ /search/ /llms.txt /openapi.json; do
+              for path in /library/misty/ /library/skills/verify/ /library/skills/misty/simplify/ /philosophy/ /search/ /llms.txt /openapi.json; do
                 curl -fsS -o /dev/null "$canonical$path"
               done
               curl -fsS "$legacy/healthz" | grep -q '"status":"ok"'
-              location=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$legacy/library/skills/foundations/?q=deploy")
-              test "$location" = "301 $canonical/library/skills/foundations/?q=deploy"
+              location=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$legacy/library/skills/verify/?q=deploy")
+              test "$location" = "301 $canonical/library/skills/verify/?q=deploy"
               echo "spellbook.mistystep.io serves $BUILT; reading journey, discovery docs and legacy redirect passed" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

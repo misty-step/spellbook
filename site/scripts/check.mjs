@@ -273,7 +273,7 @@ async function main() {
   required('library/index.html');
   required('library/core/index.html');
   required('library/misty/index.html');
-  required('tools/misty-check/index.html');
+  required('library/skills/verify/index.html');
   required('tools/arena/index.html');
   required('philosophy/index.html');
   required('library/constitution/index.html');
@@ -375,7 +375,7 @@ async function main() {
     expect(!sitemapURLs.has(location), `sitemap.xml: duplicate sitemap URL ${location}`);
     sitemapURLs.add(location);
   }
-  for (const url of ['/', '/library/', '/tools/misty-check/', '/philosophy/', ...byURL.keys()]) {
+  for (const url of ['/', '/library/', ...TOOL_SCRIPTS.map((tool) => tool.url), '/philosophy/', ...byURL.keys()]) {
     expect(sitemapURLs.has(`${origin}${url}`), `sitemap.xml: missing canonical route ${url}`);
   }
 

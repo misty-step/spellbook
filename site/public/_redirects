@@ -11,9 +11,12 @@
 /install/grok-bot/ /#install 301
 /install/pstack-names/ /#install 301
 /install/omp/ /#install 301
-/foundation/ /library/skills/misty/foundations/ 301
-/foundations/ /library/skills/misty/foundations/ 301
-/library/skills/foundation/ /library/skills/misty/foundations/ 301
+/tools/misty-check/ /library/misty/ 301
+/library/skills/misty/foundations/ /library/misty/ 301
+/library/skills/misty/foundations-lens/ /library/misty/ 301
+/foundation/ /library/misty/ 301
+/foundations/ /library/misty/ 301
+/library/skills/foundation/ /library/misty/ 301
 /exemplars/ /philosophy/ 301
 /decisions/ /philosophy/ 301
 /evals/ /philosophy/ 301
@@ -44,8 +47,8 @@
 /library/playbooks/incident/ /library/skills/verify/release-watch/ 301
 /library/playbooks/refactor/ /library/misty/ 301
 /library/skills/bakeoff/ /library/skills/design-exploration/ 301
-/library/skills/foundations/ /library/skills/misty/foundations/ 301
-/library/skills/foundations-lens/ /library/skills/misty/foundations-lens/ 301
+/library/skills/foundations/ /library/misty/ 301
+/library/skills/foundations-lens/ /library/misty/ 301
 /library/skills/define-product/ /library/skills/misty/define-product/ 301
 /library/skills/be-delusional/ /library/skills/misty/be-delusional/ 301
 /library/skills/council/ /library/skills/misty/council/ 301

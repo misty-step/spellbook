@@ -8,7 +8,7 @@ Baseline: rewritten for the 15-skill progressive-disclosure library (2026-12-11)
 
 | Component | Files | Role |
 | --- | --- | --- |
-| Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | Fifteen skills in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
+| Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | Seventeen skills in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
 | Core | `rules/core.md` | Always-on standing rules injected by each harness. |
 | Catalog and compose | `catalog.json`, `scripts/compose.mjs` | `catalog --write/--check` index every `SKILL.md` by name, description, frontmatter `category`, SHA-256 and bytes. `compose --skills a,b [--json]` re-hashes each file and fails closed on unknown names or digest drift. |
 | Workstation CLIs | `bin/` | Zero-dependency Node tools (`gemini-decision-2`, `nano-banana-3`, `openrouter-tts`, `voice-distill`) exposed through `package.json` `bin`. |
@@ -31,7 +31,7 @@ Baseline: rewritten for the 15-skill progressive-disclosure library (2026-12-11)
 | Selection | Runs |
 | --- | --- |
 | `doctor` | Required tools; every tracked file maps to a surface (`plugin`, `site`, `shared` or `non-exec`); no `pull_request` workflow triggers; no active review bot. |
-| `fast` (≤120 s) | `misty-check`, `audit` + `arena`, `measure`, workstation and compose suites; `catalog --check`; `sh -n` on shell scripts; manifest version check; strict lint (frontmatter, links, "the `x` skill" names, personal names, manifests) and every `scripts/*.test.ts` Bun suite. |
+| `fast` (≤120 s) | `audit` + `arena`, `measure`, workstation and compose suites; `catalog --check`; `sh -n` on shell scripts; manifest version check; strict lint (frontmatter, links, "the `x` skill" names, personal names, manifests) and every `scripts/*.test.ts` Bun suite. |
 | `verify --surface plugin` | Strict lint and tests plus an isolated `claude plugin` install in a scratch HOME. |
 | `verify --surface site` | `npm --prefix site run build` then `run check`. |
 

@@ -18,12 +18,6 @@ export const home = {
     intro: '',
     caption: 'Verbatim always-on standing rules from',
   }),
-  check: {
-    title: 'Code beats prose.',
-    intro: 'Run a quick repository health check for project docs, local tests, and deployment basics.',
-    primary: { label: 'Read misty-check.mjs', href: '/tools/misty-check/' },
-    secondary: { label: 'misty skill', href: '/library/misty/' },
-  },
   install: (facts) => ({
     title: 'Works on any harness.',
     intro: 'Standard Agent Skills format for Claude Code, Codex, Cursor, Antigravity and OpenCode.',
@@ -35,7 +29,7 @@ export const home = {
         id: 'cli',
         name: 'Composer CLI',
         lines: ['npm install --global github:misty-step/spellbook'],
-        note: 'Installs the spellbook command with the catalog and skill files. Compose any list with spellbook compose --skills a,b --json.',
+        note: 'Installs the spellbook command. Choose skills above and copy the command to run in your terminal.',
       },
       {
         id: 'any',
@@ -50,16 +44,7 @@ export const home = {
           'claude plugin marketplace add misty-step/spellbook',
           'claude plugin install mistystack@mistystack',
         ],
-        note: `Mounts the ${facts.skillCount} lean skills and registers the SessionStart core hook with zero external companion packs. The plugin keeps its original mistystack@mistystack identifier so existing installs keep updating.`,
-      },
-      {
-        id: 'local',
-        name: 'Run misty-check',
-        lines: [
-          'git clone --depth 1 https://github.com/misty-step/spellbook.git /tmp/spellbook',
-          'node /tmp/spellbook/skills/misty/scripts/misty-check.mjs .',
-        ],
-        note: 'Run the deterministic baseline auditor against any local repository with Node 20+ and zero dependencies.',
+        note: `Loads all ${facts.skillCount} skills and the core rules. The original plugin name keeps existing installs up to date.`,
       },
     ],
   }),

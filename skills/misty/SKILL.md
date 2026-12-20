@@ -1,21 +1,15 @@
 ---
 name: misty
-description: "Build or rethink a product from first principles. Use the master prompt, run a codebase cleanup, simplify its architecture or check repo health with misty-check."
+description: "Rethink a product from first principles, simplify its architecture or clean up a codebase while preserving what users rely on."
 category: method
 ---
 
 # Misty
 
-If we started over today, how much of this project could disappear while the product got better?
+If we started over today, what could disappear while the product got better?
 
-Recover the [user’s intent](references/define-product.md) from their words and the working product. Challenge the decision that makes everything else complicated. Try the simplest design that could deliver the whole ambition. Hide changing decisions behind small interfaces. Give each fact one owner. [Prove it in use](../verify/SKILL.md).
+Recover the [promise](references/define-product.md) from the user’s words and the working product. Find the decision that makes everything else complicated. Try removing it on the hardest real example.
 
-[Master prompt](references/be-delusional.md) · [Codebase cleanup](references/cleanup.md) · [Simplification](references/simplify.md)
+Give each fact one owner. A cart can derive its total from its lines; it can drop a stored total and every rule that keeps it in sync. [Replay the journey](../verify/SKILL.md) before and after, including recovery from a mistake. Keep the simpler version when the whole promise holds.
 
-[Six Foundations](references/foundations-lens.md) · [Project health](references/foundations.md) · [Council](references/council.md)
-
-Run [misty-check.mjs](scripts/misty-check.mjs) with [its companion](scripts/misty-check-observability.mjs) alongside it.
-
-```sh
-node misty-check.mjs [path] [--json] [--strict] [--strict-observability]
-```
+[Master prompt](references/be-delusional.md) · [Codebase cleanup](references/cleanup.md) · [Simplification](references/simplify.md) · [Council](references/council.md)

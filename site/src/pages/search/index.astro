@@ -11,9 +11,9 @@ const sections = [...new Set([...graph.documents.map((document) => document.kind
   <div class="frame tool">
     <div class="tool-panel">
       <h1 class="page-title"><HeadlineText text="Search the method" stop /></h1>
-      <p class="lede">Search across all {facts.skills} skills, the always-on core, deterministic scripts, and philosophy.</p>
+      <p class="lede">Search across all {facts.skills} skills, references, tools and core rules.</p>
       <form class="sp-card tool-form" action="/search/" method="get" data-search-form>
-        <div class="sp-field"><label class="sp-label" for="search-q">Search</label><input class="sp-input" id="search-q" name="q" type="search" autocomplete="off" placeholder="Try misty-check or real running artifact" /></div>
+        <div class="sp-field"><label class="sp-label" for="search-q">Search</label><input class="sp-input" id="search-q" name="q" type="search" autocomplete="off" placeholder="Try layout shift or simplification" /></div>
         <div class="sp-field"><label class="sp-label" for="search-section">Section</label><select class="sp-input" id="search-section" name="section"><option value="">All sections</option>{sections.map((section) => <option value={section}>{section}</option>)}</select></div>
         <button class="sp-button" type="submit">Search</button>
       </form>
@@ -23,7 +23,7 @@ const sections = [...new Set([...graph.documents.map((document) => document.kind
     <div class="tool-results">
       <ol class="entries" role="list" data-search-results></ol>
       <button class="sp-secondary tool-more" type="button" data-search-more hidden>Show more results</button>
-      <p class="status"><a class="sp-link" href="/library/">Browse all skills</a> · <a class="sp-link" href="/tools/misty-check/">Inspect misty-check.mjs</a></p>
+      <p class="status"><a class="sp-link" href="/library/">Browse all skills</a></p>
     </div>
   </div>
   <script>import '../../scripts/search.mjs';</script>

@@ -40,17 +40,6 @@ const SKILL_ORDER = [
 
 export const TOOL_SCRIPTS = [
   {
-    id: 'misty-check',
-    skillName: 'misty',
-    name: 'misty-check.mjs',
-    path: 'skills/misty/scripts/misty-check.mjs',
-    url: '/tools/misty-check/',
-    language: 'JavaScript (Node built-ins only)',
-    modules: ['skills/misty/scripts/misty-check-observability.mjs'],
-    command: 'node skills/misty/scripts/misty-check.mjs [path] [--json] [--strict] [--strict-observability]',
-    summary: 'Audit a repository for product intent (intent/*.md or PRODUCT.md), DESIGN.md, local run instructions, test or lint commands, secret hygiene and a health endpoint. Check production observability for web apps, workers and services.',
-  },
-  {
     id: 'arena',
     skillName: 'design-exploration',
     name: 'arena.mjs',
@@ -64,7 +53,7 @@ export const TOOL_SCRIPTS = [
 
 // Public companions may be fetched next to a single raw skill. Keep HTML inert.
 export const publicTools = [
-  ...TOOL_SCRIPTS.flatMap((tool) => [tool.path, ...(tool.modules ?? [])]),
+  ...TOOL_SCRIPTS.map((tool) => tool.path),
   'scripts/compose.mjs',
   'skills/design/scripts/audit.mjs',
   'skills/design-extract/measure.mjs',
@@ -340,7 +329,7 @@ export async function createGraph(entries) {
     byId: new Map(documents.map((doc) => [doc.id, doc])),
     byUrl: new Map(),
     specialRoutes: new Map([
-      ['/', new Set(['skills', 'core', 'check', 'install', 'philosophy'])],
+      ['/', new Set(['skills', 'core', 'install', 'philosophy'])],
       ['/library/', new Set()],
       ...TOOL_SCRIPTS.map((tool) => [tool.url, new Set()]),
       ['/search/', new Set()],

@@ -15,4 +15,4 @@ Start with the movie alone. Keep the intended choreography and model labels out 
 4. Judge story, force, continuity and finish separately. Reject a lost reversal even in the prettier take. A smear can be right for one frame when both adjacent poses support it. A changing blade, sliding plant, unexplained duplicate or missing consequence needs a repair.
 5. Recommend keep, trim, repair, restage or replace for each span. Name the exact first failing frame or bound the uncertainty. Preserve a strong opening when a pickup can own the broken ending. Check that exit and entry poses join before calling a span usable.
 
-Report the best observed evidence against your recommendation. If both fail, keep the baseline, state what each taught and propose the cheapest discriminating test. Save the evidence and decision with the project. Never count a generated second as an accepted second by default.
+Report the best observed evidence against your recommendation. If both fail, keep the baseline, state what each taught and propose the cheapest discriminating test. Save the evidence and decision with the project. Count only approved footage toward usable duration.

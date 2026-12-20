@@ -5,32 +5,32 @@
       "name": "animation-direction",
       "description": "Plan or generate an animated scene, anime fight or motion test. Use for choreography, visual continuity, key poses, motion references, shot prompts and budgeted experiments.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "ee88c37b6e105349589726b903ffa104bd46dec602a8df3df4c6ce0c3b7c181e",
-      "bytes": 3148,
+      "sha256": "00d4def3617cf31edb648fbbad0652bab0e706ec4b3eaa7d873f1be85da9a243",
+      "bytes": 3105,
       "category": "design"
     },
     {
       "name": "animation-review",
       "description": "Review an animated clip, anime fight, animatic or generated video for legibility, speed, contact errors, character drift and edit decisions. Use to compare takes or diagnose a failed shot.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "c0709a47032aa30eea8d49904d14e51a4d287d31aefb6231b9ea95529680d342",
-      "bytes": 2103,
+      "sha256": "ecd05016bc344bdfab24fcb2e5fad27023bd62bab205d1e70a69026ffd83291a",
+      "bytes": 2090,
       "category": "verification"
     },
     {
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "11fd86965dd7a4dc95b142424f8023c937e317d9dd3fb14cebf6fd75fe627fff",
-      "bytes": 2218,
+      "sha256": "794e6688b8e391fc895e13e2d1c9e4a44d5d39093c3f7f9159b4f5484dc7d9bb",
+      "bytes": 2194,
       "category": "design"
     },
     {
       "name": "design-exploration",
       "description": "Explore a real design choice through 5–8 distinct working directions, a gallery or a blind comparison.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "13e25dd1f854076c0d5407029f1549b36aa167370cc250a4865877031b153490",
-      "bytes": 1538,
+      "sha256": "8feea77f7190cb781e6b76a969fc63dd1c9e5c6c5af89461d40d7252994d9b96",
+      "bytes": 1521,
       "category": "design"
     },
     {
@@ -59,34 +59,34 @@
     },
     {
       "name": "misty",
-      "description": "Build or rethink a product from first principles. Use the master prompt, run a codebase cleanup, simplify its architecture or check repo health with misty-check.",
+      "description": "Rethink a product from first principles, simplify its architecture or clean up a codebase while preserving what users rely on.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "c7d9f70adf2eb2e46636dad5278c18bce8bb409aa9e984beac7281e4a209c55e",
-      "bytes": 1139,
+      "sha256": "24d2ff8b97cd63d39fb73b5fb00ee0b60a25e4a20b3ae7aaa6808d233e18658c",
+      "bytes": 927,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, a spending cap and a cost ledger.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "7f35c19f1918dc7edff26345b7330e97c9eacf16d0a686ed3c1e237f25ac8dbf",
-      "bytes": 1137,
+      "sha256": "7d7404680fe5ef12cbda59eeaab0bf01206b55cc964e12880bef29c6411f3cff",
+      "bytes": 1122,
       "category": "design"
     },
     {
       "name": "overmind",
       "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "54d3e596107fd5a34b5780f42f7cbace98506249bcd968d4e40284b3754b08e9",
-      "bytes": 2967,
+      "sha256": "41e75104fab03dc401da853b23c5db9fa81ca6412b82f55c1f9b1116be511e49",
+      "bytes": 2417,
       "category": "method"
     },
     {
       "name": "present",
       "description": "Make the result clear to its reader. Use for decisions, handoffs, visual comparisons, interactive briefings and project maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "b3ad75ee2c0836f569d7d52a38fecc0b84ab7b388377bafadf3ce614fc7b4a56",
-      "bytes": 959,
+      "sha256": "b68fe1fabf9dde2edb892571e67802d7fa20b242fdc09d79fe45b0ba4a3d03db",
+      "bytes": 960,
       "category": "communication"
     },
     {
@@ -125,16 +125,16 @@
       "name": "system1-decisions",
       "description": "Classify, route or screen evidence with calibrated System 1 probabilities. Keep decisions in code and escalate uncertainty.",
       "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "cf90c7043a89bf199b421ede2ec224f87a0ab493f0ed69c8ef6b659c13d45e9f",
-      "bytes": 831,
+      "sha256": "f40b23f540c4e3e0020770687bbc1506880779f766f6bad8580b3c4dbd7b96d1",
+      "bytes": 812,
       "category": "method"
     },
     {
       "name": "verify",
-      "description": "Prove a change on the running artifact. Give an independent PASS or FAIL with evidence, review security or follow a release into production.",
+      "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "17fefaabb63d9e913596531a2fc045540a86bbc03a50cf5b750156cf6a3d4fa1",
-      "bytes": 4051,
+      "sha256": "ffba085355138316335262d757929f5ec4566f0d1ebf42604b9889330e7f4559",
+      "bytes": 3657,
       "category": "verification"
     }
   ]

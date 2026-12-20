@@ -10,22 +10,20 @@ Own the whole outcome on one traceable run. Give the lead the user’s goal, rea
 
 Check [project state and existing runs](references/api.md) first. For advice or status, report what you found. Follow an existing delivery. For changed intent, update `intent/<slug>.md` and any visual decisions in `DESIGN.md` first.
 
-Write every `intent/*.md` in plain natural language as durable user stories, product experience, and business requirements — zero technical, stack, infrastructure, or endpoint details — complete enough for a fresh agent to rebuild the product from first principles.
+Write intent as a user story: who needs what, how it should feel and which business rules matter. Could someone rebuild the experience on a different stack?
 
-Use a studio’s house design system only for its own products. For clients and independent ventures, honor their existing identity or invent a bespoke one.
+Give each product its own visual identity. Use the studio system for studio products and the client’s identity for client work.
 
-Track internal packages on their default branch, not pinned commits. Refresh to latest `master` on every build, commit lockfile changes and recheck before merging.
+Prefer Go for services and CLIs, TypeScript for web and edge runtimes. Track internal packages on their default branch. Refresh from master on every build, commit lockfile changes and recheck before merging.
 
-Default to strongly typed languages with fast compilers as an agent harness: use Go for backend services, control planes, and CLIs, and TypeScript for web UIs and JavaScript-runtime edge surfaces — avoid untyped JavaScript.
+**Real intelligence, never fake AI:** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../system1-decisions/SKILL.md) or frontier reasoning. If the engine is unavailable, report the gap. Reviewers treat fake intelligence as a blocker.
 
-**Real intelligence, never fake AI:** When a product promises AI judgment, coaching, classification, game play or semantic understanding, back it with a genuine domain engine (such as KataGo for Go), calibrated [System 1 decision models](../system1-decisions/SKILL.md) or System 2 frontier reasoning. Never ship hardcoded if/else heuristics, canned phrase lists or toy rule-bots posing as a coach, opponent or classifier, not even as a placeholder. If the real engine or model is unavailable, report the gap instead of a pretend one. Blind review and the Bitter-Lesson close-out treat fake intelligence as a blocker.
-
-Every production release cuts a semantic version (`vX.Y.Z`), updates a concise technical changelog, and drafts clear user-facing release notes automatically.
+For portfolio health, use live evidence from Panopticon and calibrated decision models. Trace a flagged failure to the affected product.
 
 Use `intent-changed` to build, `reality-drift` to repair a discrepancy or `simulacra` for a read-only walkthrough. Keep the receipt and link `/#runs/<id>`.
 
 As Direct Lead, build in the first sandbox. Use native subagents for parallel work and Tear for stateful or protocol invariants. Share live previews and progress. Keep working while genuine owner decisions are open.
 
-[Review](../verify/SKILL.md) each changed candidate independently. A vote chooses a direction. A pass verifies a candidate. Neither authorizes release. Show the live revision, evidence and gaps.
+[Review](../verify/SKILL.md) each changed candidate independently. A vote chooses a direction. A pass verifies a candidate. Neither authorizes release. Show the live revision, evidence and gaps. Automate a semantic tag (`vX.Y.Z`), technical changelog and plain-language notes for every production release.
 
 **Ship-Then-Remediate:** Once authorized, ship working code with zero blockers promptly. Automatically dispatch actionable nits as follow-up work immediately after release, with screenshots and specific fixes.

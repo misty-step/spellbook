@@ -190,18 +190,19 @@ html:not([data-js]) [data-copy-command] { visibility: hidden; }
   .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* The always-on core & misty-check terminal preview. */
+/* The always-on core rules. */
 .core-figure { display: grid; gap: var(--space-sm); min-inline-size: 0; }
 .core-figure > pre.core-code { white-space: pre-wrap; overflow-wrap: anywhere; }
-.core-figure > pre.check-sample { white-space: pre-wrap; overflow-wrap: anywhere; font-size: calc(var(--label-size) * 0.95); line-height: 1.55; }
 .core-figure > figcaption { color: var(--muted); font: var(--type-label); letter-spacing: var(--label-tracking); }
 
 /* Install tabs */
 .install { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
-.install-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+/* Size the shared row to the longest tab, keeping inactive panels inert. */
+.install-panel[hidden] { display: grid !important; visibility: hidden; }
+.install-panel { grid-area: 2 / 1; align-content: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .install-command { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-sm); }
 .install-command > pre { flex: 1 1 16rem; min-inline-size: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.install-command > .copy { flex: none; }
+.install-command > .copy { flex: none; min-inline-size: 6rem; }
 .install-note { color: var(--muted); font: var(--type-label); letter-spacing: var(--label-tracking); }
 
 .home-close { justify-items: start; gap: var(--space-md); padding-block-start: var(--space-section); border-block-start: 1px solid var(--border); margin-block-start: var(--space-section); }
