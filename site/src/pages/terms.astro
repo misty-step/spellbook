@@ -1,0 +1,26 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { blobUrl } from '../lib/release.mjs';
+---
+<LegalLayout
+  title="Terms of Service"
+  updated="December 20, 2026"
+  description="Misty Step runs Spellbook’s public documentation and agent skills catalog. By using this website, you agree to these terms. The open-source software has its own license."
+>
+  <p slot="contact">Questions? Email <a class="sp-link" href="mailto:hello@mistystep.io">hello@mistystep.io</a>.</p>
+
+  <h2>Acceptable use</h2>
+  <p>You can browse, search and download skills without an account. Use the site lawfully. Don’t interfere with other readers, bypass rate limits, spread malware or submit material you have no right to share. See our <a class="sp-link" href="/privacy/">Privacy Policy</a> for how we handle your data.</p>
+
+  <h2>Ownership and open source</h2>
+  <p>Misty Step and contributors retain their rights in the site and its content. The <a class="sp-link" href={blobUrl('LICENSE')} target="_blank" rel="noopener noreferrer">MIT License</a> governs Spellbook’s open-source software and accompanying documentation. You can use, modify and share it. Include the copyright and permission notices in copies or substantial portions. Third-party materials keep their own licenses.</p>
+
+  <h2>Before you run a skill</h2>
+  <p>We provide the site and its recommendations “as is,” without warranties of accuracy, availability or fitness for your task. Review skills and commands before you give an agent access to your files or tools.</p>
+
+  <h2>Limits on liability</h2>
+  <p>To the extent the law allows, Misty Step isn’t liable for loss of data or profits, or for indirect, incidental or consequential damages arising from your use of the site.</p>
+
+  <h2>Governing law</h2>
+  <p>The laws of the State of Tennessee, USA, govern these terms, without regard to conflict of law rules.</p>
+</LegalLayout>

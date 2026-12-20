@@ -363,5 +363,7 @@ export const publicRoutes = (graph) => [
   '/library/',
   ...TOOL_SCRIPTS.map((tool) => tool.url),
   '/search/',
+  '/privacy/',
+  '/terms/',
   ...graph.documents.map((doc) => doc.url),
 ];

@@ -312,6 +312,14 @@ async function main() {
     expect(!/\bpresets?\b/i.test(visible), `${file}: role presets were removed; page still mentions them`);
   }
 
+  const footer = files.get('index.html')?.toString('utf8').match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  for (const [slug, title] of [['privacy', 'Privacy Policy'], ['terms', 'Terms of Service']]) {
+    expect(footer?.includes(`href="/${slug}/">${title}</a>`), `Footer must link to ${title}`);
+    const main = required(`${slug}/index.html`)?.toString('utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    expect(main?.includes(title) && main.includes('mailto:hello@mistystep.io'), `${title} must render with a contact link`);
+    expect(main?.includes(slug === 'privacy' ? '30 days' : 'State of Tennessee, USA'), `${title} is missing its studio commitment`);
+  }
+
   const notFound = required('404.html')?.toString('utf8');
   if (notFound) {
     expect(/404|not found/i.test(notFound), '404.html: must explain the missing page');
@@ -375,7 +383,7 @@ async function main() {
     expect(!sitemapURLs.has(location), `sitemap.xml: duplicate sitemap URL ${location}`);
     sitemapURLs.add(location);
   }
-  for (const url of ['/', '/library/', ...TOOL_SCRIPTS.map((tool) => tool.url), '/philosophy/', ...byURL.keys()]) {
+  for (const url of ['/', '/library/', '/privacy/', '/terms/', ...TOOL_SCRIPTS.map((tool) => tool.url), '/philosophy/', ...byURL.keys()]) {
     expect(sitemapURLs.has(`${origin}${url}`), `sitemap.xml: missing canonical route ${url}`);
   }
 

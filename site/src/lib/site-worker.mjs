@@ -213,6 +213,12 @@ export function createWorker({ index, version, sendSentry = fetch }) {
         headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       });
     }
+    // Serve the published short URLs directly despite force-trailing-slash on assets.
+    if (pathname === '/privacy' || pathname === '/terms') {
+      const url = new URL(request.url);
+      url.pathname += '/';
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     // Relative links in raw Markdown use the repository name. Serve the HTML template as text.
     if (pathname === '/source/skills/design-extract/canvas/index.html') {
       return env.ASSETS.fetch(new Request(new URL(pathname + '.txt', request.url), request));

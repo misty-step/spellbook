@@ -89,6 +89,7 @@ body { --masthead-size: 72px; }
 .site-foot-release { grid-column: 1 / span 5; }
 .site-foot-release :is(code, .site-foot-version) { font: var(--type-mono); letter-spacing: var(--mono-tracking); }
 .site-foot-links { grid-column: 7 / -1; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; align-content: start; gap: 0 var(--space-lg); }
+.legal-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .site-foot-links a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); text-decoration: none; }
 
 /* ---- Index pages: one headline, one sentence, then the page's task ---- */

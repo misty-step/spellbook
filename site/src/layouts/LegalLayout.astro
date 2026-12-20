@@ -1,0 +1,36 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import HeadlineText from '../components/HeadlineText.astro';
+const { title, description, updated } = Astro.props;
+---
+<SiteLayout title={title} description={description}>
+  <article class="frame tool legal">
+    <header class="tool-panel">
+      <h1 class="page-title"><HeadlineText text={title} stop /></h1>
+      <p class="status">Last updated {updated}</p>
+      <p class="lede">{description}</p>
+      <slot name="contact" />
+    </header>
+    <div class="prose"><slot /></div>
+  </article>
+</SiteLayout>
+
+<style>
+  .legal { max-inline-size: 72rem; }
+  .legal header { max-inline-size: 22em; }
+  .legal .prose { max-inline-size: 36em; }
+  .legal :global(h2) {
+    font-size: calc(var(--title-size) * 1.25);
+    text-wrap: balance;
+    margin-block-end: var(--space-sm);
+  }
+  .legal .prose :global(h2) {
+    margin-block: var(--space-lg) var(--space-sm);
+    padding-block-start: var(--space-md);
+  }
+  .legal .prose :global(h2:first-child) { margin-block-start: 0; }
+  @media (max-width: 1020px) {
+    .legal { max-inline-size: 40em; gap: var(--space-lg); padding-block-start: var(--space-lg); }
+    .legal header { max-inline-size: none; }
+  }
+</style>

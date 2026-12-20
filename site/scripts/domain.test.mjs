@@ -190,6 +190,11 @@ function suite(label, load) {
     assert.equal(page.status, 200);
     assert.equal(await page.text(), 'asset /library/skills/verify/');
     assert.deepEqual(store.seen, ['/library/skills/verify/']);
+    for (const path of ['/privacy', '/terms']) {
+      const legal = await worker.fetch(new Request(SPELLBOOK + path), env(store));
+      assert.equal(legal.status, 200);
+      assert.equal(await legal.text(), `asset ${path}/`);
+    }
     const missing = await call(worker, `${SPELLBOOK}/api/nope`);
     assert.equal(missing.status, 404);
     assert.deepEqual(await missing.json(), { degraded: true, reason: 'not_found', results: [] });

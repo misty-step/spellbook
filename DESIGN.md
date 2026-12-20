@@ -21,3 +21,7 @@ The first viewport has one obvious action. Remove the full-height sales hero, re
 | Selection | Start a working set from a task or a skill | The chosen skills and the command as the set changes |
 
 Choose one direction per arm. Compare them as working pages at equal size. Each supports the complete journey. Vary hierarchy and interaction, preserving brand identity and truthful content. Desktop and phone should both feel designed for reading. One drawn icon cycles System, Light and Dark with live OS sync and no flash. Honor reduced motion. Use plain action labels, visible keyboard focus and inline feedback. No modal inspectors.
+
+## Legal pages
+
+Readers deciding what to submit or reuse need the answer before the fine print. Keep the summary and contact alongside the ruled reading column, first on phones. Pair both legal links in the footer.
