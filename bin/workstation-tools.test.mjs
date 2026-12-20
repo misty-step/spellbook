@@ -13,6 +13,7 @@ const NB3 = path.join(BIN_DIR, 'nano-banana-3');
 const GD1 = path.join(BIN_DIR, 'gemini-decision-1');
 const VD = path.join(BIN_DIR, 'voice-distill');
 const TTS = path.join(BIN_DIR, 'openrouter-tts');
+const MIX = path.join(BIN_DIR, 'audio-mix');
 const tmpDirs = [];
 
 function makeTmp() {
@@ -49,7 +50,7 @@ function run(bin, args, opts = {}) {
 }
 
 test('all standalone workstation CLIs are directly executable and respond to --help', async () => {
-  for (const bin of [NB3, GD1, VD, TTS]) {
+  for (const bin of [NB3, GD1, VD, TTS, MIX]) {
     const res = await run(bin, ['--help']);
     assert.equal(res.status, 0, `${bin} --help failed: ${res.stderr}`);
     assert.match(res.stdout, /Usage:/);
@@ -1365,4 +1366,109 @@ test('gemini-decision-1 prefers OPENROUTER_DECISIONS_API_KEY, fails closed namin
   assert.equal(openrouterKey({ OPENROUTER_DECISIONS_API_KEY: 'a', OPENROUTER_API_KEY: 'b' }), 'a');
   assert.equal(openrouterKey({ OPENROUTER_API_KEY: 'b' }), 'b');
   assert.equal(openrouterKey({}), null);
+});
+
+test('openrouter-tts sends a directed script once, then timestamps the actual saved take', async (t) => {
+  const dir = makeTmp();
+  const audio = path.join(dir, 'voice.wav');
+  const times = path.join(dir, 'words.json');
+  const words = [{ word: 'Ready?', start: 0.1, end: 0.4 }, { word: 'Go!', start: 0.6, end: 0.9 }];
+  const script = '[curious] Ready?\nGo!';
+  const requests = [];
+  let response = { words };
+  const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const data = Buffer.concat(chunks);
+    requests.push({ url: req.url, data, headers: req.headers });
+    if (req.url.endsWith('/speech')) {
+      res.writeHead(200, { 'Content-Type': 'audio/pcm;rate=24000;channels=1' });
+      res.end(Buffer.alloc(48000, 7));
+    } else res.end(JSON.stringify(response));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const env = { ...TTS_ENV, OPENROUTER_SPEECH_URL: `http://127.0.0.1:${server.address().port}/api/v1/audio/speech` };
+  const args = ['--text-file', '-', '--out', audio, '--word-timestamps', times,
+    '--style', '5%', '--similarity', '0.8', '--stability', '60%', '--json'];
+  const invoke = (...extra) => run(TTS, [...args, ...extra], { env, input: script });
+  const plan = JSON.parse((await invoke('--dry-run')).stdout);
+  assert.deepEqual(plan.voice_settings, { style: 0.05, similarity_boost: 0.8, stability: 0.6 });
+  assert.deepEqual(plan.cascade.map(p => p.model), [STUDIO[0]]);
+  assert.equal(fs.existsSync(times), false);
+  const result = await invoke();
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(requests.map(r => r.url), ['/api/v1/audio/speech', '/api/v1/audio/transcriptions']);
+  const body = JSON.parse(requests[0].data);
+  assert.equal(body.input, script);
+  assert.deepEqual(body.provider.options.elevenlabs.voice_settings, plan.voice_settings);
+  const form = await new Response(requests[1].data, { headers: requests[1].headers }).formData();
+  assert.equal(form.get('model'), 'elevenlabs/scribe-v2');
+  assert.equal(form.get('response_format'), 'verbose_json');
+  assert.equal(form.get('timestamp_granularities[]'), 'word');
+  assert.deepEqual(Buffer.from(await form.get('file').arrayBuffer()), fs.readFileSync(audio));
+  assert.deepEqual(JSON.parse(fs.readFileSync(times)), { words, sha256: JSON.parse(result.stdout).sha256 });
+
+  response = { words: [{ word: 'bad', start: 1, end: 0 }] };
+  const failed = await invoke('--word-timestamps', times + '.bad');
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /audio saved.*invalid word timestamps/);
+  assert.equal(fs.existsSync(times + '.bad'), false);
+  assert.equal(requests.length, 4, 'alignment failure must not trigger resynthesis');
+});
+
+test('openrouter-tts rejects bad direction and conflicting paths before spending', async () => {
+  await withSpeechServer(() => ({ bytes: MP3 }), async (env, requests) => {
+    const out = path.join(makeTmp(), 'take.wav');
+    for (const flags of [['--style', '101%'], ['--stability', '-1'], ['--similarity', 'NaN'],
+      ['--style', '0', '--model', 'deepgram/aura-2'], ['--word-timestamps', out]]) {
+      const r = await run(TTS, ['--text', 'Hello', '--out', out, ...flags], { env });
+      assert.equal(r.status, 2, r.stderr);
+    }
+    assert.equal(requests.length, 0);
+  });
+});
+
+async function ffmpeg(...args) {
+  const r = await run('ffmpeg', ['-nostdin', '-hide_banner', ...args]);
+  assert.equal(r.status, 0, r.stderr);
+  return r.stderr;
+}
+
+test('audio-mix retains speech dynamics, catches a Foley transient and follows the bed onsets', async () => {
+  const dir = makeTmp();
+  const [voice, music, fx, out, grid] = ['voice.wav', 'music.wav', 'fx.wav', 'out.wav', 'beats.json'].map(f => path.join(dir, f));
+  await ffmpeg('-f', 'lavfi', '-i', "flite=text='Here come the invoices that you missed. Find them all in seconds. Leave the desk and head home early.':voice=slt,aloop=loop=-1:size=999999,volume='if(lt(mod(t,16),8),0.5,1)':eval=frame", '-t', '32', voice);
+  await ffmpeg('-f', 'lavfi', '-i', "aevalsrc='0.1*sin(2*PI*440*t)*if(lt(mod(t,60/128),0.06),1,0.12)':d=34", music);
+  await ffmpeg('-f', 'lavfi', '-i', "aevalsrc='if(lt(t,0.02),sin(2*PI*1200*t),0)':d=1,adelay=10000", fx);
+  const r = await run(MIX, ['--voice', voice, '--music', music, '--foley', fx, '--out', out, '--beats', grid]);
+  assert.equal(r.status, 0, r.stderr);
+  const log = await ffmpeg('-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-');
+  const summary = log.split('Summary:').at(-1);
+  const lufs = +summary.match(/I:\s*([\d.-]+)/)[1];
+  const lra = +summary.match(/LRA:\s*([\d.-]+)/)[1];
+  const peak = +summary.match(/Peak:\s*([\d.-]+)/)[1];
+  assert.ok(Math.abs(lufs + 14) <= 0.3 && lra >= 3.5 && lra <= 8, summary);
+  assert.ok(peak >= -1.3 && peak <= -1, summary);
+  const { onsets, beats } = JSON.parse(fs.readFileSync(grid));
+  for (const track of [onsets, beats]) {
+    assert.equal(track.length, 73);
+    track.forEach((time, i) => assert.ok(Math.abs(time - i * 60 / 128) < 0.011, `pulse ${i} at ${time}s`));
+  }
+});
+
+test('audio-mix ducks music by 3–6 dB under voice and releases into silence', async () => {
+  const dir = makeTmp();
+  const [voice, music, out] = ['voice.wav', 'bed.wav', 'out.wav'].map(f => path.join(dir, f));
+  await ffmpeg('-f', 'lavfi', '-i', 'sine=f=600:d=4,adelay=3000,apad=pad_dur=3', voice);
+  await ffmpeg('-f', 'lavfi', '-i', 'sine=f=2000:d=10', music);
+  const r = await run(MIX, ['--voice', voice, '--music', music, '--out', out]);
+  assert.equal(r.status, 0, r.stderr);
+  const [before, during, after] = await Promise.all([1, 4, 8].map(async second => {
+    const log = await ffmpeg('-ss', String(second), '-t', '1', '-i', out, '-af',
+      'bandpass=f=2000:width_type=h:w=20,volumedetect', '-f', 'null', '-');
+    return +log.match(/mean_volume: ([\d.-]+)/)[1];
+  }));
+  assert.ok(before - during >= 3 && before - during <= 6, JSON.stringify({ before, during }));
+  assert.ok(Math.abs(before - after) < 0.2);
 });

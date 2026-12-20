@@ -11,7 +11,8 @@
     "gemini-decision-2": "./bin/gemini-decision-1",
     "gemini-decision-1": "./bin/gemini-decision-1",
     "voice-distill": "./bin/voice-distill",
-    "openrouter-tts": "./bin/openrouter-tts"
+    "openrouter-tts": "./bin/openrouter-tts",
+    "audio-mix": "./bin/audio-mix"
   },
   "license": "MIT",
   "repository": {

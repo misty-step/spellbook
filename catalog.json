@@ -139,10 +139,10 @@
     },
     {
       "name": "video-craft",
-      "description": "Make a product launch video, promo or teaser that feels human-edited. Use to pair real product footage with frontier video models, cut picture and sound as one flow, and pass each render through a blind audio-and-video critique before release.",
+      "description": "Make a product launch film, teaser or paid video ad. Write the spoken hook, lock the voice and beat grid, choreograph real product proof in Remotion and gate release on blind audio-and-video review.",
       "path": "skills/video-craft/SKILL.md",
-      "sha256": "3b9ea866a400a8ee948f4354674284094726fab74a8487b278c6cc2f86773fef",
-      "bytes": 2626,
+      "sha256": "2ac6633758fc2687d228c44558266610849afc82a72ac46c1f63396d34df5cac",
+      "bytes": 3439,
       "category": "design"
     }
   ]

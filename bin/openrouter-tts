@@ -48,6 +48,12 @@ Options:
   --fallbacks <csv>       Explicit ordered fallback models (replaces the profile cascade; "none" for no fallback)
   --voice <name>          Voice for the primary model's provider family (other families keep their defaults:
                           elevenlabs George, fish-audio omitted, gemini Charon, kokoro am_michael, deepgram aura-2-thalia-en)
+  --style <0..1>          ElevenLabs direction (try 0–10% style, 50–65% stability, 75–82% similarity).
+  --stability <0..1>      Fractions or explicit percentages. Setting any control limits fallback to ElevenLabs.
+  --similarity <0..1>     Use --model elevenlabs/eleven-v4 --fallbacks none for one directed request.
+                          Inline tags like [curious] stay in the script. Send the whole read, not sentences.
+  --word-timestamps <path>  Transcribe the saved take via OpenRouter Scribe v2 (extra paid request, needs
+                          transcription access). Writes a new JSON file with words [{word,start,end}] in seconds.
   --format <mp3|wav|pcm>  Requested format (default: from --out extension, else mp3). wav works on every route:
                           providers without wav are asked for pcm and wrapped locally. mp3 falls back to wav on Gemini.
   --wrap-pcm              Wrap raw PCM responses in a 44-byte RIFF/WAVE header even when --out is not .wav
@@ -112,7 +118,14 @@ function parseArgs(argv, env = process.env) {
     else if (a === '--out') o.out = next();
     else if (a === '--profile') o.profile = next().toLowerCase();
     else if (a === '--model') { o.model = next(); o.seenSlugs.push(o.model); }
-    else if (a === '--voice') o.voice = next();
+    else if (a === '--word-timestamps') o.timestamps = next();
+    else if (['--style', '--stability', '--similarity'].includes(a)) {
+      const raw = next();
+      const value = raw.endsWith('%') ? Number(raw.slice(0, -1)) / 100 : Number(raw);
+      if (!/^(?:\d+\.?\d*|\.\d+)%?$/.test(raw) || value > 1) throw usageError(`${a} expects 0..1 or 0%..100%`);
+      o.settings ??= {};
+      o.settings[a === '--similarity' ? 'similarity_boost' : a.slice(2)] = value;
+    } else if (a === '--voice') o.voice = next();
     else if (a === '--format') o.format = next().toLowerCase();
     else if (a === '--fallbacks') { o.fallbacks = csv(next()); o.seenSlugs.push(...o.fallbacks); }
     else throw usageError(`unknown argument: ${a}`);
@@ -142,6 +155,7 @@ function planFor(model, opts, primaryFamily) {
   const voice = opts.voice && family.id === primaryFamily.id ? opts.voice : family.voice;
   const { send, substituted } = wireFormat(opts.format, family);
   const body = { model, input: opts.text, ...(voice ? { voice } : {}), response_format: send };
+  if (opts.settings) body.provider = { options: { elevenlabs: { voice_settings: opts.settings } } };
   return { model, family: family.id, voice: voice || null, response_format: send, format_substituted: substituted, body };
 }
 
@@ -213,6 +227,26 @@ async function speak(plan, endpoint, key) {
   return { status: res.status, contentType, bytes };
 }
 
+// Speech returns audio only. Align that exact take, never a second read or a WPM estimate.
+async function transcribe(endpoint, key, audio, format) {
+  const form = new FormData();
+  form.set('model', 'elevenlabs/scribe-v2');
+  form.set('response_format', 'verbose_json');
+  form.set('timestamp_granularities[]', 'word');
+  form.set('file', new Blob([audio], { type: format === 'mp3' ? 'audio/mpeg' : 'audio/wav' }), `take.${format}`);
+  const res = await fetch(new URL('transcriptions', endpoint), {
+    method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: form, signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`transcription HTTP ${res.status}`);
+  const { words } = await res.json();
+  if (!Array.isArray(words) || !words.length) throw new Error('missing word timestamps');
+  return words.map(({ word, start, end }, i) => {
+    if (typeof word !== 'string' || !word.trim() || !Number.isFinite(start) || !Number.isFinite(end)
+        || start < 0 || end <= start || (i && start < words[i - 1].start)) throw new Error('invalid word timestamps');
+    return { word, start, end };
+  });
+}
+
 function readText(opts) {
   if (opts.text !== undefined && opts.textFile !== undefined) throw usageError('pass --text or --text-file, not both');
   if (opts.textFile !== undefined) {
@@ -248,7 +282,14 @@ async function main() {
   const cascade = buildCascade(opts);
   if (cascade.length === 0) throw usageError('no models to try: --fallbacks none needs --model');
   const primaryFamily = familyOf(cascade[0]);
-  const plans = cascade.map((m) => planFor(m, opts, primaryFamily));
+  if (opts.settings && primaryFamily.id !== 'elevenlabs') throw usageError('voice settings require an ElevenLabs primary');
+  const models = opts.settings ? cascade.filter((m) => familyOf(m).id === 'elevenlabs') : cascade;
+  const timestamps = opts.timestamps && path.resolve(opts.timestamps);
+  if (timestamps && !opts.dryRun) {
+    if (timestamps === path.resolve(opts.out) || fs.existsSync(timestamps)) throw usageError('--word-timestamps needs a new, separate file');
+    fs.mkdirSync(path.dirname(timestamps), { recursive: true });
+  }
+  const plans = models.map((m) => planFor(m, opts, primaryFamily));
   const endpoint = process.env.OPENROUTER_SPEECH_URL || SPEECH_URL;
   const wrapWanted = opts.wrapPcm || opts.format === 'wav' || outExt === 'wav';
 
@@ -257,9 +298,11 @@ async function main() {
     return emit(opts, {
       schema: 'spellbook.openrouter-tts.plan/v1', status: 'dry_run', profile: opts.profile, endpoint, requested_format: opts.format,
       wrap_pcm_as_wav: wrapWanted, out: opts.out ? path.resolve(opts.out) : null, input_chars: opts.text.length,
+      ...(opts.settings && { voice_settings: opts.settings }),
+      ...(timestamps && { word_timestamps: timestamps, transcription_model: 'elevenlabs/scribe-v2' }),
       key_env: KEY_ENVS.find((k) => process.env[k]) || null,
       phonetic: opts.phonetic, source_text: sourceText, spoken_text: opts.text, substitutions: pronunciation.substitutions, cascade: steps,
-    }, `DRY RUN profile=${opts.profile} format=${opts.format} chars=${opts.text.length}${pronunciation.substitutions.length ? ` phonetic=${pronunciation.substitutions.map((x) => `${x.from}->${x.to}`).join(',')}` : ''} cascade: ${steps.map((s) => `${s.model}[${s.response_format}${s.voice ? `,${s.voice}` : ''}]`).join(' -> ')}`);
+    }, `DRY RUN profile=${opts.profile} format=${opts.format} chars=${opts.text.length}${timestamps ? ' + paid Scribe v2 transcription' : ''}${pronunciation.substitutions.length ? ` phonetic=${pronunciation.substitutions.map((x) => `${x.from}->${x.to}`).join(',')}` : ''} cascade: ${steps.map((s) => `${s.model}[${s.response_format}${s.voice ? `,${s.voice}` : ''}]`).join(' -> ')}`);
   }
   const key = resolveKey();
   if (!key) throw Object.assign(new Error('missing OPENROUTER_TTS_API_KEY: set the scoped OPENROUTER_TTS_API_KEY (OPENROUTER_API_KEY is used only as an explicit fallback)'), { code: 1 });
@@ -286,7 +329,17 @@ async function main() {
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, audio);
       const sha256 = crypto.createHash('sha256').update(audio).digest('hex');
+      if (timestamps) {
+        try {
+          const raw = pcm && !wrapped;
+          const words = await transcribe(endpoint, key, raw ? wrapPcm(audio, pcm.rate, pcm.channels) : audio, raw ? 'wav' : format);
+          fs.writeFileSync(timestamps, redact(JSON.stringify({ sha256, words }, null, 2)) + '\n', { flag: 'wx' });
+        } catch (err) {
+          throw new Error(`audio saved at ${outPath}; word timestamps failed: ${err.message}`);
+        }
+      }
       const result = {
+        ...(timestamps && { word_timestamps: timestamps }),
         schema: 'spellbook.openrouter-tts/v1', ok: true, profile: opts.profile, model: plan.model, voice: plan.voice,
         requested_format: opts.format, format, content_type: reply.contentType, wrapped_pcm: wrapped,
         ...(pcm ? { sample_rate: pcm.rate, channels: pcm.channels } : {}),

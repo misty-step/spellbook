@@ -41,7 +41,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `nano-banana-3` | Earned bespoke images with spend caps |
   | `animation-direction` | Plan a scene, stage contact and run a motion test |
   | `animation-review` | Compare takes and find the first broken frame |
-  | `video-craft` | Launch videos and promos that pair real product footage with frontier video models, cut as one flow and pass a blind audio-and-video critique |
+  | `video-craft` | Write the spoken hook, time real product proof to the audio and test the finished film blind |
   | `verify` | Independent proof, native audio-and-video review, interaction stability, release watch and security review |
   | `eval-engineering` | Evals, paired experiments, harness experiments |
   | `reflect` | Session retros, recurring failures, repository feedback and taste from history |
@@ -51,7 +51,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
 - Browser and comparison tools — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes) and [`arena.mjs`](skills/design-exploration/scripts/arena.mjs).
-- Standalone workstation CLIs ([`bin/`](bin/)) — zero-dependency Node executables (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`) that run directly on `PATH` without Overmind CLI.
+- Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).
 - [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and why `verify` is one goal instead of a checklist.
@@ -77,7 +77,7 @@ The plugin keeps its original `mistystack@mistystack` identifier: Claude Code ke
 
 ### Standalone workstation tools (`workstation-v1`)
 
-Install the standalone CLIs (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`) onto `PATH` in `workstation-v1` (Node 22+, zero external dependencies):
+Install the standalone CLIs (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) onto `PATH` in `workstation-v1` (Node 22+; audio-mix also needs FFmpeg):
 
 ```sh
 # Option 1: install from this checkout onto global PATH
@@ -95,6 +95,10 @@ gemini-decision-2 --boundary proof --mode dry-run --json
 voice-distill --transcript - --check-tts --json <<< "Send the brief after review."
 openrouter-tts --text "Welcome to the library." --out brief.mp3 --dry-run --json
 ```
+
+For a launch read, follow [video craft](skills/video-craft/SKILL.md). Send one complete script including any inline direction. Voice settings limit the cascade to ElevenLabs. Optional `--word-timestamps words.json` sends the rendered audio to [Scribe v2](https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/) for a separate, billable transcription. Confirm access and spend first. If alignment fails, keep the saved take.
+
+Mix aligned stems with `audio-mix --voice voice.wav --music bed.wav --foley clicks.wav --out master.wav --beats grid.json`. Music, pre-balanced Foley and timing output are optional. Use fresh output paths. The JSON report measures the finished WAV; the grid estimates a steady pulse in seconds, not guaranteed downbeats. The speech test uses FFmpeg built with libflite.
 
 Both `gemini-decision-2` and the compatible `gemini-decision-1` command default to `google/gemini-decision-2` for text and screenshots. Use `--model liquid/d1.3-ultra`, `--model cloudflare/clef-2` or a versioned `typesafe/jev-*` slug for supported inputs. The [calibrated checks](skills/system1-decisions/references/api.md) stay on their fitted model.
 

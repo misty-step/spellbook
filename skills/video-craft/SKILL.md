@@ -1,27 +1,41 @@
 ---
 name: video-craft
-description: "Make a product launch video, promo or teaser that feels human-edited. Use to pair real product footage with frontier video models, cut picture and sound as one flow, and pass each render through a blind audio-and-video critique before release."
+description: "Make a product launch film, teaser or paid video ad. Write the spoken hook, lock the voice and beat grid, choreograph real product proof in Remotion and gate release on blind audio-and-video review."
 category: design
 ---
 
 # Video craft
 
-What should a stranger feel and remember after one viewing, sound on or off?
+Who is watching, what are they trying to finish, and what would they have to see in three seconds to believe you?
 
-## Start from the real product
+## Say it first
 
-Record the product doing real work at native resolution. Let generated footage carry mood, place and transitions around that truth. Never let it stand in for the interface. Choose a frontier model per shot, such as fal.ai Kling 4.5 Preview (`kling/v4.5-preview`), Seedance 2.6 (`bytedance/seedance-2.6`), Muse Video 2 (`meta/muse-video-2`) or Veo 3.1. Check the live model page for the current endpoint, inputs and price before you spend. Give narration a real performance: a recorded voice, or [voice-distill](../../bin/voice-distill) and [openrouter-tts](../../bin/openrouter-tts) checked by ear for emphasis and breath.
+Write the line a customer would say to a colleague. Read it aloud at ~145 words per minute (25–30 seconds: 60–75 words max). Cut internal names, specs and roadmap language. Show a problem, prove one change, ask for one action.
 
-## Cut for flow
+At **0.0s** lock three things together: the real artifact already moving, a 5–7 word caption and the opening spoken line verbatim. “Find every unpaid invoice in seconds” starts on unpaid invoices coming into view. No logo preamble.
 
-1. Hook within two seconds with an unmistakable image of the product at work, motion already underway.
-2. Give each shot one idea. Change the beat where the viewer's understanding changes. Land picture and music on the same downbeat.
-3. Carry momentum across every cut. Match direction of travel and eye-line. Lead into a shot with its sound (J-cut); let sound trail to let a moment land (L-cut). Leave a breath of silence before the payoff.
-4. Hold the interface long enough to read. Show the result, then the name.
-5. Mix for laptop and phone speakers: voice clear over music, steady loudness, captions for muted autoplay.
+## Lock sound before animating a frame
 
-Open [relevant work in the reference library](../design/references/exemplars.md) and name the editorial decision you are borrowing, such as a cut point, a sound bridge or a pacing curve. Use [animation review](../animation-review/SKILL.md) to find the first broken frame in a generated shot.
+For up to 60 seconds, perform the entire script in **one continuous take**. Direct a human guide for speech-to-speech or try a neutral studio read (style 0–10%, stability 50–65%, similarity 75–82%). Use a natural inline cue like `[curious]` only where the intention turns. Listen for breath, stress and pronunciation. Rewrite and reread the whole thing; never splice sentences.
 
-## Blind critique before release
+```sh
+openrouter-tts --text-file script.txt --out voice.wav --model elevenlabs/eleven-v4 --fallbacks none \
+  --style 0.05 --stability 0.6 --similarity 0.8 --word-timestamps words.json
+audio-mix --voice voice.wav --music bed.wav --out mix.wav --beats beats.json
+```
 
-Every candidate render passes an isolated blind critique by `gpt-6.3-astra` before publication. Give a fresh session only the rendered MP4, so it perceives picture and sound together, plus the audience and the one thing they should take away. Keep prompts, model names and your intentions out. Ask what it understood at two seconds, where attention dropped, which cut or sound jarred and whether the product looked real. Repair the earliest break and send the new render to a fresh critique. Save each render, critique and decision with the project. Without `gpt-6.3-astra`, hold publication and say so.
+[Word timing](../../bin/openrouter-tts) adds a paid transcription. Check words against the take and restore caption spelling. Tap through the [music onsets](../../bin/audio-mix); correct the beat grid by ear. Mark the stressed word and downbeat for each reveal. Lock both maps before picture.
+
+## Move the eye, not the whole browser
+
+Compose native product captures or DOM recordings in Remotion or an equivalent motion-design tool. Use Stageshow-style framing: one consistent stage, a spring cursor glide to the action, auto-zoom into the proof, then settle so the result reads. Never generate UI with diffusion or intercut static full-screen recordings with unrelated AI B-roll.
+
+Cut every 1.5–2s through the hook, then hold each proof 3–4s. Preserve eye-line. Lead with the next sound by 12–24 frames (J-cut); let the previous sound trail across the change (L-cut). Peak tactile UI Foley 2–4 frames before contact cuts. Keep captions clear of proof and platform controls; watch muted in a 9:16 crop.
+
+Master the final mix including Foley. Duck music 3–6 dB under speech. Aim for −14 LUFS integrated, −1.0 dBTP ceiling and 4–8 LU loudness range. Listen on phone and laptop. If flat, fix the performance or balance rather than squeezing it further.
+
+## Blind release gate
+
+Give an isolated, fresh `gpt-6.3-astra` session only the final MP4, audience and intended takeaway. Require native playback with sound, not frames or a transcript. Ask what landed in three seconds, the first timestamp that broke attention and a 1–10 score for each: **Vocal Naturalness**, **Copy Persuasion**, **Cut Rhythm & Mix**, **Proof Legibility**.
+
+Any score below **8.5/10** rejects the cut. Never average away a miss. Repair the earliest break, recut and repeat blind with a fresh reviewer. Save each render, critique and decision. No complete native review, no release.

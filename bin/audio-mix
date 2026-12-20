@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+'use strict';
+
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { parseArgs } = require('node:util');
+
+const usage = `Usage: audio-mix --voice take.wav [--music bed.wav] [--foley cues.wav] --out master.wav [--beats grid.json]
+  Align stems at zero; pad shorter stems with silence. Foley is pre-balanced against a -18 LUFS voice.
+  Outputs: new 48 kHz stereo WAV (-14 LUFS, -1 dBTP ceiling), measured JSON on stdout.
+  --beats writes onset and estimated beat times in seconds from music (otherwise voice).
+  No clear pulse? beats is empty. Check against the performance before cutting.
+  Requires FFmpeg with loudnorm and deesser. Use -h or --help for this message.`;
+
+function ffmpeg(...args) {
+  const r = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-nostats', '-y', ...args], { maxBuffer: 64 << 20 });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(r.stderr.toString().trim());
+  return r;
+}
+
+const stereo = 'aformat=sample_rates=48000:channel_layouts=stereo:sample_fmts=fltp';
+const clean = stereo + ',highpass=f=90,deesser=i=0.25:m=0.35';
+
+function measure(file, filters = stereo) {
+  const log = ffmpeg('-i', file, '-af', filters + ',loudnorm=I=-14:TP=-1:LRA=8:print_format=json', '-f', 'null', '-').stderr.toString();
+  const stats = JSON.parse(log.slice(log.lastIndexOf('{')));
+  const result = { lufs: +stats.input_i, true_peak_dbtp: +stats.input_tp, lra_lu: +stats.input_lra };
+  if (!Object.values(result).every(Number.isFinite)) throw new Error(`No measurable audio in ${file}; check silence or duration`);
+  return result;
+}
+
+function mix({ voice, music, foley }, file) {
+  const speech = measure(voice, clean);
+  const inputs = [voice, music, foley].filter(Boolean).flatMap(f => ['-i', f]);
+  // Compress only the voice, never duck the bed twice via a mix-bus compressor.
+  const dynamics = speech.lra_lu > 8 ? ',acompressor=threshold=0.05:ratio=1.5:attack=20:release=250' : '';
+  const graph = [`[0:a]${clean},volume=${-18 - speech.lufs}dB${dynamics}[v]`];
+  const stems = [];
+  if (music) {
+    // Limit the wet fraction, not the voice: even a fully closed sidechain leaves 55% (-5.2 dB).
+    graph.push('[v]asplit[vo][key]', '[key]apad[sc]',
+      `[1:a]${stereo},volume=${-28 - measure(music).lufs}dB[bed]`,
+      '[bed][sc]sidechaincompress=threshold=0.01:ratio=10:attack=10:release=350:detection=peak:mix=0.45[ducked]');
+    stems.push('[vo]', '[ducked]');
+  } else stems.push('[v]');
+  if (foley) {
+    graph.push(`[${stems.length}:a]${stereo}[fx]`);
+    stems.push('[fx]');
+  }
+  graph.push(`${stems.join('')}amix=inputs=${stems.length}:normalize=0:duration=longest`);
+  ffmpeg(...inputs, '-filter_complex', graph.join(';'), '-c:a', 'pcm_f32le', file);
+}
+
+function master(input, output) {
+  // Prefer constant gain: loudnorm's dynamic mode can flatten a short read.
+  let gain = -14 - measure(input).lufs;
+  let ceiling = -1.05;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    // Limit at 4x, compensate lookahead and meter the actual downsampled result.
+    const filter = stereo + `,volume=${gain}dB,aresample=192000,alimiter=limit=${10 ** (ceiling / 20)}:level=0:latency=1,aresample=48000`;
+    ffmpeg('-i', input, '-af', filter, '-c:a', 'pcm_s24le', output);
+    const measured = measure(output);
+    if (Math.abs(measured.lufs + 14) <= 0.2 && measured.true_peak_dbtp <= -1) return measured;
+    gain += -14 - measured.lufs;
+    ceiling -= Math.max(0, measured.true_peak_dbtp + 1.05);
+  }
+  throw new Error('Cannot reach -14 LUFS under -1 dBTP; rebalance the stems');
+}
+
+// 10 ms energy rises against the preceding 100 ms. Vote for a recurring
+// pulse in the 60–180 bpm range rather than assuming every onset is a beat.
+function grid(file) {
+  const pcm = ffmpeg('-i', file, '-ac', '1', '-ar', '8000', '-f', 's16le', '-').stdout;
+  const energy = [];
+  for (let i = 0; i + 160 <= pcm.length; i += 160) {
+    let sum = 0;
+    for (let j = i; j < i + 160; j += 2) sum += pcm.readInt16LE(j) ** 2;
+    energy.push(sum / 80);
+  }
+  const floor = energy.reduce((a, b) => Math.max(a, b), 0) * 0.001;
+  const hits = [];
+  let previous = 0;
+  for (const [i, level] of energy.entries()) {
+    if (level > Math.max(floor, previous * 0.25) && i - (hits.at(-1) ?? -10) >= 10) hits.push(i);
+    previous += level - (energy[i - 10] ?? 0);
+  }
+  const votes = new Map();
+  for (const [i, hit] of hits.entries()) {
+    for (let j = i + 1; j < hits.length && hits[j] - hit <= 100; j++) {
+      const lag = hits[j] - hit;
+      if (lag >= 33) votes.set(lag, (votes.get(lag) || 0) + 1);
+    }
+  }
+  const beats = [];
+  const [period, count] = [...votes].sort((a, b) => b[1] - a[1])[0] || [];
+  if (count >= Math.max(2, hits.length / 4)) {
+    // Re-anchor to transients; rounding a 128 bpm pulse to 470 ms drifts by frames.
+    const ticks = new Set(hits);
+    const nearby = t => [t, t - 1, t + 1, t - 2, t + 2].find(x => ticks.has(x));
+    const start = hits.find(t => nearby(t + period) !== undefined);
+    for (let t = start; t < energy.length; t += period) {
+      t = nearby(t) ?? t;
+      beats.push(t / 100);
+    }
+  }
+  return { onsets: hits.map(t => t / 100), beats };
+}
+
+function main() {
+  const file = { type: 'string' };
+  const { values: opts } = parseArgs({ options: {
+    voice: file, music: file, foley: file, out: file, beats: file, help: { type: 'boolean', short: 'h' },
+  } });
+  if (opts.help) return console.log(usage);
+  if (!opts.voice || !/\.wav$/i.test(opts.out || '')) throw new Error(usage);
+  for (const name of Object.keys(opts)) opts[name] = path.resolve(opts[name]);
+  for (const output of [opts.out, opts.beats].filter(Boolean)) {
+    if (fs.existsSync(output) || opts.out === opts.beats) throw new Error('Choose new, distinct output paths');
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'audio-mix-'));
+  try {
+    const premix = path.join(dir, 'mix.wav');
+    const wav = path.join(dir, 'master.wav');
+    mix(opts, premix);
+    const stats = master(premix, wav);
+    const timing = opts.beats && grid(opts.music || opts.voice);
+    fs.copyFileSync(wav, opts.out, fs.constants.COPYFILE_EXCL);
+    if (timing) fs.writeFileSync(opts.beats, JSON.stringify(timing) + '\n', { flag: 'wx' });
+    if (stats.lra_lu < 4 || stats.lra_lu > 8) console.error('Check delivery and balance: LRA outside 4–8 LU');
+    console.log(JSON.stringify({ out: opts.out, beats: opts.beats, ...stats }));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
