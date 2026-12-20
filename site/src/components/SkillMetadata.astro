@@ -5,6 +5,7 @@ const skill = document.skill;
 {skill && (
   <section class="skill-metadata" aria-label="Skill metadata">
     <dl>
+      <div><dt data-pagefind-ignore>Skill name</dt><dd><p><code class="sp-code-inline">{skill.name}</code></p></dd></div>
       <div><dt data-pagefind-ignore>When to use it</dt><dd><p>{skill.description}</p></dd></div>
       <div><dt data-pagefind-ignore>SKILL.md</dt><dd><p>{skill.words} words</p></dd></div>
       {skill.references?.length > 0 && (

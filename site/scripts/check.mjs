@@ -274,6 +274,10 @@ async function main() {
   required('library/core/index.html');
   required('library/misty/index.html');
   required('library/skills/verify/index.html');
+  for (const { name } of JSON.parse(catalog?.toString('utf8') ?? '{"skills":[]}').skills) {
+    const page = files.get(name === 'misty' ? 'library/misty/index.html' : `library/skills/${name}/index.html`)?.toString('utf8') ?? '';
+    expect(page.includes(`<code class="sp-code-inline">${name}</code>`), `${name}: skill page must show its exact name so search finds it`);
+  }
   required('tools/arena/index.html');
   required('philosophy/index.html');
   required('library/constitution/index.html');
