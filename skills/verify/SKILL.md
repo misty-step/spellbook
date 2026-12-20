@@ -18,6 +18,13 @@ Exercise real inputs, inspect outputs and probe changed trust boundaries. Test A
 
 For launch videos, product walkthroughs and Simulacra recordings, give `gpt-6.3-astra` the MP4 itself so it watches and hears the whole run at once. Judge pacing, sound, motion continuity and where a real user hesitates from playback, not from isolated screenshots.
 
+## Before release or cutover
+
+Check [what’s live](references/release-watch.md), not a checkout of the default branch.
+
+- **Lineage.** If production reports `git_sha` at `/api/health` or a commit in `X-Revision`, run `git merge-base --is-ancestor <live_sha> <candidate_sha>`. A non-ancestor is `BLOCKING` unless the current intent explicitly authorizes superseding that live SHA.
+- **Visual baseline.** Before switching a domain or stack, the independent reviewer takes a fresh screenshot of the live production URL first, then compares it visually with the candidate preview side by side. Any unrequested visual regression or lost surface is `BLOCKING`.
+
 ## Interaction stability
 
 Follow a fixed edge through the recording. Switch tabs and chapters between short and long content. Open, change and close a modal. Interrupt a transition. Aim for **zero layout shift** throughout: compare container width and height, nearby controls and scroll position frame by frame. A one-frame jump counts even when the final screenshots match.
@@ -44,4 +51,4 @@ After blind review, what can pass now that used to fail? Trace relaxed or remove
 
 Give `VERDICT: FAIL` for a blocker and `VERDICT: PASS` otherwise. Include observed evidence for each promise. Label each finding with `Defect Badge:` or state `Defect Badges: none`. The verdict applies only to this candidate. Release authority is separate.
 
-[GitHub PR proof card](references/pr-proof.md) · [Release watch](references/release-watch.md) · [Security review](references/security-audit.md)
+[GitHub PR proof card](references/pr-proof.md) · [Security review](references/security-audit.md)

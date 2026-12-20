@@ -26,4 +26,6 @@ As Direct Lead, build in the first sandbox. Use native subagents for parallel wo
 
 [Review](../verify/SKILL.md) each changed candidate independently. A vote chooses a direction. A pass verifies a candidate. Neither authorizes release. Show the live revision, evidence and gaps. Automate a semantic tag (`vX.Y.Z`), technical changelog and plain-language notes for every production release.
 
+Deploy production hosts and domains only from the default branch (`master` or `main`). Feature branches get preview URLs only.
+
 **Ship-Then-Remediate:** Once authorized, ship working code with zero blockers promptly. Automatically dispatch actionable nits as follow-up work immediately after release, with screenshots and specific fixes.
