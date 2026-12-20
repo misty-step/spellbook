@@ -5,3 +5,5 @@ An animator can reopen a production in a fresh chat, recover the approved look, 
 The production owns its media, names, current prices and take history. The library teaches the transferable method. Prove it by composing both skills, testing the running reader, and handing real clips and a project record to a new reader. They can decline both takes and say what to test next.
 
 A director exploring a new look can try one complete reversal without binding an old cast. A source-led redesign keeps text, material evidence and inventions distinct. A cold editor can separate the value of the performance, finish and cut, then decide what to carry across shots. A successful action test leaves acting and continuity to prove.
+
+A dialogue editor can preserve a good performance while making room for a reply. They can tell a listener from a missed line, separate an intentional held drawing from a playback stall, and hand off the approved master and the exact frame that leads into the next scene. Test on a voiced passage that keeps moving through a pause.

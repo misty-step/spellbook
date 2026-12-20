@@ -1,6 +1,6 @@
 ---
 name: animation-direction
-description: "Plan or generate an animated scene, anime fight or motion test. Use for choreography, visual continuity, key poses, motion references, shot prompts and budgeted experiments."
+description: "Direct an animated scene, from dialogue timing and character acting to action choreography, continuity and motion tests."
 metadata:
   category: design
 ---
@@ -20,6 +20,10 @@ When reopening a design, start with the source. Distinguish what it describes, w
 3. Draw a pose whenever the audience learns something. A single shot can need many poses. Keep it connected while the viewer needs to see a transfer of force. Cut when the next decision needs a different view.
 4. For precise staging, block the hardest few seconds with flat colors and a real clock. Hold the camera still first. Plant the support foot. Give every weapon a rigid grip and edge. Check the approach, intersection, recoil and safe gap from the screen view and a second angle. Separate action layers if spray or cloth could hide a failure.
 5. Project once at speed, muted. If the wrong person appears attacked, change staging before buying motion. Save the rough and record exactly what changed.
+
+## Direct the conversation
+
+Time a natural read against the picture. Choose the speaker, listener and turning point of each thought. Give the listener time to understand before the reply. If a walk must continue through a breath, [time the performance in layers](references/dialogue.md). Keep the approved voice and preserve the action around it.
 
 ## Prepare the references
 
