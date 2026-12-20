@@ -1,3 +1,14 @@
+# [0.6.2](https://github.com/misty-step/spellbook/compare/v0.6.1...v0.6.2) (2026-12-20)
+<!-- landmark:protected-release previous=v0.6.1 source=0a4217b8c2fabd3562f8a2016564f060f0cd5024ff3177ec873314f58ddb85d6 -->
+
+### Features
+
+* teach human-edited launch video craft and native audio/video review ([b901528](https://github.com/misty-step/spellbook/commit/b9015281b6bec3f2f7bdbda66bfcaa0c905a6eb5))
+
+### Bug Fixes
+
+* **site:** group animation and video craft skills in library order ([337be6b](https://github.com/misty-step/spellbook/commit/337be6b9390eb895e7fe20ff27e8eb916a883263))
+* **site:** show each skill's exact name so search finds hyphenated names ([674b8e6](https://github.com/misty-step/spellbook/commit/674b8e67e13b036f975ec1552e49a46c204a19b3))
 # [0.6.1](https://github.com/misty-step/spellbook/compare/v0.6.0...v0.6.1) (2026-12-20)
 <!-- landmark:protected-release previous=v0.6.0 source=2bda09d30f498e53aff4a83c1f88019fd357847dc1377ae5d302b1e69389c28d -->
 
