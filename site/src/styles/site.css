@@ -214,6 +214,7 @@ body { --masthead-size: 72px; }
 .callout { display: grid; gap: var(--space-sm); margin-block-end: var(--space-lg); }
 .callout blockquote { padding-inline-start: var(--space-md); border-inline-start: 2px solid var(--border); color: var(--muted); }
 
+.doc-body + :is(.skill-metadata, .source-provenance) { margin-block-start: var(--space-xl); }
 .skill-metadata { margin-block-end: var(--space-lg); padding-inline: var(--card-padding); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
 .skill-metadata-note { padding-block: var(--space-md); border-block-end: 1px solid var(--border); color: var(--muted); font: var(--type-label); letter-spacing: var(--label-tracking); }
 .skill-metadata dl { display: grid; margin: 0; }
@@ -295,10 +296,7 @@ h1 > .heading-anchor { font-size: 0.42em; vertical-align: 0.5em; }
   .site-foot { margin-block-start: var(--space-xl); }
   .site-foot-grid { grid-template-columns: minmax(0, 1fr); }
   :is(.site-foot-line, .site-foot-release, .site-foot-links) { grid-column: 1; grid-row: auto; }
-  /* Browse method also lists every reference, so start with the skill itself. */
-  .docs-content:has(> .skill-metadata) { display: flex; flex-direction: column; reading-flow: flex-visual; }
-  .docs-content > :is(.breadcrumb, .browse-mobile, .doc-header, .toc-mobile, .doc-body) { order: -1; }
-  .skill-metadata { margin-block-start: var(--space-lg); padding-inline: var(--space-md); }
+  .skill-metadata { padding-inline: var(--space-md); }
   .skill-metadata dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 
