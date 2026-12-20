@@ -1,3 +1,14 @@
+# [0.5.26](https://github.com/misty-step/spellbook/compare/v0.5.25...v0.5.26) (2026-12-20)
+<!-- landmark:protected-release previous=v0.5.25 source=fc6e446f18cb406e09c032797a89c9a0355f4dbb0f8041b312902d68a33ec832 -->
+
+### Features
+
+* teach animation direction and independent contact review (#832) ([0b1cfab](https://github.com/misty-step/spellbook/commit/0b1cfab51635fe94b4d612ea214068a2898dac3c))
+* teach semantic spacing and default multimodal decisions to Gemini Decision 2 ([d7008d1](https://github.com/misty-step/spellbook/commit/d7008d1c735cf5d8a3f0a827c1a0ae4cde690bf8))
+
+### Bug Fixes
+
+* publish the blind comparison, explain API options and download the versioned CLI ([7199201](https://github.com/misty-step/spellbook/commit/7199201ed387ff524b134ecf3b073a321ce376c8))
 # [0.5.25](https://github.com/misty-step/spellbook/compare/v0.5.24...v0.5.25) (2026-12-19)
 <!-- landmark:protected-release previous=v0.5.24 source=31e88e0b207d573ec6b7f0a58b273c01bc1c44fc5187af463714ec495c5c044c -->
 
