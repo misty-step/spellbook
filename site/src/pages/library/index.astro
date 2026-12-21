@@ -31,7 +31,7 @@ const searchableProject = (skill) => [
   <div class="frame tool">
     <div class="tool-panel">
       <h1 class="page-title"><HeadlineText text="Skills" stop /></h1>
-      <p class="lede">The standing rules, {facts.skillCount} core skills, and {projectSkills.length} project-owned skills indexed directly from their canonical repositories. Query <a class="sp-link" href="/api/skills"><code>/api/skills</code></a>, <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a>, or <a class="sp-link" href="/project-skills.json"><code>project-skills.json</code></a>.</p>
+      <p class="lede">The standing rules, {facts.skillCount} core skills, and {projectSkills.length} project-owned skills indexed directly from their canonical repositories. Query the unified catalog at <a class="sp-link" href="/api/skills"><code>/api/skills</code></a>, core SHA-256 digests at <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a>, or project pointers at <a class="sp-link" href="/project-skills.json"><code>project-skills.json</code></a>.</p>
       <form class="sp-card tool-form" action="/library/" method="get" data-catalog-controls hidden>
         <div class="sp-field"><label class="sp-label" for="catalog-q">Filter entries</label><input class="sp-input" id="catalog-q" type="search" name="q" placeholder="Name, repo or trigger" /></div>
         <div class="sp-field"><label class="sp-label" for="catalog-section">Section</label><select class="sp-input" id="catalog-section" name="section"><option value="">All sections ({totalEntries})</option>{catalogKinds.map((kind) => <option value={kind}>{kind} ({documents.filter((document) => document.kind === kind).length})</option>)}<option value="Project">Project ({projectSkills.length})</option></select></div>

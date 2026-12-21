@@ -287,6 +287,45 @@ async function pluginSkills(plugin, store, marketplace) {
   return skills;
 }
 
+async function projectRegistrySkills(root, revision) {
+  const file = path.join(root, 'project-skills.json');
+  if (!existsSync(file)) return [];
+  let registry;
+  try { registry = JSON.parse(await readFile(file, 'utf8')); }
+  catch (error) { throw new Error(`project-skills.json: ${error.message}`); }
+  if (!isRecord(registry) || !Array.isArray(registry.skills)) {
+    throw new Error('project-skills.json: invalid registry');
+  }
+  return registry.skills.map((skill) => {
+    const available = skill.status === 'available';
+    const repository = `${GITHUB}/${skill.repo}`;
+    const encodedPath = encodePath(skill.path);
+    const encodedBranch = encodePath(skill.default_branch);
+    const url = available ? `${repository}/blob/${encodedBranch}/${encodedPath}` : repository;
+    const pack = available ? 'project' : 'project · pending';
+    const body = [
+      skill.description,
+      `When to mount: ${skill.when_to_mount}`,
+      `Canonical source: ${skill.repo}@${skill.path} (${available ? `available on ${skill.default_branch}` : `pending — not yet present on ${skill.default_branch}`}).`,
+    ].join('\n');
+    const source = {
+      pack,
+      pin: revision,
+      repository,
+      path: skill.path,
+      default_branch: skill.default_branch,
+      status: skill.status,
+    };
+    const entry = skillEntry(
+      { name: skill.name, description: skill.description, body },
+      source,
+      url,
+      `spellbook list --skills ${skill.name} --json`,
+    );
+    return { ...entry, id: `project:${skill.name}` };
+  });
+}
+
 export async function buildSkillIndex({ root = repoRoot, revision = release.commit, cacheDir, fetch = globalThis.fetch, token } = {}) {
   if (typeof revision !== 'string' || !SHA.test(revision)) throw new Error('Skill index revision must be a full Git commit SHA');
   if (!cacheDir) throw new Error('Skill index cacheDir is required');
@@ -297,6 +336,7 @@ export async function buildSkillIndex({ root = repoRoot, revision = release.comm
   const store = sourceStore({ cacheDir, fetch, token });
   const groups = await Promise.all([
     repositorySkills(root, pack, revision),
+    projectRegistrySkills(root, revision),
     ...plugins.map((plugin) => pluginSkills(plugin, store, marketplace)),
   ]);
   const skills = groups.flat().sort(byId);

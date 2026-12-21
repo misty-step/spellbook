@@ -130,3 +130,40 @@ test('fails loudly for an unpinned or unreadable catalog source', async () => {
   catalog(catalogA);
   await assert.rejects(build(github({}).fetch), /acme\/skills@c{40}: cannot read pinned source tree and no usable cache: .*HTTP 404/);
 });
+
+test('indexes declarative project-skills.json entries alongside core skills with zero duplicated bodies', async () => {
+  const { put, catalog, build } = fixture();
+  catalog();
+  put('project-skills.json', JSON.stringify({
+    schema: 'spellbook.project-skills/v1',
+    skills: [
+      {
+        name: 'scry',
+        repo: 'acme/scry',
+        path: 'skills/scry/SKILL.md',
+        default_branch: 'master',
+        status: 'available',
+        description: 'Recall cards and spaced repetition.',
+        when_to_mount: 'Working with recall cards.',
+      },
+      {
+        name: 'manaburn',
+        repo: 'acme/manaburn',
+        path: 'SKILL.md',
+        default_branch: 'master',
+        status: 'pending',
+        description: 'Design tokens and themes.',
+        when_to_mount: 'Working inside manaburn.',
+      },
+    ],
+  }));
+  const index = await build(github({}).fetch);
+  assert.deepEqual(index.skills.map((s) => s.id), ['mistystack:alpha', 'project:manaburn', 'project:scry']);
+  const scry = index.skills.find((s) => s.id === 'project:scry');
+  assert.equal(scry.pack, 'project');
+  assert.equal(scry.url, 'https://github.com/acme/scry/blob/master/skills/scry/SKILL.md');
+  assert.equal(scry.invoke.install, 'spellbook list --skills scry --json');
+  const manaburn = index.skills.find((s) => s.id === 'project:manaburn');
+  assert.equal(manaburn.pack, 'project · pending');
+  assert.equal(manaburn.url, 'https://github.com/acme/manaburn');
+});
