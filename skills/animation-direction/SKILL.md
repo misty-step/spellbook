@@ -21,6 +21,12 @@ When reopening a design, start with the source. Distinguish what it describes, w
 4. For precise staging, block the hardest few seconds with flat colors and a real clock. Hold the camera still first. Plant the support foot. Give every weapon a rigid grip and edge. Check the approach, intersection, recoil and safe gap from the screen view and a second angle. Separate action layers if spray or cloth could hide a failure.
 5. Project once at speed, muted. If the wrong person appears attacked, change staging before buying motion. Save the rough and record exactly what changed.
 
+## Carry a decision across cuts
+
+Start with the actual incoming shot. Track the few facts the next action depends on. For a long implement, follow both ends, the pivot hand and the planted foot against one landmark. For a rescue, track both bodies until weight comes off the rescuer. Mark the contact, clear path and first recovery pose that a cut must preserve. Put the camera where those facts stay visible.
+
+Give each conspicuous gesture a reason the audience can see. If deleting it changes nothing about the danger, decision or consequence, test the cut without it. Let the previous action motivate the first quiet gesture. If two good takes disagree, keep the continuous cause and result together and replace the smallest missing bridge.
+
 ## Direct the conversation
 
 Time a natural read against the picture. Choose the speaker, listener and turning point of each thought. Give the listener time to understand before the reply. If a walk must continue through a breath, [time the performance in layers](references/dialogue.md). Keep the approved voice and preserve the action around it.

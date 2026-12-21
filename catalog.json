@@ -5,16 +5,16 @@
       "name": "animation-direction",
       "description": "Direct an animated scene, from dialogue timing and character acting to action choreography, continuity and motion tests.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "0d76e7ec00daa558d5e1ea1ee6fb81137fd11975780f2ad5e104261dc87d2770",
-      "bytes": 3930,
+      "sha256": "7c736fa59bc6c5ec81b58ee6fcb53d77c592221acd0a1d2e91fe46d3dcfc8250",
+      "bytes": 4675,
       "category": "design"
     },
     {
       "name": "animation-review",
       "description": "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "e4650246fec4a2a6489d1dbfeb77eb51b62beb276d42a204fd271cf630cc4fdd",
-      "bytes": 2413,
+      "sha256": "7381e1187cd83f59baf7d485fcaaca6707b3a88baa574bcb375886e5de03d071",
+      "bytes": 3143,
       "category": "verification"
     },
     {

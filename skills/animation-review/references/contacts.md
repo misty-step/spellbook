@@ -20,6 +20,16 @@ Measure the delivered frame count even when duration was explicit. Do not trim a
 
 If sharpening makes a missing feature easier to imagine, reopen the source frame. Repair line damage across the affected range. Redraw or restage missing anatomy. Check the final delivery at ordinary viewing size after export. Avoid interpolation across designed holds or single-frame impacts.
 
+## Challenge the cut
+
+Give a fresh viewer an anonymous cut with enough lead-in to see the inherited state. Get a literal silent account first. Ask where they had to guess, then test the most plausible wrong reading against the pictures. Keep the expected answer and production notes out of the screening.
+
+- **Object and stance.** Follow the same distinguishing mark, both ends of a long object, the holding hand and the support foot. Compare against a fixed landmark. A new angle can reverse screen direction. Can one physical movement connect the two views? Look for a reset during an insert.
+- **Purpose.** Pause just before the gesture. What problem demands it? Advance past it. What changed because of it? If a tool appears to hit an unrelated surface, test removing that beat with its sound muted.
+- **Weight and recovery.** Follow each body from contact through load, travel, clearance, landing and release. Find the last frame where the load is visible and the first where the actors are safe. A cut from midair to two composed figures can hide the missing landing. Check what prompts the next small action.
+
+For each consequential break, record the visible before and after, the connecting event the viewer had to invent, and the cheapest edit that could disprove that reading. Repeat the check on the new cut before calling it resolved.
+
 ## What changed
 
 Keep the untouched take. Compare three versions when available. First watch the source, then the same timing with the finish, then the edit. Repeat the comparison at equal picture height with the aspect ratio intact. Look for a readable face, a rigid tool and a visible gap after release. Record any differences in framing, sound, cast or generation settings that prevent a causal claim.
