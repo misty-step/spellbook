@@ -1,0 +1,68 @@
+{
+  "schema": "spellbook.project-skills/v1",
+  "skills": [
+    {
+      "name": "cantrip",
+      "repo": "misty-step/cantrip",
+      "path": "SKILL.md",
+      "default_branch": "master",
+      "status": "pending",
+      "description": "Work on Cantrip macOS and Linux dictation, audio transcripts, and local or cloud transcription workflows.",
+      "when_to_mount": "Editing, debugging, or verifying the misty-step/cantrip repository or its dictation workflows."
+    },
+    {
+      "name": "manaburn",
+      "repo": "misty-step/manaburn",
+      "path": "SKILL.md",
+      "default_branch": "master",
+      "status": "pending",
+      "description": "Build and verify interfaces using Manaburn design tokens, DESIGN.md, per-app variance, and Light/Dark system themes.",
+      "when_to_mount": "Working inside misty-step/manaburn or applying Manaburn tokens, kit previews, and theme architecture."
+    },
+    {
+      "name": "overmind-project",
+      "repo": "misty-step/overmind",
+      "path": "SKILL.md",
+      "default_branch": "master",
+      "status": "pending",
+      "description": "Develop and operate the Overmind autonomous software factory cockpit, worker, and Boat orchestration internals.",
+      "when_to_mount": "Modifying or operating misty-step/overmind itself (distinct from Spellbook's core overmind workflow skill)."
+    },
+    {
+      "name": "parlor",
+      "repo": "misty-step/parlor",
+      "path": "skills/parlor/SKILL.md",
+      "default_branch": "master",
+      "status": "available",
+      "description": "Build, review, and verify phone-first multiplayer games with Parlor on Convex and React.",
+      "when_to_mount": "Integrating Parlor guest auth, rooms, presence, frozen match participants, or working inside misty-step/parlor."
+    },
+    {
+      "name": "pitchrail",
+      "repo": "misty-step/pitchrail",
+      "path": "SKILL.md",
+      "default_branch": "master",
+      "status": "pending",
+      "description": "Work inside the Pitchrail repository and its product workflows.",
+      "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/pitchrail."
+    },
+    {
+      "name": "proviso",
+      "repo": "misty-step/proviso",
+      "path": "SKILL.md",
+      "default_branch": "master",
+      "status": "pending",
+      "description": "Work inside the Proviso repository and its product workflows.",
+      "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/proviso."
+    },
+    {
+      "name": "scry",
+      "repo": "misty-step/scry",
+      "path": "skills/scry/SKILL.md",
+      "default_branch": "master",
+      "status": "available",
+      "description": "Use Scry to teach a concept, write atomic recall cards, inspect or rewrite cards by reference, and practice what is due.",
+      "when_to_mount": "Working with Scry recall cards, spaced repetition review, or inside misty-step/scry."
+    }
+  ]
+}

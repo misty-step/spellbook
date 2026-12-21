@@ -112,6 +112,7 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 	expect(resolveChangedSurfaces(["skills/misty/references/simplify.md"]).surfaces).toEqual(["plugin", "site"]);
 	expect(resolveChangedSurfaces(["scripts/check-runner.ts"]).surfaces).toEqual(["plugin", "site"]);
 	expect(classifyRepoPath("catalog.json")).toEqual({ kind: "shared" });
+	expect(classifyRepoPath("project-skills.json")).toEqual({ kind: "shared" });
 
 	const failClosed = resolveChangedSurfaces(["AGENTS.md", "unknown-top-level.txt"]);
 	expect(failClosed.nonExecOnly).toBe(false);

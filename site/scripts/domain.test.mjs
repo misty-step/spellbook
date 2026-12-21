@@ -100,6 +100,7 @@ function suite(label, load) {
     assert.match(text, /^## Quickstart$/m);
     assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/index\.md$/m);
     assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/catalog\.json$/m);
+    assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/project-skills\.json$/m);
     assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/release\.json$/m);
     assert.match(text, /^curl -s -X POST https:\/\/spellbook\.mistystep\.io\/api\/find /m);
     for (const path of ['/healthz', '/api/health', '/api/find', '/api/client-error', '/llms.txt', '/openapi.json', '/api/']) {

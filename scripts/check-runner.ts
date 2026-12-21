@@ -45,6 +45,7 @@ const SHARED_EXACT = new Set([
 	"bun.lockb",
 	"catalog.json",
 	"package.json",
+	"project-skills.json",
 ]);
 
 const SITE_ROOT_DOCS = new Set([
@@ -378,7 +379,9 @@ async function runFast(root: string, args: string[]): Promise<number> {
 		["node", "--test", "skills/design-extract/test/measure.test.mjs"],
 		["node", "--test", "bin/workstation-tools.test.mjs"],
 		["node", "--test", "scripts/compose.test.mjs"],
+		["node", "--test", "scripts/project-skills.test.mjs"],
 		["node", "scripts/compose.mjs", "catalog", "--check"],
+		["node", "scripts/compose.mjs", "registry", "--check"],
 		...SHELL_SCRIPTS.map((script) => ["sh", "-n", script]),
 		[process.execPath, "scripts/stamp-version.ts", "--check"],
 		[process.execPath, "scripts/verify-plugin.ts", "--strict", "--lint-only"],

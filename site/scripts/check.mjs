@@ -272,6 +272,8 @@ async function main() {
   expect(indexMd.includes(`${origin}/catalog.json`) && indexMd.includes(`${origin}/release.json`) && indexMd.includes(`${origin}/llms.txt`), 'index.md: must link /catalog.json, /release.json and /llms.txt');
   const catalog = required('catalog.json');
   expect(catalog?.equals(await readFile(path.join(root, 'catalog.json'))), 'catalog.json: shipped bytes must match the repository catalog');
+  const projectRegistry = required('project-skills.json');
+  expect(projectRegistry?.equals(await readFile(path.join(root, 'project-skills.json'))), 'project-skills.json: shipped bytes must match the repository project-skill registry');
   required('library/index.html');
   required('library/core/index.html');
   required('library/misty/index.html');

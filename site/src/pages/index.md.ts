@@ -41,6 +41,7 @@ export async function GET() {
     `- Agent quickstart: [${canonical}/llms.txt](${canonical}/llms.txt)`,
     `- OpenAPI 3.1 schema: [${canonical}/openapi.json](${canonical}/openapi.json)`,
     `- Skill catalog (SHA-256 digests): [${canonical}/catalog.json](${canonical}/catalog.json)`,
+    `- Project-skill registry (canonical repo pointers, zero copies): [${canonical}/project-skills.json](${canonical}/project-skills.json)`,
     `- Content index: [${canonical}/content-index.json](${canonical}/content-index.json)`,
     `- Release record (\`${release.version}\` @ \`${release.commit.slice(0, 7)}\`): [${canonical}/release.json](${canonical}/release.json)`,
     `- Service health: [${canonical}/healthz](${canonical}/healthz) · [${canonical}/api/health](${canonical}/api/health)`,

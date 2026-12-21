@@ -10,6 +10,20 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  formatResolvedSkill,
+  formatSearchResults,
+  formatUnifiedList,
+  listUnifiedSkills,
+  PROJECT_SKILLS_FILE,
+  REGISTRY_CHECK_SCHEMA,
+  resolveSingleSkill,
+  resolveWorkspaceDirs,
+  searchUnifiedSkills,
+  VALID_SCOPES,
+  VALID_STATUSES,
+  validateProjectRegistry,
+} from './project-skills.mjs';
 
 export const CATALOG_SCHEMA = 'spellbook.catalog/v1';
 export const COMPOSE_SCHEMA = 'spellbook.compose/v1';
@@ -24,25 +38,37 @@ const USAGE = `Usage:
   node scripts/compose.mjs catalog --write [--json] [--root <dir>]
   node scripts/compose.mjs catalog --check [--json] [--root <dir>]
   node scripts/compose.mjs compose --skills <a,b,...> [--json] [--out <file>] [--root <dir>]
+  node scripts/compose.mjs list [--scope all|core|project] [--status all|available|pending] [--skills <a,b,...>] [--workspace <dir>] [--json] [--out <file>] [--root <dir>]
+  node scripts/compose.mjs search <query> [--scope all|core|project] [--status all|available|pending] [--workspace <dir>] [--json] [--out <file>] [--root <dir>]
+  node scripts/compose.mjs registry [--check | --json | --resolve <name>] [--workspace <dir>] [--out <file>] [--root <dir>]
 
 catalog --write   Regenerate ${CATALOG_FILE} from skills/*/SKILL.md
                   (sorted skill names, SHA-256 and byte length, no timestamps).
 catalog --check   Exit 1 if ${CATALOG_FILE} is missing or stale (skill added, removed,
                   or changed); exit 0 when in sync.
-compose           Resolve skills against ${CATALOG_FILE}, re-hash each SKILL.md, and fail
+compose           Resolve core skills against ${CATALOG_FILE}, re-hash each SKILL.md, and fail
                   closed on an unknown skill or digest mismatch. Prints prompt Markdown,
                   or the ${COMPOSE_SCHEMA} manifest with file_hashes.
+list              List core skills and registered project skills together with canonical
+                  source resolution and .agents/skills/ mount paths.
+search            Search across core skills and registered project skills together.
+registry          Validate ${PROJECT_SKILLS_FILE} (--check), print the project registry
+                  (--json), or resolve one skill (--resolve <name>).
 
 Options:
-  --skills <list>   Comma-separated skill names, in prompt order (no duplicates).
-  --json            Print the manifest JSON instead of prompt Markdown.
-  --out <file>      Write output to <file> instead of stdout.
-  --root <dir>      Repository root (default: $${ROOT_ENV}, else this script's repo).
-  -h, --help        Show this help.
+  --skills <list>     Comma-separated skill names, in prompt/mount order (no duplicates).
+  --scope <scope>     Filter list/search: all (default), core, or project.
+  --status <status>   Filter list/search: all (default), available, or pending.
+  --resolve <name>    Resolve one skill against local sibling checkouts or canonical metadata.
+  --workspace <dir>   Sibling workspace directory to check for live project checkouts (repeatable).
+  --json              Print machine-readable JSON output.
+  --out <file>        Write output to <file> instead of stdout.
+  --root <dir>        Repository root (default: $${ROOT_ENV}, else this script's repo).
+  -h, --help          Show this help.
 
 Category: frontmatter \`category\` (or \`metadata.category\`); a skill without one fails.
 
-Exit codes: 0 ok, 1 stale catalog or integrity failure, 2 usage error.`;
+Exit codes: 0 ok, 1 stale catalog/registry or integrity failure, 2 usage error.`;
 
 export class UsageError extends Error {}
 
@@ -248,7 +274,21 @@ export function compose(root, names) {
 
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
-  const opts = { command, write: false, check: false, json: false, help: false, skills: undefined, out: undefined, root: undefined };
+  const opts = {
+    command,
+    write: false,
+    check: false,
+    json: false,
+    help: false,
+    skills: undefined,
+    out: undefined,
+    root: undefined,
+    scope: 'all',
+    status: 'all',
+    resolve: undefined,
+    workspaces: [],
+    positionals: [],
+  };
   for (let i = 0; i < rest.length; i++) {
     let arg = rest[i];
     let inline;
@@ -263,6 +303,10 @@ export function parseArgs(argv) {
       if (next === undefined || next.startsWith('--')) throw new UsageError(`${arg} requires a value`);
       return next;
     };
+    if (!arg.startsWith('-')) {
+      opts.positionals.push(arg);
+      continue;
+    }
     switch (arg) {
       case '--write': opts.write = true; break;
       case '--check': opts.check = true; break;
@@ -270,6 +314,10 @@ export function parseArgs(argv) {
       case '--skills': opts.skills = value(); break;
       case '--out': opts.out = value(); break;
       case '--root': opts.root = value(); break;
+      case '--scope': opts.scope = value(); break;
+      case '--status': opts.status = value(); break;
+      case '--resolve': opts.resolve = value(); break;
+      case '--workspace': opts.workspaces.push(value()); break;
       case '-h':
       case '--help': opts.help = true; break;
       default: throw new UsageError(`unknown argument: ${rest[i]}`);
@@ -277,6 +325,15 @@ export function parseArgs(argv) {
   }
   if (command === '-h' || command === '--help') opts.help = true;
   return opts;
+}
+
+function writeOutput(output, outFile, io) {
+  if (outFile !== undefined) {
+    writeFileSync(path.resolve(outFile), output);
+    io.stderr.write(`wrote ${outFile}\n`);
+  } else {
+    io.stdout.write(output);
+  }
 }
 
 function defaultRoot() {
@@ -293,6 +350,7 @@ export function main(argv, io = { stdout: process.stdout, stderr: process.stderr
     }
     const root = path.resolve(opts.root ?? io.env[ROOT_ENV] ?? defaultRoot());
     if (opts.command === 'catalog') {
+      if (opts.positionals.length > 0) throw new UsageError(`unexpected argument: ${opts.positionals[0]}`);
       if (opts.write && opts.check) throw new UsageError('catalog accepts at most one of --write or --check');
       if (opts.skills !== undefined) throw new UsageError('catalog does not accept --skills');
       if ((opts.write || opts.check) && opts.out !== undefined) throw new UsageError('catalog --write and --check do not accept --out');
@@ -319,26 +377,79 @@ export function main(argv, io = { stdout: process.stdout, stderr: process.stderr
       }
       if (!opts.json) throw new UsageError('catalog requires --write, --check, or --json');
       const { catalog } = loadCatalog(root);
-      const output = serialize(catalog);
-      if (opts.out !== undefined) {
-        writeFileSync(path.resolve(opts.out), output);
-        io.stderr.write(`wrote ${opts.out}\n`);
-      } else {
-        io.stdout.write(output);
-      }
+      writeOutput(serialize(catalog), opts.out, io);
       return 0;
     }
     if (opts.command === 'compose') {
+      if (opts.positionals.length > 0) throw new UsageError(`unexpected argument: ${opts.positionals[0]}`);
       if (opts.write || opts.check) throw new UsageError('compose does not accept --write or --check');
       if (opts.skills === undefined) throw new UsageError('compose requires --skills');
       const manifest = compose(root, parseSkillList(opts.skills));
-      const output = opts.json ? serialize(manifest) : manifest.prompt_markdown;
-      if (opts.out !== undefined) {
-        writeFileSync(path.resolve(opts.out), output);
-        io.stderr.write(`wrote ${opts.out}\n`);
-      } else {
-        io.stdout.write(output);
+      writeOutput(opts.json ? serialize(manifest) : manifest.prompt_markdown, opts.out, io);
+      return 0;
+    }
+    if (opts.command === 'list') {
+      if (opts.positionals.length > 0) throw new UsageError(`unexpected argument: ${opts.positionals[0]}`);
+      if (opts.write || opts.check) throw new UsageError('list does not accept --write or --check');
+      if (!VALID_SCOPES.includes(opts.scope)) throw new UsageError(`--scope must be one of ${VALID_SCOPES.join(', ')}`);
+      if (!['all', ...VALID_STATUSES].includes(opts.status)) throw new UsageError(`--status must be one of all, ${VALID_STATUSES.join(', ')}`);
+      const { catalog } = loadCatalog(root);
+      const result = listUnifiedSkills(root, catalog, {
+        scope: opts.scope,
+        status: opts.status,
+        skills: opts.skills !== undefined ? parseSkillList(opts.skills) : undefined,
+        workspaceDirs: resolveWorkspaceDirs(root, opts.workspaces, io.env),
+      });
+      writeOutput(opts.json ? serialize(result) : formatUnifiedList(result), opts.out, io);
+      return 0;
+    }
+    if (opts.command === 'search') {
+      if (opts.write || opts.check) throw new UsageError('search does not accept --write or --check');
+      if (opts.skills !== undefined) throw new UsageError('search does not accept --skills');
+      if (!VALID_SCOPES.includes(opts.scope)) throw new UsageError(`--scope must be one of ${VALID_SCOPES.join(', ')}`);
+      if (!['all', ...VALID_STATUSES].includes(opts.status)) throw new UsageError(`--status must be one of all, ${VALID_STATUSES.join(', ')}`);
+      const query = opts.positionals.join(' ').trim();
+      if (!query) throw new UsageError('search requires a query');
+      const { catalog } = loadCatalog(root);
+      const result = searchUnifiedSkills(root, catalog, query, {
+        scope: opts.scope,
+        status: opts.status,
+        workspaceDirs: resolveWorkspaceDirs(root, opts.workspaces, io.env),
+      });
+      writeOutput(opts.json ? serialize(result) : formatSearchResults(result), opts.out, io);
+      return 0;
+    }
+    if (opts.command === 'registry') {
+      if (opts.positionals.length > 0) throw new UsageError(`unexpected argument: ${opts.positionals[0]}`);
+      if (opts.write) throw new UsageError('registry is declarative and does not accept --write');
+      if (opts.check && opts.resolve !== undefined) throw new UsageError('registry accepts at most one of --check or --resolve');
+      const { catalog } = loadCatalog(root);
+      if (opts.check) {
+        if (opts.out !== undefined) throw new UsageError('registry --check does not accept --out');
+        const result = validateProjectRegistry(root, catalog);
+        if (opts.json) {
+          io.stdout.write(serialize({ schema: REGISTRY_CHECK_SCHEMA, ok: result.ok, problems: result.problems }));
+          return result.ok ? 0 : 1;
+        }
+        if (!result.ok) {
+          io.stderr.write(`FAIL ${PROJECT_SKILLS_FILE} is invalid:\n${result.problems.map((p) => `  - ${p}`).join('\n')}\n`);
+          return 1;
+        }
+        io.stdout.write(`PASS ${PROJECT_SKILLS_FILE}: ${result.registry.skills.length} project skills valid, zero duplicates\n`);
+        return 0;
       }
+      if (opts.resolve !== undefined) {
+        const result = resolveSingleSkill(root, catalog, opts.resolve.trim(), {
+          workspaceDirs: resolveWorkspaceDirs(root, opts.workspaces, io.env),
+        });
+        writeOutput(opts.json ? serialize(result) : formatResolvedSkill(result), opts.out, io);
+        return 0;
+      }
+      const result = listUnifiedSkills(root, catalog, {
+        scope: 'project',
+        workspaceDirs: resolveWorkspaceDirs(root, opts.workspaces, io.env),
+      });
+      writeOutput(opts.json ? serialize(result) : formatUnifiedList(result), opts.out, io);
       return 0;
     }
     throw new UsageError(`unknown command: ${opts.command}`);
