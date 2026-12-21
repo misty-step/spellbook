@@ -133,16 +133,16 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "da01d4a7dd2205f7255c6db9e0a5dac3c9c1ca1440eece625b20d1ef68bf961a",
-      "bytes": 4806,
+      "sha256": "e922cf8e8d4986aedd48d02abcf1942e43d7e005ae2828ea30ba8170a73d753e",
+      "bytes": 5299,
       "category": "verification"
     },
     {
       "name": "video-craft",
       "description": "Make a product launch film, teaser or paid video ad. Write the spoken hook, lock the voice and beat grid, choreograph real product proof in Remotion and gate release on blind audio-and-video review.",
       "path": "skills/video-craft/SKILL.md",
-      "sha256": "a65749ffa2e80c207940a7db7da8f104630a8437591ede4e5628126f24f115fd",
-      "bytes": 3810,
+      "sha256": "33a178c2f91a4ed8f89ed786013ffb416b328e6b40a58d4cc52cc36ca2b5f1df",
+      "bytes": 4411,
       "category": "design"
     }
   ]

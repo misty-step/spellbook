@@ -24,15 +24,15 @@ openrouter-tts --text-file script.txt --out voice.wav --model elevenlabs/eleven-
 audio-mix --voice voice.wav --music bed.wav --out mix.wav --beats beats.json
 ```
 
-[Word timing](../../bin/openrouter-tts) adds a paid transcription. Check words against the take and restore caption spelling. Tap through the [music onsets](../../bin/audio-mix); correct the beat grid by ear. Mark the stressed word and downbeat for each reveal. Lock both maps before picture.
-
-Listen for sharp S sounds and thin vowels. `audio-mix` de-esses 5–8 kHz on voice alone, eases highs above 7.5 kHz by 2.5 dB and adds body at 200 Hz. Check that consonants stay clear.
+[Word timing](../../bin/openrouter-tts) adds a paid `elevenlabs/scribe-v2` transcription. Check words against the take and restore caption spelling. Listen for sharp S sounds, thin vowels and lost quiet consonants; `audio-mix` handles de-essing and tonal balance. Tap through the [music onsets](../../bin/audio-mix); correct the beat grid by ear. Mark the stressed word and downbeat for each reveal. Lock both maps before picture.
 
 ## Move the eye, not the whole browser
 
 Compose native product captures or DOM recordings in Remotion or an equivalent motion-design tool. Use Stageshow-style framing: one consistent stage, a spring cursor glide to the action, auto-zoom into the proof, then settle so the result reads. Never generate UI with diffusion or intercut static full-screen recordings with unrelated AI B-roll.
 
-Cut every 1.5–2s through the hook, then hold each proof 3–4s. Preserve eye-line. Lead with the next sound by 12–24 frames (J-cut); let the previous sound trail across the change (L-cut). Peak tactile UI Foley 2–4 frames before contact cuts. Keep captions clear of proof and platform controls; watch muted in a 9:16 crop.
+Keep this stack: `openrouter-tts` voice and word timing, the `audio-mix` beat grid and Stageshow-style UI choreography in Remotion. Only when a non-UI establishing shot or music is genuinely earned, route Kling motion shots through Higgsfield and other image, music, speech or video models through OpenRouter. Check live model IDs and prices before spending. Direct those scenes with [animation direction](../animation-direction/SKILL.md).
+
+Cut every 1.5–2s through the hook, then hold each proof 3–4s. Carry momentum across each cut: cut on action and match the direction and energy of movement instead of stringing static stops together. Preserve eye-line. Lead with the next sound by 12–24 frames (J-cut); let the previous sound trail across the change (L-cut). Land tactile UI Foley on the locked beat grid, peaking 2–4 frames before contact cuts. Leave a brief beat before the payoff. Keep captions clear of proof and platform controls; watch muted in a 9:16 crop.
 
 Master the final mix including Foley. Duck music 3–6 dB under speech. Aim for −14 LUFS integrated, −1.0 dBTP ceiling and 4–8 LU loudness range. Listen on phone and laptop. If flat, fix the performance or balance rather than squeezing it further.
 
