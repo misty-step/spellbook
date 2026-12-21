@@ -24,7 +24,13 @@ test('all indexed skills are judged once within byte and Worker subrequest limit
   for (const skill of index.skills) {
     assert(Buffer.byteLength(skill.core) <= index.coreTextLimitBytes);
     assert.match(skill.source.pin, /^[a-f0-9]{40}$/);
-    assert(skill.description && skill.core && skill.invoke.skill);
+    assert(skill.description && skill.core);
+    if (skill.source.status === 'pending') {
+      assert.equal(skill.invoke.skill, null);
+      assert.equal(skill.invoke.install, null);
+    } else {
+      assert(skill.invoke.skill);
+    }
   }
 });
 

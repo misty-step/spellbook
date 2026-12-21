@@ -320,9 +320,14 @@ async function projectRegistrySkills(root, revision) {
       { name: skill.name, description: skill.description, body },
       source,
       url,
-      `spellbook list --skills ${skill.name} --json`,
+      available ? `spellbook list --skills ${skill.name} --json` : null,
     );
-    return { ...entry, id: `project:${skill.name}` };
+    return {
+      ...entry,
+      id: `project:${skill.name}`,
+      source,
+      invoke: available ? entry.invoke : { skill: null, install: null },
+    };
   });
 }
 

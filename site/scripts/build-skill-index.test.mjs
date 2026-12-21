@@ -166,4 +166,5 @@ test('indexes declarative project-skills.json entries alongside core skills with
   const manaburn = index.skills.find((s) => s.id === 'project:manaburn');
   assert.equal(manaburn.pack, 'project · pending');
   assert.equal(manaburn.url, 'https://github.com/acme/manaburn');
+  assert.deepEqual(manaburn.invoke, { skill: null, install: null });
 });

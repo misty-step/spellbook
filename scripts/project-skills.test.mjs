@@ -295,6 +295,35 @@ test('local sibling checkout resolution handles live local files, root SKILL.md,
   const parlorEscape = resolveProjectSkill(byName.get('parlor'), { workspaceDirs: [workspace] });
   assert.equal(parlorEscape.present, false);
   assert.equal(parlorEscape.resolution, 'missing_local');
+
+  // Empty 0-byte local file must be rejected as invalid_local (present: false)
+  const badWs = makeTempDir('spellbook-invalid-local-');
+  mkdirSync(path.join(badWs, 'scry', 'skills', 'scry'), { recursive: true });
+  writeFileSync(path.join(badWs, 'scry', 'skills', 'scry', 'SKILL.md'), '');
+  const emptyLocal = resolveProjectSkill(byName.get('scry'), { workspaceDirs: [badWs] });
+  assert.equal(emptyLocal.present, false);
+  assert.equal(emptyLocal.resolution, 'invalid_local');
+  assert.match(emptyLocal.invalid_reason, /empty/i);
+
+  // Misidentified local file (frontmatter name belongs to another skill) must be rejected
+  writeFileSync(
+    path.join(badWs, 'scry', 'skills', 'scry', 'SKILL.md'),
+    '---\nname: verify\ndescription: Different skill.\n---\n\n# Verify\n',
+  );
+  const wrongName = resolveProjectSkill(byName.get('scry'), { workspaceDirs: [badWs] });
+  assert.equal(wrongName.present, false);
+  assert.equal(wrongName.resolution, 'invalid_local');
+  assert.match(wrongName.invalid_reason, /does not match expected "scry"/);
+
+  // Frontmatter without body must be rejected
+  writeFileSync(
+    path.join(badWs, 'scry', 'skills', 'scry', 'SKILL.md'),
+    '---\nname: scry\ndescription: Missing body.\n---\n',
+  );
+  const noBody = resolveProjectSkill(byName.get('scry'), { workspaceDirs: [badWs] });
+  assert.equal(noBody.present, false);
+  assert.equal(noBody.resolution, 'invalid_local');
+  assert.match(noBody.invalid_reason, /body is empty/i);
 });
 
 test('CLI list, search, and registry commands cleanly surface core and project skills together', () => {

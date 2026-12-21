@@ -259,9 +259,17 @@ function entry(result) {
   if (!pack && !pin) slot(item, 'source').remove();
 
   const invoke = record(result.invoke) ?? {};
-  const commands = [text(invoke.install), text(invoke.skill)].filter(Boolean);
-  if (commands.length) slot(item, 'commands').append(...commands.map(command));
-  else slot(item, 'commands').remove();
+  const commands = source.status === 'pending' ? [] : [text(invoke.install), text(invoke.skill)].filter(Boolean);
+  if (commands.length) {
+    slot(item, 'commands').append(...commands.map(command));
+  } else if (source.status === 'pending') {
+    const noteEl = document.createElement('span');
+    noteEl.className = 'status';
+    noteEl.textContent = `Not yet present on ${text(source.default_branch) ?? 'master'}`;
+    slot(item, 'commands').replaceChildren(noteEl);
+  } else {
+    slot(item, 'commands').remove();
+  }
   return item;
 }
 
