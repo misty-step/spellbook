@@ -61,8 +61,8 @@
       "name": "misty",
       "description": "Rethink a product from first principles, simplify its architecture or clean up a codebase while preserving what users rely on.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "24d2ff8b97cd63d39fb73b5fb00ee0b60a25e4a20b3ae7aaa6808d233e18658c",
-      "bytes": 927,
+      "sha256": "abf8be57480ed831ba982bb646058301421dac0f80559c5110ce0181243b4782",
+      "bytes": 1112,
       "category": "method"
     },
     {
@@ -77,8 +77,8 @@
       "name": "overmind",
       "description": "Launch, steer, verify or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "f07742093496d6d0e8f11f8c4956e61523a6ab97061b95d498a512842ee69b4e",
-      "bytes": 2731,
+      "sha256": "98d2614b95c8dd7218392e0498315bfeb4c55ff5a712eaff2321176697dc1bf6",
+      "bytes": 2902,
       "category": "method"
     },
     {
@@ -93,16 +93,16 @@
       "name": "reflect",
       "description": "Learn taste from logs with 100 commandments. Review a session, investigate recurring mistakes or redesign the repository as a commercial kitchen for agents.",
       "path": "skills/reflect/SKILL.md",
-      "sha256": "2ac515d053c3fb5e18d7420a1e02e3f2d1b6e5528b845079c2084b8010d66ab8",
-      "bytes": 672,
+      "sha256": "9bc3d416ef244e0d870b0f69a9ed9404d558e9906755690e908122b9dad5b8a3",
+      "bytes": 848,
       "category": "reflection"
     },
     {
       "name": "research",
       "description": "Choose an architecture, dependency or direction. Test the assumption that would change the decision against primary sources and real use.",
       "path": "skills/research/SKILL.md",
-      "sha256": "cc7bd5b8aa649ac8b05be60eb03e761ee4e5093847db34bac94d619f01462947",
-      "bytes": 649,
+      "sha256": "bcf215f116d538a9d3d6d760bdfd8a57a944beeebcb846335acbb14ded51ee7a",
+      "bytes": 793,
       "category": "research"
     },
     {

@@ -12,4 +12,6 @@ Recover the [promise](references/define-product.md) from the user’s words and 
 
 Give each fact one owner. A cart can derive its total from its lines; it can drop a stored total and every rule that keeps it in sync. [Replay the journey](../verify/SKILL.md) before and after, including recovery from a mistake. Keep the simpler version when the whole promise holds.
 
+When the same engineering, operational or go-to-market friction recurs across projects, ask whether reusable software or a standalone product belongs there instead of more local glue.
+
 [Master prompt](references/be-delusional.md) · [Codebase cleanup](references/cleanup.md) · [Simplification](references/simplify.md) · [Council](references/council.md)

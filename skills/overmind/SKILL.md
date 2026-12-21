@@ -14,7 +14,7 @@ Write intent as a user story: who needs what, how it should feel and which busin
 
 Give each product its own visual identity. Use the studio system for studio products and the client’s identity for client work.
 
-Prefer Go for services and CLIs, TypeScript for web and edge runtimes. Track internal packages on their default branch. Refresh from master on every build, commit lockfile changes and recheck before merging.
+Prefer Go for services and CLIs, TypeScript for web and edge runtimes. Before building a primitive, look outward for strong prior art and inward at sibling products; when it recurs across products, reuse or extract a shared internal package. Track internal packages on their default branch. Refresh from master on every build, commit lockfile changes and recheck before merging.
 
 **Real intelligence, never fake AI:** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../system1-decisions/SKILL.md) or frontier reasoning. If the engine is unavailable, report the gap. Reviewers treat fake intelligence as a blocker.
 

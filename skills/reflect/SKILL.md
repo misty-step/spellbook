@@ -6,7 +6,7 @@ category: reflection
 
 # Reflect
 
-What did the user keep asking for? What did the agent keep missing? What worked so well we should understand why?
+What did the user keep asking for? What did the agent keep missing? What worked so well we should understand why? When the same engineering, operational or go-to-market friction recurs across projects, does reusable software or a standalone product belong there instead of more local glue?
 
 [100 commandments](references/taste.md) · [Commercial kitchen](references/commercial-kitchen.md) · [Session or collaboration review](references/session-retro.md) · [Recurring failures](references/trace-mining.md)
 
