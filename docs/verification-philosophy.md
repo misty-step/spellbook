@@ -6,7 +6,7 @@ This page is for human readers. The agent-facing rules live in [`skills/verify/S
 
 Verification is one principle: **observed proof, on the real running artifact, that the change keeps what its intent promises.** Every rule in the skill follows from it. The real artifact is why mocks, summaries and green CI are never proof. The intent's promises are why the review starts from the intent and acts as the user it describes, and why findings outside those promises do not block. Independence — someone other than the builder, ideally from another model family, doing the breaking — is preferred because builders see what they meant to build.
 
-The principle also says what verification is not. Refactoring, tidying, redesign and full-project recompilation are valuable, but they answer a different question ("is this the codebase we would build today?") on a different cadence. Folded into a slice's review, they turn a bounded proof into an open-ended rewrite, so they run in separately scheduled passes: the [`reflect`](../skills/reflect/SKILL.md) loops, a recompile, a design arena.
+The principle also says what verification is not. Refactoring, tidying, redesign and full-project recompilation are valuable, but they answer a different question ("is this the codebase we would build today?") on a different cadence. Folded into a slice's review, they turn a bounded proof into an open-ended rewrite, so they run in separately scheduled passes: the [`reflect`](../skills/reflect/SKILL.md) loops, a recompile, a [design exploration](../skills/design-exploration/SKILL.md).
 
 ## The symptom
 

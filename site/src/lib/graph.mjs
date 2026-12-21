@@ -41,18 +41,7 @@ const SKILL_ORDER = [
   'i-have-adhd',
 ];
 
-export const TOOL_SCRIPTS = [
-  {
-    id: 'arena',
-    skillName: 'design-exploration',
-    name: 'arena.mjs',
-    path: 'skills/design-exploration/scripts/arena.mjs',
-    url: '/tools/arena/',
-    language: 'JavaScript (Node built-ins only)',
-    command: 'node skills/design-exploration/scripts/arena.mjs <open|verdict|reveal|tally> [flags]',
-    summary: 'Blind Design Arena and harness-ablation ledger: shuffles configurations into numbered slots, appends judge verdicts durably before the key is revealed, and tallies wins and mean rank per configuration and per model or skill pack.',
-  },
-];
+export const TOOL_SCRIPTS = [];
 
 // Public companions may be fetched next to a single raw skill. Keep HTML inert.
 export const publicTools = [

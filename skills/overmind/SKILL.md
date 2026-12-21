@@ -1,6 +1,6 @@
 ---
 name: overmind
-description: "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof."
+description: "Launch, steer, verify or recover an Overmind run. Follow one product request from intent through live proof."
 category: method
 ---
 
@@ -24,7 +24,7 @@ Use `intent-changed` to build, `reality-drift` to repair a discrepancy or `simul
 
 As Direct Lead, build in the first sandbox. Use native subagents for parallel work and Tear for stateful or protocol invariants. Share live previews and progress. Keep working while genuine owner decisions are open.
 
-[Review](../verify/SKILL.md) each changed candidate independently. A vote chooses a direction. A pass verifies a candidate. Neither authorizes release. Show the live revision, evidence and gaps. Automate a semantic tag (`vX.Y.Z`), technical changelog and plain-language notes for every production release.
+[Review](../verify/SKILL.md) each changed candidate independently. For open design choices, publish divergent directions in a live [Exploratory Playground](../design-exploration/SKILL.md) at a durable HTTPS URL so the owner can explore directly and synthesize parts from them. A pass verifies a candidate; release authority is separate. Show the live revision, evidence and gaps. Automate a semantic tag (`vX.Y.Z`), technical changelog and plain-language notes for every production release.
 
 Deploy production hosts and domains only from the default branch (`master` or `main`). Feature branches get preview URLs only.
 

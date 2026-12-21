@@ -278,7 +278,6 @@ async function main() {
     const page = files.get(name === 'misty' ? 'library/misty/index.html' : `library/skills/${name}/index.html`)?.toString('utf8') ?? '';
     expect(page.includes(`<code class="sp-code-inline">${name}</code>`), `${name}: skill page must show its exact name so search finds it`);
   }
-  required('tools/arena/index.html');
   required('philosophy/index.html');
   required('library/constitution/index.html');
   required('source/CONSTITUTION.md');

@@ -66,7 +66,8 @@
 /library/skills/anti-median-gate/ /library/skills/design/anti-slop/ 301
 /library/skills/visual-antislop-gate/ /library/skills/design/anti-slop/ 301
 /library/skills/prototype/ /library/skills/design-exploration/prototype/ 301
-/library/skills/verdict-synthesis/ /library/skills/design-exploration/verdict-synthesis/ 301
+/library/skills/verdict-synthesis/ /library/skills/design-exploration/ 301
+/library/skills/design-exploration/verdict-synthesis/ /library/skills/design-exploration/ 301
 /library/skills/release-watch/ /library/skills/verify/release-watch/ 301
 /library/skills/security-audit/ /library/skills/verify/security-audit/ 301
 /library/skills/experiment-designer/ /library/skills/eval-engineering/experiment-designer/ 301
@@ -78,6 +79,7 @@
 /library/skills/resolve-merge-conflicts/ /library/ 301
 /tools/extract-conflict-context/ /library/ 301
 /tools/slop-check/ /library/skills/design/ 301
+/tools/arena/ /library/skills/design-exploration/ 301
 /library/skills/security-audit/references/AI-AND-LLM/ /library/skills/verify/security-audit/ 301
 /library/skills/security-audit/references/ATTACK-CLASSES/ /library/skills/verify/security-audit/ 301
 /library/skills/security-audit/references/CLIENT-SIDE/ /library/skills/verify/security-audit/ 301

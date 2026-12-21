@@ -36,7 +36,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `research` | Prior art, primary evidence and decisive experiments |
   | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
-  | `design-exploration` | Working alternatives, galleries and optional blind comparison (`arena.mjs`) |
+  | `design-exploration` | Divergent live directions in navigable Exploratory Playgrounds |
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
   | `animation-direction` | Plan a scene, stage contact and run a motion test |
@@ -50,7 +50,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `i-have-adhd` | Output shaped for ADHD readers (manual only) |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
-- Browser and comparison tools — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes) and [`arena.mjs`](skills/design-exploration/scripts/arena.mjs).
+- Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes).
 - Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).

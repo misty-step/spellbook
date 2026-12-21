@@ -27,10 +27,10 @@
     },
     {
       "name": "design-exploration",
-      "description": "Explore a real design choice through 5–8 distinct working directions, a gallery or a blind comparison.",
+      "description": "Explore a real design choice through 5–8 distinct working directions in a live, navigable Exploratory Playground.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "8feea77f7190cb781e6b76a969fc63dd1c9e5c6c5af89461d40d7252994d9b96",
-      "bytes": 1521,
+      "sha256": "82cc564333621bf1d97d23259a76a7e60bfbbe20f4dd1c2b8942dc9cb73021a9",
+      "bytes": 2022,
       "category": "design"
     },
     {
@@ -75,10 +75,10 @@
     },
     {
       "name": "overmind",
-      "description": "Launch, steer, judge or recover an Overmind run. Follow one product request from intent through live proof.",
+      "description": "Launch, steer, verify or recover an Overmind run. Follow one product request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "a2aba088e2e2145704b7be0f2d0c03d12ee29a3b1c5581c9aa00d2223004fd4b",
-      "bytes": 2545,
+      "sha256": "f07742093496d6d0e8f11f8c4956e61523a6ab97061b95d498a512842ee69b4e",
+      "bytes": 2731,
       "category": "method"
     },
     {

@@ -31,7 +31,7 @@ Baseline: rewritten for the 15-skill progressive-disclosure library (2026-12-11)
 | Selection | Runs |
 | --- | --- |
 | `doctor` | Required tools; every tracked file maps to a surface (`plugin`, `site`, `shared` or `non-exec`); no `pull_request` workflow triggers; no active review bot. |
-| `fast` (≤120 s) | `audit` + `arena`, `measure`, workstation and compose suites; `catalog --check`; `sh -n` on shell scripts; manifest version check; strict lint (frontmatter, links, "the `x` skill" names, personal names, manifests) and every `scripts/*.test.ts` Bun suite. |
+| `fast` (≤120 s) | `audit`, `measure`, workstation and compose suites; `catalog --check`; `sh -n` on shell scripts; manifest version check; strict lint (frontmatter, links, "the `x` skill" names, personal names, manifests) and every `scripts/*.test.ts` Bun suite. |
 | `verify --surface plugin` | Strict lint and tests plus an isolated `claude plugin` install in a scratch HOME. |
 | `verify --surface site` | `npm --prefix site run build` then `run check`. |
 
