@@ -1,3 +1,13 @@
+# [0.7.2](https://github.com/misty-step/spellbook/compare/v0.7.1...v0.7.2) (2026-12-21)
+<!-- landmark:protected-release previous=v0.7.1 source=59aec31345da0182b01c5c1ffc5a6350fd5629181c97c50547a52122ba3fda03 -->
+
+### Features
+
+* **skills:** shift-left invariant and hygiene checks; lock video media stack ([8e2b619](https://github.com/misty-step/spellbook/commit/8e2b61923432e608a2a18a0503f640b6c515a5b4))
+
+### Bug Fixes
+
+* **skills:** reviewer-side retry calibration, portable names, one motion stack ([beee527](https://github.com/misty-step/spellbook/commit/beee5270efef0ed7eeb9d2520369b233d1b102ab))
 # [0.7.1](https://github.com/misty-step/spellbook/compare/v0.7.0...v0.7.1) (2026-12-21)
 <!-- landmark:protected-release previous=v0.7.0 source=267bc3feacedd6b16cdd02304110e73e6f865849982bfa8aa5e353edbc568c5d -->
 
