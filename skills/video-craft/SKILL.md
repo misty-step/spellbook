@@ -28,7 +28,7 @@ audio-mix --voice voice.wav --music bed.wav --out mix.wav --beats beats.json
 
 ## Move the eye, not the whole browser
 
-Compose native product captures or DOM recordings in Remotion or an equivalent motion-design tool. Use Stageshow-style framing: one consistent stage, a spring cursor glide to the action, auto-zoom into the proof, then settle so the result reads. Never generate UI with diffusion or intercut static full-screen recordings with unrelated AI B-roll.
+Compose native product captures or DOM recordings in Remotion. Use Stageshow-style framing: one consistent stage, a spring cursor glide to the action, auto-zoom into the proof, then settle so the result reads. Never generate UI with diffusion or intercut static full-screen recordings with unrelated AI B-roll.
 
 Keep this stack: `openrouter-tts` voice and word timing, the `audio-mix` beat grid and Stageshow-style UI choreography in Remotion. Only when a non-UI establishing shot or music is genuinely earned, route Kling motion shots through Higgsfield and other image, music, speech or video models through OpenRouter. Check live model IDs and prices before spending. Direct those scenes with [animation direction](../animation-direction/SKILL.md).
 
