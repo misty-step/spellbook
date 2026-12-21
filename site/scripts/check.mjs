@@ -260,8 +260,10 @@ async function main() {
   }
   for (const [file, bytes] of files) {
     if (!file.endsWith('.css')) continue;
+    const css = bytes.toString('utf8');
+    expect(!/\.sp-plate\b/.test(css), `${file}: built stylesheet must not ship retired .sp-plate selector`);
     const links = [];
-    cssLinks(bytes.toString('utf8'), file, links);
+    cssLinks(css, file, links);
     for (const link of links) checkLink(link.value, `/${file}`, link.label);
   }
   required('index.html');

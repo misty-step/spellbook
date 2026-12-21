@@ -154,6 +154,17 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
   vite: {
+    plugins: [
+      {
+        name: 'rename-brand-sp-plate',
+        transform(code, id) {
+          if (id.includes('@misty-step/brand') && id.endsWith('spine.css')) {
+            return code.replace(/\.sp-plate\b/g, '.sp-table-scroll');
+          }
+          return null;
+        },
+      },
+    ],
     define: { 'process.env.STACK_REPO_ROOT': JSON.stringify(fileURLToPath(new URL('../', import.meta.url))) },
     build: { assetsInlineLimit: 0 },
   },

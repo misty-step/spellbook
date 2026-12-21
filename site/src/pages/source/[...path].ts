@@ -14,7 +14,11 @@ export async function getStaticPaths() {
     params: { path: downloadPath(file) },
     props: {
       raw: readFileSync(path.join(repoRoot, file), 'utf8'),
-      contentType: file.endsWith('.mjs') ? 'text/javascript; charset=utf-8' : 'text/plain; charset=utf-8',
+      contentType: file.endsWith('.mjs')
+        ? 'text/javascript; charset=utf-8'
+        : file.endsWith('.md')
+          ? 'text/markdown; charset=utf-8'
+          : 'text/plain; charset=utf-8',
     },
   }));
   return [...docs, ...scripts];
