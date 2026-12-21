@@ -81,6 +81,10 @@ const mountCmd = `spellbook list --skills misty,${skill.name} --json`;
           <dt>Resolve locally or via CLI</dt>
           <dd><pre class="sp-code" tabindex="0"><code>{`${resolveCmd}\n${mountCmd}`}</code></pre></dd>
         </div>
+        <div>
+          <dt>Zero-install CLI files</dt>
+          <dd>Download <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a>, <a class="sp-link" href="/project-skills.json"><code>project-skills.json</code></a>, <a class="sp-link" href="/source/scripts/compose.mjs"><code>scripts/compose.mjs</code></a>, and <a class="sp-link" href="/source/scripts/project-skills.mjs"><code>scripts/project-skills.mjs</code></a>, then run <code class="sp-code-inline">{`node scripts/compose.mjs registry --resolve ${skill.name} --workspace <dir> --json`}</code> to test live sibling checkouts locally.</dd>
+        </div>
       </dl>
     </section>
   </div>

@@ -1,3 +1,5 @@
+import { matchesSearchQuery } from '../lib/search-filter.mjs';
+
 const form = document.querySelector('[data-search-form]');
 const query = form.elements.namedItem('q');
 const section = form.elements.namedItem('section');
@@ -9,14 +11,12 @@ query.value = params.get('q') ?? '';
 section.value = params.get('section') ?? '';
 let pagefind;
 let request = 0;
-let matches = [];
+let documents = [];
 let shown = 0;
 
-async function appendResults(current) {
-  const batch = matches.slice(shown, shown + 20);
-  const documents = await Promise.all(batch.map((result) => result.data()));
-  if (current !== request) return;
-  for (const result of documents) {
+function renderNextBatch() {
+  const batch = documents.slice(shown, shown + 20);
+  for (const result of batch) {
     const item = document.createElement('li');
     item.className = 'entry';
     const heading = document.createElement('h2');
@@ -46,7 +46,7 @@ async function appendResults(current) {
     results.append(item);
   }
   shown += batch.length;
-  more.hidden = shown >= matches.length;
+  more.hidden = shown >= documents.length;
 }
 
 async function search() {
@@ -65,23 +65,27 @@ async function search() {
     const api = await pagefind;
     const found = await api.debouncedSearch(term || null, section.value ? { filters: { section: section.value } } : {});
     if (!found || current !== request) return;
-    matches = found.results;
+    const loaded = await Promise.all(found.results.map((result) => result.data()));
+    if (current !== request) return;
+    documents = term ? loaded.filter((doc) => matchesSearchQuery(doc, term)) : loaded;
     shown = 0;
-    status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'page' : 'pages'} found.` : 'No results. Try another term or browse the library below.';
-    await appendResults(current);
+    status.textContent = documents.length
+      ? `${documents.length} ${documents.length === 1 ? 'page' : 'pages'} found.`
+      : 'No results. Try another term or browse the library below.';
+    renderNextBatch();
   } catch {
     if (current !== request) return;
     results.replaceChildren();
     status.textContent = 'Search is unavailable. Browse the library or guide below; reading does not depend on search.';
   }
 }
+
 form.addEventListener('submit', (event) => { event.preventDefault(); search(); });
 query.addEventListener('input', search);
 section.addEventListener('change', search);
-more.addEventListener('click', async () => {
+more.addEventListener('click', () => {
   more.disabled = true;
-  try { await appendResults(request); }
-  catch { status.textContent = 'More results could not load. Try the search again or browse the library.'; }
+  try { renderNextBatch(); }
   finally { more.disabled = false; }
 });
 if (query.value || section.value) search();
