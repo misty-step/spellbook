@@ -6,6 +6,7 @@ if (composer) {
   const skills = new Map(choices.map(({ dataset }) => [dataset.skill, dataset]));
   const command = composer.querySelector('[data-command]');
   const manifest = composer.querySelector('[data-manifest]');
+  const manifestLabel = composer.querySelector('[data-manifest-label]');
   const count = composer.querySelector('[data-manifest-count]');
   const copy = composer.querySelector('[data-copy-command]');
   const copyLabel = copy.querySelector('[data-copy-label]');
@@ -26,10 +27,15 @@ if (composer) {
   function render() {
     for (const button of choices) button.setAttribute('aria-pressed', String(selected.includes(button.dataset.skill)));
     const preview = previewComposition(selected, skills);
+    const projectCount = selected.filter((name) => skills.get(name)?.sourceKind === 'project').length;
+    const coreCount = selected.length - projectCount;
     command.textContent = preview.command || 'Select a skill to compose a command.';
     manifest.textContent = preview.hashes;
     manifest.parentElement.scrollTo(0, 0);
-    count.textContent = `SHA-256 · ${preview.count} ${preview.count === 1 ? 'file' : 'files'}`;
+    if (manifestLabel) manifestLabel.textContent = projectCount > 0 ? 'Mount plan' : 'File hashes';
+    count.textContent = projectCount > 0
+      ? `${coreCount} core · ${projectCount} project`
+      : `SHA-256 · ${preview.count} ${preview.count === 1 ? 'file' : 'files'}`;
     copy.disabled = !preview.command;
     copyAttempt++;
     clearTimeout(copyTimer);

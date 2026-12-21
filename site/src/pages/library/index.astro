@@ -26,18 +26,12 @@ const searchable = ({ title, skill }) => [
 const searchableProject = (skill) => [
   skill.name, skill.repo, skill.path, `${skill.repo}@${skill.path}`, skill.status, skill.description, skill.when_to_mount, 'project',
 ].join(' ').toLowerCase();
-
-const projectHref = (skill) => (
-  skill.status === 'available'
-    ? `https://github.com/${skill.repo}/blob/${skill.default_branch}/${skill.path}`
-    : `https://github.com/${skill.repo}`
-);
 ---
 <SiteLayout title="Skills" section="Skills">
   <div class="frame tool">
     <div class="tool-panel">
       <h1 class="page-title"><HeadlineText text="Skills" stop /></h1>
-      <p class="lede">The standing rules, {facts.skillCount} core skills, and {projectSkills.length} project-owned skills indexed directly from their canonical repositories. <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a> and <a class="sp-link" href="/project-skills.json"><code>project-skills.json</code></a> publish both machine-readable registries.</p>
+      <p class="lede">The standing rules, {facts.skillCount} core skills, and {projectSkills.length} project-owned skills indexed directly from their canonical repositories. Query <a class="sp-link" href="/api/skills"><code>/api/skills</code></a>, <a class="sp-link" href="/catalog.json"><code>catalog.json</code></a>, or <a class="sp-link" href="/project-skills.json"><code>project-skills.json</code></a>.</p>
       <form class="sp-card tool-form" action="/library/" method="get" data-catalog-controls hidden>
         <div class="sp-field"><label class="sp-label" for="catalog-q">Filter entries</label><input class="sp-input" id="catalog-q" type="search" name="q" placeholder="Name, repo or trigger" /></div>
         <div class="sp-field"><label class="sp-label" for="catalog-section">Section</label><select class="sp-input" id="catalog-section" name="section"><option value="">All sections ({totalEntries})</option>{catalogKinds.map((kind) => <option value={kind}>{kind} ({documents.filter((document) => document.kind === kind).length})</option>)}<option value="Project">Project ({projectSkills.length})</option></select></div>
@@ -46,7 +40,7 @@ const projectHref = (skill) => (
       <p class="status" role="status" aria-live="polite" data-catalog-status>{totalEntries} entries</p>
       <noscript><p class="status">All entries are available below. Interactive filtering needs JavaScript.</p></noscript>
     </div>
-    <div class="tool-results">
+    <div class="tool-results" data-pagefind-ignore>
       <ul class="entries" role="list">{documents.map((document) => (
         <li class="entry" data-catalog-item data-section={document.kind} data-search={searchable(document)}>
           <div class="entry-meta">
@@ -60,10 +54,12 @@ const projectHref = (skill) => (
         <li class="entry" data-catalog-item data-section="Project" data-search={searchableProject(skill)}>
           <div class="entry-meta">
             <span class="sp-tag">Project</span>
+            <span aria-hidden="true"> · </span>
             <span class="sp-tag">{skill.status === 'available' ? 'Available in repo' : 'Pending'}</span>
+            <span aria-hidden="true"> · </span>
             <code class="sp-code-inline">{skill.repo}@{skill.path}</code>
           </div>
-          <h2 class="entry-title"><a href={projectHref(skill)} target="_blank" rel="noopener noreferrer">{skill.name}</a></h2>
+          <h2 class="entry-title"><a href={`/library/projects/${skill.name}/`}>{skill.name}</a></h2>
           <p class="entry-body">{skill.description}</p>
           <p class="entry-body"><strong>When to mount:</strong> {skill.when_to_mount}{skill.status === 'pending' ? ` Not yet present on ${skill.default_branch}.` : ''}</p>
         </li>

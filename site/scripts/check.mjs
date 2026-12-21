@@ -128,6 +128,7 @@ function target(url, label) {
   try { pathname = decodeURIComponent(current.pathname); }
   catch { fail(`${label}: malformed escaped pathname ${current.pathname}`); return null; }
   const relative = pathname.replace(/^\/+/, '');
+  if (pathname === '/api/skills') return { file: '.worker/index.js', url: current };
   const candidates = pathname.endsWith('/') ? [`${relative}index.html`] : [relative, `${relative}/index.html`, `${relative}.html`];
   const file = candidates.find((candidate) => files.has(candidate));
   if (!file) { fail(`${label}: missing local target ${current.pathname}`); return null; }
@@ -274,6 +275,9 @@ async function main() {
   expect(catalog?.equals(await readFile(path.join(root, 'catalog.json'))), 'catalog.json: shipped bytes must match the repository catalog');
   const projectRegistry = required('project-skills.json');
   expect(projectRegistry?.equals(await readFile(path.join(root, 'project-skills.json'))), 'project-skills.json: shipped bytes must match the repository project-skill registry');
+  for (const { name } of JSON.parse(projectRegistry?.toString('utf8') ?? '{"skills":[]}').skills) {
+    required(`library/projects/${name}/index.html`);
+  }
   required('library/index.html');
   required('library/core/index.html');
   required('library/misty/index.html');
@@ -289,7 +293,7 @@ async function main() {
   required('find/index.html');
 
   const worker = required('.worker/index.js')?.toString('utf8') ?? '';
-  expect(worker.includes('/api/find') && worker.includes('/healthz') && worker.includes('/api/health'), '.worker/index.js: missing bundled finder, /healthz or /api/health route');
+  expect(worker.includes('/api/find') && worker.includes('/api/skills') && worker.includes('/healthz') && worker.includes('/api/health'), '.worker/index.js: missing bundled finder, /api/skills, /healthz or /api/health route');
   expect(worker.includes('/api/client-error') && required('error-beacon.js')?.includes('/api/client-error'), 'browser error beacon: Worker route and /error-beacon.js must both exist');
   expect(worker.includes('/llms.txt') && worker.includes('/openapi.json'), '.worker/index.js: missing route-generated /llms.txt or /openapi.json discovery docs');
   for (const host of LEGACY_HOSTS) expect(worker.includes(host), `.worker/index.js: missing the ${host} legacy-host redirect`);

@@ -7,7 +7,7 @@ import { getHome } from '../lib/home.mjs';
 import '../styles/home.css';
 const graph = await getGraph();
 const page = getHome(graph);
-const { hero, sections: { catalog, skills, core, install, philosophy } } = page;
+const { hero, sections: { catalog, projectSkills, skills, core, install, philosophy } } = page;
 const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0;
 ---
 <SiteLayout title={page.title} description={hero.sub}>
@@ -18,7 +18,7 @@ const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0
         <p class="hero-sub">{hero.sub}</p>
         <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
       </div>
-      <div class="hero-stage" id="catalog"><SkillComposer catalog={catalog} /></div>
+      <div class="hero-stage" id="catalog"><SkillComposer catalog={catalog} projectSkills={projectSkills} /></div>
     </div>
   </section>
   <div class="frame">
@@ -37,6 +37,14 @@ const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0
             </ul>
           </div>
         ))}
+        {skills.projectSkills?.length > 0 && (
+          <div class="skill-group">
+            <h3>project</h3>
+            <ul role="list">
+              {skills.projectSkills.map((skill) => <li><a class="sp-link" href={`/library/projects/${skill.name}/`}>{skill.name}</a><span class="skill-ref-count"> · {skill.status === 'available' ? 'in repo' : 'pending'}</span></li>)}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
 

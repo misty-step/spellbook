@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { handleSkills } from '../src/lib/skills-api.mjs';
+
+const root = new URL('../../', import.meta.url);
+const catalog = JSON.parse(readFileSync(new URL('catalog.json', root), 'utf8'));
+const projectSkills = JSON.parse(readFileSync(new URL('project-skills.json', root), 'utf8'));
+const call = (query = '', method = 'GET') => handleSkills(
+  new Request(`https://spellbook.mistystep.io/api/skills${query}`, { method }),
+  { catalog, projectSkills },
+);
+
+test('/api/skills lists all 18 core and 7 project skills together with zero duplicates', async () => {
+  const res = call();
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.schema, 'spellbook.skills-list/v1');
+  assert.deepEqual(body.counts, { total: 25, core: 18, project: 7, available: 20, pending: 5 });
+  assert.equal(new Set(body.skills.map((s) => s.name)).size, 25);
+});
+
+test('/api/skills?skills= resolves ordered core + available project + pending project subset and fails closed on unknown names', async () => {
+  const res = call('?skills=misty,scry,parlor,manaburn');
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.cli_command, 'spellbook list --skills misty,scry,parlor,manaburn --json');
+  assert.deepEqual(body.skills.map((s) => `${s.name}:${s.source_kind}:${s.resolution}:${s.present}`), [
+    'misty:core:core:true',
+    'scry:project:remote:false',
+    'parlor:project:remote:false',
+    'manaburn:project:pending:false',
+  ]);
+  assert.equal(body.skills[1].source_ref, 'misty-step/scry@skills/scry/SKILL.md');
+  assert.equal(body.skills[1].local_sibling_path, '../scry/skills/scry/SKILL.md');
+  assert.equal(body.skills[3].local_sibling_path, '../manaburn/SKILL.md');
+
+  const bad = call('?skills=misty,nonexistent');
+  assert.equal(bad.status, 400);
+  assert.deepEqual(await bad.json(), { status: 'error', reason: 'unknown_skill', unknown: ['nonexistent'] });
+});
+
+test('/api/skills?q= searches across both core and project skills cleanly', async () => {
+  const res = call('?q=overmind');
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.schema, 'spellbook.skills-search/v1');
+  assert.deepEqual(body.results.map((r) => r.name), ['overmind', 'overmind-project']);
+  assert.equal(body.counts.core, 1);
+  assert.equal(body.counts.project, 1);
+
+  const scryRes = await call('?q=scry').json();
+  assert.equal(scryRes.results[0].name, 'scry');
+  assert.equal(scryRes.results[0].source_ref, 'misty-step/scry@skills/scry/SKILL.md');
+});
+
+test('/api/skills honors scope, status, HEAD, and 405 Method Not Allowed', async () => {
+  const pending = await call('?scope=project&status=pending').json();
+  assert.equal(pending.counts.total, 5);
+  assert.ok(pending.skills.every((s) => s.source_kind === 'project' && s.status === 'pending'));
+
+  const head = call('', 'HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+
+  const post = call('', 'POST');
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.get('allow'), 'GET, HEAD');
+});

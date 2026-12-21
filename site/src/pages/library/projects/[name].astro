@@ -1,0 +1,87 @@
+---
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import HeadlineText from '../../../components/HeadlineText.astro';
+import { repoRoot } from '../../../lib/release.mjs';
+
+export function getStaticPaths() {
+  const registry = JSON.parse(readFileSync(path.join(repoRoot, 'project-skills.json'), 'utf8'));
+  return (registry.skills ?? []).map((skill) => ({
+    params: { name: skill.name },
+    props: { skill },
+  }));
+}
+
+const { skill } = Astro.props;
+const available = skill.status === 'available';
+const encodedPath = skill.path.split('/').map(encodeURIComponent).join('/');
+const encodedBranch = skill.default_branch.split('/').map(encodeURIComponent).join('/');
+const repoShort = skill.repo.split('/')[1] ?? skill.name;
+const sourceRef = `${skill.repo}@${skill.path}`;
+const repoUrl = `https://github.com/${skill.repo}`;
+const blobUrl = `${repoUrl}/blob/${encodedBranch}/${encodedPath}`;
+const rawUrl = `https://raw.githubusercontent.com/${skill.repo}/${encodedBranch}/${encodedPath}`;
+const mountPath = `.agents/skills/${skill.name}/SKILL.md`;
+const siblingPath = `../${repoShort}/${skill.path}`;
+const resolveCmd = `spellbook registry --resolve ${skill.name} --json`;
+const mountCmd = `spellbook list --skills misty,${skill.name} --json`;
+---
+<SiteLayout title={skill.name} section="Project" description={skill.description}>
+  <div class="frame page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a class="sp-link" href="/library/">Library</a>
+      <span aria-hidden="true">/</span>
+      <a class="sp-link" href="/library/?section=Project">Project</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{skill.name}</span>
+    </nav>
+
+    <header class="doc-header">
+      <div class="entry-meta">
+        <span class="sp-tag">Project</span>
+        <span aria-hidden="true"> · </span>
+        <span class="sp-tag">{available ? 'Available in repo' : 'Pending'}</span>
+        <span aria-hidden="true"> · </span>
+        <code class="sp-code-inline">{sourceRef}</code>
+      </div>
+      <h1 class="page-title"><HeadlineText text={skill.name} /></h1>
+      <p class="doc-lede">{skill.description}</p>
+      <p class="doc-note"><strong>When to mount:</strong> {skill.when_to_mount}{!available ? ` Not yet present on ${skill.default_branch}.` : ''}</p>
+      <div class="actions">
+        <a class="sp-button" href={available ? blobUrl : repoUrl} target="_blank" rel="noopener noreferrer">{available ? 'Open canonical SKILL.md' : 'Open canonical repository'}</a>
+        <a class="sp-secondary" href={`/api/skills?skills=${encodeURIComponent(skill.name)}`}>Inspect JSON resolution</a>
+      </div>
+    </header>
+
+    <section class="skill-metadata" aria-label="Canonical project skill metadata">
+      <p class="skill-metadata-note">Spellbook indexes this skill declaratively with zero duplicate copies. Resolve live sibling checkouts locally or read directly from the canonical repository.</p>
+      <dl>
+        <div>
+          <dt>Canonical source</dt>
+          <dd><code class="sp-code-inline">{sourceRef}</code></dd>
+        </div>
+        <div>
+          <dt>Status on default branch</dt>
+          <dd>{available ? `Available on ${skill.default_branch}` : `Pending — not yet present on ${skill.default_branch}`}</dd>
+        </div>
+        <div>
+          <dt>Mount path</dt>
+          <dd><code class="sp-code-inline">{mountPath}</code></dd>
+        </div>
+        <div>
+          <dt>Local sibling checkout</dt>
+          <dd><code class="sp-code-inline">{siblingPath}</code></dd>
+        </div>
+        <div>
+          <dt>Canonical raw URL</dt>
+          <dd>{available ? <a class="sp-link" href={rawUrl} target="_blank" rel="noopener noreferrer"><code class="sp-code-inline">{rawUrl}</code></a> : <span>Not yet published on <code class="sp-code-inline">{skill.default_branch}</code> (<code class="sp-code-inline">{rawUrl}</code>)</span>}</dd>
+        </div>
+        <div>
+          <dt>Resolve locally or via CLI</dt>
+          <dd><pre class="sp-code" tabindex="0"><code>{`${resolveCmd}\n${mountCmd}`}</code></pre></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</SiteLayout>

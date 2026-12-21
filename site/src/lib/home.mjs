@@ -53,15 +53,22 @@ function build(graph) {
   const { core, lines } = contents;
   const facts = factsOf(contents);
   const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'catalog.json'), 'utf8'));
+  const projectRegistry = JSON.parse(readFileSync(path.join(repoRoot, 'project-skills.json'), 'utf8'));
+  const projectSkills = [...(projectRegistry.skills ?? [])].sort((a, b) => (
+    (a.status === 'available' ? 0 : 1) - (b.status === 'available' ? 0 : 1)
+    || a.name.localeCompare(b.name)
+  ));
 
   return {
     title: home.title,
     hero: home.hero,
     sections: {
       catalog,
+      projectSkills,
       skills: {
         ...home.skills(facts),
         groups: Object.entries(Object.groupBy(catalog.skills, (skill) => skill.category)),
+        projectSkills,
       },
       core: {
         ...home.core(facts),

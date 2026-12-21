@@ -5,13 +5,13 @@ import { getGraph } from '../../lib/content.mjs';
 import { countFacts } from '../../lib/home.mjs';
 const graph = await getGraph();
 const facts = countFacts(graph);
-const sections = [...new Set([...graph.documents.map((document) => document.kind), 'Tools'])].sort();
+const sections = [...new Set([...graph.documents.map((document) => document.kind), 'Project', 'Tools'])].sort();
 ---
 <SiteLayout title="Search" section="Search" noindex>
   <div class="frame tool">
     <div class="tool-panel">
       <h1 class="page-title"><HeadlineText text="Search the method" stop /></h1>
-      <p class="lede">Search across all {facts.skills} skills, references, tools and core rules.</p>
+      <p class="lede">Search across all {facts.skills} core skills, project-owned skills, references, tools and core rules.</p>
       <form class="sp-card tool-form" action="/search/" method="get" data-search-form>
         <div class="sp-field"><label class="sp-label" for="search-q">Search</label><input class="sp-input" id="search-q" name="q" type="search" autocomplete="off" placeholder="Try layout shift or simplification" /></div>
         <div class="sp-field"><label class="sp-label" for="search-section">Section</label><select class="sp-input" id="search-section" name="section"><option value="">All sections</option>{sections.map((section) => <option value={section}>{section}</option>)}</select></div>

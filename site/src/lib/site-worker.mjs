@@ -6,6 +6,7 @@ import { handleFind } from './find-api.mjs';
 import { HEALTH_PATHS, handleHealth } from './health.mjs';
 import { legacyRedirect } from './hosts.mjs';
 import { MAX_QUERY_LENGTH } from './skill-search.mjs';
+import { handleSkills } from './skills-api.mjs';
 
 const SERVICE = 'spellbook';
 const NAME = 'Spellbook';
@@ -97,6 +98,18 @@ export function siteRoutes(context) {
     },
     ...HEALTH_PATHS.map((path) => health(path, context)),
     {
+      path: '/api/skills',
+      methods: ['GET', 'HEAD'],
+      tag: 'discovery',
+      summary: 'List, search, or resolve core Spellbook skills and registered project-owned skills together (?scope=, ?status=, ?q=, ?skills=).',
+      responses: {
+        200: { description: 'Unified core and project skills', contentType: JSON_TYPE },
+        400: { description: 'Invalid filter or unknown skill name', contentType: JSON_TYPE, schema: ERROR },
+        405: { description: 'Method not allowed', contentType: JSON_TYPE, schema: ERROR },
+      },
+      handle: (request) => handleSkills(request, { catalog: context.catalog, projectSkills: context.projectSkills }),
+    },
+    {
       path: '/api/find',
       methods: ['POST'],
       tag: 'search',
@@ -147,6 +160,7 @@ const QUICKSTART = [
   'curl -s {origin}/index.md',
   'curl -s {origin}/catalog.json',
   'curl -s {origin}/project-skills.json',
+  'curl -s "{origin}/api/skills?skills=misty,verify,scry"',
   'curl -s {origin}/release.json',
   `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"review a pull request for security issues"}'`,
   'curl -s {origin}/content-index.json',
@@ -180,8 +194,8 @@ async function documents(request, env) {
 
 const wantsHTML = (request) => /\btext\/html\b/i.test(request.headers.get('accept') ?? '');
 
-export function createWorker({ index, version, sendSentry = fetch }) {
-  const context = { index, sendSentry, identity: { service: SERVICE, revision: index.revision, version, skills: index.skills.length } };
+export function createWorker({ index, version, catalog = { skills: [] }, projectSkills = { skills: [] }, sendSentry = fetch }) {
+  const context = { index, catalog, projectSkills, sendSentry, identity: { service: SERVICE, revision: index.revision, version, skills: index.skills.length } };
   const routes = siteRoutes(context);
   const byPath = new Map(routes.flatMap((route) => [route.path, ...(route.aliases ?? [])].map((path) => [path, route])));
   const described = routes.map(({ path, methods, summary }) => ({ path, methods, summary }));

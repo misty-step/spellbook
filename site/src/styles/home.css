@@ -59,6 +59,8 @@
   box-shadow: 0 2px 6px #10141C28, 0 24px 65px #10141C38;
 }
 .composer-inputs { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+.composer-project-group { display: grid; gap: var(--space-xs); padding-block-start: var(--space-sm); border-block-start: 1px solid var(--border); }
+.composer-group-label { font: var(--type-label); color: var(--muted); letter-spacing: var(--label-tracking); }
 .composer h2 { font-size: clamp(2.375rem, 3.5vw, 3.25rem); }
 .composer-label { font: var(--type-label); }
 .composer-line { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }

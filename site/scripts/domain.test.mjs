@@ -103,7 +103,7 @@ function suite(label, load) {
     assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/project-skills\.json$/m);
     assert.match(text, /^curl -s https:\/\/spellbook\.mistystep\.io\/release\.json$/m);
     assert.match(text, /^curl -s -X POST https:\/\/spellbook\.mistystep\.io\/api\/find /m);
-    for (const path of ['/healthz', '/api/health', '/api/find', '/api/client-error', '/llms.txt', '/openapi.json', '/api/']) {
+    for (const path of ['/healthz', '/api/health', '/api/skills', '/api/find', '/api/client-error', '/llms.txt', '/openapi.json', '/api/']) {
       assert.ok(text.includes(` ${SPELLBOOK}${path}: `), `llms.txt lists ${path}`);
     }
     assert.match(text, /^- \[Spellbook core\]\(https:\/\/spellbook\.mistystep\.io\/library\/core\/\): Core; raw Markdown https:\/\/spellbook\.mistystep\.io\/source\/rules\/core\.md$/m);
@@ -141,7 +141,7 @@ function suite(label, load) {
     assert.equal(doc.openapi, '3.1.0');
     assert.deepEqual(doc.servers, [{ url: SPELLBOOK }]);
     assert.deepEqual(doc.security, []);
-    assert.deepEqual(Object.keys(doc.paths).sort(), ['/api/', '/api/client-error', '/api/find', '/api/health', '/healthz', '/llms.txt', '/openapi.json']);
+    assert.deepEqual(Object.keys(doc.paths).sort(), ['/api/', '/api/client-error', '/api/find', '/api/health', '/api/skills', '/healthz', '/llms.txt', '/openapi.json']);
     const bodies = {
       '/api/find': JSON.stringify({ query: 'review a pull request' }),
       '/api/client-error': JSON.stringify({ kind: 'error', message: 'boom' }),
