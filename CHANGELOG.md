@@ -1,3 +1,13 @@
+# [0.7.3](https://github.com/misty-step/spellbook/compare/v0.7.2...v0.7.3) (2026-12-21)
+<!-- landmark:protected-release previous=v0.7.2 source=d10f20fa3c69b4e86f248fe01b369f319ced02f25f39a88469a97a931f780699 -->
+
+### Features
+
+* **design,site:** remove anti-footer rule, rename .sp-plate, upgrade references.mjs ([a117970](https://github.com/misty-step/spellbook/commit/a11797059b74d5e670d4ee4bfb534b122b58a08c))
+
+### Bug Fixes
+
+* **site:** rename bundled .sp-plate rule to .sp-table-scroll and publish DESIGN.md and references.mjs under /source/ ([bc41b4e](https://github.com/misty-step/spellbook/commit/bc41b4eb1436e13dcccf7a57bc1e8079a0e7ce64))
 # [0.7.2](https://github.com/misty-step/spellbook/compare/v0.7.1...v0.7.2) (2026-12-21)
 <!-- landmark:protected-release previous=v0.7.1 source=59aec31345da0182b01c5c1ffc5a6350fd5629181c97c50547a52122ba3fda03 -->
 
