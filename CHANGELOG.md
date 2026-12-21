@@ -1,3 +1,18 @@
+# [0.7.0](https://github.com/misty-step/spellbook/compare/v0.6.2...v0.7.0) (2026-12-21)
+<!-- landmark:protected-release previous=v0.6.2 source=26a7fff9be2ce59272d74726eb85f142a81c0c43ad086da512c809e882e1a0f9 -->
+
+### BREAKING CHANGES
+
+* retire Blind Verdict and standardize Exploratory Playgrounds ([08f2ed2](https://github.com/misty-step/spellbook/commit/08f2ed24b3df316fc3f08b5a209c1e147550cd70))
+
+### Features
+
+* **animation:** stage one reversal and check recoil across edits (#837) ([5416a23](https://github.com/misty-step/spellbook/commit/5416a23eecc909af3a5342d39221e9a5657a0522))
+* **video:** choreograph real product proof to a directed read and measured audio mix ([5d629c6](https://github.com/misty-step/spellbook/commit/5d629c6dc6b27846cac7f305ffa7310525210d1c))
+* **video:** lead with buyer value and warm sharp narration without dulling quiet consonants ([1161e60](https://github.com/misty-step/spellbook/commit/1161e60b91c8628eff15e1ff9430d5ec7f9c436e))
+* **animation:** preserve acting through dialogue edits and check playback (#838) ([a56fdc9](https://github.com/misty-step/spellbook/commit/a56fdc927d7c8cd3a147762b5b93bc110909dad9))
+* **skills:** catch false passes and polish real screens before handoff ([d5fefa8](https://github.com/misty-step/spellbook/commit/d5fefa8302ba229dac1fc5caa564499616937aaf))
+* **skills:** check live ancestry and visual parity before cutover ([888a1a2](https://github.com/misty-step/spellbook/commit/888a1a2a8e55ef57e2c6b13f5b8eb4dd2ce10175))
 # [0.6.2](https://github.com/misty-step/spellbook/compare/v0.6.1...v0.6.2) (2026-12-20)
 <!-- landmark:protected-release previous=v0.6.1 source=0a4217b8c2fabd3562f8a2016564f060f0cd5024ff3177ec873314f58ddb85d6 -->
 
