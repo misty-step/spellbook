@@ -244,9 +244,9 @@ function decorateHtml(doc, graph) {
     if ((node.tagName === 'th' || node.tagName === 'td') && properties.align === 'right') addClass(node, 'num');
   });
   visit(doc.hast, 'element', (node, index, parent) => {
-    if (node.tagName !== 'table' || !parent || parent.properties?.className?.includes('sp-plate')) return;
+    if (node.tagName !== 'table' || !parent || parent.properties?.className?.includes('sp-table-scroll')) return;
     parent.children[index] = element('div', {
-      className: ['sp-plate'],
+      className: ['sp-table-scroll'],
       tabIndex: 0,
       role: 'region',
       ariaLabel: 'Table, scroll horizontally if needed',

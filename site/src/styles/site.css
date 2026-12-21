@@ -282,9 +282,13 @@ body { --masthead-size: 72px; }
 .prose dd { margin-inline-start: 0; color: var(--muted); }
 .prose kbd { padding: 0.05em 0.35em; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: 0.86em; overflow-wrap: anywhere; }
 
-/* Code blocks and table plates scroll sideways without moving the page; code in a table keeps its tokens whole. */
-:is(.sp-code, .sp-plate) { overscroll-behavior-inline: contain; }
-.sp-plate :not(pre) > code { overflow-wrap: normal; }
+/* Code blocks and scrollable tables scroll sideways without moving the page; code in a table keeps its tokens whole. */
+.sp-table-scroll {
+  min-inline-size: 0; margin: 0; padding: var(--space-md) var(--card-padding); overflow-x: auto;
+  border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface);
+}
+:is(.sp-code, .sp-table-scroll) { overscroll-behavior-inline: contain; }
+.sp-table-scroll :not(pre) > code { overflow-wrap: normal; }
 pre.source-viewer { max-block-size: 38rem; overflow: auto; }
 
 .heading-anchor { margin-inline-start: 0.3em; padding-inline: 0.15em; color: var(--muted); font-family: var(--font-body); font-size: 0.7em; font-weight: var(--body-weight); letter-spacing: 0; text-decoration: none; }

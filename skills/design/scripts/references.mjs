@@ -2,9 +2,9 @@
 // Read a pinned remote snapshot. Only a configured owner can opt into writing.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { extname, isAbsolute, join } from "node:path";
+import { dirname, extname, isAbsolute, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const digest = data => createHash("sha256").update(data).digest("hex");
@@ -12,6 +12,10 @@ const scratch = () => mkdtempSync(join(tmpdir(), "design-references-"));
 const safePath = path => typeof path === "string" && path.split("/").every(p => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(p));
 const text = value => typeof value === "string" && value.trim() && !/[\x00-\x1f]/.test(value);
 const escape = value => value.replace(/[\\<>[\]`*_]/g, "\\$&");
+const isRegularFile = path => {
+  try { return statSync(path).isFile(); }
+  catch { return false; }
+};
 
 function git(cwd, ...args) {
   return execFileSync("git", args, { cwd, maxBuffer: 100 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
@@ -121,18 +125,82 @@ function original(item) {
   return path;
 }
 
-function search(items, args, read) {
-  const words = args.join(" ").toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = items.map(item => {
-    const tags = item.tags?.map(tag => tag.toLowerCase()) ?? [];
-    const fields = [item.id, item.title, item.note, ...tags].join(" ").toLowerCase();
+function readLocalAsset(rootDir, relPath) {
+  if (!safePath(relPath)) throw Error("Unsafe asset");
+  let current = rootDir;
+  for (const part of relPath.split("/")) {
+    current = join(current, part);
+    if (lstatSync(current, { throwIfNoEntry: false })?.isSymbolicLink()) throw Error("Unexpected library symlink");
+  }
+  const real = realpathSync(current);
+  if (!real.startsWith(rootDir + sep)) throw Error("Unsafe asset");
+  return readFileSync(real);
+}
+
+export function discoverIndex({
+  home = homedir(),
+  cwd = process.cwd(),
+  scriptDir = dirname(fileURLToPath(import.meta.url)),
+} = {}) {
+  const suffix = join("supercortex", "taste", "references", "index.json");
+  const candidates = new Set([
+    resolve(cwd, "..", suffix),
+    resolve(cwd, suffix),
+    resolve(cwd, "../..", suffix),
+    resolve(scriptDir, "../../../..", suffix),
+    join(home, "chief", suffix),
+    join(home, suffix),
+    join(home, "workspace", suffix),
+    join(home, "code", suffix),
+    join(home, "repos", suffix),
+    join(home, "src", suffix),
+  ]);
+  for (const candidate of candidates) {
+    if (isRegularFile(candidate)) return candidate;
+  }
+  return null;
+}
+
+export function loadConfig({
+  home = homedir(),
+  cwd = process.cwd(),
+  scriptDir = dirname(fileURLToPath(import.meta.url)),
+} = {}) {
+  const path = join(home, ".config/spellbook/references.json");
+  if (existsSync(path)) {
+    const config = JSON.parse(readFileSync(path, "utf8"));
+    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\.git$/.test(config.origin)) throw Error("Check library origin");
+    return config;
+  }
+  const indexPath = discoverIndex({ home, cwd, scriptDir });
+  if (indexPath) return { indexPath };
+  throw Error("No reference library configured");
+}
+
+function search(items, args, read, options = {}) {
+  const includeRetired = Boolean(options.includeRetired) || args.includes("--include-retired");
+  const terms = args.filter(arg => arg !== "--include-retired");
+  const words = terms.join(" ").toLowerCase().split(/\s+/).filter(Boolean);
+  const eligible = includeRetired ? items : items.filter(item => item.status !== "retired");
+  const matches = eligible.map(item => {
+    const tags = Array.isArray(item.tags) ? item.tags.map(tag => String(tag).toLowerCase()) : [];
+    const palette = Array.isArray(item.palette) ? item.palette.map(color => String(color).toLowerCase()) : [];
+    const fonts = Array.isArray(item.fonts) ? item.fonts.map(font => String(font).toLowerCase()) : [];
+    const fields = [item.id, item.title, item.summary, item.note, ...tags, ...palette, ...fonts]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
     const score = words.reduce((n, word) => n + (tags.includes(word) ? 3 : Number(fields.includes(word))), 0);
     return { item, score };
   }).filter(hit => !words.length || hit.score).sort((a, b) => b.score - a.score).slice(0, 5);
   let temp;
   return matches.map(({ item }, i) => {
-    const { id, title, note, tags, assets, url, sha256 } = item;
+    const { id, title, summary, note, tags, palette, fonts, status, assets, url, sha256 } = item;
     const result = { id, title, note, tags, url };
+    if (summary) result.summary = summary;
+    if (palette?.length) result.palette = palette;
+    if (fonts?.length) result.fonts = fonts;
+    if (status) result.status = status;
     const path = original(item);
     if (path) {
       const bytes = read(path);
@@ -145,14 +213,23 @@ function search(items, args, read) {
   });
 }
 
-export function run(config, [action, ...args], batch) {
+export function run(config, [action, ...args], batch, options = {}) {
+  if (action !== "save" && action !== "find") throw Error("Expected find <terms> or save");
+  if (config && typeof config.indexPath === "string") {
+    if (action === "save") throw Error("Library capture is disabled");
+    if (!isAbsolute(config.indexPath) || !isRegularFile(config.indexPath)) throw Error("Invalid library configuration");
+    const index = JSON.parse(readFileSync(config.indexPath, "utf8"));
+    if (index.version !== 1 || !Array.isArray(index.items)) throw Error("Expected a version 1 reference index");
+    const rootDir = realpathSync(dirname(config.indexPath));
+    const read = path => readLocalAsset(rootDir, path);
+    return search(index.items, args, read, options);
+  }
   if (process.env.GIT_DIR || process.env.GIT_WORK_TREE || process.env.GIT_INDEX_FILE) {
     throw Error("Run outside an inherited Git operation");
   }
   const { checkout, origin, branch, directory, allowSave } = config;
   if (!isAbsolute(checkout) || !safePath(directory) || !safePath(branch)) throw Error("Invalid library configuration");
   if (action === "save" && allowSave !== true) throw Error("Library capture is disabled");
-  if (action !== "save" && action !== "find") throw Error("Expected find <terms> or save");
   const repo = (...args) => git(checkout, ...args).toString().trim();
   for (const flags of [[], ["--push"]]) {
     if (repo("remote", "get-url", ...flags, "--all", "origin") !== origin) throw Error("Library origin mismatch");
@@ -168,7 +245,7 @@ export function run(config, [action, ...args], batch) {
     return index;
   }
   let index = refresh();
-  if (action === "find") return search(index.items, args, read);
+  if (action === "find") return search(index.items, args, read, options);
   const base = origin.replace(/\.git$/, "") + "/blob/" + branch + "/" + directory;
   const { additions, receipts } = collect(index, batch, base, directory);
   if (additions.length) {
@@ -185,12 +262,10 @@ export function run(config, [action, ...args], batch) {
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const path = join(homedir(), ".config/spellbook/references.json");
-    if (!existsSync(path)) throw Error("No reference library configured");
-    const config = JSON.parse(readFileSync(path, "utf8"));
-    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\.git$/.test(config.origin)) throw Error("Check library origin");
+    const config = loadConfig();
     const args = process.argv.slice(2);
-    console.log(JSON.stringify(run(config, args, args[0] === "save" ? JSON.parse(readFileSync(0)) : undefined), null, 2));
+    const batch = args[0] === "save" && !config.indexPath && config.allowSave === true ? JSON.parse(readFileSync(0)) : undefined;
+    console.log(JSON.stringify(run(config, args, batch), null, 2));
   } catch (error) {
     console.error(error.status != null ? "Library operation failed. Check Git, hooks and concurrent pushes." : error.message);
     process.exitCode = 1;
