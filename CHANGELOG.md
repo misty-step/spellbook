@@ -1,3 +1,10 @@
+# [0.7.1](https://github.com/misty-step/spellbook/compare/v0.7.0...v0.7.1) (2026-12-21)
+<!-- landmark:protected-release previous=v0.7.0 source=267bc3feacedd6b16cdd02304110e73e6f865849982bfa8aa5e353edbc568c5d -->
+
+### Features
+
+* **animation:** test cause and continuity across edits (#839) ([7defdac](https://github.com/misty-step/spellbook/commit/7defdac66db4f94686327b83455b5f6ac745f798))
+* **skills:** look outward and inward; ask friction -> product ([357fc5b](https://github.com/misty-step/spellbook/commit/357fc5b6dc9f9c1799f945d016268c8493fa5c9d))
 # [0.7.0](https://github.com/misty-step/spellbook/compare/v0.6.2...v0.7.0) (2026-12-21)
 <!-- landmark:protected-release previous=v0.6.2 source=26a7fff9be2ce59272d74726eb85f142a81c0c43ad086da512c809e882e1a0f9 -->
 
