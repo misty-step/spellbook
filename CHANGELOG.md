@@ -1,3 +1,13 @@
+# [0.7.4](https://github.com/misty-step/spellbook/compare/v0.7.3...v0.7.4) (2026-12-21)
+
+### Features
+
+* **registry,cli,site:** add zero-duplicate project-skill registry (`project-skills.json`) indexing canonical skills across `overmind`, `manaburn`, `cantrip`, `proviso`, `pitchrail`, `scry`, and `parlor` with unified `spellbook list`/`search`/`registry` CLI resolution, `/project-skills.json`, `/api/skills`, `/api/find` project-skill ranking, unified homepage Compose picker, and `/library/projects/<name>/` pointer pages ([8018107](https://github.com/misty-step/spellbook/commit/8018107f9aed546c62bb481ab46026642b4ac931), [f3098c8](https://github.com/misty-step/spellbook/commit/f3098c821ad728359a904c623eeab918e3454a1d), [a19d8d8](https://github.com/misty-step/spellbook/commit/a19d8d8a862aa920ad49953ea46d8c1bd5a565f6))
+
+### Bug Fixes
+
+* **registry,site:** reject empty or misidentified local sibling `SKILL.md` files as `invalid_local`, hide copyable invocations for pending project skills in `/find/`, and filter spurious short-prefix Pagefind search matches ([f6350a3](https://github.com/misty-step/spellbook/commit/f6350a3f2d5a343000e1f8fb7263c8a448f5738b), [26f6497](https://github.com/misty-step/spellbook/commit/26f6497de36fc61d888460782acf5f60bf9038b2))
+
 # [0.7.3](https://github.com/misty-step/spellbook/compare/v0.7.2...v0.7.3) (2026-12-21)
 <!-- landmark:protected-release previous=v0.7.2 source=d10f20fa3c69b4e86f248fe01b369f319ced02f25f39a88469a97a931f780699 -->
 
