@@ -14,6 +14,8 @@ Give a fresh agent only the request and the change, and ask: “Review this chan
 
 This question missed 2 of 32 planted faults (at worst 20%) and rejected 6 of 32 good changes (at worst 35%). Reproduce a rejection before you act on it: a different solution that keeps every promise passes. Ask what the reviewer noticed and waved through. A pass isn’t proof.
 
+It passed the same sign-in hole twice. For sign-in, payments, secrets or private data, ask instead: “Review this change. Fail it if any input breaks what was asked, however unlikely or minor it looks.” That missed 0 of 32 (at worst 11%) but rejected 14 of 32 good changes (at worst 61%).
+
 ## Use the running product
 
 From here on, we haven’t measured how often the advice misses a fault.

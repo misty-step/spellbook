@@ -13,16 +13,16 @@
       "name": "animation-review",
       "description": "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "657f47b6b5eb0c11d7a7f5b13fca8b275f725ef67ed2476993bf27167795bcf2",
-      "bytes": 2355,
+      "sha256": "93489fa21ccaaf3e3fd6493f5394ceaeddf7ff00d89ee602d54077732a2d570c",
+      "bytes": 2381,
       "category": "verification"
     },
     {
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "2b675aed072819ee4f116eec2912bfe36dea42d38156fe7a946e640f4e00801d",
-      "bytes": 3115,
+      "sha256": "5698f2b1d1308f87a64f2df51e084d275bf88cc620d4fa7614e094c4dd8d8080",
+      "bytes": 3141,
       "category": "design"
     },
     {
@@ -133,8 +133,8 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "3d46f51cdb47f2f76b597e355380547088056fa4296b49f30b81ec675834f741",
-      "bytes": 3748,
+      "sha256": "8ad55bceedfaedf8fec13d5a8112ffa5925bf543bc13cb6a694875340bf99ad4",
+      "bytes": 4041,
       "category": "verification"
     },
     {

@@ -166,7 +166,7 @@
     }
   },
   "review": {
-    "attempts": 192,
+    "attempts": 256,
     "reachedLaterHistory": 0,
     "unfinished": 0,
     "arms": {
@@ -262,6 +262,35 @@
         },
         "minutes": 1.4263020833333333,
         "cost": 0.2318169140625
+      },
+      "strict": {
+        "caught": {
+          "hits": 32,
+          "n": 32,
+          "low": 0.8928172849426366,
+          "high": 1
+        },
+        "missed": {
+          "hits": 0,
+          "n": 32,
+          "low": 0,
+          "high": 0.1071827150573635
+        },
+        "missedFaults": [],
+        "falseAlarms": {
+          "hits": 14,
+          "n": 32,
+          "low": 0.2816508596944317,
+          "high": 0.6067469796877387
+        },
+        "acceptedAlternative": {
+          "hits": 9,
+          "n": 16,
+          "low": 0.33178195606776517,
+          "high": 0.7690163666481448
+        },
+        "minutes": 0.8864583333333333,
+        "cost": 0.17940601250000002
       }
     }
   },

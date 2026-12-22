@@ -38,7 +38,7 @@ Open one before you start. Take the quality; leave the look.
 
 ## Blind polish pass
 
-After a clean build, give a fresh subagent only the user’s goal and the running preview. It captures one real task on desktop and mobile in Light and Dark, puts all four on one sheet and names what most impedes the task before reading code. Fix that, [recheck behavior](scripts/audit.mjs) and recapture. That checker finds broken pages, not ugly ones: it caught 14 of 24 planted faults and never saw faint text, overlaps, dead links or an empty page. Keep only visible improvements.
+After a clean build, give a fresh subagent only the user’s goal and the running preview. It captures one real task on desktop and mobile in Light and Dark, puts all four on one sheet and names what most impedes the task before reading code. Fix that, [recheck behavior](scripts/audit.mjs) and recapture. That checker finds broken pages, not ugly ones: it caught 14 of 24 planted faults (it could miss up to 61%) and never saw faint text, overlaps, dead links or an empty page. Keep only visible improvements.
 
 [Show the hardest interaction](../verify/SKILL.md) with before/after sheets. Record choices in `DESIGN.md`.
 

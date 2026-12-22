@@ -5,7 +5,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineText from '../../components/HeadlineText.astro';
 import Tally from '../../components/Tally.astro';
 import { getGraph } from '../../lib/content.mjs';
-import { results, count, range, worst, minutes, plain, shortMethod, longMethod, pageCheck, statusFor } from '../../lib/evidence.mjs';
+import { results, count, range, worst, minutes, plain, strict, shortMethod, longMethod, pageCheck, statusFor } from '../../lib/evidence.mjs';
 import { release, repoRoot, repositoryUrl } from '../../lib/release.mjs';
 import '../../styles/evidence.css';
 
@@ -18,12 +18,14 @@ const rules = [
 ];
 const reviewers = [
   ['Just “Review this change”', plain],
+  ['“Fail it if anything breaks, however minor”', strict],
   ['Our short instructions', shortMethod],
   ['Our long instructions', longMethod],
 ];
 const skills = graph.documents.filter((doc) => doc.kind === 'Skills').map((doc) => ({ name: doc.skill.name, url: doc.url, ...statusFor({ name: doc.skill.name, category: doc.data.category ?? doc.data.metadata?.category }) }));
 const untested = skills.filter((skill) => !skill.measured);
 const folder = `${repositoryUrl}/tree/${release.commit}/evals`;
+const coreWords = graph.byId.get('rules/core.md').body.trim().split(/\s+/).length;
 const oldRules = readFileSync(path.join(repoRoot, 'evals/arms/current.txt'), 'utf8').trim();
 const description = 'Which Spellbook rules help, which were cut, and how often our reviewers miss a bug.';
 ---
@@ -36,10 +38,11 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
 
     <section class="proof" aria-labelledby="rules">
       <div class="proof-say">
-        <h2 id="rules">Three quarters of the rules are gone</h2>
+        <h2 id="rules">Nine tenths of the rules are gone</h2>
         <p>Each mark is one attempt at a real bug, starting from the code as it was before we fixed it. The agent couldn’t see the fix.</p>
-        <p class="proof-now"><strong>Cut from 301 words to 72.</strong> The four lines left are boundaries, like spending limits and honesty about AI. We keep them on principle, not because they scored better.</p>
-        <p><a class="sp-link" href="/library/core/">Read the four rules</a></p>
+        <p class="proof-now"><strong>Cut from 301 words to {coreWords}.</strong> Even the short version made no difference, so we cut that too.</p>
+        <p>Two safeguards stay: keep to the budget, and never fake AI. None of these bugs tempted an agent to break them, so this test can’t say whether they help. Our <a class="sp-link" href="/library/constitution/">Constitution</a> keeps safeguards until a person removes them.</p>
+        <p><a class="sp-link" href="/library/core/">Read the two that stay</a></p>
         <details><summary>See the old rules</summary><pre class="sp-code old-rules" tabindex="0"><code>{oldRules}</code></pre></details>
       </div>
       <dl class="tallies">
@@ -57,8 +60,9 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
       <div class="proof-say">
         <h2 id="reviews">How often a review misses a bug</h2>
         <p>We hid mistakes in finished work and asked a reviewer to pass or fail it. Then we did the same with work that was right.</p>
-        <p>Every version missed the same one, both times: a stray comma in a settings file that let a stranger in. Reviewers spotted the comma and called it minor.</p>
-        <p class="proof-now"><strong>So we deleted our instructions.</strong> They caught nothing extra and turned away more good work. The <a class="sp-link" href="/library/skills/verify/">Verify skill</a> now asks the plain question.</p>
+        <p>Our instructions caught nothing extra and turned away more good work, so <strong>we deleted them</strong>. The <a class="sp-link" href="/library/skills/verify/">Verify skill</a> now asks the plain question.</p>
+        <p class="proof-now"><strong>The plain question has a blind spot.</strong> It passed the same bug both times: a stray comma in a settings file that let a stranger in. Reviewers saw the comma and called it minor.</p>
+        <p>Asking more strictly caught it, and everything else, but rejected nearly half the good work. Use that one for sign-in, payments and private data, where a miss costs most.</p>
       </div>
       <div class="sp-table-scroll" tabindex="0" role="region" aria-label="Review results, scroll sideways if needed">
         <table class="sp-table evidence-table">
@@ -99,7 +103,7 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
         <p class="proof-now"><strong>So we changed the advice.</strong> A clean result means the page loads and fits. Someone still has to look at it.</p>
       </div>
       <dl class="tallies">
-        <div><dt>Broken pages caught</dt><dd><Tally hits={pageCheck.caught.hits} n={pageCheck.caught.n} good="caught" /><b>{count(pageCheck.caught)}</b> caught</dd></div>
+        <div><dt>Broken pages caught</dt><dd><Tally hits={pageCheck.caught.hits} n={pageCheck.caught.n} good="caught" /><b>{count(pageCheck.caught)}</b> caught. The real share it misses could be as high as {Math.round(pageCheck.missed.high * 100)}%.</dd></div>
         <div><dt>Good pages wrongly flagged</dt><dd><b>{count(pageCheck.falseAlarms)}</b> flagged. With so few tries, the real rate could be as high as {Math.round(pageCheck.falseAlarms.high * 100)}%.</dd></div>
         <div><dt>Missed every time</dt><dd><ul>{pageCheck.missedAlways.map((name) => <li>{name[0].toUpperCase() + name.slice(1)}</li>)}</ul></dd></div>
       </dl>
@@ -109,6 +113,7 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
       <div class="proof-say">
         <h2 id="limits">What we haven’t tested</h2>
         <p>{untested.length} of {skills.length} skills have no result yet, apart from the design skill’s page checker above. Treat those as advice until they do.</p>
+        <p>Animation review passes judgment on finished work, so we’ve stopped offering it until we know how often it’s wrong.</p>
         <p>All the bugs came from our own projects, and one AI model, Claude Sonnet 5.6, did the work. Your code and your model could give a different answer.</p>
       </div>
       <ul class="untested" role="list">{untested.map((skill) => <li><a class="sp-link" href={skill.url}>{skill.name}</a></li>)}</ul>

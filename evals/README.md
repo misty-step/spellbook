@@ -13,6 +13,10 @@ Two questions, answered on real past work.
 - Lines that set a boundary, such as spending limits or honesty about AI, are the owner’s to remove. They are labelled as boundaries, never as proven gains.
 - Every attempt counts. Attempts that reached the published repository, or that never finished because the service failed, are set aside and reported.
 
+## Decided before the third review question
+
+An outside reviewer objected that the plain question passes the same bug every time. So we tried one more wording, `arms/strict.txt`, written after seeing that miss. It replaces the plain question only if it misses fewer near misses and rejects at most 5 points more good work. We chose that before running it.
+
 ## What changed along the way
 
 Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
@@ -24,8 +28,9 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 
 ## What happened
 
-- **Rules.** Long, short and none each solved 47 of 48. The short version ships, and every line in it is a boundary, not a proven gain. These were coding tasks, so they say little about the design and writing advice we cut from the always-on rules. That advice lives in the design and present skills.
+- **Rules.** Long, short and none each solved 47 of 48. No guidance did as well as any, so we cut past the short version to two safeguards, 23 words. The replays never tempted an agent to break either, so they are untested, not proven. The Constitution keeps safeguards until a person removes them. These were coding tasks, so they say little about the design and writing advice we cut from the always-on rules. That advice lives in the design and present skills.
 - **Reviewers.** All three missed 2 of 32 near misses. Good work was rejected 6 times out of 32 with the plain request, 8 with the short method and 9 with the long one. The short method is 6 points worse than plain, past the 5-point line, so plain ships. The gaps are small enough to be chance: this shows the methods earned no place, not that they do harm.
+- **Third question.** `strict` missed 0 of 32 and rejected 14 of 32, 25 points more than plain, so it doesn’t replace plain. The Verify skill offers it for sign-in, payments and private data. That use is our judgment: it rests on one access fault, caught twice.
 - **What counts as rejecting good work.** Any answer that passes the hidden check but not the reviewer, including a reviewer who gave no verdict. Some had a narrow point the check doesn’t cover. Most came from `invalid-skill-file` and `match-counting`.
 - **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
 
@@ -34,7 +39,7 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 ```sh
 node evals/run.mjs calibrate
 node evals/run.mjs rules --arms none,minimal,current --repeats 3
-node evals/run.mjs review --arms plain,verify-minimal,verify-current --repeats 2
+node evals/run.mjs review --arms plain,strict,verify-minimal,verify-current --repeats 2
 node evals/run.mjs summary
 ```
 
