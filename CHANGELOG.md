@@ -1,3 +1,13 @@
+# [0.7.6](https://github.com/misty-step/spellbook/compare/v0.7.5...v0.7.6) (2026-12-22)
+<!-- landmark:protected-release previous=v0.7.5 source=2a5ff12b6a4ddd52a21492c5dc8a4640f83813192cfd02c1b8370a21b192fb7c -->
+
+### Features
+
+* **evals:** replay real past tasks and plant known faults ([a681d17](https://github.com/misty-step/spellbook/commit/a681d17b49bd9525c258ed432cb4845917ec3497))
+* cut three quarters of the always-on rules and publish miss rates ([cd6f699](https://github.com/misty-step/spellbook/commit/cd6f6991e63b166c2efa79edafcc7afc46ee9ede))
+* keep only two safeguards always on and stop offering an unmeasured checker ([2f785e7](https://github.com/misty-step/spellbook/commit/2f785e7d314e34c6c2d1e03138751690c2a3585c))
+* mark every untested skill and safeguard as not tested ([f7c3d88](https://github.com/misty-step/spellbook/commit/f7c3d886f15bab9e2890076715bdeaddc69849d6))
+* name the test bugs, show how to repeat the test and keep animation-review ([8b43356](https://github.com/misty-step/spellbook/commit/8b43356f71823d552e4b2f5fb7f99367513b37aa))
 # [0.7.5](https://github.com/misty-step/spellbook/compare/v0.7.4...v0.7.5) (2026-12-22)
 <!-- landmark:protected-release previous=v0.7.4 source=cdfb599f818d30b7f6ce85de34919bde4f96b8fc520c314943eeb69187be88b0 -->
 
