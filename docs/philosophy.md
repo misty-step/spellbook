@@ -12,7 +12,7 @@ When someone brings a prompt they love, keep their words. An odd turn of phrase 
 
 People set direction, make consequential commitments and judge what feels right. Within the [Constitution](../CONSTITUTION.md), agents can explore, build, verify and release at the pace the work allows. Give them direct access to the operations and feedback they need. Make a human decision necessary only when it is genuinely theirs.
 
-Keep the promise specific enough to test. Record what a rebuild must preserve in `intent/*.md` or `PRODUCT.md`, with visual decisions in `DESIGN.md`. That is the Active Folio. Let Git own history.
+Keep the promise specific enough to test. Record what a rebuild must preserve in `intent/*.md` or `PRODUCT.md`, with visual decisions in `DESIGN.md`. Let Git own history.
 
 ## How would we know it got better?
 

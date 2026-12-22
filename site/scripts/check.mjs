@@ -152,7 +152,7 @@ function checkLink(value, base, label) {
 
 function publicSource(source) {
   if (!nonempty(source) || source.includes('\\') || source.split('/').some((part) => !part || part === '.' || part === '..' || part.startsWith('.'))) return false;
-  if (source === 'IDENTITY.md' || source === 'CONSTITUTION.md' || source === 'rules/core.md' || source === 'docs/philosophy.md') return true;
+  if (source === 'IDENTITY.md' || source === 'CONSTITUTION.md' || source === 'rules/core.md' || source === 'docs/philosophy.md' || source === 'docs/whats-new.md') return true;
   if (/^skills\/[^/]+\/SKILL\.md$/.test(source)) return true;
   if (/^skills\/[^/]+\/references\/[a-zA-Z0-9._-]+\.md$/.test(source)) return true;
   if (publicTools.includes(source)) return true;
@@ -290,6 +290,7 @@ async function main() {
   required('library/constitution/index.html');
   required('source/CONSTITUTION.md');
   required('about/index.html');
+  required('changelog/index.html');
   const identity = required('source/IDENTITY.md')?.toString('utf8') ?? '';
   expect(identity.trimEnd().split('\n').length <= 12, 'IDENTITY.md: must stay within 12 lines');
   for (const file of publicTools) required(`source/${downloadPath(file)}`);

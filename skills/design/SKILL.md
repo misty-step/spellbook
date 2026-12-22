@@ -22,7 +22,7 @@ Open one before you start. Take the quality; leave the look.
 
 1. **Token Lock.** Set type, color and space in product tokens. Default card padding: **16px**.
 2. **Native CSS/HTML Audit.** Try semantic controls by keyboard. Use tabular numerals for comparisons, `text-wrap: balance` for headings and [concentric radii](references/polish.md).
-3. **Quintessence Cut.** Take away a competing element. [Keep the version](references/anti-slop.md) that people recognize and act on faster.
+3. **Final Cut.** Take away a competing element. [Keep the version](references/anti-slop.md) that people recognize and act on faster.
 4. **Zero-CLS Skeleton-vs-Loaded Check.** On phone and desktop, [loading and final geometry](references/first-load.md) match on cold load and view switches.
 
 ## What does the gap mean?

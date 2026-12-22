@@ -11,7 +11,7 @@ Moving to 1.0 is the owner’s call. Landmark reads the [Conventional Commit](ht
 
 ## Notes people can read
 
-Open every GitHub release with what a reader can now do, in plain words, and anything they need to change. Skill names and commands are fine. Commit hashes, private names and run details stay in the changelog and evidence below.
+Before each release, add what a reader can now do, and anything they need to change, to [What changed](whats-new.md). The site shows it at `/changelog/`. Open the GitHub release with the same words. Skill names and commands are fine. Commit hashes, private names and run details stay in the changelog and evidence below.
 
 ## Ship one
 
@@ -27,6 +27,6 @@ gh workflow run landmark-release.yml --ref master \
 
 The workflow prepares the notes, runs the checks once, publishes the tag, advances `refs/heads/verified`, deploys the checked site and confirms the live revision. Releases run one at a time, and a newer one descends from what is live.
 
-4. Rewrite the GitHub release’s opening in plain words, then walk the live site.
+4. Copy the plain-language note to the top of the GitHub release, then walk the live site.
 
 If a live journey fails, roll back to the last verified release. Restoring data or credentials is a separate decision.

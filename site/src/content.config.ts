@@ -12,6 +12,7 @@ const repository = defineCollection({
       'CONSTITUTION.md',
       'rules/core.md',
       'docs/philosophy.md',
+      'docs/whats-new.md',
     ],
     generateId: ({ entry }) => entry,
     deferRender: true,

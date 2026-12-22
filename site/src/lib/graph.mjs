@@ -64,6 +64,7 @@ const rootRoutes = {
   'CONSTITUTION.md': '/library/constitution/',
   'skills/misty/SKILL.md': '/library/misty/',
   'docs/philosophy.md': '/philosophy/',
+  'docs/whats-new.md': '/changelog/',
 };
 
 function routeFor(id) {
@@ -95,6 +96,7 @@ function orderFor(id) {
   const reference = /^skills\/([^/]+)\/references\//.exec(id);
   if (reference) return 60 + Math.max(0, SKILL_ORDER.indexOf(reference[1])) / 100;
   if (id === 'docs/philosophy.md') return 90;
+  if (id === 'docs/whats-new.md') return 91;
   return 100;
 }
 

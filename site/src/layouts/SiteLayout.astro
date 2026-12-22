@@ -112,7 +112,7 @@ const url = new URL(path, canonical);
           {footer.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)}>{link.label}</a>)}
           <span class="legal-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></span>
         </nav>
-        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Version <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href={`${repositoryUrl}/releases`} target="_blank" rel="noopener noreferrer">What changed</a></p>
+        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Version <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href="/changelog/">What changed</a></p>
       </div>
     </footer>
     <script>import '../scripts/site.mjs';</script>

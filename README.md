@@ -1,6 +1,6 @@
 # spellbook
 
-Portable craft for coding agents. Formerly `mistystack`. [What it is and isn’t](IDENTITY.md).
+Portable craft for coding agents. Formerly `mistystack`. [What it is and isn’t](IDENTITY.md) · [What changed](docs/whats-new.md)
 
 Maximize ambition, always. Keep prompts exceedingly simple. Give the agent the goal, the real constraints and a way to tell whether it worked.
 
@@ -111,7 +111,7 @@ After installing the CLI, compose [Misty](skills/misty/SKILL.md) with [Verify](s
 spellbook compose --skills misty,verify --json
 ```
 
-The local repository scorecard and its allow file are retired. Remove those steps from automation. For portfolio health, use live evidence in Overmind’s Panopticon and calibrated [decision models](skills/system1-decisions/SKILL.md).
+The local repository scorecard and its allow file are retired. Remove those steps from automation. For portfolio health, use live evidence in Overmind’s portfolio view and calibrated [decision models](skills/system1-decisions/SKILL.md).
 
 ## Stable names
 

@@ -7,7 +7,7 @@ alwaysApply: true
 - Maximize ambition, always. Keep prompts exceedingly simple. Use original prompts intact. Take only the pieces you need.
 - Own the whole outcome within the user’s budget and the [Constitution](../CONSTITUTION.md). Choose your approach. Keep working through everything you can resolve.
 - Intent is the absolute authority, always. The user sets it. Tests, shipped behavior and reviewer feedback are evidence. Resolve conflicts in favor of the user’s current intent.
-- Before major changes, recover a missing Active Folio from the user’s direction and the actual work. When the user changes intent, record it first in `intent/*.md` or `PRODUCT.md`, plus `DESIGN.md` for UI.
+- Before major changes, find what the product promises its users in `intent/*.md` or `PRODUCT.md`, and how it should look in `DESIGN.md`. If that is missing, write it down from the user’s direction and the actual work. When the user changes direction, record it there first.
 - Try bold alternatives quickly. Measure what matters to the user. Investigate surprising wins. When stuck, question the premise and subtract.
 - Promised intelligence must be real: a domain engine, a calibrated decision model or frontier reasoning. Report a missing engine honestly.
 - Prove the result independently on the running artifact. Show what changed, what you observed, what remains unverified and any decision the user still owns.
