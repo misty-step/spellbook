@@ -1,3 +1,15 @@
+# [0.7.5](https://github.com/misty-step/spellbook/compare/v0.7.4...v0.7.5) (2026-12-22)
+<!-- landmark:protected-release previous=v0.7.4 source=cdfb599f818d30b7f6ce85de34919bde4f96b8fc520c314943eeb69187be88b0 -->
+
+### Features
+
+* **skills:** lead with intent, trim the library and put the task first ([991763a](https://github.com/misty-step/spellbook/commit/991763af40c7edcd903824fbb4cb3b6233f57665))
+* **site:** put the install command beside every skill ([cffcbe3](https://github.com/misty-step/spellbook/commit/cffcbe33f05c7c04eb0f0c78809cc284ed25e84a))
+* **site:** show plain-language release notes and measured cuts ([ba1146e](https://github.com/misty-step/spellbook/commit/ba1146ebf0f866dab47a4e7279f2c0457c12cb5e))
+
+### Bug Fixes
+
+* **site:** wrap long example lines and fit the search hint on phones ([7ee1d84](https://github.com/misty-step/spellbook/commit/7ee1d8431a52bf2a448f92626522b01d28645e9f))
 # [0.7.4](https://github.com/misty-step/spellbook/compare/v0.7.3...v0.7.4) (2026-12-21)
 
 ### Features
