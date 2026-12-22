@@ -284,3 +284,72 @@ test("CLI runs end-to-end with auto-discovered supercortex when ~/.config/spellb
     err => /Library capture is disabled/.test(err.stderr),
   );
 });
+
+const observations = {
+  composition: "A fixed horizon", material: "Frosted glass", movement: "The surface ripples",
+  timing: "A 240 ms hold", application: "Accept a drop",
+};
+
+test("one passage per result, five searchable dimensions, one verified copy per shared recording", t => {
+  const root = mkdtempSync(join(tmpdir(), "reference-reels-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const bytes = Buffer.from("private test asset");
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const media = { desktop: { path: "assets/cut.mp4", sha256 }, timing: { path: "assets/study.webm", sha256 } };
+  const archive = { path: "assets/interactive.zip", sha256 };
+  const motion = { firstFrame: 12, endFrameExclusive: 40, fps: 24, timingRow: 2, media, archive };
+  const a = { id: "first", ...site, dimensions: observations, motion };
+  const b = { ...a, id: "second", dimensions: { ...observations, material: "Metal" }, motion: { ...motion, firstFrame: 40, endFrameExclusive: 80 } };
+  const { dir, indexPath } = localSupercortex(t, root, "supercortex", [
+    { ...site, id: "still", note: "glass" }, a, b, { ...a, id: "past", status: "retired" },
+    { ...site, id: "hosted", assets: { video: "https://example.org/film.mp4" } },
+  ]);
+  for (const { path } of [...Object.values(media), archive]) writeFileSync(join(dir, path), bytes);
+  function find(...terms) {
+    const hits = run({ indexPath }, ["find", "--motion", ...terms]);
+    const path = hits[0]?.motion?.media.desktop.file;
+    if (path) t.after(() => rmSync(dirname(path), { recursive: true }));
+    return hits;
+  }
+  const [first, second, hosted] = find();
+  assert.equal(hosted.video, "https://example.org/film.mp4");
+  assert.equal(first.motion.media.desktop.file, second.motion.media.desktop.file);
+  assert.equal(first.motion.endFrameExclusive, second.motion.firstFrame);
+  assert.deepEqual(first.dimensions, observations);
+  assert.equal(first.motion.archive.file, undefined);
+  assert.deepEqual(readFileSync(first.motion.media.timing.file), bytes);
+  assert.deepEqual(readFileSync(find("--with-study")[0].motion.archive.file), bytes);
+  for (const [axis, value] of Object.entries(observations)) {
+    assert.equal(find(axis + ":" + value.toUpperCase())[0].id, "first");
+  }
+  assert.deepEqual(find("timing:240ms", "material:glass").map(h => h.id), ["first"]);
+  assert.deepEqual(find("ripples", "material:metal").map(h => h.id), ["second"]);
+  assert.deepEqual(find("composition:glass"), []);
+  assert.equal(find("--include-retired", "application:drop").length, 3);
+  assert.throws(() => find("movement:"), /Supply a search term/);
+  const change = item => writeFileSync(indexPath, JSON.stringify({ version: 1, items: [item] }));
+  for (const path of ["assets/../cut.mp4", "assets/something.js", "/tmp/cut.mp4"]) {
+    change({ ...a, motion: { media: { desktop: { path, sha256 } } } });
+    assert.throws(() => find(), /Unsafe motion asset/);
+  }
+  change({ ...a, motion: { media: { desktop: { ...media.desktop, sha256: "0".repeat(64) } } } });
+  assert.throws(() => find(), /checksum mismatch/);
+});
+
+test("owner-selected movies round-trip through Git with observations, without widening capture permissions", t => {
+  const { config, shared } = library(t);
+  const file = join(config.checkout, "clip.mp4");
+  const bytes = Buffer.from("000000186674797069736f6d0000020069736f6d6d703431", "hex");
+  writeFileSync(file, bytes);
+  const clip = { ...picture, file, dimensions: observations };
+  assert.throws(() => run(config, ["save"], [{ ...clip, dimensions: { other: "unknown" } }]), /dimensions/);
+  const saved = run(config, ["save"], [clip, clip]);
+  assert.deepEqual(saved.receipts.map(r => r.status), ["saved", "already present"]);
+  const [item] = JSON.parse(shared("show", "main:library/index.json")).items;
+  assert.match(item.original, /\.mp4$/);
+  assert.deepEqual(item.assets, {});
+  const [hit] = run(config, ["find", "--motion", "composition:horizon"]);
+  t.after(() => rmSync(dirname(hit.file), { recursive: true }));
+  assert.deepEqual(hit.dimensions, observations);
+  assert.deepEqual(readFileSync(hit.file), bytes);
+});

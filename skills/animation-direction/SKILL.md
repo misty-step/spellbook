@@ -11,6 +11,8 @@ What should a stranger understand from one silent viewing?
 
 Open the project’s latest decision, its approved designs and the last comparable take. Separate fixed choices from experiments, and preserve the performance the audience already loves. When reopening a design, distinguish what the source describes, what related artifacts suggest and what you invent.
 
+Before blocking, [search the owner’s motion library](../design/references/exemplars.md) with `find --motion` for the action or material. Play a comparable passage at speed. Identify what holds still, what moves and the spacing to try. Keep the source cue with the test. Project approvals still govern the shot.
+
 ## Stage the exchange
 
 1. Write the change of advantage in plain verbs: who initiates, who notices, what touches, who pays, what stays changed. From a frozen opening, stance and eye-line should already name the allies. Give each actor a clear path past one landmark.

@@ -27,3 +27,9 @@ Align Spellbook's design guidance, markup naming, and reference lookup script wi
 ## Verification
 - Run existing Spellbook tests/checks and confirm `references.mjs find` discovers and searches `supercortex/taste/references/index.json` with `summary`, `palette`, and `fonts`, skips `status: "retired"` items by default, and works both with and without `~/.config/spellbook/references.json`.
 - Confirm zero `.sp-plate` references remain across `site/`.
+
+## Motion references
+
+A designer or animator can find a reference by composition, material, movement, timing or application. Searching from a fresh session should yield the actual recording, the relevant passage and any timing comparison the owner saved. Keep exploration distinct from approval. Keep private sources in the owner's library.
+
+Designers test an observed detail in a new setting. Directors use a comparable action before blocking. Reviewers record a cold reading before consulting a reference. Prove each route on a real collection and preserve image lookup, read-only discovery, capture permissions and checksum checks.
