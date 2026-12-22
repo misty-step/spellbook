@@ -9,7 +9,7 @@ metadata:
 
 What’s the most interesting choice still open?
 
-[Consult the configured reference library](../design/references/exemplars.md) before sketching. Test a different observation in each direction, and capture new references the owner offers.
+[Consult the configured reference library](../design/references/exemplars.md) before sketching. For moving work run `find --motion` by application or material. Play the examples. Give each direction a different observation to test and keep a private link to its source and cue. Capture new references the owner offers.
 
 Present 5–8 distinct directions and name the choice each one offers. Vary the first decision: would someone plan a journey by tracing a map or by choosing a departure? Palette swaps, crops, themes and breakpoints are variations within a direction. Where identity is open, vary type, color worlds, rhythm and art direction. Keep established identity where it belongs.
 

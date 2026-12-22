@@ -32,13 +32,17 @@ function link(value) {
   return url.href;
 }
 
+const axes = ["composition", "material", "movement", "timing", "application"];
+const movie = /\.(mp4|webm)$/i;
+
 function attachment(file) {
-  if (!isAbsolute(file) || !lstatSync(file).isFile()) throw Error("Supply an absolute regular image file");
+  if (!isAbsolute(file) || !lstatSync(file).isFile()) throw Error("Supply an absolute regular media file");
   const data = readFileSync(file);
   const type = execFileSync("file", ["-b", "-"], { input: data.subarray(0, 32768), encoding: "utf8" });
   const ext = type.startsWith("JPEG image") ? "jpg" : type.startsWith("PNG image") ? "png" :
-    type.startsWith("GIF image") ? "gif" : type.startsWith("RIFF ") && /Web\/?P image/.test(type) ? "webp" : null;
-  if (!ext) throw Error("Expected PNG, JPEG, GIF or WebP originals");
+    type.startsWith("GIF image") ? "gif" : type.startsWith("RIFF ") && /Web\/?P image/.test(type) ? "webp" :
+    type.startsWith("ISO Media, MP4") ? "mp4" : type.startsWith("WebM") ? "webm" : null;
+  if (!ext) throw Error("Expected PNG, JPEG, GIF, WebP, MP4 or WebM originals");
   const dimensions = type.match(/, (\d+) ?x ?(\d+)(?:,|\s|$)/);
   return { data, ext, sha256: digest(data), width: Number(dimensions?.[1]), height: Number(dimensions?.[2]) };
 }
@@ -47,35 +51,40 @@ function collect(index, batch, base, directory) {
   if (!Array.isArray(batch) || !batch.length) throw Error("Expected a nonempty JSON array");
   const additions = [];
   const now = new Date().toISOString();
-  const receipts = batch.map(({ title, tags, note, file, url, width, height }) => {
+  const receipts = batch.map(({ title, tags, note, file, url, width, height, dimensions: observations }) => {
+    if (observations !== undefined && (!observations || !Object.keys(observations).length ||
+        !Object.entries(observations).every(([key, value]) => axes.includes(key) && text(value)))) {
+      throw Error("Expected named reference dimensions with nonempty observations");
+    }
     if (!text(title) || !text(note) || !Array.isArray(tags) || !tags.length || !tags.every(text) || !!file === !!url)
       throw Error("Supply title, tags, note and exactly one of file or url");
-    const image = file ? attachment(file) : null;
+    const asset = file ? attachment(file) : null;
     const source = url && link(url);
-    const prior = index.items.find(item => image ? item.sha256 === image.sha256 : new URL(item.url).href === source);
+    const prior = index.items.find(item => asset ? item.sha256 === asset.sha256 : new URL(item.url).href === source);
     if (prior) return { id: prior.id, status: "already present", url: prior.url, sha256: prior.sha256 };
 
     const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 45).replace(/^-|-$/g, "") || "reference";
-    const id = slug + "-" + (image?.sha256 ?? digest(source)).slice(0, 16);
+    const id = slug + "-" + (asset?.sha256 ?? digest(source)).slice(0, 16);
     if (index.items.some(item => item.id === id)) throw Error("Reference ID collision");
-    const path = image && "assets/collected/originals/" + id + "." + image.ext;
+    const path = asset && "assets/collected/originals/" + id + "." + asset.ext;
     const entry = {
       id, title, url: source || base + "/" + path, note, tags, palette: [], fonts: [],
       status: "reference", provenance: "owner_anchor", source: directory + "/collected.md",
       assets: {}, addedAt: now, updatedAt: now,
     };
-    if (image) {
-      // The v1 display-asset gate excludes GIF and images at or below 2 KiB.
-      if (image.ext === "gif" || image.data.length <= 2048) entry.original = path;
+    if (observations) entry.dimensions = observations;
+    if (asset) {
+      // The display-asset list only accepts still images larger than 2 KiB.
+      if (movie.test(path) || asset.ext === "gif" || asset.data.length <= 2048) entry.original = path;
       else entry.assets.image = path;
-      entry.sha256 = image.sha256;
-      entry.bytes = image.data.length;
-      entry.width = image.width || width || undefined;
-      entry.height = image.height || height || undefined;
+      entry.sha256 = asset.sha256;
+      entry.bytes = asset.data.length;
+      entry.width = asset.width || width || undefined;
+      entry.height = asset.height || height || undefined;
     }
     index.updatedAt = now;
     index.items.push(entry);
-    additions.push({ entry, path, data: image?.data });
+    additions.push({ entry, path, data: asset?.data });
     return { id, status: "saved", url: entry.url, sha256: entry.sha256 };
   });
   return { additions, receipts };
@@ -119,7 +128,7 @@ function publish({ checkout, directory, branch }, revision, index, additions) {
 
 function original(item) {
   const path = item.original || item.assets?.image || item.assets?.desktop || item.assets?.preview;
-  if (path && (!safePath(path) || !path.startsWith("assets/") || !/\.(webp|jpe?g|png|gif)$/i.test(path))) {
+  if (path && (!safePath(path) || !path.startsWith("assets/") || !/\.(webp|jpe?g|png|gif|mp4|webm)$/i.test(path))) {
     throw Error("Unsafe asset");
   }
   return path;
@@ -179,22 +188,65 @@ export function loadConfig({
 
 function search(items, args, read, options = {}) {
   const includeRetired = Boolean(options.includeRetired) || args.includes("--include-retired");
-  const terms = args.filter(arg => arg !== "--include-retired");
+  const motionOnly = args.includes("--motion");
+  const withStudy = args.includes("--with-study");
+  const filters = [], terms = [];
+  for (const arg of args) {
+    if (arg === "--include-retired" || arg === "--motion" || arg === "--with-study") continue;
+    const [key, ...rest] = arg.toLowerCase().split(":");
+    if (rest.length && axes.includes(key)) {
+      const value = rest.join(":").trim();
+      if (!value) throw Error("Supply a search term after " + key + ":");
+      filters.push([key, value]);
+    } else terms.push(arg);
+  }
   const words = terms.join(" ").toLowerCase().split(/\s+/).filter(Boolean);
-  const eligible = includeRetired ? items : items.filter(item => item.status !== "retired");
+  const eligible = items.filter(item => {
+    if (!includeRetired && item.status === "retired") return false;
+    if (motionOnly && !(item.motion || item.assets?.video || movie.test(item.original) ||
+        item.dimensions?.movement || item.dimensions?.timing)) return false;
+    return filters.every(([key, value]) => {
+      const field = String(item.dimensions?.[key] ?? "").toLowerCase();
+      return key === "timing" ? field.replace(/\s+/g, "").includes(value.replace(/\s+/g, "")) : field.includes(value);
+    });
+  });
   const matches = eligible.map(item => {
     const tags = Array.isArray(item.tags) ? item.tags.map(tag => String(tag).toLowerCase()) : [];
     const palette = Array.isArray(item.palette) ? item.palette.map(color => String(color).toLowerCase()) : [];
     const fonts = Array.isArray(item.fonts) ? item.fonts.map(font => String(font).toLowerCase()) : [];
-    const fields = [item.id, item.title, item.summary, item.note, ...tags, ...palette, ...fonts]
+    const fields = [item.id, item.title, item.summary, item.note, ...tags, ...palette, ...fonts,
+      ...axes.map(key => item.dimensions?.[key]), item.motion?.interaction]
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
     const score = words.reduce((n, word) => n + (tags.includes(word) ? 3 : Number(fields.includes(word))), 0);
     return { item, score };
-  }).filter(hit => !words.length || hit.score).sort((a, b) => b.score - a.score).slice(0, 5);
+  }).filter(hit => !words.length || hit.score).sort((a, b) => b.score - a.score ||
+    (motionOnly ? Number(!!b.item.dimensions) - Number(!!a.item.dimensions) : 0)).slice(0, 5);
+
+  // Several passages can share the same reel. Check each claim and copy the bytes once.
   let temp;
-  return matches.map(({ item }, i) => {
+  const files = new Map();
+  function extract(path, expected) {
+    let cached = files.get(path);
+    if (!cached) {
+      const bytes = read(path);
+      const hash = digest(bytes);
+      if (expected && hash !== expected) throw Error("Original checksum mismatch");
+      temp ??= scratch();
+      const file = join(temp, files.size + extname(path));
+      writeFileSync(file, bytes, { flag: "wx", mode: 0o600 });
+      cached = { file, hash };
+      files.set(path, cached);
+    } else if (expected && cached.hash !== expected) throw Error("Original checksum mismatch");
+    return cached.file;
+  }
+  function materialize(asset, extension) {
+    if (!safePath(asset?.path) || !asset.path.startsWith("assets/") ||
+        !extension.test(asset.path) || !/^[0-9a-f]{64}$/.test(asset.sha256)) throw Error("Unsafe motion asset");
+    asset.file = extract(asset.path, asset.sha256);
+  }
+  return matches.map(({ item }) => {
     const { id, title, summary, note, tags, palette, fonts, status, assets, url, sha256 } = item;
     const result = { id, title, note, tags, url };
     if (summary) result.summary = summary;
@@ -202,13 +254,18 @@ function search(items, args, read, options = {}) {
     if (fonts?.length) result.fonts = fonts;
     if (status) result.status = status;
     const path = original(item);
-    if (path) {
-      const bytes = read(path);
-      if (sha256 && digest(bytes) !== sha256) throw Error("Original checksum mismatch");
-      temp ??= scratch();
-      result.file = join(temp, i + extname(path));
-      writeFileSync(result.file, bytes, { flag: "wx", mode: 0o600 });
-    } else if (assets?.gallery || assets?.images) result.hosted = assets.gallery || assets.images;
+    if (path) result.file = extract(path, sha256);
+    else if (assets?.gallery || assets?.images) result.hosted = assets.gallery || assets.images;
+    if (assets?.video) result.video = assets.video;
+    if (item.dimensions) result.dimensions = item.dimensions;
+    if (item.motion) {
+      result.motion = structuredClone(item.motion);
+      for (const clip of Object.values(result.motion.media ?? {})) materialize(clip, movie);
+      if (result.motion.archive) {
+        delete result.motion.archive.file;
+        if (withStudy) materialize(result.motion.archive, /\.zip$/i);
+      }
+    }
     return result;
   });
 }

@@ -16,7 +16,7 @@ Open one before you start. Take the quality; leave the look.
 - **Tactile and interactive:** [slate-prism](https://mb-craft-os-82c076f9.overmind-labs.pages.dev), a winning studio playground. Every letter of its title is a small world you can touch, so you understand the idea by playing with it.
 - **Visual-first reporting:** [river-loom](https://report-craft-arena.overmind-labs.pages.dev/c/river-loom/), a winning strategy brief. One decision fills the headline, one button follows it, and a drawn map shows who agrees before any prose.
 
-[Search the owner’s library](references/exemplars.md) for a detail worth trying. For [exploration](../design-exploration/SKILL.md), present 5–8 distinct directions. Keep house mechanics and System/Light/Dark parity; invent the product’s register. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
+[Search the owner’s library](references/exemplars.md) for a detail worth trying. For UI motion, run `find --motion` with the intended action. Play the passage and test its timing on the real control. For [exploration](../design-exploration/SKILL.md), present 5–8 distinct directions. Keep house mechanics and System/Light/Dark parity; invent the product’s register. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
 
 ## Build in order
 

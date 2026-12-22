@@ -5,40 +5,40 @@
       "name": "animation-direction",
       "description": "Direct an animated scene, from dialogue timing and character acting to action choreography, continuity and motion tests.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "f6a9ddeca4f62b81f72734fa85f72188ae3376fd879cd6408c5edec39f5044f4",
-      "bytes": 3114,
+      "sha256": "648dfdf35649278093ba8e230a037fd9a6b6e3398fab13cb60427cbba880ec20",
+      "bytes": 3428,
       "category": "design"
     },
     {
       "name": "animation-review",
       "description": "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "0c9c907e3cd087707e2c1900aa1e34b38120eca16fec584b29c40d1cb7d85e8f",
-      "bytes": 2376,
+      "sha256": "4f6fe4b53ec14819f1f1a1f09cfd45055fc692980fefd6cc771e80e4ebb630cf",
+      "bytes": 2682,
       "category": "verification"
     },
     {
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "5698f2b1d1308f87a64f2df51e084d275bf88cc620d4fa7614e094c4dd8d8080",
-      "bytes": 3141,
+      "sha256": "24ee71c0f1f6d82eca8249eb4c8265103e842e4f435b50fcb05e967bc03afa9d",
+      "bytes": 3260,
       "category": "design"
     },
     {
       "name": "design-exploration",
       "description": "Explore a real design choice through 5–8 distinct working directions in a live, navigable Exploratory Playground.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "1c9d3e71382eda193e7f594c389b0ae394e7994e411044ff8f7d82afb764ab12",
-      "bytes": 1494,
+      "sha256": "033fd995db2e1e3edb57d709c4ba997037ee2783c6fd832a44b8187980e9c49d",
+      "bytes": 1624,
       "category": "design"
     },
     {
       "name": "design-extract",
       "description": "Collect aesthetic references shared as inspiration, or extract the visual system behind an image, URL or video and test what transfers.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "e7b0d5f98fbf21eb2283dd67bdba6d40dc671f3ffe6551a502fdd1160afaadfb",
-      "bytes": 1236,
+      "sha256": "398b2fdfdeafd471ae5ecc03888666f7e969471696ffc25dde445116bb6f21e5",
+      "bytes": 1434,
       "category": "design"
     },
     {
@@ -141,8 +141,8 @@
       "name": "video-craft",
       "description": "Make a product launch film, teaser or paid video ad. Write the spoken hook, lock the voice and beat grid, choreograph real product proof in Remotion and gate release on blind audio-and-video review.",
       "path": "skills/video-craft/SKILL.md",
-      "sha256": "f36eee96dc0b7d8c6a0d880e7551ea11828d025cca67eb387828b7bd97e1a8ea",
-      "bytes": 3324,
+      "sha256": "e9a2af64026f75f15331099af240fd3cb8b1ae843957de757d0bb0987183ed28",
+      "bytes": 3561,
       "category": "design"
     }
   ]
