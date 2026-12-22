@@ -1,7 +1,6 @@
 # Decisions
 
-Records explain trade-offs; current method guidance lives in the
-[guide](../guide/) and [foundation checklist](../../skills/foundation/checklist.md).
+Records explain trade-offs. Current guidance lives in the [skills](../../skills/) and [core rules](../../rules/core.md).
 
 ## Current
 

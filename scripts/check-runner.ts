@@ -86,6 +86,7 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 		return { kind: "shared" };
 	}
 	if (
+		p === "IDENTITY.md" ||
 		p === "CONSTITUTION.md" ||
 		p === "CHANGELOG.md" ||
 		p === "rules/core.md" ||

@@ -5,8 +5,9 @@ export const home = {
   title: 'spellbook',
   hero: {
     headline: ['Give agents', 'a craft.'],
-    sub: 'Pick a prompt or combine skills. Give your agent the goal and room to find a better way.',
-    primary: { label: 'Install', href: '#install' },
+    sub: 'Describe the task. Get the skill that fits and a command to run.',
+    task: { label: 'What are you working on?', placeholder: 'Make a settings page feel calmer', action: 'Find a skill', href: '/find/' },
+    install: { label: 'Install all of them', href: '#install' },
   },
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,

@@ -89,7 +89,7 @@ test('indexes repository and pinned catalog skills with provenance and invocatio
     url: `https://github.com/acme/skills/blob/${CATALOG_SHA}/skills/alpha/SKILL.md`,
   });
   assert.deepEqual(entry('catalog-b:epsilon').source, { pack: 'catalog-b', pin: SUBDIR_SHA, repository: 'https://github.com/acme/mono', path: 'plugins/b/extra/epsilon/SKILL.md' });
-  assert.deepEqual(entry('mistystack:alpha').invoke, { skill: '/skill:alpha', install: null });
+  assert.deepEqual(entry('mistystack:alpha').invoke, { skill: '/skill:alpha', install: 'npx skills add misty-step/spellbook --skill alpha' });
   assert.equal(entry('mistystack:alpha').url, `https://github.com/misty-step/spellbook/blob/${REVISION}/skills/alpha/SKILL.md`);
   assert.deepEqual(remote.requests.filter((url) => /REFERENCE\.md|nested|unrelated/.test(url)), []);
 });

@@ -9,15 +9,15 @@ const preview = previewComposition(initial, skills);
 ---
 <skill-composer class="composer" aria-labelledby="composer-title">
   <div class="composer-inputs">
-    <h2 id="composer-title">Compose</h2>
+    <h2 id="composer-title">Combine skills</h2>
     <div class="skill-options" role="group" aria-label="Core Spellbook skills">
       {catalog.skills.map(({ name, path, sha256, description }) => (
         <button type="button" disabled data-skill={name} data-source-kind="core" data-path={path} data-sha256={sha256} title={description} aria-pressed={String(initial.includes(name))}>{name}</button>
       ))}
     </div>
     {projectSkills.length > 0 && (
-      <div class="composer-project-group">
-        <p class="composer-group-label" id="composer-project-label">Project skills (canonical repos)</p>
+      <details class="composer-project-group">
+        <summary class="composer-group-label" id="composer-project-label">Skills kept in their own projects ({projectSkills.length})</summary>
         <div class="skill-options" role="group" aria-labelledby="composer-project-label">
           {projectSkills.map(({ name, repo, path, default_branch, status, description }) => (
             <button
@@ -34,7 +34,7 @@ const preview = previewComposition(initial, skills);
             >{status === 'pending' ? `${name} (pending)` : name}</button>
           ))}
         </div>
-      </div>
+      </details>
     )}
   </div>
   <div class="composer-output">
@@ -51,13 +51,13 @@ const preview = previewComposition(initial, skills);
       </button>
     </div>
     <pre class="composer-command" aria-labelledby="command-label" tabindex="0"><code data-command>{preview.command}</code></pre>
-    <div class="manifest">
-      <div class="composer-line">
-        <h3 class="composer-label" id="manifest-label" data-manifest-label>File hashes</h3>
+    <details class="manifest">
+      <summary class="composer-line">
+        <span class="composer-label" id="manifest-label" data-manifest-label>File hashes</span>
         <span class="manifest-count" data-manifest-count>SHA-256 · {preview.count} files</span>
-      </div>
+      </summary>
       <pre class="manifest-preview" aria-labelledby="manifest-label" tabindex="0"><code data-manifest>{preview.hashes}</code></pre>
-    </div>
+    </details>
     <span class="sp-sr" role="status" data-composer-status></span>
   </div>
   <noscript><p class="composer-no-js">Enable JavaScript to change the selection and copy the command.</p></noscript>

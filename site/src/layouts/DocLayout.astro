@@ -12,7 +12,7 @@ const index = siblings.findIndex((item) => item.id === document.id);
 const previous = siblings[index - 1];
 const next = siblings[index + 1];
 const backlinks = [...document.backlinks].map((id) => graph.byId.get(id));
-const kindIndex = { Core: '/library/core/', Philosophy: '/philosophy/' }[document.kind] ?? '/library/';
+const kindIndex = { About: '/about/', Core: '/library/core/', Philosophy: '/philosophy/' }[document.kind] ?? '/library/';
 const hasToc = document.headings.some((heading) => heading.depth > 1);
 ---
 <SiteLayout title={document.title} description={document.skill?.description} section={document.kind} path={document.url}>

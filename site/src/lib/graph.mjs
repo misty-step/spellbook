@@ -60,6 +60,7 @@ export const downloadPath = (file) => file.endsWith('.html') ? file + '.txt' : f
 
 const rootRoutes = {
   'rules/core.md': '/library/core/',
+  'IDENTITY.md': '/about/',
   'CONSTITUTION.md': '/library/constitution/',
   'skills/misty/SKILL.md': '/library/misty/',
   'docs/philosophy.md': '/philosophy/',
@@ -83,6 +84,7 @@ function kindFor(id) {
 }
 
 function orderFor(id) {
+  if (id === 'IDENTITY.md') return -1;
   if (id === 'rules/core.md') return 0;
   if (id === 'CONSTITUTION.md') return 0.5;
   const skill = /^skills\/([^/]+)\/SKILL\.md$/.exec(id);

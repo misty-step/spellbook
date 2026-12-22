@@ -4,6 +4,7 @@ import HeadlineText from '../components/HeadlineText.astro';
 import SkillComposer from '../components/SkillComposer.astro';
 import { getGraph } from '../lib/content.mjs';
 import { getHome } from '../lib/home.mjs';
+import { MAX_QUERY_LENGTH } from '../lib/skill-search.mjs';
 import '../styles/home.css';
 const graph = await getGraph();
 const page = getHome(graph);
@@ -16,7 +17,14 @@ const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0
       <div class="hero-copy">
         <h1 id="home-title"><span>{hero.headline[0]}</span>{' '}<span><HeadlineText text={hero.headline[1]} /></span></h1>
         <p class="hero-sub">{hero.sub}</p>
-        <a class="sp-button" href={hero.primary.href}>{hero.primary.label}</a>
+        <form class="hero-task" action={hero.task.href} method="get" role="search">
+          <label class="sp-label" for="hero-task">{hero.task.label}</label>
+          <div class="hero-task-row">
+            <input class="sp-input" id="hero-task" name="q" type="text" autocomplete="off" enterkeyhint="search" required maxlength={MAX_QUERY_LENGTH} placeholder={hero.task.placeholder} />
+            <button class="sp-button" type="submit">{hero.task.action}</button>
+          </div>
+        </form>
+        <p class="hero-install">Know what you want? <a class="sp-link" href={hero.install.href}>{hero.install.label}</a></p>
       </div>
       <div class="hero-stage" id="catalog"><SkillComposer catalog={catalog} projectSkills={projectSkills} /></div>
     </div>

@@ -127,7 +127,7 @@ async function repositorySkills(root, pack, revision) {
     const skill = parseSkill(text, file, directory);
     if (!skill) return null;
     const source = { pack, pin: revision, repository: repositoryUrl, path: file };
-    return skillEntry(skill, source, blobUrl(repositoryUrl, revision, file), null);
+    return skillEntry(skill, source, blobUrl(repositoryUrl, revision, file), `npx skills add ${new URL(repositoryUrl).pathname.slice(1)} --skill ${skill.name}`);
   }));
   return skills.filter(Boolean);
 }

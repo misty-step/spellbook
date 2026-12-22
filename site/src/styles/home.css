@@ -30,6 +30,12 @@
 }
 .hero-copy h1 > span { display: block; }
 .hero-sub { max-inline-size: 27ch; color: var(--muted); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.38; }
+.hero-task { display: grid; gap: var(--space-xs); inline-size: 100%; max-inline-size: 30rem; }
+.hero-task-row { display: flex; gap: var(--space-xs); }
+.hero-task-row > .sp-input { flex: 1 1 auto; min-inline-size: 0; }
+.hero-task-row > .sp-button { flex: none; }
+.hero-install { color: var(--muted); font: var(--type-label); }
+
 .hero-stage {
   display: grid;
   align-items: center;
@@ -59,7 +65,9 @@
   box-shadow: 0 2px 6px #10141C28, 0 24px 65px #10141C38;
 }
 .composer-inputs { display: grid; gap: var(--space-md); padding: var(--space-lg); }
-.composer-project-group { display: grid; gap: var(--space-xs); padding-block-start: var(--space-sm); border-block-start: 1px solid var(--border); }
+.composer-project-group { border-block-start: 1px solid var(--border); }
+.composer summary { min-block-size: 44px; cursor: pointer; }
+.composer-project-group > summary { align-content: center; }
 .composer-group-label { font: var(--type-label); color: var(--muted); letter-spacing: var(--label-tracking); }
 .composer h2 { font-size: clamp(2.375rem, 3.5vw, 3.25rem); }
 .composer-label { font: var(--type-label); }
@@ -123,7 +131,11 @@
 }
 .composer-command { min-block-size: max(2lh, 44px); margin-block-start: var(--space-xs); color: #BDD5FF; white-space: pre-wrap; overflow-wrap: anywhere; }
 .composer-command code, .manifest-preview code { font: inherit; }
-.manifest { margin-block-start: var(--space-sm); padding-block-start: var(--space-sm); border-block-start: 1px solid #384456; }
+.manifest { margin-block-start: var(--space-sm); border-block-start: 1px solid #384456; }
+.manifest > summary { list-style: none; }
+.manifest > summary::-webkit-details-marker { display: none; }
+.manifest > summary .composer-label::before { content: '+'; display: inline-block; inline-size: 2ch; }
+.manifest[open] > summary .composer-label::before { content: '−'; }
 .manifest .composer-label, .manifest-count { font: var(--type-mono); font-size: 0.75rem; }
 .manifest-count { color: #ABB9CB; white-space: nowrap; }
 .manifest-preview {

@@ -46,14 +46,14 @@ const PAGE_SIZE = 10;
 // Every code, explained or not, also stays visible verbatim on the run line.
 const causes = new Map([
   ['missing_api_key', 'The skill finder is not configured.'],
-  ['provider_http_401', 'Jev refused the skill finder’s key.'],
-  ['provider_http_429', 'Jev is rate limiting the skill finder.'],
-  ['provider_timeout', 'Jev did not answer in time.'],
-  ['provider_unavailable', 'Jev is unavailable.'],
-  ['invalid_provider_answer', 'Jev returned answers the skill finder could not read.'],
-  ['invalid_provider_response', 'Jev returned a reply the skill finder could not read.'],
-  ['provider_cost_unavailable', 'Jev did not report the full cost.'],
-  ['mixed_served_models', 'Jev served more than one model.'],
+  ['provider_http_401', 'The ranking model refused the skill finder’s key.'],
+  ['provider_http_429', 'The ranking model is rate limiting the skill finder.'],
+  ['provider_timeout', 'The ranking model did not answer in time.'],
+  ['provider_unavailable', 'The ranking model is unavailable.'],
+  ['invalid_provider_answer', 'The ranking model returned answers the skill finder could not read.'],
+  ['invalid_provider_response', 'The ranking model returned a reply the skill finder could not read.'],
+  ['provider_cost_unavailable', 'The ranking model did not report the full cost.'],
+  ['mixed_served_models', 'More than one ranking model answered.'],
   ['rate_limited', 'Too many requests right now. Try again shortly.'],
   ['rate_limiter_unavailable', 'The skill finder’s rate limit is unavailable.'],
 ]);
@@ -230,7 +230,9 @@ function page() {
 function entry(result) {
   const item = clone('result');
   const name = text(result.name) ?? text(result.id) ?? '';
-  const link = resultAnchor(name, result.url);
+  // Spellbook's own skills open in the reader; others open at their source.
+  const own = text(record(result.source)?.pack) === 'mistystack';
+  const link = resultAnchor(name, own ? (name === 'misty' ? '/library/misty/' : `/library/skills/${name}/`) : result.url);
   const title = slot(item, 'name');
   if (link) title.append(link);
   else title.textContent = name;
@@ -247,7 +249,7 @@ function entry(result) {
   const source = record(result.source) ?? {};
   const pack = text(source.pack);
   const pin = text(source.pin);
-  if (pack) slot(item, 'pack').textContent = pack;
+  if (pack) slot(item, 'pack').textContent = own ? 'spellbook' : pack;
   else slot(item, 'pack').remove();
   if (pin) {
     const short = slot(item, 'pin');

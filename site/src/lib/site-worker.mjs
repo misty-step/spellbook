@@ -166,6 +166,7 @@ const QUICKSTART = [
   'curl -s {origin}/content-index.json',
   'curl -s {origin}/source/scripts/compose.mjs',
   'curl -s {origin}/source/scripts/project-skills.mjs',
+  'curl -s {origin}/source/IDENTITY.md',
   'curl -s {origin}/source/CONSTITUTION.md',
   'curl -s {origin}/source/skills/reflect/references/taste.md',
   'curl -s {origin}/source/skills/misty/SKILL.md',

@@ -25,11 +25,12 @@ const {
   noindex = false,
 } = Astro.props;
 const nav = [
+  { href: '/find/', label: 'Find' },
   { href: '/library/', label: 'Library' },
-  { href: '/api/skills', label: 'Catalog' },
   { href: repositoryUrl, label: 'GitHub' },
 ];
 const footer = [
+  { href: '/about/', label: 'What it is' },
   { href: 'https://mistystep.io', label: 'Misty Step' },
   { href: repositoryUrl, label: 'GitHub' },
   { href: '/library/', label: 'Library' },
@@ -37,6 +38,7 @@ const footer = [
   { href: '/philosophy/', label: 'Philosophy' },
   { href: '/search/', label: 'Search' },
   { href: '/find/', label: 'Find a skill' },
+  { href: '/api/skills', label: 'Catalog (JSON)' },
 ];
 const selected = (href) => (href !== '/' && !href.startsWith('/#') && path.startsWith(href) ? 'page' : undefined);
 const externalLinkAttrs = (href) => (
@@ -110,7 +112,7 @@ const url = new URL(path, canonical);
           {footer.map((link) => <a href={link.href} {...externalLinkAttrs(link.href)}>{link.label}</a>)}
           <span class="legal-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></span>
         </nav>
-        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Version <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href="/release.json">Release record</a></p>
+        <p class="site-foot-release">Site source <a class="sp-link" href={`${repositoryUrl}/tree/${release.commit}`} target="_blank" rel="noopener noreferrer"><code>{release.commit.slice(0, 7)}</code></a> · Version <span class="site-foot-version">{release.version}</span> · <a class="sp-link" href={`${repositoryUrl}/releases`} target="_blank" rel="noopener noreferrer">What changed</a></p>
       </div>
     </footer>
     <script>import '../scripts/site.mjs';</script>

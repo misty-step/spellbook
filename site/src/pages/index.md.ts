@@ -38,6 +38,7 @@ export async function GET() {
     '',
     `**${hero.headline.join(' ')}** ${hero.sub}`,
     '',
+    `- What Spellbook is and is not: [${canonical}/about/](${canonical}/about/) ([raw Markdown](${canonical}/source/IDENTITY.md))`,
     `- Agent quickstart: [${canonical}/llms.txt](${canonical}/llms.txt)`,
     `- OpenAPI 3.1 schema: [${canonical}/openapi.json](${canonical}/openapi.json)`,
     `- Unified skill catalog (core + project): [${canonical}/api/skills](${canonical}/api/skills)`,

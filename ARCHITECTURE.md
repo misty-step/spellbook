@@ -2,13 +2,12 @@
 
 How the repository runs today. This page is descriptive; intent lives in [`intent/`](intent/) and visual intent in [DESIGN.md](DESIGN.md). When this page and the code disagree, the code is right and this page is stale.
 
-Baseline: rewritten for the 15-skill progressive-disclosure library (2026-12-11).
-
 ## Components
 
 | Component | Files | Role |
 | --- | --- | --- |
-| Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | Seventeen skills in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
+| Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | The skills, in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
+| Identity | `IDENTITY.md` | What Spellbook is and is not, in twelve lines or fewer. |
 | Core | `rules/core.md` | Always-on standing rules injected by each harness. |
 | Catalog and compose | `catalog.json`, `scripts/compose.mjs` | `catalog --write/--check` index every `SKILL.md` by name, description, frontmatter `category`, SHA-256 and bytes. `compose --skills a,b [--json]` re-hashes each file and fails closed on unknown names or digest drift. |
 | Workstation CLIs | `bin/` | Zero-dependency Node tools (`gemini-decision-2`, `nano-banana-3`, `openrouter-tts`, `voice-distill`) exposed through `package.json` `bin`. |
@@ -39,7 +38,7 @@ Browser suites need Playwright and Chrome; the file-mode suite drops inherited c
 
 ## The site
 
-- **Inputs.** Astro reads `skills/*/SKILL.md`, `skills/*/references/*.md`, `rules/core.md` and `docs/philosophy.md` in place (`site/src/content.config.ts`). A skill renders at `/library/skills/<name>/` (`misty` at `/library/misty/`) and each reference at `/library/skills/<name>/<reference>/`.
+- **Inputs.** Astro reads `skills/*/SKILL.md`, `skills/*/references/*.md`, `IDENTITY.md`, `CONSTITUTION.md`, `rules/core.md` and `docs/philosophy.md` in place (`site/src/content.config.ts`). A skill renders at `/library/skills/<name>/` (`misty` at `/library/misty/`) and each reference at `/library/skills/<name>/<reference>/`.
 - **Build.** `npm run build`: skill-finder index, `astro build`, Pagefind, and a Wrangler dry-run bundle of the Worker.
 - **Check.** `npm run check`: site unit tests, then `site/scripts/check.mjs` over the built artifact: links and fragments, CSP, redirects, raw sources, sitemap, Worker routes, Pagefind, and the design rules (one icon-only System/Light/Dark button with drawn SVGs on every page, no theme `<select>`, no raw glyph icons, no presets, the bespoke 404).
 - **Runtime.** One Worker (`site/src/lib/site-worker.mjs`) runs first for every path: `/healthz` and `/api/health`, `/api/find`, `/api/client-error`, generated `/llms.txt` and `/openapi.json`, legacy-host redirects, then static assets. Retired skill URLs redirect to the reference that absorbed them (`site/astro.config.mjs`, mirrored in `site/public/_redirects`).

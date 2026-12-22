@@ -1,6 +1,6 @@
 # spellbook
 
-Portable craft and philosophy for coding agents. Formerly `mistystack`.
+Portable craft for coding agents. Formerly `mistystack`. [What it is and isn’t](IDENTITY.md).
 
 Maximize ambition, always. Keep prompts exceedingly simple. Give the agent the goal, the real constraints and a way to tell whether it worked.
 
@@ -31,7 +31,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | Skill | Use it for |
   | --- | --- |
   | `misty` | Product intent, first-principles redesign, cleanup and simplification |
-  | `overmind` | Start one job, steer its lead, recover a receipt and check the running result |
+  | `overmind` | Write a product intent in plain words, start one run, steer it and check the result |
   | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation |
   | `research` | Prior art, primary evidence and decisive experiments |
   | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
