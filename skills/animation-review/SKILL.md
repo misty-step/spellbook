@@ -7,7 +7,7 @@ metadata:
 
 # Review animation in motion
 
-We haven’t measured how often this review misses a fault, so we no longer offer it. Treat a pass as an opinion.
+We haven’t measured how often this review misses a fault or rejects good work. Treat a pass as an opinion.
 
 Start with the movie alone. If you already know the intended action, get a cold reading and say whose it is.
 

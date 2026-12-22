@@ -11,7 +11,6 @@ html:not([data-js]) .find-form { display: none; }
 .find-summary [data-tone] { color: var(--ink); }
 .find-summary .find-elapsed { font: var(--type-mono); letter-spacing: var(--mono-tracking); font-variant-numeric: tabular-nums; }
 .find-elapsed:not(:empty) { margin-inline-start: 0.4em; }
-.find-summary .find-run { font: var(--type-mono); letter-spacing: var(--mono-tracking); overflow-wrap: anywhere; }
 
 /* One ranked skill, stacked in the results column: name, closeness, what it does, then its source and commands. */
 .find-results .sp-ranked-result { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "closeness" "description" "source"; }

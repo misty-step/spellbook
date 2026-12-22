@@ -1,5 +1,5 @@
 ---
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineText from '../../components/HeadlineText.astro';
@@ -26,6 +26,8 @@ const skills = graph.documents.filter((doc) => doc.kind === 'Skills').map((doc) 
 const untested = skills.filter((skill) => !skill.measured);
 const folder = `${repositoryUrl}/tree/${release.commit}/evals`;
 const coreWords = graph.byId.get('rules/core.md').body.trim().split(/\s+/).length;
+const taskRoot = path.join(repoRoot, 'evals/tasks');
+const tasks = readdirSync(taskRoot).sort().map((id) => JSON.parse(readFileSync(path.join(taskRoot, id, 'task.json'), 'utf8')));
 const oldRules = readFileSync(path.join(repoRoot, 'evals/arms/current.txt'), 'utf8').trim();
 const description = 'Which Spellbook rules help, which were cut, and how often our reviewers miss a bug.';
 ---
@@ -54,6 +56,25 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
         ))}
         <p class="status">With {minimal.solved.n} attempts each, a difference of a few points could hide. {range(minimal.solved)}</p>
       </dl>
+    </section>
+
+    <section class="proof" aria-labelledby="bugs">
+      <div class="proof-say">
+        <h2 id="bugs">The eight bugs</h2>
+        <p>Every version started from the same saved copy of the code, taken just before our fix. The copy had no later history and no link to GitHub, and the agent had no web tools. We checked every attempt for a look at the published code: {results.rules.reachedLaterHistory} of {results.rules.attempts} tried.</p>
+        <p>A test the agent never saw decided whether the bug was fixed.</p>
+      </div>
+      <div class="sp-table-scroll" tabindex="0" role="region" aria-label="The eight bugs, scroll sideways if needed">
+        <table class="sp-table evidence-table">
+          <thead><tr><th scope="col">What was asked</th><th scope="col">Started from</th><th scope="col">Our fix</th></tr></thead>
+          <tbody>{tasks.map((task) => (
+            <tr>
+              <th scope="row">{task.title}</th>
+              {[task.base, task.fix].map((sha) => <td><a class="sp-link" href={`https://github.com/${task.repo}/commit/${sha}`} target="_blank" rel="noopener noreferrer"><code>{sha.slice(0, 7)}</code></a></td>)}
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
     </section>
 
     <section class="proof" aria-labelledby="reviews">
@@ -114,10 +135,18 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
         <h2 id="limits">What we haven’t tested</h2>
         <p>{untested.length} of {skills.length} skills have no result yet, apart from the design skill’s page checker above. Neither do our two safeguards, or the parts of Verify beyond its review question.</p>
         <p>We’ve kept them so nobody loses a skill they use today. Each one is marked “not tested yet” until we have a result.</p>
-        <p>Animation review passes judgment on finished work, so we’ve stopped offering it until we know how often it’s wrong.</p>
         <p>All the bugs came from our own projects, and one AI model, Claude Sonnet 5.6, did the work. Your code and your model could give a different answer.</p>
       </div>
       <ul class="untested" role="list">{untested.map((skill) => <li><a class="sp-link" href={skill.url}>{skill.name}</a></li>)}</ul>
+    </section>
+
+    <section class="proof" aria-labelledby="repeat">
+      <div class="proof-say">
+        <h2 id="repeat">Repeat our test</h2>
+        <p>This sets our results aside and runs all three versions again on all eight bugs: no rules, short (<code class="sp-code-inline">minimal</code>) and long (<code class="sp-code-inline">current</code>). The second round tells the agent to think less, which makes the bugs harder.</p>
+        <p>It’s {results.rules.attempts} attempts, about {'$' + ((none.cost + minimal.cost + current.cost) * 48).toFixed(0)} of usage. Each command stops starting new work after five minutes, so repeat it until it has nothing left to do. We made some requests clearer between our two rounds, so your first round may differ a little from ours.</p>
+      </div>
+      <pre class="sp-code" tabindex="0"><code>{`git clone ${repositoryUrl}\ncd spellbook\nmv evals/runs evals/our-runs\n\nnode evals/run.mjs rules --arms none,minimal,current\nnode evals/run.mjs rules --arms none,minimal,current --effort low\nnode evals/run.mjs summary`}</code></pre>
     </section>
 
     <section class="proof" aria-labelledby="run">

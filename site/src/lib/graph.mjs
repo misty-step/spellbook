@@ -333,7 +333,7 @@ export async function createGraph(entries) {
       ...TOOL_SCRIPTS.map((tool) => [tool.url, new Set()]),
       ['/search/', new Set()],
       ['/find/', new Set()],
-      ['/evidence/', new Set(['rules', 'reviews', 'try', 'pages', 'limits', 'run'])],
+      ['/evidence/', new Set(['rules', 'bugs', 'reviews', 'try', 'pages', 'limits', 'repeat', 'run'])],
     ]),
   };
   for (const doc of documents) {

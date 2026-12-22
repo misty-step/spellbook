@@ -4,11 +4,9 @@ import DocNavigation from '../components/DocNavigation.astro';
 import HeadlineText from '../components/HeadlineText.astro';
 import SkillMetadata from '../components/SkillMetadata.astro';
 import { release, repositoryUrl, encodePath } from '../lib/release.mjs';
-import { statusFor, withdrawn } from '../lib/evidence.mjs';
+import { statusFor } from '../lib/evidence.mjs';
 const { document, graph } = Astro.props;
-const about = document.skill && { name: document.skill.name, category: document.data.category ?? document.data.metadata?.category };
-const evidence = about && statusFor(about);
-const offered = about && !withdrawn(about);
+const evidence = document.skill && statusFor(document.skill);
 const titleHeading = document.headings.find((heading) => heading.depth === 1);
 const parent = document.parentId ? graph.byId.get(document.parentId) : null;
 const siblings = graph.documents.filter((item) => item.kind === document.kind && item.parentId === document.parentId).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
@@ -33,8 +31,8 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
       </header>
       {document.skill && (
         <div class="skill-get" data-pagefind-ignore>
-          {offered && <div class="sp-command"><code>{`npx skills add ${new URL(repositoryUrl).pathname.slice(1)} --skill ${document.skill.name}`}</code><button class="sp-ghost copy" type="button" data-copied="Copied" data-failed="Select to copy">Copy</button></div>}
-          {offered && <p class="status">Run it in your project, then ask your agent to use the {document.skill.name} skill.</p>}
+          <div class="sp-command"><code>{`npx skills add ${new URL(repositoryUrl).pathname.slice(1)} --skill ${document.skill.name}`}</code><button class="sp-ghost copy" type="button" data-copied="Copied" data-failed="Select to copy">Copy</button></div>
+          <p class="status">Run it in your project, then ask your agent to use the {document.skill.name} skill.</p>
           <p class="status">{evidence.text} <a class="sp-link" href="/evidence/">What we’ve tested</a></p>
           <span class="sp-sr" role="status" data-copy-status></span>
         </div>

@@ -42,7 +42,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
   | `animation-direction` | Plan a scene, stage contact and run a motion test |
-  | `animation-review` | Compare takes and find the first broken frame (not offered on the site until its miss rate is measured) |
+  | `animation-review` | Compare takes and find the first broken frame |
   | `video-craft` | Write the spoken hook, time real product proof to the audio and test the finished film blind |
   | `verify` | Independent proof, a measured review question, interaction stability, release watch and security review |
   | `eval-engineering` | Evals, paired experiments, harness experiments |

@@ -17,15 +17,13 @@ export const longMethod = results.review.arms['verify-current'];
 export const pageCheck = results.pages;
 
 // What a reader of one skill should know before trusting it. Anything unlisted hasn't been replayed.
-const measured = {
+const known = {
   design: `Its page checker missed ${count(pageCheck.missed)} broken pages (${worst(pageCheck.missed)}) and wrongly flagged ${count(pageCheck.falseAlarms)} good ones (${worst(pageCheck.falseAlarms)}). The rest is advice we haven’t tested.`,
+  'animation-review': 'Not tested yet. It judges finished work, and we don’t know how often it’s wrong. Treat a pass as an opinion.',
   verify: `In our test, its review question missed ${count(plain.missed)} planted faults (at worst ${percent(plain.missed.high)}) and rejected ${count(plain.falseAlarms)} good changes (at worst ${percent(plain.falseAlarms.high)}). Its advice on running products is not tested yet.`,
 };
-const unmeasured = 'Not tested yet. We’ve stopped offering this skill until we know how often it misses a fault. You can still read it.';
-// A skill that passes judgment on work isn't offered until its miss rate is known.
-export const withdrawn = ({ name, category }) => category === 'verification' && !(name in measured) && name !== 'eval-engineering';
-export const statusFor = ({ name, category }) => ({
+export const statusFor = ({ name }) => ({
   measured: name === 'verify',
   tag: name === 'verify' ? 'Review question tested' : 'Not tested yet',
-  text: measured[name] ?? (withdrawn({ name, category }) ? unmeasured : 'Not tested yet. It’s advice, and you can judge it for yourself.'),
+  text: known[name] ?? 'Not tested yet. It’s advice, and you can judge it for yourself.',
 });

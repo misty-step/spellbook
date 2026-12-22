@@ -17,8 +17,6 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 
 **The page checker’s blind spots are written down.** It caught 14 of 24 broken pages, so it could miss up to 61%, and wrongly flagged 0 of 12 good ones, which could still mean up to 24%. It never noticed faint text, overlapping lines, dead links or an empty page.
 
-**Animation review is no longer offered.** It judges finished work and we haven’t measured how often it’s wrong. You can still read it, and installed copies keep working.
-
 **Every skill says whether it’s been tested.** So far only Verify’s review question has. We’re keeping the rest, marked “not tested yet”, so nobody loses a skill they use today.
 
 **See it for yourself.** The [evidence page](https://spellbook.mistystep.io/evidence/) shows every result, lists the skills we haven’t tested and tells you how to test your own rules.

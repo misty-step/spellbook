@@ -19,7 +19,6 @@ const projectSkills = [...(projectRegistry.skills ?? [])].sort((a, b) => (
 ));
 const totalEntries = documents.length + projectSkills.length;
 
-const about = ({ skill, data }) => skill && { name: skill.name, category: data.category ?? data.metadata?.category };
 const searchable = ({ title, skill }) => [
   title, skill?.name, skill?.description,
   ...(skill?.references ?? []).flatMap(({ id }) => graph.byId.get(id).headings.map(({ label }) => label)),
@@ -47,7 +46,7 @@ const searchableProject = (skill) => [
         <li class="entry" data-catalog-item data-section={document.kind} data-search={searchable(document)}>
           <div class="entry-meta">
             <span class="sp-tag">{document.kind}</span>
-            {about(document) && <span class="sp-tag">{statusFor(about(document)).tag}</span>}
+            {document.skill && <span class="sp-tag">{statusFor(document.skill).tag}</span>}
             {document.skill?.script && <a class="sp-link" href={document.skill.script.url}>+ {document.skill.script.name}</a>}
           </div>
           <h2 class="entry-title"><a href={document.url}>{document.title}</a></h2>

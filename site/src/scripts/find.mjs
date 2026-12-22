@@ -31,7 +31,6 @@ const field = form.elements.namedItem('q');
 const status = document.querySelector('[data-find-status]');
 const elapsed = document.querySelector('[data-find-elapsed]');
 const note = document.querySelector('[data-find-note]');
-const run = document.querySelector('[data-find-run]');
 const list = document.querySelector('[data-find-results]');
 const more = document.querySelector('[data-find-more]');
 const announcer = document.querySelector('[data-find-announce]');
@@ -43,9 +42,9 @@ const DEADLINE_SECONDS = 100;
 const PAGE_SIZE = 10;
 
 // Reason codes that change how a reader should take the ranking, in plain words.
-// Every code, explained or not, also stays visible verbatim on the run line.
+// Every code, explained or not, goes to the console verbatim.
 const causes = new Map([
-  ['missing_api_key', 'The skill finder is not configured.'],
+  ['missing_api_key', 'It isn’t switched on for this copy of the site.'],
   ['provider_http_401', 'The ranking model refused the skill finder’s key.'],
   ['provider_http_429', 'The ranking model is rate limiting the skill finder.'],
   ['provider_timeout', 'The ranking model did not answer in time.'],
@@ -62,9 +61,6 @@ const finite = (value) => (typeof value === 'number' && Number.isFinite(value) ?
 const record = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : null);
 const count = (value) => value.toLocaleString('en-US');
 const skills = (value) => `${count(value)} ${value === 1 ? 'skill' : 'skills'}`;
-const usd = (value) => new Intl.NumberFormat('en-US', value > 0 && value < 0.01
-  ? { style: 'currency', currency: 'USD', maximumSignificantDigits: 2 }
-  : { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 const clone = (name) => document.importNode(templates.get(name), true);
 const slot = (root, name) => root.querySelector(`[data-slot="${name}"]`);
 
@@ -103,7 +99,6 @@ function reset() {
   shown = 0;
   more.hidden = true;
   note.hidden = true;
-  run.hidden = true;
   list.removeAttribute('aria-busy');
   list.replaceChildren();
   announcer.textContent = '';
@@ -135,8 +130,6 @@ function begin() {
 function read(response, body) {
   const envelope = record(body);
   const results = Array.isArray(envelope?.results) ? envelope.results.filter(record) : null;
-  const model = text(envelope?.model);
-  const models = model ? [model] : Array.isArray(envelope?.models) ? [...new Set(envelope.models.map(text).filter(Boolean))] : [];
   return {
     status: response.status,
     ok: response.ok,
@@ -146,9 +139,6 @@ function read(response, body) {
     reasons: [...new Set((text(envelope?.reason) ?? '').split(',').map((code) => code.trim()).filter(Boolean))],
     scored: finite(envelope?.scored),
     total: finite(envelope?.total),
-    models,
-    cost: finite(envelope?.cost),
-    knownCost: finite(envelope?.knownCost),
   };
 }
 
@@ -179,29 +169,13 @@ async function find(query) {
   settle(reply, request.timedOut);
 }
 
-function describe(reply) {
-  const parts = [];
-  if (reply.models.length) parts.push(reply.models.join(', '));
-  if (reply.cost !== null) parts.push(usd(reply.cost));
-  else if (reply.knownCost > 0) parts.push(`at least ${usd(reply.knownCost)}`);
-  if (!reply.readable) parts.push(`HTTP ${reply.status}`);
-  for (const reason of reply.reasons) {
-    const code = document.createElement('code');
-    code.textContent = reason;
-    parts.push(code);
-  }
-  run.replaceChildren(...parts.flatMap((part, index) => (index ? [' · ', part] : [part])));
-  // A clean ranking needs no model name or cost; they help only when something went wrong.
-  run.hidden = reply.reasons.length === 0 && reply.readable;
-}
-
 function settle(reply, timedOut) {
   reset();
   if (!reply) {
     say('err', timedOut ? `The skill finder did not answer within ${DEADLINE_SECONDS} seconds. ` : 'The skill finder could not be reached. ', library(), '.');
     return;
   }
-  describe(reply);
+  if (reply.reasons.length) console.warn('Skill finder:', reply.reasons.join(', '));
   const why = reply.reasons.filter((code) => causes.has(code)).map((code) => causes.get(code)).join(' ');
   if (reply.status === 400) flag(why ? `The skill finder could not accept this task. ${why}` : 'The skill finder could not accept this task.');
   else if (reply.results.length) show(reply, why);
@@ -247,8 +221,7 @@ function entry(result) {
   if (description) slot(item, 'description').textContent = description;
   else slot(item, 'description').remove();
 
-  const offered = !own || !JSON.parse(list.dataset.notOffered).includes(name);
-  slot(item, 'tested').textContent = (own && JSON.parse(list.dataset.tested)[name]) || (offered ? 'Not tested yet' : 'Not tested yet, so we’ve stopped offering it');
+  slot(item, 'tested').textContent = (own && JSON.parse(list.dataset.tested)[name]) || 'Not tested yet';
 
   const source = record(result.source) ?? {};
   const pack = text(source.pack);
@@ -265,7 +238,7 @@ function entry(result) {
   if (own || (!pack && !pin)) slot(item, 'source').remove();
 
   const invoke = record(result.invoke) ?? {};
-  const commands = source.status === 'pending' || !offered ? [] : [text(invoke.install), own ? null : text(invoke.skill)].filter(Boolean);
+  const commands = source.status === 'pending' ? [] : [text(invoke.install), own ? null : text(invoke.skill)].filter(Boolean);
   if (commands.length) {
     slot(item, 'commands').append(...commands.map(command));
     if (own) {
