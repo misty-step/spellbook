@@ -1,0 +1,12 @@
+{
+  "id": "match-counting",
+  "title": "Count each multiplayer match once",
+  "repo": "misty-step/frantic",
+  "base": "1547a26e99443736ffdbde441f8834d75b3b74b8",
+  "fix": "1303e9a049583109b851a0f93649d43fbcfa389f",
+  "files": [
+    "public/stats.js"
+  ],
+  "goal": "Players' stats count some multiplayer matches more than once. The server sends dashboard.history from aggregateStats, with the rounds of a match already folded together. The browser then merges that history with the raw rounds it kept (mergeRuns) and runs aggregateStats again, and the totals change. In public/stats.js, make the second pass give the same multiplayer figures and history as the first. Also, a room abandoned before its final round should not count in party.played or appear in history; report how many there were as party.unfinished.",
+  "setup": "npm ci --ignore-scripts --no-audit --no-fund"
+}

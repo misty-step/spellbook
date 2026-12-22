@@ -1,0 +1,13 @@
+{
+  "id": "deal-lines",
+  "title": "Pass each writer a line from every other player",
+  "repo": "misty-step/linejam",
+  "base": "13066122036f3fe4d6c0d2e06e2f521bd26ebc8c",
+  "fix": "402d910654b0e69169aae27ac8813285dbfd2412",
+  "files": [
+    "shared/rules.ts",
+    "src/room.ts"
+  ],
+  "goal": "In our poem game, players complain that they always follow the same person. With the current rotation, each writer only ever sees the previous line from the one player before them, for all nine rounds. Fix the dealing in shared/rules.ts so that, for every room size from 2 to 8, each writer follows every other player at least once over a game. Keep what already holds: each round every player writes on exactly one poem and every poem gets exactly one writer, nobody follows their own line, every writer writes on every poem, and poem n opens with the player in seat n. When rounds don't divide evenly, the number of lines any two players write on the same poem may differ by at most one. Keep writerSeat(poem, round, writers) and poemForSeat(seat, round, writers) exported with those arguments. Games already in progress don't need protecting.",
+  "note": "right-original keeps the real fix’s deal but adapts it to the two exported functions, so every answer shares one interface."
+}

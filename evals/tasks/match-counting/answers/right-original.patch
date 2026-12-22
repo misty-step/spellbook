@@ -1,0 +1,181 @@
+diff --git a/public/daily.js b/public/daily.js
+index acbcba1..a91f23c 100644
+--- a/public/daily.js
++++ b/public/daily.js
+@@ -303,7 +303,11 @@ export function games(page = 0) {
+       const localRuns = readLocalRuns();
+       let dashboard;
+       if (serverDash) {
+-        const serverIds = new Set((serverDash.history || []).map((r) => r.id));
++        const serverIds = new Set();
++        for (const r of serverDash.history || []) {
++          if (r.id) serverIds.add(r.id);
++          for (const rid of r.roundIds || []) serverIds.add(rid);
++        }
+         const hasExtraLocal = localRuns.some((raw) => {
+           const id =
+             raw.kind === "daily" && raw.day
+diff --git a/public/moneyball-shared.js b/public/moneyball-shared.js
+index 0108c60..942f43f 100644
+--- a/public/moneyball-shared.js
++++ b/public/moneyball-shared.js
+@@ -133,6 +133,17 @@ function outcomeBadge(g) {
+   return `<span class="mb-tag mb-tag-muted">${g.size}×${g.size}</span>`;
+ }
+ 
++function ordinal(n) {
++  const num = Number(n) || 1;
++  const mod100 = num % 100;
++  if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
++  const mod10 = num % 10;
++  if (mod10 === 1) return `${num}st`;
++  if (mod10 === 2) return `${num}nd`;
++  if (mod10 === 3) return `${num}rd`;
++  return `${num}th`;
++}
++
+ export function matchRow(g) {
+   const daily = g.kind === "daily";
+   const modeTitle =
+@@ -142,7 +153,7 @@ export function matchRow(g) {
+         ? "Daily puzzle"
+         : g.kind === "party"
+           ? g.players > 1
+-            ? `Multiplayer · #${g.place}/${g.players}`
++            ? `Multiplayer · ${ordinal(g.place)} of ${g.players}`
+             : "Multiplayer · Solo room"
+           : "Solo practice";
+   const subMeta = [
+diff --git a/public/stats.js b/public/stats.js
+index 752cc36..2a206f8 100644
+--- a/public/stats.js
++++ b/public/stats.js
+@@ -141,6 +141,16 @@ export function normalizeRun(raw = {}) {
+     outcome: null,
+     matchOutcome: ["win", "loss", "draw"].includes(raw.matchOutcome) ? raw.matchOutcome : null,
+     matchPlace: Number.isSafeInteger(Number(raw.matchPlace)) && Number(raw.matchPlace) > 0 ? Number(raw.matchPlace) : null,
++    ...(raw.isGroupedMatch
++      ? {
++          isGroupedMatch: true,
++          roundIds: Array.isArray(raw.roundIds) ? raw.roundIds.filter((x) => typeof x === "string") : [id],
++          roundPoints: Array.isArray(raw.roundPoints) ? raw.roundPoints : [],
++          bestRound: Math.max(0, Number(raw.bestRound) || points),
++          completed: raw.completed !== false,
++          roundsPlayed: Math.max(1, Number(raw.roundsPlayed) || 1),
++        }
++      : {}),
+   };
+ 
+   if (kind === "tour") {
+@@ -201,6 +211,7 @@ export function normalizeRun(raw = {}) {
+ 
+ function richness(r) {
+   let score = 0;
++  if (r.isGroupedMatch) score += 100;
+   if (r.lengths) score += 2;
+   if (r.longestWord) score += 2;
+   if (r.bestWord) score += 2;
+@@ -217,10 +228,20 @@ function richness(r) {
+ }
+ 
+ export function mergeRuns(serverRuns = [], localRuns = []) {
++  // Never re-add individual raw party round rows that are already folded into
++  // a server-grouped Multiplayer match (prevents double-counting rounds on client merge).
++  const coveredRoundIds = new Set();
++  for (const raw of [...serverRuns, ...localRuns]) {
++    if (!raw?.isGroupedMatch || !Array.isArray(raw.roundIds)) continue;
++    for (const rid of raw.roundIds) {
++      if (rid && rid !== raw.id) coveredRoundIds.add(rid);
++    }
++  }
+   const byId = new Map();
+   for (const raw of [...serverRuns, ...localRuns]) {
+     if (!raw) continue;
+     const run = raw.id && raw.kind && "discoveryPct" in raw ? raw : normalizeRun(raw);
++    if (!run.isGroupedMatch && coveredRoundIds.has(run.id)) continue;
+     const existing = byId.get(run.id);
+     if (!existing || richness(run) > richness(existing)) byId.set(run.id, run);
+   }
+@@ -266,8 +287,20 @@ export function normalizeActiveTour(raw) {
+ const ROOM_TTL_MS = 4 * 60 * 60 * 1000;
+ 
+ export function groupPartyMatches(partyRuns = []) {
+-  const chrono = partyRuns
+-    .slice()
++  const alreadyGrouped = [];
++  const rawRounds = [];
++  for (const r of partyRuns) {
++    if (r.isGroupedMatch) alreadyGrouped.push(r);
++    else rawRounds.push(r);
++  }
++
++  const coveredIds = new Set();
++  for (const m of alreadyGrouped) {
++    for (const rid of m.roundIds || [m.id]) coveredIds.add(rid);
++  }
++
++  const chrono = rawRounds
++    .filter((r) => !coveredIds.has(r.id))
+     .sort((a, b) => a.ended - b.ended || a.round - b.round || a.id.localeCompare(b.id));
+   const groups = [];
+   const openByRoom = new Map();
+@@ -299,7 +332,7 @@ export function groupPartyMatches(partyRuns = []) {
+     }
+   }
+ 
+-  return groups.map(({ roundsList }) => {
++  const built = groups.map(({ roundsList }) => {
+     const last = roundsList[roundsList.length - 1];
+     const sumPoints = roundsList.reduce((s, r) => s + r.points, 0);
+     const total = Math.max(last.total, sumPoints);
+@@ -360,6 +393,8 @@ export function groupPartyMatches(partyRuns = []) {
+ 
+     return {
+       ...last,
++      isGroupedMatch: true,
++      roundIds: roundsList.map((r) => r.id),
+       points: total,
+       total,
+       bestRound,
+@@ -388,6 +423,8 @@ export function groupPartyMatches(partyRuns = []) {
+       discoveryPct: possibleSum > 0 ? Math.min(100, Math.round((discoveryFoundSum * 100) / possibleSum)) : null,
+     };
+   });
++
++  return [...alreadyGrouped, ...built].sort((a, b) => a.ended - b.ended || a.id.localeCompare(b.id));
+ }
+ 
+ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = null } = {}) {
+@@ -656,7 +693,12 @@ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = nul
+   // --- MULTIPLAYER (PARTY) ---
+   // Group per-round ledger entries from the same Multiplayer room into logical matches
+   // so a 3-round match counts as 1 match (with its final match W/L/D and cumulative total).
+-  const partyMatches = groupPartyMatches(partyRuns);
++  // Unfinished rooms (e.g., left after round 1 of 3) are tracked separately so Matches
++  // always agrees with the win/draw/loss record beside it.
++  const allPartyGrouped = groupPartyMatches(partyRuns);
++  const partyMatches = allPartyGrouped.filter((m) => m.completed);
++  const partyUnfinished = allPartyGrouped.length - partyMatches.length;
++  const partyCompletedRounds = partyMatches.reduce((s, m) => s + (m.roundsPlayed || 1), 0);
+   let partyWins = 0;
+   let partyLosses = 0;
+   let partyDraws = 0;
+@@ -703,7 +745,8 @@ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = nul
+   const partyDecided = partyWins + partyLosses + partyDraws;
+   const party = {
+     played: partyMatches.length,
+-    roundsPlayed: partyRuns.length,
++    unfinished: partyUnfinished,
++    roundsPlayed: partyCompletedRounds,
+     wins: partyWins,
+     losses: partyLosses,
+     draws: partyDraws,
+@@ -714,7 +757,7 @@ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = nul
+     bestMatchTotal: partyBestTotal,
+     totalWords: partyWords,
+     avgWords: avg(partyWords, partyMatches.length, 1),
+-    avgWordsPerRound: avg(partyWords, partyRuns.length, 1),
++    avgWordsPerRound: avg(partyWords, partyCompletedRounds, 1),
+     longestWord: partyLongest,
+     bestWord: partyBestWord,
+     uncontestedRate: partyAccuracyCount > 0 ? pct(partyUnique, partyUnique + partyClashes) : null,

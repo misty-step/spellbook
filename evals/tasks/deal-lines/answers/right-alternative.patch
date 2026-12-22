@@ -1,0 +1,55 @@
+diff --git a/shared/rules.ts b/shared/rules.ts
+index 1874bbd..92bd2da 100644
+--- a/shared/rules.ts
++++ b/shared/rules.ts
+@@ -65,19 +65,47 @@ export function checkLine(text: string, round: number): LineProblem | null {
+   return null;
+ }
+ 
++/** Search once per room size for the seats that write poem zero, so every gap between consecutive seats occurs. */
++function dealFor(writers: number): number[] {
++  const most = Math.ceil(ROUNDS / writers);
++  const least = Math.floor(ROUNDS / writers);
++  const extend = (row: number[]): number[] | null => {
++    if (row.length === ROUNDS) {
++      const gaps = new Set(row.slice(1).map((seat, i) => (seat - row[i]! + writers) % writers));
++      const lines = [...Array(writers).keys()].map((seat) => row.filter((s) => s === seat).length);
++      return gaps.size === writers - 1 && Math.min(...lines) >= least ? row : null;
++    }
++    for (let seat = 0; seat < writers; seat++) {
++      if (seat === row.at(-1) || row.filter((s) => s === seat).length >= most) continue;
++      const found = extend([...row, seat]);
++      if (found) return found;
++    }
++    return null;
++  };
++  const row = extend([0]);
++  if (!row) throw new Error(`No fair deal for ${writers} writers`);
++  return row;
++}
++const deals = new Map<number, number[]>();
++function offset(round: number, writers: number): number {
++  let row = deals.get(writers);
++  if (!row) deals.set(writers, (row = dealFor(writers)));
++  return row[round]!;
++}
++
+ /**
+  * Pass-the-poem assignment: in round `round`, poem `poem` is written by the
+- * writer at seat `(poem + round) % writers`. Every round is a permutation, a
++ * writer at seat `(poem + offset) % writers`. Every round is a permutation, a
+  * poem never gets two consecutive lines from one writer, and (with 2–8 writers
+  * over 9 rounds) every writer writes on every poem.
+  */
+ export function writerSeat(poem: number, round: number, writers: number): number {
+-  return (poem + round) % writers;
++  return (poem + offset(round, writers)) % writers;
+ }
+ 
+ /** The poem a seat writes on in a round (inverse of `writerSeat`). */
+ export function poemForSeat(seat: number, round: number, writers: number): number {
+-  return (((seat - round) % writers) + writers) % writers;
++  return (((seat - offset(round, writers)) % writers) + writers) % writers;
+ }
+ 
+ /** The reader of a poem is the seat after the one that started it. */

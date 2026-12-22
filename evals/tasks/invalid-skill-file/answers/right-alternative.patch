@@ -1,0 +1,30 @@
+diff --git a/scripts/project-skills.mjs b/scripts/project-skills.mjs
+index f376903..a3b176c 100644
+--- a/scripts/project-skills.mjs
++++ b/scripts/project-skills.mjs
+@@ -257,7 +257,24 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
+     }
+ 
+     const bytes = readFileSync(fileReal);
+-    const frontmatter = readLocalFrontmatter(bytes.toString('utf8'));
++    const text = bytes.toString('utf8');
++    const frontmatter = readLocalFrontmatter(text);
++    const instructions = text.replace(/^\uFEFF/, '').replace(/^---[^\n]*\n[\s\S]*?\n---[^\n]*(?:\n|$)/, '').trim();
++    const problem = [
++      [!text.trim(), 'The file is empty.'],
++      [!isNonEmptyString(frontmatter.name), 'Add a name to the frontmatter.'],
++      [!isNonEmptyString(frontmatter.description), 'Add a description to the frontmatter.'],
++      [![entry.name, repoName].includes(frontmatter.name?.trim()), `This file is for "${frontmatter.name}", not "${entry.name}".`],
++      [!instructions, 'Add instructions below the frontmatter.'],
++    ].find(([broken]) => broken)?.[1];
++    if (problem) {
++      return {
++        name: entry.name, source_kind: 'project', repo: entry.repo, path: entry.path, default_branch: entry.default_branch,
++        status: entry.status, description: entry.description, when_to_mount: entry.when_to_mount, ...urls,
++        resolution: 'invalid_local', present: false, local_repo_dir: repoReal, local_path: fileReal,
++        invalid_reason: problem, note: `${fileReal} can’t be used. ${problem}`,
++      };
++    }
+     return {
+       name: entry.name,
+       source_kind: 'project',

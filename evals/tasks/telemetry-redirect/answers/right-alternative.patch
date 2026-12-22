@@ -1,0 +1,19 @@
+diff --git a/src/signals.ts b/src/signals.ts
+index afdf592..8d44dce 100644
+--- a/src/signals.ts
++++ b/src/signals.ts
+@@ -153,11 +153,13 @@ const check = (db: D1Database, name: string, outcome: string, now: number) =>
+ async function post(url: string, payload: string, headers: Record<string, string> = {}) {
+   const r = await fetch(url, {
+     method: 'POST',
+-    redirect: 'error',
++    // The Workers runtime only knows 'follow' and 'manual'. Never follow: keys stay with the host we chose.
++    redirect: 'manual',
+     signal: AbortSignal.timeout(6000),
+     headers: { 'Content-Type': 'application/json', ...headers },
+     body: payload,
+   })
++  if (r.status >= 300 && r.status < 400) throw Error('Delivery was redirected, so it was refused')
+   if (!r.ok) throw Error('Delivery refused with HTTP ' + r.status)
+ }
+ export async function exportBatch(db: D1Database, env: Destinations, target: 'PostHog' | 'Sentry') {

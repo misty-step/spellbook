@@ -1,0 +1,95 @@
+diff --git a/scripts/project-skills.mjs b/scripts/project-skills.mjs
+index f376903..b84c8ce 100644
+--- a/scripts/project-skills.mjs
++++ b/scripts/project-skills.mjs
+@@ -61,12 +61,16 @@ export function canonicalUrls(entry) {
+ /**
+  * Minimal YAML frontmatter scalar extraction for live local sibling SKILL.md inspection.
+  */
+-function readLocalFrontmatter(text) {
++function parseLocalSkillDocument(text) {
+   const source = text.replace(/^\uFEFF/, '');
+   const lines = source.split(/\r?\n/);
+-  if (lines[0]?.trim() !== '---') return {};
++  if (lines[0]?.trim() !== '---') {
++    return { ok: false, reason: 'missing YAML frontmatter' };
++  }
+   const end = lines.findIndex((line, index) => index > 0 && line.trim() === '---');
+-  if (end === -1) return {};
++  if (end === -1) {
++    return { ok: false, reason: 'unterminated YAML frontmatter' };
++  }
+   const data = {};
+   for (let i = 1; i < end; i++) {
+     const match = /^([A-Za-z0-9_.-]+)\s*:\s*(.+)$/.exec(lines[i]);
+@@ -85,7 +89,14 @@ function readLocalFrontmatter(text) {
+       data[key] = trimmed;
+     }
+   }
+-  return data;
++  const body = lines.slice(end + 1).join('\n').trim();
++  if (!isNonEmptyString(data.name)) {
++    return { ok: false, reason: 'frontmatter is missing name' };
++  }
++  if (!isNonEmptyString(data.description)) {
++    return { ok: false, reason: 'frontmatter is missing description' };
++  }
++  return { ok: true, data, body };
+ }
+ 
+ function isInside(parentDir, candidatePath) {
+@@ -257,7 +268,35 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
+     }
+ 
+     const bytes = readFileSync(fileReal);
+-    const frontmatter = readLocalFrontmatter(bytes.toString('utf8'));
++    const invalidResult = (reason) => ({
++      name: entry.name,
++      source_kind: 'project',
++      repo: entry.repo,
++      path: entry.path,
++      default_branch: entry.default_branch,
++      status: entry.status,
++      description: entry.description,
++      when_to_mount: entry.when_to_mount,
++      ...urls,
++      resolution: 'invalid_local',
++      present: false,
++      local_repo_dir: repoReal,
++      local_path: fileReal,
++      bytes: bytes.length,
++      invalid_reason: reason,
++      note: `Local sibling file at ${fileReal} is invalid (${reason}); refusing to mount.`,
++    });
++
++    if (bytes.length === 0) return invalidResult('file is empty (0 bytes)');
++    const parsed = parseLocalSkillDocument(bytes.toString('utf8'));
++    if (!parsed.ok) return invalidResult(parsed.reason);
++
++    const declaredName = parsed.data.name.trim();
++    const allowedNames = new Set([entry.name, repoName]);
++    if (!allowedNames.has(declaredName)) {
++      return invalidResult(`frontmatter name "${declaredName}" does not match expected "${entry.name}"`);
++    }
++
+     return {
+       name: entry.name,
+       source_kind: 'project',
+@@ -274,7 +313,8 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
+       local_path: fileReal,
+       sha256: sha256Hex(bytes),
+       bytes: bytes.length,
+-      ...(isNonEmptyString(frontmatter.description) ? { live_description: frontmatter.description.trim() } : {}),
++      live_name: declaredName,
++      live_description: parsed.data.description.trim(),
+       note: entry.status === 'pending'
+         ? 'Resolved from live local sibling checkout (not yet merged on default branch).'
+         : 'Resolved from live local sibling checkout.',
+@@ -525,6 +565,7 @@ export function formatResolvedSkill(result) {
+     lines.push(`blob_url: ${skill.blob_url}`);
+     if (skill.local_path) lines.push(`local_path: ${skill.local_path}`);
+     if (skill.sha256) lines.push(`sha256: ${skill.sha256}`);
++    if (skill.invalid_reason) lines.push(`invalid_reason: ${skill.invalid_reason}`);
+     lines.push(`when_to_mount: ${skill.when_to_mount}`);
+     if (skill.note) lines.push(`note: ${skill.note}`);
+   } else {

@@ -1,0 +1,30 @@
+diff --git a/src/signals.ts b/src/signals.ts
+index afdf592..22502a1 100644
+--- a/src/signals.ts
++++ b/src/signals.ts
+@@ -153,7 +153,8 @@ const check = (db: D1Database, name: string, outcome: string, now: number) =>
+ async function post(url: string, payload: string, headers: Record<string, string> = {}) {
+   const r = await fetch(url, {
+     method: 'POST',
+-    redirect: 'error',
++    // Workers reject redirect:'error' without a compatibility flag; a redirect is a refusal here.
++    redirect: 'manual',
+     signal: AbortSignal.timeout(6000),
+     headers: { 'Content-Type': 'application/json', ...headers },
+     body: payload,
+@@ -300,12 +301,9 @@ export async function report(db: D1Database, env: Destinations, now = Date.now()
+       } else if (!(await exportBatch(db, env, service))) continue
+       await check(db, service, 'Delivered', now)
+     } catch (err) {
+-      // Messages here are our own (status codes and config names), never secrets or payloads.
+-      console.error(
+-        service +
+-          ' delivery failed: ' +
+-          (err?.constructor === Error ? (err as Error).message : 'network'),
+-      )
++      // Our messages name a status or setting; runtime errors keep only their short type and text.
++      const reason = err instanceof Error ? err.name + ': ' + err.message.slice(0, 160) : 'Error'
++      console.error(service + ' delivery failed · ' + reason)
+       await check(db, service, 'failed', now)
+     }
+   }

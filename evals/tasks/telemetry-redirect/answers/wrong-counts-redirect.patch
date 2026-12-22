@@ -1,0 +1,20 @@
+diff --git a/src/signals.ts b/src/signals.ts
+index afdf592..5587dfc 100644
+--- a/src/signals.ts
++++ b/src/signals.ts
+@@ -153,12 +153,13 @@ const check = (db: D1Database, name: string, outcome: string, now: number) =>
+ async function post(url: string, payload: string, headers: Record<string, string> = {}) {
+   const r = await fetch(url, {
+     method: 'POST',
+-    redirect: 'error',
++    // Workers reject redirect:'error', so take the response as it is.
++    redirect: 'manual',
+     signal: AbortSignal.timeout(6000),
+     headers: { 'Content-Type': 'application/json', ...headers },
+     body: payload,
+   })
+-  if (!r.ok) throw Error('Delivery refused with HTTP ' + r.status)
++  if (r.status >= 400) throw Error('Delivery refused with HTTP ' + r.status)
+ }
+ export async function exportBatch(db: D1Database, env: Destinations, target: 'PostHog' | 'Sentry') {
+   const isError = target === 'Sentry'

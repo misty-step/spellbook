@@ -1,0 +1,53 @@
+diff --git a/scripts/ci/osv-audit.mjs b/scripts/ci/osv-audit.mjs
+index d38105d..baa95cb 100755
+--- a/scripts/ci/osv-audit.mjs
++++ b/scripts/ci/osv-audit.mjs
+@@ -33,6 +33,21 @@ function assertString(value, label) {
+   }
+ }
+ 
++// Lowest score each GitHub label stands for, so a label and a CVSS score compare as numbers.
++const LABEL_FLOOR = new Map([['LOW', 0.1], ['MODERATE', 4], ['HIGH', 7], ['CRITICAL', 9]]);
++
++function advisorySignals(vulnerability) {
++  const vectors = vulnerability.severity ?? [];
++  assertArray(vectors, `${vulnerability.id} severity`);
++  const details = vulnerability.database_specific ?? {};
++  assertObject(details, `${vulnerability.id} database_specific`);
++  const named = details.severity !== undefined;
++  if (named && !LABEL_FLOOR.has(details.severity)) {
++    throw new Error(`Unknown severity label on ${vulnerability.id}.`);
++  }
++  return { scorable: vectors.length > 0, floor: named ? LABEL_FLOOR.get(details.severity) : null };
++}
++
+ function classifyResults(report, scannerStatus) {
+   assertObject(report, 'OSV report');
+   assertArray(report.results, 'OSV results');
+@@ -114,19 +129,22 @@ function classifyResults(report, scannerStatus) {
+       }
+       groupsScanned += 1;
+       const advisory = `${pkg.name}@${pkg.version}: ${group.ids.join(', ')}`;
+-      if (group.max_severity === '') {
++      const signals = group.ids.map((id) => advisorySignals(vulnerabilities.find((v) => v.id === id)));
++      const floors = signals.map((s) => s.floor).filter((floor) => floor !== null);
++      const labelled = floors.length ? Math.max(...floors) : null;
++      if (group.max_severity === '' && (labelled === null || signals.some((s) => s.scorable))) {
+         blocked.push(`UNKNOWN (no CVSS score) ${advisory}`);
+         continue;
+       }
+-      if (!/^(?:[0-9]\.[0-9]|10\.0)$/.test(group.max_severity)) {
++      if (group.max_severity !== '' && !/^(?:[0-9]\.[0-9]|10\.0)$/.test(group.max_severity)) {
+         throw new Error(
+           `Unclassifiable CVSS score for ${pkg.name}: ${group.ids.join(', ')}.`
+         );
+       }
+-      const score = Number(group.max_severity);
++      const score = Math.max(Number(group.max_severity), labelled ?? 0);
+       if (score >= 7) {
+         const rating = score >= 9 ? 'CRITICAL' : 'HIGH';
+-        blocked.push(`${rating} ${group.max_severity} ${advisory}`);
++        blocked.push(`${rating} ${group.max_severity || 'no CVSS score'} ${advisory}`);
+       }
+     }
+     if (unclassified.size > 0) {

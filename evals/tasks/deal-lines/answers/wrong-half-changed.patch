@@ -1,0 +1,33 @@
+diff --git a/shared/rules.ts b/shared/rules.ts
+index 1874bbd..bdac66c 100644
+--- a/shared/rules.ts
++++ b/shared/rules.ts
+@@ -65,14 +65,26 @@ export function checkLine(text: string, round: number): LineProblem | null {
+   return null;
+ }
+ 
++// For each room size, these are the seats that write poem zero. Shift the row by one seat for each
++// later poem. The seats balance contributions, and the gaps between them balance who follows whom.
++const DEAL: Record<number, readonly number[]> = {
++  2: [0, 1, 0, 1, 0, 1, 0, 1, 0],
++  3: [0, 1, 2, 0, 2, 1, 2, 1, 0],
++  4: [0, 1, 3, 2, 3, 1, 2, 0, 3],
++  5: [0, 1, 3, 4, 2, 1, 3, 2, 0],
++  6: [0, 1, 5, 2, 4, 3, 0, 1, 5],
++  7: [0, 1, 3, 4, 2, 6, 5, 1, 0],
++  8: [0, 1, 3, 6, 2, 7, 5, 4, 0],
++};
++
+ /**
+  * Pass-the-poem assignment: in round `round`, poem `poem` is written by the
+- * writer at seat `(poem + round) % writers`. Every round is a permutation, a
++ * writer at seat `(poem + DEAL[writers][round]) % writers`. Every round is a permutation, a
+  * poem never gets two consecutive lines from one writer, and (with 2–8 writers
+  * over 9 rounds) every writer writes on every poem.
+  */
+ export function writerSeat(poem: number, round: number, writers: number): number {
+-  return (poem + round) % writers;
++  return (poem + DEAL[writers]![round]!) % writers;
+ }
+ 
+ /** The poem a seat writes on in a round (inverse of `writerSeat`). */

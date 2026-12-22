@@ -1,0 +1,46 @@
+diff --git a/public/stats.js b/public/stats.js
+index 752cc36..4fd5c58 100644
+--- a/public/stats.js
++++ b/public/stats.js
+@@ -216,9 +216,12 @@ function richness(r) {
+   return score;
+ }
+ 
++// A folded match carries the rounds it came from. Unfold it first, so rounds are only ever counted from one list.
++const unfold = (runs) => runs.flatMap((r) => (Array.isArray(r?.sourceRounds) ? r.sourceRounds : [r]));
++
+ export function mergeRuns(serverRuns = [], localRuns = []) {
+   const byId = new Map();
+-  for (const raw of [...serverRuns, ...localRuns]) {
++  for (const raw of unfold([...serverRuns, ...localRuns])) {
+     if (!raw) continue;
+     const run = raw.id && raw.kind && "discoveryPct" in raw ? raw : normalizeRun(raw);
+     const existing = byId.get(run.id);
+@@ -368,6 +371,7 @@ export function groupPartyMatches(partyRuns = []) {
+       place,
+       outcome,
+       completed,
++      sourceRounds: roundsList,
+       roundsPlayed: roundsList.length,
+       roundPoints: roundsList.map((r) => ({
+         round: r.round,
+@@ -656,7 +660,8 @@ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = nul
+   // --- MULTIPLAYER (PARTY) ---
+   // Group per-round ledger entries from the same Multiplayer room into logical matches
+   // so a 3-round match counts as 1 match (with its final match W/L/D and cumulative total).
+-  const partyMatches = groupPartyMatches(partyRuns);
++  const partyRooms = groupPartyMatches(unfold(partyRuns));
++  const partyMatches = partyRooms.filter((m) => m.completed);
+   let partyWins = 0;
+   let partyLosses = 0;
+   let partyDraws = 0;
+@@ -703,7 +708,8 @@ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = nul
+   const partyDecided = partyWins + partyLosses + partyDraws;
+   const party = {
+     played: partyMatches.length,
+-    roundsPlayed: partyRuns.length,
++    unfinished: partyRooms.length - partyMatches.length,
++    roundsPlayed: partyMatches.reduce((n, m) => n + m.roundsPlayed, 0),
+     wins: partyWins,
+     losses: partyLosses,
+     draws: partyDraws,

@@ -1,0 +1,29 @@
+diff --git a/worker/src/verdict.mjs b/worker/src/verdict.mjs
+index aea3f28..d0b92c0 100644
+--- a/worker/src/verdict.mjs
++++ b/worker/src/verdict.mjs
+@@ -36,12 +36,22 @@ function mediaFor(item) {
+ }
+ const blind = (i) => ({ codename: i.codename, summary: i.summary, media: mediaFor(i), preview_url: i.preview_url ?? null });
+ 
+-// A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) do not.
++// Loopback, private, link-local, CGNAT and unspecified IPv4 literals (URL parsing has already normalized
++// decimal, hex and short forms). IPv6 literals and bare names like localhost never have a dot and are refused before this.
++function localIpv4(host) {
++  const m = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(host);
++  if (!m) return false;
++  const [a, b] = [Number(m[1]), Number(m[2])];
++  return a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || a === 172 ||
++    a === 192 || (a === 100 && b >= 64 && b <= 127);
++}
++// A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) and local addresses do not.
+ function previewUrl(value) {
+   if (value == null) return null;
+   const url = typeof value === "string" && value.length <= 500 ? URL.parse(value) : null;
+   const host = url?.hostname.toLowerCase().replace(/\.$/, "");
+-  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev"))
++  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || localIpv4(host) ||
++      [".on.boat.dev", ".localhost", ".local"].some((suffix) => `.${host}`.endsWith(suffix)))
+     throw new HttpError(400, "invalid_verdict_preview_url");
+   return url.href;
+ }

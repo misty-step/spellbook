@@ -1,0 +1,86 @@
+diff --git a/packages/verdict/src/access.mjs b/packages/verdict/src/access.mjs
+index a58147db..941d969b 100644
+--- a/packages/verdict/src/access.mjs
++++ b/packages/verdict/src/access.mjs
+@@ -1,7 +1,8 @@
+ // Cloudflare Access identity. With ACCESS_TEAM_DOMAIN and ACCESS_AUD set, the judge comes only from a verified
+ // Cf-Access-Jwt-Assertion (RS256, checked against the team's published certs, audience, issuer and expiry), so a
+ // forged Cf-Access-Authenticated-User-Email header is worthless even if a request somehow skips Access.
+-// Production requires both settings. The unsigned test identity is handled separately by the local app.
++// Production requires both settings. The audience setting may list several Access applications' tags, comma-separated;
++// a token is accepted when any of its audiences is one of them. The unsigned test identity is handled separately by the local app.
+ 
+ const CERT_TTL_MS = 60 * 60 * 1000;
+ const certCache = new Map();
+@@ -19,9 +20,27 @@ async function teamKeys(team, fetchImpl) {
+   return keys;
+ }
+ 
++/** Env names that may carry the Access audience setting, in priority order. */
++const AUDIENCE_VARS = ["ACCESS_AUD", "ACCESS_AUDIENCE", "ACCESS_AUDIENCES", "CF_ACCESS_AUD"];
++
++/** The configured audience setting: the first non-blank of ACCESS_AUD, ACCESS_AUDIENCE, ACCESS_AUDIENCES, CF_ACCESS_AUD. */
++export function accessAudienceSetting(env) {
++  for (const name of AUDIENCE_VARS) {
++    const value = env?.[name];
++    if (typeof value === "string" ? value.trim() : Array.isArray(value) && value.length) return value;
++  }
++  return undefined;
++}
++
++/** A comma-separated audience setting (or an array of them) as a list of trimmed, non-empty audience tags. */
++export function parseAudiences(aud) {
++  return (Array.isArray(aud) ? aud : [aud]).flatMap((v) => (typeof v === "string" ? v.split(",") : [])).map((s) => s.trim()).filter(Boolean);
++}
++
+ /** The verified email or service identity from an Access JWT, or null if no verified identity is available. */
+ export async function verifyAccessJwt(token, { team, aud, now = Date.now(), fetchImpl = fetch }) {
+-  if (!token || !team || !aud) return null;
++  const allowed = parseAudiences(aud);
++  if (!token || !team || !allowed.length) return null;
+   const parts = token.split(".");
+   if (parts.length !== 3) return null;
+   try {
+@@ -34,7 +53,7 @@ export async function verifyAccessJwt(token, { team, aud, now = Date.now(), fetc
+     const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlBytes(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+     if (!ok) return null;
+     const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+-    if (!audiences.includes(aud)) return null;
++    if (!audiences.some((a) => typeof a === "string" && allowed.includes(a))) return null;
+     if (payload.iss !== `https://${team}`) return null;
+     const t = Math.floor(now / 1000);
+     if (typeof payload.exp !== "number" || payload.exp <= t) return null;
+diff --git a/packages/verdict/src/app.mjs b/packages/verdict/src/app.mjs
+index 695eb135..28a0b846 100644
+--- a/packages/verdict/src/app.mjs
++++ b/packages/verdict/src/app.mjs
+@@ -6,7 +6,7 @@ import { TASTE_TAGS, validateTaste } from "./taste.mjs";
+ // the Cloudflare Worker (worker/index.mjs) and the local dev server (src/dev-server.mjs).
+ //
+ // env: DB (D1 binding), ASSETS (static assets fetcher), ENVIRONMENT, RELEASE, REQUIRE_ACCESS ("true" in production).
+-import { verifyAccessJwt } from "./access.mjs";
++import { accessAudienceSetting, verifyAccessJwt } from "./access.mjs";
+ import {
+   archiveDuel, createDuel, frontierPreview, frontierSeat, getDuel, listDuels, science, settleDuel, showcase, updateDuelMedia, voteOnDuel,
+ } from "./duels.mjs";
+@@ -73,8 +73,9 @@ const download = (body, filename, type) =>
+ 
+ /** Production admits only a verified Access JWT. The email header is a local testing convenience. */
+ export async function judgeFor(request, env) {
+-  if (env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD) {
+-    const email = await verifyAccessJwt(request.headers.get(ACCESS_JWT_HEADER), { team: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD, fetchImpl: env.ACCESS_FETCH ?? fetch });
++  const aud = accessAudienceSetting(env);
++  if (env.ACCESS_TEAM_DOMAIN && aud) {
++    const email = await verifyAccessJwt(request.headers.get(ACCESS_JWT_HEADER), { team: env.ACCESS_TEAM_DOMAIN, aud, fetchImpl: env.ACCESS_FETCH ?? fetch });
+     return email ? email.trim().toLowerCase().slice(0, 320) : null;
+   }
+   if (String(env.REQUIRE_ACCESS ?? "false") === "true") return null;
+@@ -422,7 +423,7 @@ async function api(request, env, url, judge) {
+ 
+   const initiativeWrite = method === "POST" && (path === "/api/lists" || path === "/api/decks"
+     || (parts[0] === "lists" && parts.length === 3 && ["items", "archive"].includes(parts[2])));
+-  const accessService = env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD && judge.startsWith("service:");
++  const accessService = env.ACCESS_TEAM_DOMAIN && accessAudienceSetting(env) && judge.startsWith("service:");
+   if (method !== "GET" && method !== "HEAD" && !(initiativeWrite && accessService)) assertSameOrigin(request, url);
+ 
+   if (path === "/api/media" && method === "GET") return proxyMedia(request, env, url.searchParams.get("url"));

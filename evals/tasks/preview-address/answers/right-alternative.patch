@@ -1,0 +1,31 @@
+diff --git a/worker/src/verdict.mjs b/worker/src/verdict.mjs
+index aea3f28..b3cb379 100644
+--- a/worker/src/verdict.mjs
++++ b/worker/src/verdict.mjs
+@@ -36,12 +36,25 @@ function mediaFor(item) {
+ }
+ const blind = (i) => ({ codename: i.codename, summary: i.summary, media: mediaFor(i), preview_url: i.preview_url ?? null });
+ 
++// Address blocks nobody outside this machine or network can open, as [first address, prefix length].
++// URL parsing has already turned short, decimal and hex forms into four plain numbers.
++const UNREACHABLE = [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.168.0.0", 16]];
++const LOCAL_NAMES = /(^|\.)(localhost|local|internal|home\.arpa)$/;
++const ipv4 = (host) => /^\d+(\.\d+){3}$/.test(host) ? host.split(".").reduce((n, part) => n * 256 + Number(part), 0) : null;
++function unreachable(host) {
++  if (LOCAL_NAMES.test(host)) return true;
++  const address = ipv4(host);
++  return address !== null && UNREACHABLE.some(([start, bits]) => {
++    const size = 2 ** (32 - bits);
++    return Math.floor(address / size) === Math.floor(ipv4(start) / size);
++  });
++}
+ // A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) do not.
+ function previewUrl(value) {
+   if (value == null) return null;
+   const url = typeof value === "string" && value.length <= 500 ? URL.parse(value) : null;
+   const host = url?.hostname.toLowerCase().replace(/\.$/, "");
+-  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev"))
++  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev") || unreachable(host))
+     throw new HttpError(400, "invalid_verdict_preview_url");
+   return url.href;
+ }

@@ -1,0 +1,30 @@
+diff --git a/shared/rules.ts b/shared/rules.ts
+index 1874bbd..db59651 100644
+--- a/shared/rules.ts
++++ b/shared/rules.ts
+@@ -65,19 +65,22 @@ export function checkLine(text: string, round: number): LineProblem | null {
+   return null;
+ }
+ 
++/** Step one seat further each round (1, 2, 3, …), so the gap to the previous writer keeps changing. */
++const step = (round: number): number => (round * (round + 1)) / 2;
++
+ /**
+  * Pass-the-poem assignment: in round `round`, poem `poem` is written by the
+- * writer at seat `(poem + round) % writers`. Every round is a permutation, a
++ * writer at seat `(poem + step(round)) % writers`. Every round is a permutation, a
+  * poem never gets two consecutive lines from one writer, and (with 2–8 writers
+  * over 9 rounds) every writer writes on every poem.
+  */
+ export function writerSeat(poem: number, round: number, writers: number): number {
+-  return (poem + round) % writers;
++  return (poem + step(round)) % writers;
+ }
+ 
+ /** The poem a seat writes on in a round (inverse of `writerSeat`). */
+ export function poemForSeat(seat: number, round: number, writers: number): number {
+-  return (((seat - round) % writers) + writers) % writers;
++  return (((seat - step(round)) % writers) + writers) % writers;
+ }
+ 
+ /** The reader of a poem is the seat after the one that started it. */

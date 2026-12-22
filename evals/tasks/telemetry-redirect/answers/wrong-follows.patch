@@ -1,0 +1,12 @@
+diff --git a/src/signals.ts b/src/signals.ts
+index afdf592..187b294 100644
+--- a/src/signals.ts
++++ b/src/signals.ts
+@@ -153,7 +153,6 @@ const check = (db: D1Database, name: string, outcome: string, now: number) =>
+ async function post(url: string, payload: string, headers: Record<string, string> = {}) {
+   const r = await fetch(url, {
+     method: 'POST',
+-    redirect: 'error',
+     signal: AbortSignal.timeout(6000),
+     headers: { 'Content-Type': 'application/json', ...headers },
+     body: payload,

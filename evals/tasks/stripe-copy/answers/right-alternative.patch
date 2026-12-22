@@ -1,0 +1,13 @@
+diff --git a/web/vitals.js b/web/vitals.js
+index 85bd9a3..9ba160e 100644
+--- a/web/vitals.js
++++ b/web/vitals.js
+@@ -352,7 +352,7 @@ function revenueView(rev) {
+     createIcon("alert", { size: 18 }),
+     h("div", {},
+       h("p", { text: "Stripe isn’t linked to this project’s products yet, so no revenue is shown." }),
+-      h("p", { class: "meta", text: "Other products share this Stripe account. Their plans and checkouts stay out of this view until this project’s Stripe product IDs are added to the STRIPE_PROJECTS secret on the Overmind Worker in Cloudflare." })));
++      h("p", { class: "meta", text: "We can see a Stripe account, but not which sales belong to this project. Once its products are connected, its revenue will show here. Until then we leave it blank rather than show another product’s money." })));
+   const sources = [
+     rev.source === "Recorded reading" && source("a recorded reading", rev.observed_at, "recorded"),
+     (stripeState === "connected" || stripeState === "error") && source("Stripe", rev.stripe?.observed_at ?? rev.observed_at, "live", scope?.label),

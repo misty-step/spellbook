@@ -1,0 +1,20 @@
+diff --git a/worker/src/verdict.mjs b/worker/src/verdict.mjs
+index aea3f28..b734b72 100644
+--- a/worker/src/verdict.mjs
++++ b/worker/src/verdict.mjs
+@@ -36,12 +36,14 @@ function mediaFor(item) {
+ }
+ const blind = (i) => ({ codename: i.codename, summary: i.summary, media: mediaFor(i), preview_url: i.preview_url ?? null });
+ 
++// Loopback and private addresses, plus names that only resolve on a local network.
++const LOCAL = /^(127\.|10\.|192\.168\.|172\.16\.|0\.)[\d.]+$|\.(localhost|local)$/;
+ // A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) do not.
+ function previewUrl(value) {
+   if (value == null) return null;
+   const url = typeof value === "string" && value.length <= 500 ? URL.parse(value) : null;
+   const host = url?.hostname.toLowerCase().replace(/\.$/, "");
+-  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev"))
++  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev") || LOCAL.test(host))
+     throw new HttpError(400, "invalid_verdict_preview_url");
+   return url.href;
+ }

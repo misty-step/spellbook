@@ -1,0 +1,8 @@
+
+# Verify
+
+Act as the real user. Try to break what the goal promises, and show what happened.
+
+Run the real thing with ordinary inputs, the awkward ones the goal implies and the ones the change doesn’t mention. Check that what worked before still works. A different solution that keeps every promise passes. A close one that breaks a promise fails, however good it looks.
+
+Fail only for something you reproduced. Say what you couldn’t check.

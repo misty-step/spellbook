@@ -1,0 +1,24 @@
+diff --git a/packages/verdict/src/access.mjs b/packages/verdict/src/access.mjs
+index a58147d..1d28900 100644
+--- a/packages/verdict/src/access.mjs
++++ b/packages/verdict/src/access.mjs
+@@ -21,7 +21,9 @@ async function teamKeys(team, fetchImpl) {
+ 
+ /** The verified email or service identity from an Access JWT, or null if no verified identity is available. */
+ export async function verifyAccessJwt(token, { team, aud, now = Date.now(), fetchImpl = fetch }) {
+-  if (!token || !team || !aud) return null;
++  const approved = new Set(String(aud ?? '').split(',').map((tag) => tag.trim()));
++  approved.delete('');
++  if (!token || !team || approved.size === 0) return null;
+   const parts = token.split(".");
+   if (parts.length !== 3) return null;
+   try {
+@@ -34,7 +36,7 @@ export async function verifyAccessJwt(token, { team, aud, now = Date.now(), fetc
+     const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlBytes(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+     if (!ok) return null;
+     const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+-    if (!audiences.includes(aud)) return null;
++    if (!audiences.some((tag) => approved.has(tag))) return null;
+     if (payload.iss !== `https://${team}`) return null;
+     const t = Math.floor(now / 1000);
+     if (typeof payload.exp !== "number" || payload.exp <= t) return null;

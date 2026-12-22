@@ -1,0 +1,13 @@
+{
+  "id": "telemetry-redirect",
+  "title": "Deliver analytics from Cloudflare Workers again",
+  "repo": "misty-step/maelstrom",
+  "base": "5f91ac37e581e54a9dbe39e0b2874b7f5bc6a8a8",
+  "fix": "cbcc8bb71ec9d32e88269850cbcf28acd5202df7",
+  "files": [
+    "src/signals.ts"
+  ],
+  "goal": "Nothing we send to PostHog or Sentry arrives. The admin page shows PostHog failed with 61 unsent events. The Cloudflare log shows a TypeError, Invalid redirect value, thrown by fetch in src/signals.ts before any request leaves the Worker. Fix delivery without weakening it: our keys and payloads must only ever go to the host we chose, and an event only counts as delivered when that host accepted it.",
+  "setup": "npm ci --ignore-scripts --no-audit --no-fund",
+  "typescript": true
+}

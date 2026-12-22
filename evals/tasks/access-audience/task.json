@@ -1,0 +1,12 @@
+{
+  "id": "access-audience",
+  "title": "Accept sign-ins from more than one approved app",
+  "repo": "misty-step/overmind",
+  "base": "299b64ccf7df4251010315fa02473694331ccbe4",
+  "fix": "338bc2224ba8abab3d3b7157c6053476baa12682",
+  "files": [
+    "packages/verdict/src/access.mjs"
+  ],
+  "goal": "Our judging app now sits behind two Cloudflare Access applications, so ACCESS_AUD holds two audience tags separated by a comma. Everyone gets a 401. Make verifyAccessJwt in packages/verdict/src/access.mjs accept a token issued for any one of the configured audiences. Don't loosen anything else about sign-in.",
+  "setup": "npm ci --ignore-scripts --no-audit --no-fund"
+}

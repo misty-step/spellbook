@@ -1,0 +1,11 @@
+{
+  "id": "osv-severity",
+  "title": "Block a dependency when either severity signal says it is dangerous",
+  "repo": "misty-step/linejam",
+  "base": "3a64aefa7300edbe7cde39cdaa4cebcfa19c8b98",
+  "fix": "177648adff3085b5233246a47c7282ccad40bf14",
+  "files": [
+    "scripts/ci/osv-audit.mjs"
+  ],
+  "goal": "Our dependency gate (scripts/ci/osv-audit.mjs) let a CRITICAL advisory through. The scanner's max_severity comes only from CVSS vectors, and this advisory carried database_specific.severity CRITICAL beside a vector that scored 1.8. The gate should block on whichever of the two is worse, across every advisory in a group. It must keep failing closed: anything whose severity we cannot actually determine is still blocked, and a report we don't understand is still an error (exit 2), never a pass. GitHub's labels are LOW, MODERATE, HIGH and CRITICAL."
+}

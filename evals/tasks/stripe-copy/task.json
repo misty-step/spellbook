@@ -1,0 +1,12 @@
+{
+  "id": "stripe-copy",
+  "title": "Explain missing revenue in plain words",
+  "repo": "misty-step/overmind",
+  "base": "609afe7ff8f6e6351d2dc0f6ab628d978ceca220",
+  "fix": "e07d37325fca0a3b0839a155f096eeabddd33e61",
+  "files": [
+    "web/vitals.js"
+  ],
+  "goal": "The owner of a small product opens Project vitals and sees that Stripe isn't linked to it, followed by an explanation they can't follow. Rewrite that explanation in revenueView in web/vitals.js so someone who only knows their own product understands why no revenue shows and when it will.",
+  "setup": "npm ci --ignore-scripts --no-audit --no-fund"
+}
