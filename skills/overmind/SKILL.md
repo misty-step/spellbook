@@ -49,9 +49,9 @@ Then read each line as that person. Would they notice if it were false? Turn a t
 | Add a retry queue | A message sent offline arrives once, after the signal returns |
 | Use OAuth with roles | Only the people Dana invites can open the book |
 
-Give a number when the person feels it: “ready within a second”, “free for the first three books”. A tool the owner merely mentions is a suggestion: keep its reason and leave out its name. Keep the name only when they say why it can’t change, like a contract already paid for, and give it one line under **What must stay true**. When a decision is missing, choose and list it as an assumption; ask only what the owner alone can answer. Finish when someone could rebuild the experience on a different stack and Dana would feel at home.
+Give a number when the person feels it: “ready within a second”, “free for the first three books”. A tool the owner merely mentions is a suggestion: keep its reason and leave out its name. Keep the name only when they say why it can’t change, like a contract already paid for, and give it one line under **What must stay true**. When a decision is missing, choose and list it as an assumption. In your reply, name any tools you left out and ask what only the owner can answer. Finish when someone could rebuild the experience on a different stack and Dana would feel at home.
 
-Put visual decisions in `DESIGN.md`. Give each product its own identity.
+Brand promises belong in the intent. Layout and other visual decisions go in `DESIGN.md`. Give each product its own identity.
 
 ## Run it
 

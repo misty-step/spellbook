@@ -103,6 +103,10 @@ body { --masthead-size: 72px; }
 .lede { max-inline-size: 40em; }
 .status { font: var(--type-label); letter-spacing: var(--label-tracking); color: var(--muted); }
 
+/* A skill page opens with the command that installs it. */
+.skill-get { display: grid; gap: var(--space-xs); margin-block-end: var(--space-lg); min-inline-size: 0; }
+.skill-get .sp-command > code { white-space: pre-wrap; overflow-wrap: anywhere; padding-block: var(--space-sm); }
+
 /* Tools (library, search, the skill finder): input left and results right; on phones they stack. */
 .tool { display: grid; gap: var(--space-xl) var(--space-lg); padding-block-start: var(--space-xl); }
 .tool-panel { display: grid; align-content: start; gap: var(--space-md); min-inline-size: 0; }

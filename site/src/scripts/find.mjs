@@ -191,7 +191,8 @@ function describe(reply) {
     parts.push(code);
   }
   run.replaceChildren(...parts.flatMap((part, index) => (index ? [' · ', part] : [part])));
-  run.hidden = parts.length === 0;
+  // A clean ranking needs no model name or cost; they help only when something went wrong.
+  run.hidden = reply.reasons.length === 0 && reply.readable;
 }
 
 function settle(reply, timedOut) {
@@ -249,7 +250,7 @@ function entry(result) {
   const source = record(result.source) ?? {};
   const pack = text(source.pack);
   const pin = text(source.pin);
-  if (pack) slot(item, 'pack').textContent = own ? 'spellbook' : pack;
+  if (pack) slot(item, 'pack').textContent = pack;
   else slot(item, 'pack').remove();
   if (pin) {
     const short = slot(item, 'pin');
@@ -258,12 +259,18 @@ function entry(result) {
   } else {
     slot(item, 'pin').remove();
   }
-  if (!pack && !pin) slot(item, 'source').remove();
+  if (own || (!pack && !pin)) slot(item, 'source').remove();
 
   const invoke = record(result.invoke) ?? {};
-  const commands = source.status === 'pending' ? [] : [text(invoke.install), text(invoke.skill)].filter(Boolean);
+  const commands = source.status === 'pending' ? [] : [text(invoke.install), own ? null : text(invoke.skill)].filter(Boolean);
   if (commands.length) {
     slot(item, 'commands').append(...commands.map(command));
+    if (own) {
+      const next = document.createElement('p');
+      next.className = 'status';
+      next.textContent = `Run it in your project, then ask your agent to use the ${name} skill.`;
+      slot(item, 'commands').append(next);
+    }
   } else if (source.status === 'pending') {
     const noteEl = document.createElement('span');
     noteEl.className = 'status';

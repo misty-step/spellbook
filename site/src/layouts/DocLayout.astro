@@ -26,6 +26,13 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
         {document.lineCounts && <p class="doc-note">{document.lineCounts.total} source lines, {document.lineCounts.body} after frontmatter · Always applied: <code class="sp-code-inline">{String(document.data.alwaysApply)}</code>.</p>}
         {document.kind === 'Philosophy' && <p class="doc-note">Human-readable background — lives in <code class="sp-code-inline">docs/philosophy.md</code> and is never auto-loaded into agent prompts.</p>}
       </header>
+      {document.skill && (
+        <div class="skill-get" data-pagefind-ignore>
+          <div class="sp-command"><code>{`npx skills add ${new URL(repositoryUrl).pathname.slice(1)} --skill ${document.skill.name}`}</code><button class="sp-ghost copy" type="button" data-copied="Copied" data-failed="Select to copy">Copy</button></div>
+          <p class="status">Run it in your project, then ask your agent to use the {document.skill.name} skill.</p>
+          <span class="sp-sr" role="status" data-copy-status></span>
+        </div>
+      )}
       {hasToc && <details class="docs-disclosure toc-mobile" data-pagefind-ignore><summary>On this page</summary><DocNavigation {document} {graph} toc /></details>}
       <div class="doc-body prose" set:html={document.html} />
       <SkillMetadata {document} />
