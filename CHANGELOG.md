@@ -1,3 +1,13 @@
+# [0.7.7](https://github.com/misty-step/spellbook/compare/v0.7.6...v0.7.7) (2026-12-22)
+<!-- landmark:protected-release previous=v0.7.6 source=e46684bb414ec46f66b30fe54e3b5a3e60ea223ed4f26c0ed20b8a8f344917c8 -->
+
+### Features
+
+* **design:** search and apply motion references across five dimensions (#846) ([58b6a41](https://github.com/misty-step/spellbook/commit/58b6a41485661cc8d35a1da71372cd14cf8a044b))
+
+### Bug Fixes
+
+* **skills:** run QA, browsers and desktops only on a Boat box ([3d99247](https://github.com/misty-step/spellbook/commit/3d992471e22058b2e3acbe577ee8a757d3ff19d8))
 # [0.7.6](https://github.com/misty-step/spellbook/compare/v0.7.5...v0.7.6) (2026-12-22)
 <!-- landmark:protected-release previous=v0.7.5 source=2a5ff12b6a4ddd52a21492c5dc8a4640f83813192cfd02c1b8370a21b192fb7c -->
 
