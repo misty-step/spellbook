@@ -247,6 +247,9 @@ function entry(result) {
   if (description) slot(item, 'description').textContent = description;
   else slot(item, 'description').remove();
 
+  const offered = !own || !JSON.parse(list.dataset.notOffered).includes(name);
+  slot(item, 'tested').textContent = (own && JSON.parse(list.dataset.tested)[name]) || (offered ? 'Not tested yet' : 'Not tested yet, so we’ve stopped offering it');
+
   const source = record(result.source) ?? {};
   const pack = text(source.pack);
   const pin = text(source.pin);
@@ -262,7 +265,7 @@ function entry(result) {
   if (own || (!pack && !pin)) slot(item, 'source').remove();
 
   const invoke = record(result.invoke) ?? {};
-  const commands = source.status === 'pending' ? [] : [text(invoke.install), own ? null : text(invoke.skill)].filter(Boolean);
+  const commands = source.status === 'pending' || !offered ? [] : [text(invoke.install), own ? null : text(invoke.skill)].filter(Boolean);
   if (commands.length) {
     slot(item, 'commands').append(...commands.map(command));
     if (own) {

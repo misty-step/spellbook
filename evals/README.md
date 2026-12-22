@@ -32,6 +32,7 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 - **Reviewers.** All three missed 2 of 32 near misses. Good work was rejected 6 times out of 32 with the plain request, 8 with the short method and 9 with the long one. The short method is 6 points worse than plain, past the 5-point line, so plain ships. The gaps are small enough to be chance: this shows the methods earned no place, not that they do harm.
 - **Third question.** `strict` missed 0 of 32 and rejected 14 of 32, 25 points more than plain, so it doesn’t replace plain. The Verify skill offers it for sign-in, payments and private data. That use is our judgment: it rests on one access fault, caught twice.
 - **What counts as rejecting good work.** Any answer that passes the hidden check but not the reviewer, including a reviewer who gave no verdict. Some had a narrow point the check doesn’t cover. Most came from `invalid-skill-file` and `match-counting`.
+- **Untested guidance.** On 22 December 2026 the owner decided to keep the 17 skills without a result, the two safeguards and Verify’s other advice, clearly marked “not tested”, so nobody loses a skill they use while testing catches up. `animation-review` also stays, but the site doesn’t offer it, because it passes judgment on finished work.
 - **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
 
 ## Run it

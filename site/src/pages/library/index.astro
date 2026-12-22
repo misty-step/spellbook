@@ -6,7 +6,7 @@ import HeadlineText from '../../components/HeadlineText.astro';
 import { getGraph } from '../../lib/content.mjs';
 import { catalogKinds } from '../../lib/graph.mjs';
 import { countFacts } from '../../lib/home.mjs';
-import { statusFor, withdrawn } from '../../lib/evidence.mjs';
+import { statusFor } from '../../lib/evidence.mjs';
 import { repoRoot } from '../../lib/release.mjs';
 
 const graph = await getGraph();
@@ -47,7 +47,7 @@ const searchableProject = (skill) => [
         <li class="entry" data-catalog-item data-section={document.kind} data-search={searchable(document)}>
           <div class="entry-meta">
             <span class="sp-tag">{document.kind}</span>
-            {about(document) && <span class="sp-tag">{withdrawn(about(document)) ? 'Not offered yet' : statusFor(about(document)).measured ? 'Tested' : 'Not tested yet'}</span>}
+            {about(document) && <span class="sp-tag">{statusFor(about(document)).tag}</span>}
             {document.skill?.script && <a class="sp-link" href={document.skill.script.url}>+ {document.skill.script.name}</a>}
           </div>
           <h2 class="entry-title"><a href={document.url}>{document.title}</a></h2>

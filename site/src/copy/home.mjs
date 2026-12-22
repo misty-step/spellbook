@@ -11,12 +11,12 @@ export const home = {
   },
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,
-    intro: 'So far we’ve tested one, Verify. The rest are advice, and each page says so.',
+    intro: 'So far we’ve tested one thing: Verify’s review question. The rest is advice, marked “not tested yet”.',
     library: { label: 'Open the library', href: '/library/' },
   }),
   core: (facts) => ({
     title: `${facts.CoreRules} rules. Every session.`,
-    intro: 'Both are safeguards. We cut the rest after agents fixed just as many real bugs without them.',
+    intro: 'Both are safeguards, not tested yet. We cut the rest after agents fixed just as many real bugs without them.',
     evidence: { label: 'See the test', href: '/evidence/' },
     caption: 'Verbatim always-on standing rules from',
   }),

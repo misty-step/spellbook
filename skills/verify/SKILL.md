@@ -16,9 +16,9 @@ This question missed 2 of 32 planted faults (at worst 20%) and rejected 6 of 32 
 
 It passed the same sign-in hole twice. For sign-in, payments, secrets or private data, ask instead: “Review this change. Fail it if any input breaks what was asked, however unlikely or minor it looks.” That missed 0 of 32 (at worst 11%) but rejected 14 of 32 good changes (at worst 61%).
 
-## Use the running product
+## Use the running product (not tested)
 
-From here on, we haven’t measured how often the advice misses a fault.
+From here on, this is advice. We haven’t measured how often it misses a fault or rejects good work.
 
 Give an independent reviewer only the goal and the running candidate, in a fresh conversation. For `fast` review, use a private directory and browser profile. Use a separate VM for sensitive boundaries, amended requirements, unattended production, auto-merge or requested isolation.
 
@@ -28,24 +28,24 @@ For films, product walkthroughs and simulated-user recordings, give `gpt-6.3-ast
 
 ## Before release or cutover
 
-Check [what’s live](references/release-watch.md).
+**Not tested.** Check [what’s live](references/release-watch.md).
 
 - **Lineage.** Read the live commit from `/api/health` or `X-Revision` and run `git merge-base --is-ancestor <live_sha> <candidate_sha>`. A non-ancestor is `BLOCKING` unless the current intent authorizes superseding it.
 - **Visual baseline.** Screenshot live production first, then compare the preview side by side. An unrequested regression or lost surface is `BLOCKING`.
 
 ## Interaction stability
 
-Record yourself switching tabs, opening a modal and interrupting a transition. Aim for **zero layout shift**. With reduced motion, state and focus stay clear. [Show the first unstable frame](../design/references/motion-audit.md) and its trigger.
+**Not tested.** Record yourself switching tabs, opening a modal and interrupting a transition. Aim for **zero layout shift**. With reduced motion, state and focus stay clear. [Show the first unstable frame](../design/references/motion-audit.md) and its trigger.
 
 Never fabricate likenesses of living people or real business addresses; check photo sources.
 
 ## Claimed intelligence
 
-Probe promised judgment, coaching, classification or game play with unfamiliar cases. Paraphrase a request, then change its meaning. Trace an answer to a domain engine such as KataGo, a calibrated decision model or frontier reasoning. Code is right for math, legality and truth tables. Heuristics or canned answers standing in for promised judgment are fake intelligence. Report them as `BLOCKING`.
+**Not tested.** Probe promised judgment, coaching, classification or game play with unfamiliar cases. Paraphrase a request, then change its meaning. Trace an answer to a domain engine such as KataGo, a calibrated decision model or frontier reasoning. Code is right for math, legality and truth tables. Heuristics or canned answers standing in for promised judgment are fake intelligence. Report them as `BLOCKING`.
 
 ## Changed expectations
 
-What can pass now that used to fail? Trace relaxed or removed checks to the user’s intent. In a disposable copy, reintroduce the bug: the check must fail for that reason, then pass once restored. A lost promise is `BLOCKING`.
+**Not tested.** What can pass now that used to fail? Trace relaxed or removed checks to the user’s intent. In a disposable copy, reintroduce the bug: the check must fail for that reason, then pass once restored. A lost promise is `BLOCKING`.
 
 ## Verdict
 

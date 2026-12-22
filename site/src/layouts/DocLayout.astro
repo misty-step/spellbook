@@ -28,6 +28,7 @@ const hasToc = document.headings.some((heading) => heading.depth > 1);
       <header class="doc-header">
         <h1 class="page-title" id={titleHeading.id}><HeadlineText text={document.title} stop /><a class="heading-anchor" href={`#${titleHeading.id}`} aria-label={`Link to ${document.title}`} data-pagefind-ignore>#</a></h1>
         {document.lineCounts && <p class="doc-note">{document.lineCounts.total} source lines, {document.lineCounts.body} after frontmatter · Always applied: <code class="sp-code-inline">{String(document.data.alwaysApply)}</code>.</p>}
+        {document.id === 'rules/core.md' && <p class="doc-note">Not tested yet. These two are safeguards, and our test bugs never tempted an agent to break them. <a class="sp-link" href="/evidence/">What we’ve tested</a></p>}
         {document.kind === 'Philosophy' && <p class="doc-note">Human-readable background — lives in <code class="sp-code-inline">docs/philosophy.md</code> and is never auto-loaded into agent prompts.</p>}
       </header>
       {document.skill && (

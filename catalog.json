@@ -133,8 +133,8 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "8ad55bceedfaedf8fec13d5a8112ffa5925bf543bc13cb6a694875340bf99ad4",
-      "bytes": 4041,
+      "sha256": "caab280a5a7d4a616ad58e5e0f56d6e0a874aed29f0ab42dcd37429a9050f073",
+      "bytes": 4147,
       "category": "verification"
     },
     {

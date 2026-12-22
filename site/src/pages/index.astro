@@ -3,13 +3,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import HeadlineText from '../components/HeadlineText.astro';
 import SkillComposer from '../components/SkillComposer.astro';
 import { getGraph } from '../lib/content.mjs';
+import { statusFor } from '../lib/evidence.mjs';
 import { getHome } from '../lib/home.mjs';
 import { MAX_QUERY_LENGTH } from '../lib/skill-search.mjs';
 import '../styles/home.css';
 const graph = await getGraph();
 const page = getHome(graph);
 const { hero, sections: { catalog, projectSkills, skills, core, install, philosophy } } = page;
-const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0;
 ---
 <SiteLayout title={page.title} description={hero.sub}>
   <section class="hero" aria-labelledby="home-title">
@@ -41,7 +41,7 @@ const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0
           <div class="skill-group">
             <h3>{category}</h3>
             <ul role="list">
-              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a>{refs(skill) > 0 && <span class="skill-ref-count"> · {refs(skill)} {refs(skill) === 1 ? 'reference' : 'references'}</span>}</li>)}
+              {entries.map((skill) => <li><a class="sp-link" href={graph.byId.get(skill.path).url}>{skill.name}</a><span class="skill-ref-count"> · {statusFor(skill).tag.toLowerCase()}</span></li>)}
             </ul>
           </div>
         ))}
