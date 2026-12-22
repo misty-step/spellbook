@@ -10,6 +10,8 @@ Who is watching, what are they trying to finish, and what would they have to see
 
 For a motion choice, [search the owner’s library](../design/references/exemplars.md) with `find --motion` by application. Play a comparable action, then fit its useful beat to the spoken line. Keep private references out of the film.
 
+Capture the product, and drive any browser or desktop, [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+
 ## Say it first
 
 Lead with what the buyer gets back: money recovered, hours saved, a risk gone. Write the line a customer would say to a colleague and read it aloud at ~145 words per minute (60–75 words for 25–30 seconds). Prove the benefit on screen, then ask for one action. Keep the claims you can substantiate.

@@ -290,6 +290,17 @@ test('catalog, composer, and the fully composed library carry zero private data'
   }
 });
 
+test('every skill that drives a browser or a desktop stops anywhere but a Boat box', () => {
+  const read = (name) => readFileSync(path.join(REPO, 'skills', name, 'SKILL.md'), 'utf8');
+  const verify = read('verify');
+  assert.match(verify, /## Only on a Boat box\n\nRun all QA, and anything that drives a browser or a desktop/);
+  assert.match(verify, /\*\*stop\*\*/);
+  assert.match(verify, /express permission for this one task/);
+  for (const name of ['animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'misty', 'nano-banana-3', 'overmind', 'present', 'video-craft']) {
+    assert.match(read(name), /only on a Boat box made for the job\]\(\.\.\/verify\/SKILL\.md#only-on-a-boat-box\), never on the owner’s own computer\. Anywhere else, stop/, name);
+  }
+});
+
 test('builders and blind reviewers read the real-intelligence standard: fake AI heuristics block', () => {
   const read = (file) => readFileSync(path.join(REPO, file), 'utf8');
   const verify = read('skills/verify/SKILL.md');

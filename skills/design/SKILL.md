@@ -9,6 +9,8 @@ metadata:
 
 Who’s here, what do they know, and what must they see first? Make the decisive moment own the composition. At a dispatch desk, draw the gap between a promised arrival and the truck’s actual position. Change the logo: what still makes this unmistakably theirs?
 
+Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+
 ## See what good feels like
 
 Open one before you start. Take the quality; leave the look.

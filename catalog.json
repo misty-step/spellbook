@@ -5,40 +5,40 @@
       "name": "animation-direction",
       "description": "Direct an animated scene, from dialogue timing and character acting to action choreography, continuity and motion tests.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "648dfdf35649278093ba8e230a037fd9a6b6e3398fab13cb60427cbba880ec20",
-      "bytes": 3428,
+      "sha256": "dae24d739eacd7984b68de8f6e73827d8ff089949215acbe8b219fde26bd85c4",
+      "bytes": 3671,
       "category": "design"
     },
     {
       "name": "animation-review",
       "description": "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "4f6fe4b53ec14819f1f1a1f09cfd45055fc692980fefd6cc771e80e4ebb630cf",
-      "bytes": 2682,
+      "sha256": "5ebd33e98e15d3931cf7cd9702642e5836b30831bc57d7452d97cf843583552b",
+      "bytes": 2925,
       "category": "verification"
     },
     {
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "24ee71c0f1f6d82eca8249eb4c8265103e842e4f435b50fcb05e967bc03afa9d",
-      "bytes": 3260,
+      "sha256": "60982897f680fa749750cb98114be5ae1396b2aaa588fab23f483b5ab2a34a55",
+      "bytes": 3486,
       "category": "design"
     },
     {
       "name": "design-exploration",
       "description": "Explore a real design choice through 5–8 distinct working directions in a live, navigable Exploratory Playground.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "033fd995db2e1e3edb57d709c4ba997037ee2783c6fd832a44b8187980e9c49d",
-      "bytes": 1624,
+      "sha256": "b0385458f60ff16cb78fd16d702b534ececc5845255b9bb809f645ba43c29716",
+      "bytes": 1850,
       "category": "design"
     },
     {
       "name": "design-extract",
       "description": "Collect aesthetic references shared as inspiration, or extract the visual system behind an image, URL or video and test what transfers.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "398b2fdfdeafd471ae5ecc03888666f7e969471696ffc25dde445116bb6f21e5",
-      "bytes": 1434,
+      "sha256": "eb3bced299e14f7a49e69646d0fb67bb47dcac83e850cec3c0fe95ea1c757e99",
+      "bytes": 1694,
       "category": "design"
     },
     {
@@ -61,32 +61,32 @@
       "name": "misty",
       "description": "Rethink a product from first principles, simplify its architecture or clean up a codebase while preserving what users rely on.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "abf8be57480ed831ba982bb646058301421dac0f80559c5110ce0181243b4782",
-      "bytes": 1112,
+      "sha256": "eafeb18d0412778f24f8a648a66a1fc04f8cde59618fdfa2380ab133b0e04523",
+      "bytes": 1361,
       "category": "method"
     },
     {
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, a spending cap and a cost ledger.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "7d7404680fe5ef12cbda59eeaab0bf01206b55cc964e12880bef29c6411f3cff",
-      "bytes": 1122,
+      "sha256": "e4916b2a631c68d0186c47ef62188ef5376f4fb121222432a6ed38c00cfba163",
+      "bytes": 1344,
       "category": "design"
     },
     {
       "name": "overmind",
       "description": "Write a product intent, then launch, steer, verify or recover the Overmind run that builds it. Follow one request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "8d2bfbe1cc966dddde2e0ff34516ff20ba45c61b0db96fb4cc8d75c34191ddf2",
-      "bytes": 4238,
+      "sha256": "db0e1e7cfc4f24c939e1adbe207e854170e4927ada88b3166fc2e47d1889dfdb",
+      "bytes": 4465,
       "category": "method"
     },
     {
       "name": "present",
       "description": "Make the result clear to its reader. Use for decisions, handoffs, visual comparisons, interactive briefings and project maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "b9363db52154fee8b4c427715e9ece35d6ae4177c935777fc61d76aa5eb930ac",
-      "bytes": 1154,
+      "sha256": "fb2947de72f2d6859fa469c7fd69ed6a7607e734cac115ad12f7c7e105a4dda4",
+      "bytes": 1381,
       "category": "communication"
     },
     {
@@ -133,16 +133,16 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "caab280a5a7d4a616ad58e5e0f56d6e0a874aed29f0ab42dcd37429a9050f073",
-      "bytes": 4147,
+      "sha256": "62a8e02100c8d482e63d419e94bd50e1eef29b84b7f1900f2f243a002fda3564",
+      "bytes": 4915,
       "category": "verification"
     },
     {
       "name": "video-craft",
       "description": "Make a product launch film, teaser or paid video ad. Write the spoken hook, lock the voice and beat grid, choreograph real product proof in Remotion and gate release on blind audio-and-video review.",
       "path": "skills/video-craft/SKILL.md",
-      "sha256": "e9a2af64026f75f15331099af240fd3cb8b1ae843957de757d0bb0987183ed28",
-      "bytes": 3561,
+      "sha256": "2f6b351a704c3fd6481b99d8391e8162d69e1a8a5afc032194760f1babd426d1",
+      "bytes": 3813,
       "category": "design"
     }
   ]

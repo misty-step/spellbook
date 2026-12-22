@@ -8,6 +8,14 @@ category: verification
 
 Act as the real user. Show what happened.
 
+## Only on a Boat box
+
+Run all QA, and anything that drives a browser or a desktop, on an isolated [Boat](https://docs.boat.dev) box made for the job. Never use the owner’s own computer, not even headless or in a private browser profile.
+
+Check first: `boat info self` describes the box you’re on and fails anywhere else. If it fails, or that box wasn’t made for this job, **stop** and open nothing. Make one with `boat new`, work inside it through `boat ssh` or `boat prompt`, and delete it once the evidence is saved. If you can’t get a box, report what went unchecked.
+
+The only exception is the owner’s express permission for this one task. A general go-ahead, or permission given for another task, doesn’t count.
+
 ## Review a change
 
 Give a fresh agent only the request and the change, and ask: “Review this change. Pass or fail?” Our longer methods caught nothing extra, so we deleted them.
@@ -20,7 +28,7 @@ It passed the same sign-in hole twice. For sign-in, payments, secrets or private
 
 From here on, this is advice. We haven’t measured how often it misses a fault or rejects good work.
 
-Give an independent reviewer only the goal and the running candidate, in a fresh conversation. For `fast` review, use a private directory and browser profile. Use a separate VM for sensitive boundaries, amended requirements, unattended production, auto-merge or requested isolation.
+Give an independent reviewer only the goal and the running candidate, in a fresh conversation. A `fast` reviewer may share the builder’s Boat box, with a private directory and browser profile. Use a separate box for sensitive boundaries, amended requirements, unattended production, auto-merge or requested isolation.
 
 Exercise real inputs and every trust boundary that moved. Capture UI on the devices people use. Mocked success, hard-coded answers and weakened checks count as failures. Compare against approved outputs, never a baseline the candidate made.
 

@@ -19,4 +19,8 @@ nano-banana-3 --arm <id> --cap <dollars> --prompt "<brief>" --out <file>
 
 Use `--dry-run` to preview and `--edit <file>` to refine. Use a configured image key. Keep every attempt on the same arm and JSONL ledger, within the approved [spend limits](../../CONSTITUTION.md).
 
-Serve the finished asset locally. Check crop, contrast, alt text and loading at delivery size. For moving crops use subpixel positioning to avoid jitter.
+Serve the finished asset and check crop, contrast, alt text and loading at delivery size.
+
+Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+
+For moving crops use subpixel positioning to avoid jitter.

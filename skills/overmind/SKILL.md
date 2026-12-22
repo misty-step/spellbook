@@ -69,4 +69,8 @@ Build in the first sandbox. Use native subagents for parallel work. Share live p
 
 ## Prove it and ship
 
-[Review each changed candidate](../verify/SKILL.md) independently. Deploy production from the default branch; feature branches get previews. Once release is authorized and no blocker remains, ship, then dispatch the small fixes. Tag a semantic version with plain-language notes. Show the live revision, the evidence and the gaps.
+[Review each changed candidate](../verify/SKILL.md) independently.
+
+Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+
+Deploy production from the default branch; feature branches get previews. Once release is authorized and no blocker remains, ship, then dispatch the small fixes. Tag a semantic version with plain-language notes. Show the live revision, the evidence and the gaps.

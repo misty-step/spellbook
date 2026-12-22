@@ -2,7 +2,13 @@
 
 Spellbook is version 0: useful now, still changing. The newest changes come first. Your installed copy changes only when you update it.
 
-## New since 0.7.5
+## New since 0.7.6
+
+**Agents test on a separate machine, never on yours.** Verify now sends all testing, and anything that drives a browser or a desktop, to an isolated [Boat](https://docs.boat.dev) box made for the job. Anywhere else, the agent stops, unless you’ve expressly allowed it for that one task. The ten other skills that open a browser or a desktop app say the same.
+
+**If you don’t use Boat,** expect your agent to stop and ask before it opens a browser.
+
+## 0.7.6
 
 **Nine tenths of the always-on rules are gone.** We gave an agent eight real bugs from our own projects, 48 attempts each with the long rules, a short version and no rules. Every version fixed 47 of 48. So the rules went from 301 words to 23. Two safeguards remain: keep to the budget, and never fake AI. The test couldn’t judge those.
 

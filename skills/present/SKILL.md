@@ -14,6 +14,10 @@ Lead with that. Put the evidence beside it. Show what changed, what remains unce
 
 Say what something is in the reader’s words before you use its shorthand. Let headings, lists, tables and images carry the structure; keep citations and raw depth on demand.
 
-Choose the simplest medium that makes the result obvious. Open it as the recipient will. For narration, check [voice-distill](../../bin/voice-distill) with `--check-tts`, render with [openrouter-tts](../../bin/openrouter-tts) and listen.
+Choose the simplest medium that makes the result obvious. Open it as the recipient will.
+
+Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+
+For narration, check [voice-distill](../../bin/voice-distill) with `--check-tts`, render with [openrouter-tts](../../bin/openrouter-tts) and listen.
 
 [Map a project](references/project-anatomy.md)
