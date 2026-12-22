@@ -25,7 +25,7 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 | Design, with links to finished work | 362 | 385 |
 | Present, with a link to finished work | 107 | 130 |
 
-Counting every skill and its references, the library went from 17,145 words to 16,051.
+Counting every skill and its references, the library went from 17,145 words to 16,045.
 
 **Nothing to change on your side.** Skill names, commands and links still work.
 
