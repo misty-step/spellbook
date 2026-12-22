@@ -6,7 +6,7 @@ export const home = {
   hero: {
     headline: ['Give agents', 'a craft.'],
     sub: 'Describe the task. Get the skill that fits and a command to run.',
-    task: { label: 'What are you working on?', placeholder: 'Make a settings page feel calmer', action: 'Find a skill', href: '/find/' },
+    task: { label: 'What are you working on?', placeholder: 'Tidy a settings page', action: 'Find a skill', href: '/find/' },
     install: { label: 'Install all of them', href: '#install' },
   },
   skills: (facts) => ({
