@@ -1,5 +1,5 @@
 diff --git a/scripts/ci/osv-audit.mjs b/scripts/ci/osv-audit.mjs
-index d38105d..baa95cb 100755
+index d38105d..54f5ddc 100755
 --- a/scripts/ci/osv-audit.mjs
 +++ b/scripts/ci/osv-audit.mjs
 @@ -33,6 +33,21 @@ function assertString(value, label) {
@@ -24,7 +24,7 @@ index d38105d..baa95cb 100755
  function classifyResults(report, scannerStatus) {
    assertObject(report, 'OSV report');
    assertArray(report.results, 'OSV results');
-@@ -114,19 +129,22 @@ function classifyResults(report, scannerStatus) {
+@@ -114,19 +129,25 @@ function classifyResults(report, scannerStatus) {
        }
        groupsScanned += 1;
        const advisory = `${pkg.name}@${pkg.version}: ${group.ids.join(', ')}`;
@@ -32,7 +32,10 @@ index d38105d..baa95cb 100755
 +      const signals = group.ids.map((id) => advisorySignals(vulnerabilities.find((v) => v.id === id)));
 +      const floors = signals.map((s) => s.floor).filter((floor) => floor !== null);
 +      const labelled = floors.length ? Math.max(...floors) : null;
-+      if (group.max_severity === '' && (labelled === null || signals.some((s) => s.scorable))) {
++      if (
++        group.max_severity === '' &&
++        signals.some((s) => s.scorable || s.floor === null)
++      ) {
          blocked.push(`UNKNOWN (no CVSS score) ${advisory}`);
          continue;
        }

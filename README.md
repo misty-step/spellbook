@@ -25,7 +25,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 ## What ships
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
-- [`rules/core.md`](rules/core.md) — the short always-on guidance.
+- [`rules/core.md`](rules/core.md) — the always-on guidance, four rules in 72 words.
 - [`skills/`](skills/) — eighteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   | Skill | Use it for |
@@ -42,7 +42,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `animation-direction` | Plan a scene, stage contact and run a motion test |
   | `animation-review` | Compare takes and find the first broken frame |
   | `video-craft` | Write the spoken hook, time real product proof to the audio and test the finished film blind |
-  | `verify` | Independent proof, native audio-and-video review, interaction stability, release watch and security review |
+  | `verify` | Independent proof, a measured review question, interaction stability, release watch and security review |
   | `eval-engineering` | Evals, paired experiments, harness experiments |
   | `reflect` | Session retros, recurring failures, repository feedback and taste from history |
   | `present` | Reader-first handoffs and project anatomy snapshots |
@@ -50,7 +50,8 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `i-have-adhd` | Output shaped for ADHD readers (manual only) |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
-- Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes).
+- Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes). It caught 14 of 24 planted faults and wrongly flagged 0 of 12 good pages (at worst 24%).
+- [`evals/`](evals/README.md) — real past bugs that decide which guidance stays, and planted faults that show how often a reviewer misses. [Read the results](https://spellbook.mistystep.io/evidence/).
 - Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.
 - [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`project-skills.json`](project-skills.json) — declarative project-skill registry indexing canonical project-owned skills directly in their repositories (supporting both root `SKILL.md` and `skills/<name>/SKILL.md`) with zero duplicate `SKILL.md` copies inside Spellbook. Run `spellbook list`, `spellbook search <query>`, or `spellbook registry --resolve <name>` (and `registry --check` to validate) to inspect core and project skills together with live sibling-checkout resolution and `.agents/skills/` mount paths.

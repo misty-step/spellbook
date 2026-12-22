@@ -1,5 +1,5 @@
 diff --git a/public/stats.js b/public/stats.js
-index 752cc36..4fd5c58 100644
+index 752cc36..902c77f 100644
 --- a/public/stats.js
 +++ b/public/stats.js
 @@ -216,9 +216,12 @@ function richness(r) {
@@ -44,3 +44,12 @@ index 752cc36..4fd5c58 100644
      wins: partyWins,
      losses: partyLosses,
      draws: partyDraws,
+@@ -714,7 +720,7 @@ export function aggregateStats(rawRuns = [], { dailyStreak = 0, activeTour = nul
+     bestMatchTotal: partyBestTotal,
+     totalWords: partyWords,
+     avgWords: avg(partyWords, partyMatches.length, 1),
+-    avgWordsPerRound: avg(partyWords, partyRuns.length, 1),
++    avgWordsPerRound: avg(partyWords, partyMatches.reduce((n, m) => n + m.roundsPlayed, 0), 1),
+     longestWord: partyLongest,
+     bestWord: partyBestWord,
+     uncontestedRate: partyAccuracyCount > 0 ? pct(partyUnique, partyUnique + partyClashes) : null,

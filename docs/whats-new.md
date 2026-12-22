@@ -2,7 +2,25 @@
 
 Spellbook is version 0: useful now, still changing. The newest changes come first. Your installed copy changes only when you update it.
 
-## New since 0.7.4
+## New since 0.7.5
+
+**The always-on rules are three quarters shorter.** We gave an agent eight real bugs from our own projects, 48 attempts each with the long rules, a short version and no rules. Every version fixed 47 of 48. So the rules went from 301 words to 72. The four that remain are boundaries we choose to keep, such as spending limits and honesty about AI.
+
+**Reviews ask one plain question.** We hid mistakes in finished work, then checked who noticed. Our review instructions missed just as many as “Review this change”, and turned away more good work. We deleted them.
+
+| Review | Mistakes missed | Good work rejected |
+| --- | --- | --- |
+| “Review this change” (what we use now) | 2 of 32, at worst 20% | 6 of 32, at worst 35% |
+| Our short instructions | 2 of 32, at worst 20% | 8 of 32, at worst 42% |
+| Our long instructions (deleted) | 2 of 32, at worst 20% | 9 of 32, at worst 45% |
+
+**The page checker’s blind spots are written down.** It caught 14 of 24 broken pages and wrongly flagged 0 of 12 good ones, which could still mean up to 24%. It never noticed faint text, overlapping lines, dead links or an empty page.
+
+**See it for yourself.** The [evidence page](https://spellbook.mistystep.io/evidence/) shows every result, lists the skills we haven’t tested and tells you how to test your own rules.
+
+**If you relied on the longer rules,** most of their advice on design, writing and proof lives in the design, present and verify skills, which load when a task needs them. Saving visual inspiration to a reference library now happens only when the design skill is in use.
+
+## 0.7.5
 
 **Start with your task.** The home page asks what you’re working on, finds the skill that fits and gives you one command to run. Every skill page opens with the same command.
 

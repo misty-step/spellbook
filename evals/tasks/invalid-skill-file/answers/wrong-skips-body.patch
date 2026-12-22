@@ -1,8 +1,8 @@
 diff --git a/scripts/project-skills.mjs b/scripts/project-skills.mjs
-index f376903..b84c8ce 100644
+index f376903..5138c56 100644
 --- a/scripts/project-skills.mjs
 +++ b/scripts/project-skills.mjs
-@@ -61,12 +61,16 @@ export function canonicalUrls(entry) {
+@@ -61,18 +61,30 @@ export function canonicalUrls(entry) {
  /**
   * Minimal YAML frontmatter scalar extraction for live local sibling SKILL.md inspection.
   */
@@ -21,8 +21,25 @@ index f376903..b84c8ce 100644
 +  }
    const data = {};
    for (let i = 1; i < end; i++) {
-     const match = /^([A-Za-z0-9_.-]+)\s*:\s*(.+)$/.exec(lines[i]);
-@@ -85,7 +89,14 @@ function readLocalFrontmatter(text) {
+-    const match = /^([A-Za-z0-9_.-]+)\s*:\s*(.+)$/.exec(lines[i]);
++    const match = /^([A-Za-z0-9_.-]+)\s*:(?:\s+(.*))?$/.exec(lines[i]);
+     if (!match) continue;
+-    const [, key, raw] = match;
+-    const trimmed = raw.trim();
++    const key = match[1];
++    // A value may continue on indented lines below it (YAML's >, | and plain forms). Unquoted comments aren't part of it.
++    const parts = [match[2] ?? ''];
++    while (i + 1 < end && (/^\s/.test(lines[i + 1]) || lines[i + 1] === '')) parts.push(lines[++i]);
++    const block = /^[|>][+-]?\d?[+-]?\s*(#.*)?$/.test(parts[0]);
++    if (block) parts.shift();
++    const joined = parts.map((part) => (block || /^\s*["']/.test(parts[0]) ? part : part.replace(/(^|\s)#.*$/, '')).trim()).filter(Boolean).join(' ');
++    const quoted = block ? null : /^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*')\s*(#.*)?$/.exec(joined);
++    const trimmed = quoted ? quoted[1] : joined;
++    if (!trimmed) continue;
+     if (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) {
+       try {
+         data[key] = JSON.parse(trimmed);
+@@ -85,7 +97,14 @@ function readLocalFrontmatter(text) {
        data[key] = trimmed;
      }
    }
@@ -38,7 +55,7 @@ index f376903..b84c8ce 100644
  }
  
  function isInside(parentDir, candidatePath) {
-@@ -257,7 +268,35 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
+@@ -257,7 +276,35 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
      }
  
      const bytes = readFileSync(fileReal);
@@ -67,7 +84,7 @@ index f376903..b84c8ce 100644
 +    if (!parsed.ok) return invalidResult(parsed.reason);
 +
 +    const declaredName = parsed.data.name.trim();
-+    const allowedNames = new Set([entry.name, repoName]);
++    const allowedNames = new Set(entry.path === 'SKILL.md' ? [entry.name, repoName] : [entry.name]);
 +    if (!allowedNames.has(declaredName)) {
 +      return invalidResult(`frontmatter name "${declaredName}" does not match expected "${entry.name}"`);
 +    }
@@ -75,7 +92,7 @@ index f376903..b84c8ce 100644
      return {
        name: entry.name,
        source_kind: 'project',
-@@ -274,7 +313,8 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
+@@ -274,7 +321,8 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
        local_path: fileReal,
        sha256: sha256Hex(bytes),
        bytes: bytes.length,
@@ -85,7 +102,7 @@ index f376903..b84c8ce 100644
        note: entry.status === 'pending'
          ? 'Resolved from live local sibling checkout (not yet merged on default branch).'
          : 'Resolved from live local sibling checkout.',
-@@ -525,6 +565,7 @@ export function formatResolvedSkill(result) {
+@@ -525,6 +573,7 @@ export function formatResolvedSkill(result) {
      lines.push(`blob_url: ${skill.blob_url}`);
      if (skill.local_path) lines.push(`local_path: ${skill.local_path}`);
      if (skill.sha256) lines.push(`sha256: ${skill.sha256}`);

@@ -16,7 +16,8 @@ export const home = {
   }),
   core: (facts) => ({
     title: `${facts.CoreRules} rules. Every session.`,
-    intro: '',
+    intro: 'We cut three quarters of them after agents fixed just as many real bugs without them.',
+    evidence: { label: 'See the test', href: '/evidence/' },
     caption: 'Verbatim always-on standing rules from',
   }),
   install: (facts) => ({

@@ -1,23 +1,28 @@
 diff --git a/shared/rules.ts b/shared/rules.ts
-index 1874bbd..92bd2da 100644
+index 1874bbd..05732db 100644
 --- a/shared/rules.ts
 +++ b/shared/rules.ts
-@@ -65,19 +65,47 @@ export function checkLine(text: string, round: number): LineProblem | null {
+@@ -65,19 +65,52 @@ export function checkLine(text: string, round: number): LineProblem | null {
    return null;
  }
  
-+/** Search once per room size for the seats that write poem zero, so every gap between consecutive seats occurs. */
++/** Search once per room size for the seats that write poem zero, so lines and gaps between consecutive seats both balance. */
 +function dealFor(writers: number): number[] {
 +  const most = Math.ceil(ROUNDS / writers);
 +  const least = Math.floor(ROUNDS / writers);
++  const gapMost = Math.ceil((ROUNDS - 1) / (writers - 1));
++  const gapLeast = Math.floor((ROUNDS - 1) / (writers - 1));
++  const gapsOf = (row: number[]) => row.slice(1).map((seat, i) => (seat - row[i]! + writers) % writers);
 +  const extend = (row: number[]): number[] | null => {
 +    if (row.length === ROUNDS) {
-+      const gaps = new Set(row.slice(1).map((seat, i) => (seat - row[i]! + writers) % writers));
++      const gaps = [...Array(writers - 1).keys()].map((gap) => gapsOf(row).filter((g) => g === gap + 1).length);
 +      const lines = [...Array(writers).keys()].map((seat) => row.filter((s) => s === seat).length);
-+      return gaps.size === writers - 1 && Math.min(...lines) >= least ? row : null;
++      return Math.min(...gaps) >= gapLeast && Math.min(...lines) >= least ? row : null;
 +    }
 +    for (let seat = 0; seat < writers; seat++) {
 +      if (seat === row.at(-1) || row.filter((s) => s === seat).length >= most) continue;
++      const gap = (seat - row.at(-1)! + writers) % writers;
++      if (gapsOf(row).filter((g) => g === gap).length >= gapMost) continue;
 +      const found = extend([...row, seat]);
 +      if (found) return found;
 +    }

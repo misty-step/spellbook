@@ -60,7 +60,7 @@ const refs = (skill) => graph.byId.get(skill.path).skill.references?.length ?? 0
       <div class="section-head">
         <h2><HeadlineText text={core.title} /></h2>
         {core.intro && <p class="section-intro">{core.intro}</p>}
-        <div class="actions"><a class="sp-secondary" href={core.source.href}>Read {core.source.label}</a></div>
+        <div class="actions"><a class="sp-secondary" href={core.evidence.href}>{core.evidence.label}</a></div>
       </div>
       <figure class="core-figure">
         <pre class="sp-code core-code" tabindex="0"><code>{core.lines.join('\n')}</code></pre>

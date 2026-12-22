@@ -103,7 +103,7 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 	) {
 		return { kind: "surfaces", surfaces: ["plugin"] };
 	}
-	if (SITE_ROOT_DOCS.has(p) || p.startsWith("site/") || p.startsWith("docs/") || p.startsWith("intent/")) {
+	if (SITE_ROOT_DOCS.has(p) || p.startsWith("site/") || p.startsWith("docs/") || p.startsWith("intent/") || p.startsWith("evals/")) {
 		return { kind: "surfaces", surfaces: ["site"] };
 	}
 	return { kind: "unmapped" };

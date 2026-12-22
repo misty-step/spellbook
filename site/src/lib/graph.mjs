@@ -333,6 +333,7 @@ export async function createGraph(entries) {
       ...TOOL_SCRIPTS.map((tool) => [tool.url, new Set()]),
       ['/search/', new Set()],
       ['/find/', new Set()],
+      ['/evidence/', new Set(['rules', 'reviews', 'try', 'pages', 'limits', 'run'])],
     ]),
   };
   for (const doc of documents) {
@@ -362,6 +363,7 @@ export const publicRoutes = (graph) => [
   '/library/',
   ...TOOL_SCRIPTS.map((tool) => tool.url),
   '/search/',
+  '/evidence/',
   '/privacy/',
   '/terms/',
   ...graph.documents.map((doc) => doc.url),

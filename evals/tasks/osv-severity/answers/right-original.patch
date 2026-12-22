@@ -1,5 +1,5 @@
 diff --git a/scripts/ci/osv-audit.mjs b/scripts/ci/osv-audit.mjs
-index d38105d..77dbf71 100755
+index d38105d..e74a8a7 100755
 --- a/scripts/ci/osv-audit.mjs
 +++ b/scripts/ci/osv-audit.mjs
 @@ -7,6 +7,9 @@ import { resolve } from 'node:path';
@@ -65,12 +65,13 @@ index d38105d..77dbf71 100755
      }
  
      for (const group of groups) {
-@@ -94,19 +126,26 @@ function classifyResults(report, scannerStatus) {
+@@ -94,19 +126,28 @@ function classifyResults(report, scannerStatus) {
        if (group.ids.length === 0) {
          throw new Error(`Empty vulnerability group for ${pkg.name}.`);
        }
 +      let label = null;
 +      let hasVectors = false;
++      let hasUnlabelled = false;
        for (const id of group.ids) {
          assertString(id, `${pkg.name} group ID`);
 -        if (!unclassified.delete(id)) {
@@ -82,6 +83,7 @@ index d38105d..77dbf71 100755
          }
 +        unclassified.delete(id);
 +        hasVectors ||= member.hasVectors;
++        hasUnlabelled ||= !member.label;
 +        if (member.label && (!label || RANK[member.label] > RANK[label])) {
 +          label = member.label;
 +        }
@@ -96,7 +98,7 @@ index d38105d..77dbf71 100755
        if (
          Object.prototype.toString.call(group.max_severity) !== '[object String]'
        ) {
-@@ -114,8 +153,16 @@ function classifyResults(report, scannerStatus) {
+@@ -114,8 +155,16 @@ function classifyResults(report, scannerStatus) {
        }
        groupsScanned += 1;
        const advisory = `${pkg.name}@${pkg.version}: ${group.ids.join(', ')}`;
@@ -106,7 +108,7 @@ index d38105d..77dbf71 100755
 +      // exception path.
        if (group.max_severity === '') {
 -        blocked.push(`UNKNOWN (no CVSS score) ${advisory}`);
-+        if (hasVectors || !label) {
++        if (hasVectors || hasUnlabelled) {
 +          blocked.push(`UNKNOWN (no CVSS score) ${advisory}`);
 +        } else if (RANK[label] >= RANK.HIGH) {
 +          blocked.push(`${label} (severity label; no CVSS score) ${advisory}`);
@@ -114,7 +116,7 @@ index d38105d..77dbf71 100755
          continue;
        }
        if (!/^(?:[0-9]\.[0-9]|10\.0)$/.test(group.max_severity)) {
-@@ -123,15 +170,21 @@ function classifyResults(report, scannerStatus) {
+@@ -123,15 +172,21 @@ function classifyResults(report, scannerStatus) {
            `Unclassifiable CVSS score for ${pkg.name}: ${group.ids.join(', ')}.`
          );
        }
@@ -140,7 +142,7 @@ index d38105d..77dbf71 100755
        );
      }
    }
-@@ -180,7 +233,7 @@ function main() {
+@@ -180,7 +235,7 @@ function main() {
    );
    if (blocked.length > 0) return 1;
    console.log(

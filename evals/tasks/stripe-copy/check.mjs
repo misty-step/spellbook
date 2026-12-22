@@ -22,9 +22,9 @@ try { __view({ status: 'not_connected', display_value: null, mrr_cents: null, ac
 const notice = found.at(-1) ?? '';
 if (process.env.SHOW) console.log(notice);
 await check({
-  'the notice is there and short enough to read': () => notice.length > 60 && notice.length < 420,
+  'the notice is there and short enough to read': () => notice.length > 60 && notice.length < 700,
   'it names nothing about how the site is built': () => !/STRIPE_PROJECTS|\bsecrets?\b|\bWorkers?\b|Cloudflare|\benv(ironment)?\b|\bdeploy|\bconfig|product IDs?|\bscope/i.test(notice),
   'it says why: this product is not linked to Stripe': () => /Stripe/.test(notice) && /(isn.t|not|hasn.t|haven.t)\b[^.]*\b(linked|connected|matched|told|know)|(know|tell)\b[^.]*\bwhich/i.test(notice),
-  'it says when revenue will show': () => /\b(once|when|until|after|as soon as)\b/i.test(notice),
+  'it says when revenue will show': () => /\b(once|when|until|after|as soon as|then)\b/i.test(notice),
   'it does not claim there were no sales': () => !/no (sales|revenue) yet|hasn.t (made|earned)|have(n.t| not) (made|earned)/i.test(notice),
 });

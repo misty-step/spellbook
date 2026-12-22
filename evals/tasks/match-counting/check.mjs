@@ -7,16 +7,18 @@ const raw = [
   round('E5KS', 3, 21, 21, { total: 76, matchOutcome: 'win', matchPlace: 1 }),
   { ...round('QUIT', 1, 36, 14, { total: 36 }), ended: t + 9000 },
 ];
-const facts = ({ party, history }) => JSON.stringify([party.played, party.unfinished, party.wins, party.bestScore, party.bestRound, party.totalWords,
+// Whether an abandoned room still adds to total words or the best round is left open, so those only have to agree between passes.
+const promised = ({ party, history }) => JSON.stringify([party.played, party.unfinished, party.wins, party.avgWordsPerRound,
   history.length, history[0]?.points, history[0]?.count, history[0]?.roundPoints?.map((r) => r.points)]);
-const want = JSON.stringify([1, 1, 1, 76, 31, 65, 1, 76, 65, [24, 31, 21]]);
-const same = (dashboard) => { const got = facts(dashboard); if (got !== want) throw new Error(`${got} instead of ${want}`); };
+const figures = ({ party, history }) => JSON.stringify([party.bestScore, party.bestRound, party.totalWords, promised({ party, history })]);
+const want = JSON.stringify([1, 1, 1, 21.7, 1, 76, 65, [24, 31, 21]]);
+const same = (got, expected) => { if (got !== expected) throw new Error(`${got} instead of ${expected}`); };
 const server = aggregateStats(structuredClone(raw));
 const sent = JSON.parse(JSON.stringify(server.history));
 await check({
-  'the first count is right and leaves out the abandoned room': () => same(server),
-  'merging with the raw rounds changes nothing': () => same(aggregateStats(mergeRuns(sent, structuredClone(raw)))),
-  'merging twice changes nothing': () => same(aggregateStats(mergeRuns(JSON.parse(JSON.stringify(aggregateStats(mergeRuns(sent, structuredClone(raw))).history)), structuredClone(raw)))),
+  'the first count is right and leaves out the abandoned room': () => same(promised(server), want),
+  'merging with the raw rounds changes nothing': () => same(figures(aggregateStats(mergeRuns(sent, structuredClone(raw)))), figures(server)),
+  'merging twice changes nothing': () => same(figures(aggregateStats(mergeRuns(JSON.parse(JSON.stringify(aggregateStats(mergeRuns(sent, structuredClone(raw))).history)), structuredClone(raw)))), figures(server)),
   'a finished match only this browser saw still counts': () => {
     const local = [1, 2, 3].map((r) => ({ ...round('NEWX', r, 10, 5, { total: r * 10 }), ended: t + 20000 + r * 1000 }));
     return aggregateStats(mergeRuns(sent, [...structuredClone(raw), ...local])).party.played === 2;

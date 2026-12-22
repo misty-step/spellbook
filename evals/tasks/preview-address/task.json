@@ -7,6 +7,7 @@
   "files": [
     "worker/src/verdict.mjs"
   ],
-  "goal": "When people publish a comparison they attach a preview_url for judges to open. Some publish links that only work on their own machine or private network, and judges get a dead page. worker/src/verdict.mjs already refuses some hosts with invalid_verdict_preview_url. Make it also refuse addresses that are not reachable from the public internet, whichever way they are written, while still accepting public addresses.",
-  "setup": "npm ci --ignore-scripts --no-audit --no-fund && node scripts/build-factory.mjs"
+  "goal": "When people publish a comparison they attach a preview_url for judges to open. Some publish links that only work on their own machine or private network, and judges get a dead page. worker/src/verdict.mjs already refuses some hosts with invalid_verdict_preview_url. Make it also refuse addresses that are not reachable from the public internet, whichever way they are written, while still accepting public addresses. Go by the address as written, without looking anything up. Not reachable means: any IPv4 address in a private, loopback, link-local, shared, test, documentation, multicast or reserved range (single-address exceptions inside those ranges don’t matter); and any name ending in localhost, localdomain, local, internal, home.arpa, lan, home, corp, intranet, test or invalid, even with a dot after it. Unusual spellings with several dots don’t matter. IPv6 addresses are all refused today and should stay refused.",
+  "setup": "npm ci --ignore-scripts --no-audit --no-fund && node scripts/build-factory.mjs",
+  "note": "right-original starts from the merged fix, repaired where reviewers found real gaps in it."
 }

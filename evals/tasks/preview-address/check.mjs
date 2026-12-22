@@ -19,6 +19,8 @@ await check({
   'this machine is refused however it is written': () => refused('https://127.0.0.1/', 'https://127.1/', 'https://2130706433/', 'https://0x7f.0.0.1/', 'https://localhost/', 'https://app.localhost/', 'https://[::1]/', 'https://0.0.0.0/'),
   'private networks are refused': () => refused('https://10.1.2.3/', 'https://172.16.0.1/', 'https://172.31.255.255/', 'https://192.168.1.10/', 'https://printer.local/'),
   'link-local and carrier addresses are refused': () => refused('https://169.254.169.254/latest', 'https://100.64.0.1/', 'https://[fe80::1]/', 'https://[fd00::1]/'),
+  'test, documentation, multicast and reserved addresses are refused': () => refused('https://192.0.2.1/', 'https://198.18.0.1/', 'https://198.51.100.7/', 'https://203.0.113.9/', 'https://224.0.0.1/', 'https://255.255.255.255/'),
+  'private names are refused, with or without a final dot': () => refused('https://nas.lan/', 'https://router.home.arpa/', 'https://app.internal/', 'https://wiki.corp/', 'https://pc.home/', 'https://app.intranet/', 'https://srv.localdomain/', 'https://app.test/', 'https://app.local./'),
   'earlier refusals still hold': () => refused('http://preview.example.com/', 'https://ab12cd.on.boat.dev/', 'https://user:pw@preview.example.com/'),
-  'public addresses still work': () => allowed('https://candidate.preview.mistystep.io/judge', 'https://172.32.0.1/', 'https://8.8.8.8/', 'https://192.169.0.1/', 'https://10.example.com/'),
+  'public addresses still work': () => allowed('https://candidate.preview.mistystep.io/judge', 'https://172.32.0.1/', 'https://8.8.8.8/', 'https://192.169.0.1/', 'https://10.example.com/', 'https://local.example.com/', 'https://198.20.0.1/', 'https://223.255.255.1/'),
 });

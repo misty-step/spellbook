@@ -13,16 +13,16 @@
       "name": "animation-review",
       "description": "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "0ced4dc46df3d3dca85fd9ecc770ac94c02e1f371dfedf94d33ba5a7f5dcf5b7",
-      "bytes": 2266,
+      "sha256": "657f47b6b5eb0c11d7a7f5b13fca8b275f725ef67ed2476993bf27167795bcf2",
+      "bytes": 2355,
       "category": "verification"
     },
     {
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "02612aea810f4cfe9f5903a1734f5de307594f28a79d2f2f9d5d940bbcc4c3e0",
-      "bytes": 2968,
+      "sha256": "2b675aed072819ee4f116eec2912bfe36dea42d38156fe7a946e640f4e00801d",
+      "bytes": 3115,
       "category": "design"
     },
     {
@@ -45,8 +45,8 @@
       "name": "eval-engineering",
       "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "7d455166350d93f41201f08aa2fa5149c5e0fa88e8c3598fd779a8a0dda939d9",
-      "bytes": 1053,
+      "sha256": "560efff05add3537e676471d57107fd11d80d0ce0c35a148078967404ed6b336",
+      "bytes": 1649,
       "category": "verification"
     },
     {
@@ -133,8 +133,8 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "c37c7296cf38fd610fe7ee110026205a9d6b95104629b4a49dbc5d2ca1de1929",
-      "bytes": 4107,
+      "sha256": "3d46f51cdb47f2f76b597e355380547088056fa4296b49f30b81ec675834f741",
+      "bytes": 3748,
       "category": "verification"
     },
     {

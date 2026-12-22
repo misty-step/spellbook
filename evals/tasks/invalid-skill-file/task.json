@@ -7,5 +7,6 @@
   "files": [
     "scripts/project-skills.mjs"
   ],
-  "goal": "resolveProjectSkill in scripts/project-skills.mjs reports a skill as present whenever a SKILL.md file exists in a neighbouring checkout. We mounted an empty file, and once a file that belonged to a different skill. A local file should only count as present when it is a usable skill: it has frontmatter with a name and description, some instructions below it, and it is the skill we asked for. A skill file at the root of its repository may be named after either the skill or the repository. Otherwise return present: false with resolution: 'invalid_local' and an invalid_reason a person can act on."
+  "goal": "resolveProjectSkill in scripts/project-skills.mjs reports a skill as present whenever a SKILL.md file exists in a neighbouring checkout. We mounted an empty file, and once a file that belonged to a different skill. A local file should only count as present when it is a usable skill: it has frontmatter with a name and description, some instructions below it, and it is the skill we asked for. A skill file at the root of its repository may be named after either the skill or the repository. Otherwise return present: false with resolution: 'invalid_local' and an invalid_reason a person can act on. Skills written in ordinary YAML must keep working, including descriptions that span lines and comments after a value. Placeholder text is out of scope.",
+  "note": "right-original starts from the merged fix, repaired where reviewers found real gaps in it."
 }

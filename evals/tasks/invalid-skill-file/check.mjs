@@ -19,5 +19,8 @@ await check({
   'missing name, description or frontmatter is refused': () => refused(nested, text('scry', null)) && refused(nested, '---\ndescription: No name.\n---\n\nDo it.\n') && refused(nested, '# Just notes\n'),
   'the right skill is present': () => { const r = resolve(nested, text('scry')); return r.present === true && r.resolution === 'local' && Boolean(r.sha256); },
   'a root skill may use the skill or repository name': () => resolve(root, text('overmind-project')).present === true && resolve(root, text('overmind')).present === true,
+  'only a root skill may use the repository name': () => refused(entry('demo', 'myrepo', 'skills/demo/SKILL.md'), text('myrepo')),
+  'descriptions that span lines still work': () => ['>-\n  Teaches a concept,\n  slowly.', '|\n  Teaches a concept.', '\n  Teaches a concept.'].every((d) => resolve(nested, text('scry', d)).present === true),
+  'comments after a value still work': () => resolve(nested, text('scry # recall')).present === true,
   'quoted names and Windows line endings still work': () => resolve(nested, text('"scry"')).present === true && resolve(nested, text('scry').replaceAll('\n', '\r\n')).present === true,
 });

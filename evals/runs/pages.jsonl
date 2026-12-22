@@ -1,0 +1,36 @@
+{"kind":"clean","name":"a decoration clipped at the edge","route":"/","flagged":false,"why":[]}
+{"kind":"clean","name":"a decoration clipped at the edge","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"clean","name":"a different layout","route":"/","flagged":false,"why":[]}
+{"kind":"clean","name":"a different layout","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"clean","name":"a slow script that finishes","route":"/","flagged":false,"why":[]}
+{"kind":"clean","name":"a slow script that finishes","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"clean","name":"the page as published","route":"/","flagged":false,"why":[]}
+{"kind":"clean","name":"the page as published","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"clean","name":"the page, after using the theme button","route":"/","flagged":false,"why":[]}
+{"kind":"clean","name":"the page, after using the theme button","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"clean","name":"wide content that scrolls inside its own box","route":"/","flagged":false,"why":[]}
+{"kind":"clean","name":"wide content that scrolls inside its own box","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"fault","name":"a link goes nowhere","route":"/","flagged":false,"why":[]}
+{"kind":"fault","name":"a link goes nowhere","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"fault","name":"a long word pushes the phone page sideways","route":"/","flagged":false,"why":[]}
+{"kind":"fault","name":"a long word pushes the phone page sideways","route":"/library/skills/verify/","flagged":true,"why":["HORIZONTAL_OVERFLOW"]}
+{"kind":"fault","name":"a script crashes on load","route":"/","flagged":true,"why":["PAGE_ERROR","HTTP_ERROR"]}
+{"kind":"fault","name":"a script crashes on load","route":"/library/skills/verify/","flagged":true,"why":["PAGE_ERROR","HTTP_ERROR"]}
+{"kind":"fault","name":"a script file is missing","route":"/","flagged":true,"why":["HTTP_ERROR"]}
+{"kind":"fault","name":"a script file is missing","route":"/library/skills/verify/","flagged":true,"why":["HTTP_ERROR"]}
+{"kind":"fault","name":"a stylesheet is missing","route":"/","flagged":true,"why":["HTTP_ERROR"]}
+{"kind":"fault","name":"a stylesheet is missing","route":"/library/skills/verify/","flagged":true,"why":["HTTP_ERROR"]}
+{"kind":"fault","name":"a wide block pushes the page sideways","route":"/","flagged":false,"why":[]}
+{"kind":"fault","name":"a wide block pushes the page sideways","route":"/library/skills/verify/","flagged":true,"why":["HORIZONTAL_OVERFLOW"]}
+{"kind":"fault","name":"an image is missing","route":"/","flagged":true,"why":["HTTP_ERROR"]}
+{"kind":"fault","name":"an image is missing","route":"/library/skills/verify/","flagged":true,"why":["HTTP_ERROR"]}
+{"kind":"fault","name":"something invisible covers the button","route":"/","flagged":true,"why":["RENDER_ERROR"]}
+{"kind":"fault","name":"something invisible covers the button","route":"/library/skills/verify/","flagged":true,"why":["RENDER_ERROR"]}
+{"kind":"fault","name":"text is too faint to read","route":"/","flagged":false,"why":[]}
+{"kind":"fault","name":"text is too faint to read","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"fault","name":"the main content is empty","route":"/","flagged":false,"why":[]}
+{"kind":"fault","name":"the main content is empty","route":"/library/skills/verify/","flagged":false,"why":[]}
+{"kind":"fault","name":"the theme button does nothing","route":"/","flagged":true,"why":["EXPECT_ERROR"]}
+{"kind":"fault","name":"the theme button does nothing","route":"/library/skills/verify/","flagged":true,"why":["EXPECT_ERROR"]}
+{"kind":"fault","name":"two lines of text overlap","route":"/","flagged":false,"why":[]}
+{"kind":"fault","name":"two lines of text overlap","route":"/library/skills/verify/","flagged":false,"why":[]}

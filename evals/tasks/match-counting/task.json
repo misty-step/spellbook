@@ -7,6 +7,7 @@
   "files": [
     "public/stats.js"
   ],
-  "goal": "Players' stats count some multiplayer matches more than once. The server sends dashboard.history from aggregateStats, with the rounds of a match already folded together. The browser then merges that history with the raw rounds it kept (mergeRuns) and runs aggregateStats again, and the totals change. In public/stats.js, make the second pass give the same multiplayer figures and history as the first. Also, a room abandoned before its final round should not count in party.played or appear in history; report how many there were as party.unfinished.",
-  "setup": "npm ci --ignore-scripts --no-audit --no-fund"
+  "goal": "Players' stats count some multiplayer matches more than once. The server sends dashboard.history from aggregateStats, with the rounds of a match already folded together. The browser then merges that history with the raw rounds it kept (mergeRuns) and runs aggregateStats again, and the totals change. In public/stats.js, make the second pass give the same multiplayer figures and history as the first. Also, a room abandoned before its final round should not count in party.played or appear in history; report how many there were as party.unfinished. You can assume the browser still has every raw round behind the history it receives. Averages should only cover finished matches. Change only that file.",
+  "setup": "npm ci --ignore-scripts --no-audit --no-fund",
+  "note": "right-original starts from the merged fix, repaired where reviewers found real gaps in it."
 }

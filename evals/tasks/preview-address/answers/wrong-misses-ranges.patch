@@ -1,20 +1,31 @@
 diff --git a/worker/src/verdict.mjs b/worker/src/verdict.mjs
-index aea3f28..b734b72 100644
+index aea3f28..df9e086 100644
 --- a/worker/src/verdict.mjs
 +++ b/worker/src/verdict.mjs
-@@ -36,12 +36,14 @@ function mediaFor(item) {
+@@ -36,12 +36,23 @@ function mediaFor(item) {
  }
  const blind = (i) => ({ codename: i.codename, summary: i.summary, media: mediaFor(i), preview_url: i.preview_url ?? null });
  
-+// Loopback and private addresses, plus names that only resolve on a local network.
-+const LOCAL = /^(127\.|10\.|192\.168\.|172\.16\.|0\.)[\d.]+$|\.(localhost|local)$/;
- // A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) do not.
+-// A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) do not.
++// IPv4 literals the registries mark as not globally reachable, plus multicast (URL parsing has already normalized
++// decimal, hex and short forms). IPv6 literals and bare names like localhost never have a dot and are refused before this.
++function localIpv4(host) {
++  const m = /^(\d+)\.(\d+)\.(\d+)\.\d+$/.exec(host);
++  if (!m) return false;
++  const [a, b, c] = [Number(m[1]), Number(m[2]), Number(m[3])];
++  return a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b === 16) ||
++    (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || (a === 192 && b === 0 && (c === 0 || c === 2)) || (a === 198 && (b === 18 || b === 19)) ||
++    (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113) || a >= 224;
++}
++// A durable preview outlives the run; ephemeral Boat sandbox hosts (*.on.boat.dev) and local addresses do not.
  function previewUrl(value) {
    if (value == null) return null;
    const url = typeof value === "string" && value.length <= 500 ? URL.parse(value) : null;
-   const host = url?.hostname.toLowerCase().replace(/\.$/, "");
+-  const host = url?.hostname.toLowerCase().replace(/\.$/, "");
 -  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev"))
-+  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || host === "on.boat.dev" || host.endsWith(".on.boat.dev") || LOCAL.test(host))
++  const host = url?.hostname.toLowerCase().replace(/\.+$/, "");
++  if (url?.protocol !== "https:" || url.username || url.password || !host?.includes(".") || localIpv4(host) ||
++      [".on.boat.dev", ".localhost", ".localdomain", ".local", ".internal", ".home.arpa", ".lan", ".home", ".corp", ".intranet", ".test", ".invalid"].some((suffix) => `.${host}`.endsWith(suffix)))
      throw new HttpError(400, "invalid_verdict_preview_url");
    return url.href;
  }

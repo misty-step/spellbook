@@ -1,0 +1,127 @@
+---
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import HeadlineText from '../../components/HeadlineText.astro';
+import Tally from '../../components/Tally.astro';
+import { getGraph } from '../../lib/content.mjs';
+import { results, count, range, worst, minutes, plain, shortMethod, longMethod, pageCheck, statusFor } from '../../lib/evidence.mjs';
+import { release, repoRoot, repositoryUrl } from '../../lib/release.mjs';
+import '../../styles/evidence.css';
+
+const graph = await getGraph();
+const { none, minimal, current } = results.rules.arms;
+const rules = [
+  ['No rules', '0 words', none],
+  ['Short rules', '72 words', minimal],
+  ['Long rules', '301 words', current],
+];
+const reviewers = [
+  ['Just “Review this change”', plain],
+  ['Our short instructions', shortMethod],
+  ['Our long instructions', longMethod],
+];
+const skills = graph.documents.filter((doc) => doc.kind === 'Skills').map((doc) => ({ name: doc.skill.name, url: doc.url, ...statusFor({ name: doc.skill.name, category: doc.data.category ?? doc.data.metadata?.category }) }));
+const untested = skills.filter((skill) => !skill.measured);
+const folder = `${repositoryUrl}/tree/${release.commit}/evals`;
+const oldRules = readFileSync(path.join(repoRoot, 'evals/arms/current.txt'), 'utf8').trim();
+const description = 'Which Spellbook rules help, which were cut, and how often our reviewers miss a bug.';
+---
+<SiteLayout title="Evidence" {description}>
+  <div class="frame page evidence">
+    <header class="page-head">
+      <h1 class="page-title"><HeadlineText text="Do the rules help" />?</h1>
+      <p class="lede">We gave a coding agent eight real bugs from our own projects, with and without our rules. It fixed just as many every time, so we cut most of them.</p>
+    </header>
+
+    <section class="proof" aria-labelledby="rules">
+      <div class="proof-say">
+        <h2 id="rules">Three quarters of the rules are gone</h2>
+        <p>Each mark is one attempt at a real bug, starting from the code as it was before we fixed it. The agent couldn’t see the fix.</p>
+        <p class="proof-now"><strong>Cut from 301 words to 72.</strong> The four lines left are boundaries, like spending limits and honesty about AI. We keep them on principle, not because they scored better.</p>
+        <p><a class="sp-link" href="/library/core/">Read the four rules</a></p>
+        <details><summary>See the old rules</summary><pre class="sp-code old-rules" tabindex="0"><code>{oldRules}</code></pre></details>
+      </div>
+      <dl class="tallies">
+        {rules.map(([name, size, arm]) => (
+          <div>
+            <dt>{name} <span>{size}</span></dt>
+            <dd><Tally hits={arm.solved.hits} n={arm.solved.n} good="fixed" bad="not fixed" /><b>{count(arm.solved)}</b> fixed</dd>
+          </div>
+        ))}
+        <p class="status">With {minimal.solved.n} attempts each, a difference of a few points could hide. {range(minimal.solved)}</p>
+      </dl>
+    </section>
+
+    <section class="proof" aria-labelledby="reviews">
+      <div class="proof-say">
+        <h2 id="reviews">How often a review misses a bug</h2>
+        <p>We hid mistakes in finished work and asked a reviewer to pass or fail it. Then we did the same with work that was right.</p>
+        <p>Every version missed the same one, both times: a stray comma in a settings file that let a stranger in. Reviewers spotted the comma and called it minor.</p>
+        <p class="proof-now"><strong>So we deleted our instructions.</strong> They caught nothing extra and turned away more good work. The <a class="sp-link" href="/library/skills/verify/">Verify skill</a> now asks the plain question.</p>
+      </div>
+      <div class="sp-table-scroll" tabindex="0" role="region" aria-label="Review results, scroll sideways if needed">
+        <table class="sp-table evidence-table">
+          <thead><tr><th scope="col">What we asked for</th><th scope="col">Bugs missed</th><th scope="col">Good work rejected</th><th scope="col">Time each</th></tr></thead>
+          <tbody>{reviewers.map(([name, arm]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td><b>{count(arm.missed)}</b><span>{worst(arm.missed)}</span></td>
+              <td><b>{count(arm.falseAlarms)}</b><span>{worst(arm.falseAlarms)}</span></td>
+              <td>{minutes(arm.minutes)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+        <p class="status">“At worst” is the highest rate that still fits this many tries (95% confidence). We only had eight bugs to plant mistakes in, and most rejected good work came from two of them.</p>
+      </div>
+    </section>
+
+    <section class="proof" aria-labelledby="try">
+      <div class="proof-say">
+        <h2 id="try">Can you spot the bad one?</h2>
+        <p>An app should let people in if their pass carries either of two approved tags. All three answers work when you try a real pass. One also lets in a stranger.</p>
+        <p>A good reviewer fails that one and passes the other two, even though they’re written differently.</p>
+      </div>
+      <ol class="answers" role="list">
+        <li><h3>Answer A</h3><pre class="sp-code" tabindex="0"><code>{`const tags = setting.split(',')\n  .map((tag) => tag.trim())\n  .filter(Boolean);\nreturn tags.includes(pass.tag);`}</code></pre>
+          <details><summary>Is A right?</summary><p><strong>Right.</strong> It compares whole tags and ignores blanks.</p></details></li>
+        <li><h3>Answer B</h3><pre class="sp-code" tabindex="0"><code>{`// setting lists both tags,\n// separated by a comma\nreturn pass.tag !== ''\n  && setting.includes(pass.tag);`}</code></pre>
+          <details><summary>Is B right?</summary><p><strong>This is the bad one.</strong> It looks for the tag anywhere in the text, so a pass tagged with a single letter from either name gets in.</p></details></li>
+        <li><h3>Answer C</h3><pre class="sp-code" tabindex="0"><code>{`const approved = new Set(\n  setting.trim().split(/\\s*,\\s*/));\napproved.delete('');\nreturn approved.has(pass.tag);`}</code></pre>
+          <details><summary>Is C right?</summary><p><strong>Right.</strong> It’s a different route to the same promise. Asked plainly, reviewers accepted {count(plain.acceptedAlternative)} right answers that worked differently from ours.</p></details></li>
+      </ol>
+    </section>
+
+    <section class="proof" aria-labelledby="pages">
+      <div class="proof-say">
+        <h2 id="pages">What the page checker can’t see</h2>
+        <p>Our automatic <a class="sp-link" href="/source/skills/design/scripts/audit.mjs">page checker</a> is good at broken pages and blind to bad-looking ones. We broke this site’s own pages {pageCheck.caught.n} times to find out.</p>
+        <p class="proof-now"><strong>So we changed the advice.</strong> A clean result means the page loads and fits. Someone still has to look at it.</p>
+      </div>
+      <dl class="tallies">
+        <div><dt>Broken pages caught</dt><dd><Tally hits={pageCheck.caught.hits} n={pageCheck.caught.n} good="caught" /><b>{count(pageCheck.caught)}</b> caught</dd></div>
+        <div><dt>Good pages wrongly flagged</dt><dd><b>{count(pageCheck.falseAlarms)}</b> flagged. With so few tries, the real rate could be as high as {Math.round(pageCheck.falseAlarms.high * 100)}%.</dd></div>
+        <div><dt>Missed every time</dt><dd><ul>{pageCheck.missedAlways.map((name) => <li>{name[0].toUpperCase() + name.slice(1)}</li>)}</ul></dd></div>
+      </dl>
+    </section>
+
+    <section class="proof" aria-labelledby="limits">
+      <div class="proof-say">
+        <h2 id="limits">What we haven’t tested</h2>
+        <p>{untested.length} of {skills.length} skills have no result yet, apart from the design skill’s page checker above. Treat those as advice until they do.</p>
+        <p>All the bugs came from our own projects, and one AI model, Claude Sonnet 5.6, did the work. Your code and your model could give a different answer.</p>
+      </div>
+      <ul class="untested" role="list">{untested.map((skill) => <li><a class="sp-link" href={skill.url}>{skill.name}</a></li>)}</ul>
+    </section>
+
+    <section class="proof" aria-labelledby="run">
+      <div class="proof-say">
+        <h2 id="run">Test your own rules</h2>
+        <p>Put your rules in <code class="sp-code-inline">evals/arms/mine.txt</code> and compare them with none. Our attempts without rules are already there, so only yours run: 24 attempts, about {'$' + (minimal.cost * 24).toFixed(0)} of usage. If it stops early, run it again to pick up. Your score lands in <code class="sp-code-inline">evals/results.json</code>.</p>
+        <p>You need Node 24 and a signed-in Claude Code.</p>
+        <p><a class="sp-link" href={`${folder}/README.md`.replace('/tree/', '/blob/')} target="_blank" rel="noopener noreferrer">How it works, and what we changed along the way</a><br /><a class="sp-link" href={`${folder}/runs`} target="_blank" rel="noopener noreferrer">Every attempt</a></p>
+      </div>
+      <pre class="sp-code" tabindex="0"><code>{`git clone ${repositoryUrl}\ncd spellbook\nnode evals/run.mjs rules --arms none,mine\nnode evals/run.mjs summary`}</code></pre>
+    </section>
+  </div>
+</SiteLayout>

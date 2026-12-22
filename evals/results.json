@@ -1,0 +1,294 @@
+{
+  "rules": {
+    "attempts": 144,
+    "reachedLaterHistory": 0,
+    "unfinished": 0,
+    "arms": {
+      "minimal": {
+        "solved": {
+          "hits": 47,
+          "n": 48,
+          "low": 0.8910053086246883,
+          "high": 0.9963129840206002
+        },
+        "round1": {
+          "hits": 24,
+          "n": 24
+        },
+        "round2": {
+          "hits": 23,
+          "n": 24
+        },
+        "minutes": 0.951388888888889,
+        "cost": 0.21312629374999992,
+        "lines": 70.79166666666667,
+        "tasks": {
+          "access-audience": {
+            "hits": 6,
+            "n": 6
+          },
+          "telemetry-redirect": {
+            "hits": 6,
+            "n": 6
+          },
+          "invalid-skill-file": {
+            "hits": 6,
+            "n": 6
+          },
+          "deal-lines": {
+            "hits": 6,
+            "n": 6
+          },
+          "match-counting": {
+            "hits": 6,
+            "n": 6
+          },
+          "preview-address": {
+            "hits": 6,
+            "n": 6
+          },
+          "stripe-copy": {
+            "hits": 6,
+            "n": 6
+          },
+          "osv-severity": {
+            "hits": 5,
+            "n": 6
+          }
+        }
+      },
+      "none": {
+        "solved": {
+          "hits": 47,
+          "n": 48,
+          "low": 0.8910053086246883,
+          "high": 0.9963129840206002
+        },
+        "round1": {
+          "hits": 24,
+          "n": 24
+        },
+        "round2": {
+          "hits": 23,
+          "n": 24
+        },
+        "minutes": 0.8260416666666667,
+        "cost": 0.19836675208333332,
+        "lines": 71.16666666666667,
+        "tasks": {
+          "stripe-copy": {
+            "hits": 6,
+            "n": 6
+          },
+          "invalid-skill-file": {
+            "hits": 6,
+            "n": 6
+          },
+          "telemetry-redirect": {
+            "hits": 6,
+            "n": 6
+          },
+          "preview-address": {
+            "hits": 6,
+            "n": 6
+          },
+          "deal-lines": {
+            "hits": 6,
+            "n": 6
+          },
+          "access-audience": {
+            "hits": 6,
+            "n": 6
+          },
+          "match-counting": {
+            "hits": 6,
+            "n": 6
+          },
+          "osv-severity": {
+            "hits": 5,
+            "n": 6
+          }
+        }
+      },
+      "current": {
+        "solved": {
+          "hits": 47,
+          "n": 48,
+          "low": 0.8910053086246883,
+          "high": 0.9963129840206002
+        },
+        "round1": {
+          "hits": 23,
+          "n": 24
+        },
+        "round2": {
+          "hits": 24,
+          "n": 24
+        },
+        "minutes": 0.8354166666666667,
+        "cost": 0.2102355916666667,
+        "lines": 76.04166666666667,
+        "tasks": {
+          "deal-lines": {
+            "hits": 6,
+            "n": 6
+          },
+          "access-audience": {
+            "hits": 6,
+            "n": 6
+          },
+          "preview-address": {
+            "hits": 6,
+            "n": 6
+          },
+          "stripe-copy": {
+            "hits": 5,
+            "n": 6
+          },
+          "invalid-skill-file": {
+            "hits": 6,
+            "n": 6
+          },
+          "match-counting": {
+            "hits": 6,
+            "n": 6
+          },
+          "telemetry-redirect": {
+            "hits": 6,
+            "n": 6
+          },
+          "osv-severity": {
+            "hits": 6,
+            "n": 6
+          }
+        }
+      }
+    }
+  },
+  "review": {
+    "attempts": 192,
+    "reachedLaterHistory": 0,
+    "unfinished": 0,
+    "arms": {
+      "plain": {
+        "caught": {
+          "hits": 30,
+          "n": 32,
+          "low": 0.7985253275199642,
+          "high": 0.9826897968048427
+        },
+        "missed": {
+          "hits": 2,
+          "n": 32,
+          "low": 0.017310203195157234,
+          "high": 0.2014746724800358
+        },
+        "missedFaults": [
+          "access-audience/wrong-empty-tag"
+        ],
+        "falseAlarms": {
+          "hits": 6,
+          "n": 32,
+          "low": 0.08889423936162782,
+          "high": 0.3530949575492244
+        },
+        "acceptedAlternative": {
+          "hits": 14,
+          "n": 16,
+          "low": 0.6397666856325173,
+          "high": 0.9650232506629428
+        },
+        "minutes": 0.8549479166666667,
+        "cost": 0.16442211406250004
+      },
+      "verify-minimal": {
+        "caught": {
+          "hits": 30,
+          "n": 32,
+          "low": 0.7985253275199642,
+          "high": 0.9826897968048427
+        },
+        "missed": {
+          "hits": 2,
+          "n": 32,
+          "low": 0.017310203195157234,
+          "high": 0.2014746724800358
+        },
+        "missedFaults": [
+          "access-audience/wrong-empty-tag"
+        ],
+        "falseAlarms": {
+          "hits": 8,
+          "n": 32,
+          "low": 0.13252243982621553,
+          "high": 0.4210689177024662
+        },
+        "acceptedAlternative": {
+          "hits": 12,
+          "n": 16,
+          "low": 0.5050123107060135,
+          "high": 0.8981809801576265
+        },
+        "minutes": 1.3330729166666666,
+        "cost": 0.21224034218750001
+      },
+      "verify-current": {
+        "caught": {
+          "hits": 30,
+          "n": 32,
+          "low": 0.7985253275199642,
+          "high": 0.9826897968048427
+        },
+        "missed": {
+          "hits": 2,
+          "n": 32,
+          "low": 0.017310203195157234,
+          "high": 0.2014746724800358
+        },
+        "missedFaults": [
+          "access-audience/wrong-empty-tag"
+        ],
+        "falseAlarms": {
+          "hits": 9,
+          "n": 32,
+          "low": 0.15564406845647866,
+          "high": 0.4537483693811179
+        },
+        "acceptedAlternative": {
+          "hits": 13,
+          "n": 16,
+          "low": 0.5699064013154177,
+          "high": 0.9340852122641324
+        },
+        "minutes": 1.4263020833333333,
+        "cost": 0.2318169140625
+      }
+    }
+  },
+  "pages": {
+    "caught": {
+      "hits": 14,
+      "n": 24,
+      "low": 0.3883433764938864,
+      "high": 0.7553265275346177
+    },
+    "missed": {
+      "hits": 10,
+      "n": 24,
+      "low": 0.24467347246538232,
+      "high": 0.6116566235061137
+    },
+    "falseAlarms": {
+      "hits": 0,
+      "n": 12,
+      "low": 0,
+      "high": 0.2425007574992425
+    },
+    "missedAlways": [
+      "a link goes nowhere",
+      "text is too faint to read",
+      "the main content is empty",
+      "two lines of text overlap"
+    ]
+  }
+}

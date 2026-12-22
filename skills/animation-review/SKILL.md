@@ -7,6 +7,8 @@ metadata:
 
 # Review animation in motion
 
+We haven’t measured how often this review misses a fault. Treat a pass as an opinion.
+
 Start with the movie alone. If you already know the intended action, get a cold reading and say whose it is.
 
 1. **Watch once at speed, muted.** Record who did what to whom, why the outcome changed and the first moment of confusion. Frame grids support analysis; only playback shows the experience.

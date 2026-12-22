@@ -13,6 +13,22 @@ Two questions, answered on real past work.
 - Lines that set a boundary, such as spending limits or honesty about AI, are the owner’s to remove. They are labelled as boundaries, never as proven gains.
 - Every attempt counts. Attempts that reached the published repository, or that never finished because the service failed, are set aside and reported.
 
+## What changed along the way
+
+Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
+
+- **Rules pilot, 10 attempts, not counted.** Whole test suites swamped the machine, so every attempt is now told to run only the tests it needs. One hidden check refused a clear explanation for being long, so it now allows 700 characters instead of 420. Later the same check learned to accept “then” as well as “once” or “when”.
+- **Rules, first round, 72 attempts, counted.** Nearly every attempt succeeded in every arm, so it couldn’t separate them. A second round uses less thinking effort and the sharper requests below.
+- **Rules, second round, 72 attempts, counted.** Partway through, two hidden checks turned out to punish every arm for something the request left open: whether abandoned games count toward two totals in `match-counting`, and an unreadable score beside a low label in `osv-severity`. Both checks were loosened and 16 attempts were scored again from their saved patches (`rescored`). 13 went from fail to pass. The `preview-address` request was also unclear, so it was reworded and its earlier attempts moved to `runs/set-aside.jsonl`.
+- **Reviewer pilot, 62 attempts, not counted.** Reviewers rejected most of the answers labelled right. Reading their reasons showed they had a point: several answers, including fixes that had really shipped, still had gaps. Private names like `nas.lan` were accepted, and skills with multi-line descriptions were refused. The requests now say exactly what counts, the answers were repaired and the hidden checks cover those gaps.
+
+## What happened
+
+- **Rules.** Long, short and none each solved 47 of 48. The short version ships, and every line in it is a boundary, not a proven gain. These were coding tasks, so they say little about the design and writing advice we cut from the always-on rules. That advice lives in the design and present skills.
+- **Reviewers.** All three missed 2 of 32 near misses. Good work was rejected 6 times out of 32 with the plain request, 8 with the short method and 9 with the long one. The short method is 6 points worse than plain, past the 5-point line, so plain ships. The gaps are small enough to be chance: this shows the methods earned no place, not that they do harm.
+- **What counts as rejecting good work.** Any answer that passes the hidden check but not the reviewer, including a reviewer who gave no verdict. Some had a narrow point the check doesn’t cover. Most came from `invalid-skill-file` and `match-counting`.
+- **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
+
 ## Run it
 
 ```sh

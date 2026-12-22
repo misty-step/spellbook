@@ -1,0 +1,12 @@
+---
+// One mark per attempt, so a small sample looks small.
+const { hits, n, good = 'solved', bad = 'missed', label } = Astro.props;
+---
+<svg class="tally" viewBox={`0 0 ${Math.min(n, 24) * 12} ${Math.ceil(n / 24) * 14}`} role="img" aria-label={label ?? `${hits} ${good}, ${n - hits} ${bad}, of ${n}`}>
+  {Array.from({ length: n }, (_, i) => {
+    const x = (i % 24) * 12 + 5, y = Math.floor(i / 24) * 14 + 7;
+    return i < hits
+      ? <circle class="tally-hit" cx={x} cy={y} r="4.2" />
+      : <path class="tally-miss" d={`M${x - 3.6} ${y - 3.6}l7.2 7.2m0-7.2l-7.2 7.2`} />;
+  })}
+</svg>

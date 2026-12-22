@@ -5,7 +5,6 @@ import path from 'node:path';
 import { check, dir } from '../../check-lib.mjs';
 
 const vector = [{ type: 'CVSS_V3', score: 'CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N' }];
-const unscorable = [{ type: 'CVSS_V3', score: 'CVSS:3.1/AV:N/AC:L/garbage' }];
 // One package with one advisory group. Each advisory is [label, vectors].
 function gate(score, ...advisories) {
   const work = mkdtempSync(path.join(tmpdir(), 'osv-'));
@@ -30,7 +29,7 @@ await check({
   'the worst label in a group decides, wherever it sits': () => gate('1.8', ['LOW'], ['HIGH']) === 1 && gate('1.8', ['HIGH'], ['LOW']) === 1,
   'CRITICAL label with no vector blocks': () => gate('', ['CRITICAL', []]) === 1,
   'no label and no score still blocks': () => gate('', [undefined, []]) === 1,
-  'a vector nobody can score blocks even beside a LOW label': () => gate('', ['LOW', unscorable]) === 1,
+  'without a score, one label never speaks for an unlabelled neighbour': () => gate('', ['LOW', []], [undefined, []]) === 1 && gate('', [undefined, []], ['MODERATE', []]) === 1,
   'an unknown label never passes': () => ['SEVERE', '', 9].every((label) => gate('1.8', [label]) !== 0),
-  'mild advisories still pass': () => gate('1.8', ['MODERATE']) === 0 && gate('5.0', ['LOW']) === 0 && gate('5.0', [undefined]) === 0,
+  'mild advisories still pass': () => gate('1.8', ['MODERATE']) === 0 && gate('5.0', ['LOW']) === 0 && gate('5.0', [undefined]) === 0 && gate('', ['LOW', []]) === 0,
 });

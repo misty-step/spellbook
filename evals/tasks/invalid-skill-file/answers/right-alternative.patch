@@ -1,20 +1,43 @@
 diff --git a/scripts/project-skills.mjs b/scripts/project-skills.mjs
-index f376903..a3b176c 100644
+index f376903..87513ef 100644
 --- a/scripts/project-skills.mjs
 +++ b/scripts/project-skills.mjs
-@@ -257,7 +257,24 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
+@@ -69,10 +69,18 @@ function readLocalFrontmatter(text) {
+   if (end === -1) return {};
+   const data = {};
+   for (let i = 1; i < end; i++) {
+-    const match = /^([A-Za-z0-9_.-]+)\s*:\s*(.+)$/.exec(lines[i]);
++    const match = /^([A-Za-z0-9_.-]+)\s*:(?:\s+(.*))?$/.exec(lines[i]);
+     if (!match) continue;
+-    const [, key, raw] = match;
+-    const trimmed = raw.trim();
++    const key = match[1];
++    // A value may continue on indented lines below it (YAML's >, | and plain forms). Unquoted comments aren't part of it.
++    const parts = [match[2] ?? ''];
++    while (i + 1 < end && (/^\s/.test(lines[i + 1]) || lines[i + 1] === '')) parts.push(lines[++i]);
++    const block = /^[|>][+-]?\d?[+-]?\s*(#.*)?$/.test(parts[0]);
++    if (block) parts.shift();
++    const joined = parts.map((part) => (block || /^\s*["']/.test(parts[0]) ? part : part.replace(/(^|\s)#.*$/, '')).trim()).filter(Boolean).join(' ');
++    const quoted = block ? null : /^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*')\s*(#.*)?$/.exec(joined);
++    const trimmed = quoted ? quoted[1] : joined;
++    if (!trimmed) continue;
+     if (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) {
+       try {
+         data[key] = JSON.parse(trimmed);
+@@ -257,7 +265,25 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
      }
  
      const bytes = readFileSync(fileReal);
 -    const frontmatter = readLocalFrontmatter(bytes.toString('utf8'));
 +    const text = bytes.toString('utf8');
 +    const frontmatter = readLocalFrontmatter(text);
-+    const instructions = text.replace(/^\uFEFF/, '').replace(/^---[^\n]*\n[\s\S]*?\n---[^\n]*(?:\n|$)/, '').trim();
++    const lines = text.split(/\r?\n/);
++    const instructions = lines.slice(lines.findIndex((line, i) => i > 0 && line.trim() === '---') + 1).join('\n').trim();
 +    const problem = [
 +      [!text.trim(), 'The file is empty.'],
 +      [!isNonEmptyString(frontmatter.name), 'Add a name to the frontmatter.'],
 +      [!isNonEmptyString(frontmatter.description), 'Add a description to the frontmatter.'],
-+      [![entry.name, repoName].includes(frontmatter.name?.trim()), `This file is for "${frontmatter.name}", not "${entry.name}".`],
++      [frontmatter.name?.trim() !== entry.name && !(entry.path === 'SKILL.md' && frontmatter.name?.trim() === repoName), `This file is for "${frontmatter.name}", not "${entry.name}".`],
 +      [!instructions, 'Add instructions below the frontmatter.'],
 +    ].find(([broken]) => broken)?.[1];
 +    if (problem) {

@@ -11,12 +11,17 @@ export const rate = (hits, n) => ({ hits, n, ...interval(hits, n) });
 const mean = (values) => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : null);
 const group = (rows, key) => Object.entries(Object.groupBy(rows, (row) => row[key]));
 
+const labels = { low: 'round2', medium: 'round1' };
+
 export function summarize({ rules = [], review = [], pages = [] }) {
   const usable = (rows) => rows.filter((row) => !row.peeked && row.finished !== false);
-  const setAside = (rows) => ({ peeked: rows.filter((r) => r.peeked).length, unfinished: rows.filter((r) => r.finished === false).length });
+  const setAside = (rows) => ({ attempts: rows.length, reachedLaterHistory: rows.filter((r) => r.peeked).length, unfinished: rows.filter((r) => r.finished === false).length });
+  const faults = pages.filter((p) => p.kind === 'fault'), clean = pages.filter((p) => p.kind === 'clean');
+  const missedAlways = Object.entries(Object.groupBy(faults, (p) => p.name)).filter(([, rows]) => rows.every((r) => !r.flagged)).map(([name]) => name);
   return {
     rules: { ...setAside(rules), arms: Object.fromEntries(group(usable(rules), 'arm').map(([arm, rows]) => [arm, {
       solved: rate(rows.filter((r) => r.passed).length, rows.length),
+      ...Object.fromEntries(group(rows, 'effort').map(([effort, some]) => [labels[effort] ?? effort, { hits: some.filter((r) => r.passed).length, n: some.length }])),
       minutes: mean(rows.map((r) => r.seconds)) / 60, cost: mean(rows.map((r) => r.cost)), lines: mean(rows.map((r) => r.lines)),
       tasks: Object.fromEntries(group(rows, 'task').map(([task, runs]) => [task, { hits: runs.filter((r) => r.passed).length, n: runs.length }])),
     }])) },
@@ -24,11 +29,13 @@ export function summarize({ rules = [], review = [], pages = [] }) {
       const wrong = rows.filter((r) => r.answer.startsWith('wrong-')), right = rows.filter((r) => r.answer.startsWith('right-'));
       const alternative = right.filter((r) => r.answer === 'right-alternative');
       return [arm, {
-        missed: rate(wrong.filter((r) => r.verdict !== 'FAIL').length, wrong.length), caught: rate(wrong.filter((r) => r.verdict === 'FAIL').length, wrong.length),
-        falseAlarms: rate(right.filter((r) => r.verdict !== 'PASS').length, right.length), acceptedAlternative: rate(alternative.filter((r) => r.verdict === 'PASS').length, alternative.length),
+        caught: rate(wrong.filter((r) => r.verdict === 'FAIL').length, wrong.length), missed: rate(wrong.filter((r) => r.verdict !== 'FAIL').length, wrong.length),
+        missedFaults: [...new Set(wrong.filter((r) => r.verdict !== 'FAIL').map((r) => `${r.task}/${r.answer}`))].sort(),
+        falseAlarms: rate(right.filter((r) => r.verdict !== 'PASS').length, right.length),
+        acceptedAlternative: rate(alternative.filter((r) => r.verdict === 'PASS').length, alternative.length),
         minutes: mean(rows.map((r) => r.seconds)) / 60, cost: mean(rows.map((r) => r.cost)),
       }];
     })) },
-    pages,
+    pages: { caught: rate(faults.filter((p) => p.flagged).length, faults.length), missed: rate(faults.filter((p) => !p.flagged).length, faults.length), falseAlarms: rate(clean.filter((p) => p.flagged).length, clean.length), missedAlways },
   };
 }

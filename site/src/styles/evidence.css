@@ -1,0 +1,31 @@
+/* The evidence page: one plain claim on the left, the marks that back it on the right. */
+.evidence { gap: 0; }
+.evidence .page-head { padding-block-end: var(--space-xl); }
+.proof { display: grid; gap: var(--space-lg); padding-block: var(--space-xl); border-block-start: 1px solid var(--border); }
+.proof > *, .proof-say > * { min-inline-size: 0; }
+.proof-say { display: grid; align-content: start; gap: var(--space-md); }
+.proof-say h2 { font: var(--type-title); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: var(--title-tracking); text-wrap: balance; }
+.proof-say p { max-inline-size: 38em; }
+.tallies { display: grid; align-content: start; gap: var(--space-lg); margin: 0; }
+.tallies dt { font: var(--type-label); }
+.tallies dt > span { color: var(--muted); }
+.tallies dd { margin: var(--space-xs) 0 0; }
+.tallies dd ul { margin: 0; padding-inline-start: 1.2em; }
+.tallies b, .evidence-table b { font-variant-numeric: tabular-nums; }
+.tally { display: block; inline-size: 100%; max-inline-size: 30rem; margin-block-end: var(--space-xs); overflow: visible; }
+.tally-hit { fill: var(--primary); }
+.tally-miss { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.evidence-table td > span { display: block; color: var(--muted); font: var(--type-label); }
+.evidence-table + .status { margin-block-start: var(--space-sm); }
+.answers { display: grid; gap: var(--space-md); padding: 0; margin: 0; }
+.evidence summary { inline-size: fit-content; padding-block: 0.75rem; color: var(--primary); font: var(--type-label); cursor: pointer; }
+.evidence .sp-code { align-self: start; }
+.old-rules { white-space: pre-wrap; }
+.answers h3 { margin-block-end: var(--space-xs); font: var(--type-label); }
+.answers details p { max-inline-size: 34em; }
+.untested { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); align-content: start; padding: 0; margin: 0; list-style: none; }
+.untested a { display: inline-flex; align-items: center; min-block-size: 44px; overflow-wrap: anywhere; }
+@media (min-width: 1021px) {
+  .proof { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-xl); }
+}
+@media (forced-colors: active) { .tally-hit { fill: CanvasText; } .tally-miss { stroke: CanvasText; } }

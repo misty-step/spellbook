@@ -6,19 +6,21 @@ category: verification
 
 # Verify
 
-Act as the real user. Try to break what the goal promises. Show what happened.
+Act as the real user. Show what happened.
 
-## Before handoff
+## Review a change
 
-For stateful, concurrent, auth, billing or protocol logic, draw the statechart and check its invariants with a model checker or property-based test alongside runtime proof. When work spans several steps, recheck every earlier promise and clear scratch files from the diff.
+Give a fresh agent only the request and the change, and ask: “Review this change. Pass or fail?” Our longer methods caught nothing extra, so we deleted them.
 
-## Blind review
+This question missed 2 of 32 planted faults (at worst 20%) and rejected 6 of 32 good changes (at worst 35%). Reproduce a rejection before you act on it: a different solution that keeps every promise passes. Ask what the reviewer noticed and waved through. A pass isn’t proof.
 
-Give an independent reviewer only the goal and the running candidate. A fresh conversation with the same model counts. For `fast` review, use a private directory and browser profile. Use a separate VM for sensitive boundaries, amended requirements, unattended production, auto-merge or requested isolation.
+## Use the running product
 
-Match the depth to what changed. Exercise real inputs, test APIs directly and probe any trust boundary that moved. For UI, capture screenshots and a walkthrough on the devices people use, and try the keyboard. What does a newcomer see first, and can they act on it?
+From here on, we haven’t measured how often the advice misses a fault.
 
-Estimate how many tries each flow should take, count every attempt and investigate surprises. Mocked success, hard-coded answers, skipped checks and weakened assertions count as failures. Compare against approved text, files or outputs, never a baseline the candidate made.
+Give an independent reviewer only the goal and the running candidate, in a fresh conversation. For `fast` review, use a private directory and browser profile. Use a separate VM for sensitive boundaries, amended requirements, unattended production, auto-merge or requested isolation.
+
+Exercise real inputs and every trust boundary that moved. Capture UI on the devices people use. Mocked success, hard-coded answers and weakened checks count as failures. Compare against approved outputs, never a baseline the candidate made.
 
 For films, product walkthroughs and simulated-user recordings, give `gpt-6.3-astra` the MP4 itself. Judge pacing, sound and hesitation from playback.
 
@@ -31,9 +33,9 @@ Check [what’s live](references/release-watch.md).
 
 ## Interaction stability
 
-Follow a fixed edge through a recording as you switch tabs, open and close a modal and interrupt a transition. Aim for **zero layout shift**: container size, nearby controls and scroll position hold frame by frame. Hover feedback stays quiet over a steady hit target. With reduced motion, state and focus stay clear. [Show the first unstable frame](../design/references/motion-audit.md) and its trigger.
+Record yourself switching tabs, opening a modal and interrupting a transition. Aim for **zero layout shift**. With reduced motion, state and focus stay clear. [Show the first unstable frame](../design/references/motion-audit.md) and its trigger.
 
-[Spacing carries meaning](../design/references/polish.md): a label sits closest to its value. Never fabricate likenesses of living people or real business addresses; check photo sources.
+Never fabricate likenesses of living people or real business addresses; check photo sources.
 
 ## Claimed intelligence
 

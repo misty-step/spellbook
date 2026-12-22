@@ -74,6 +74,8 @@ body { --masthead-size: 72px; }
   body { --masthead-size: 64px; }
   .masthead-bar { gap: var(--space-sm); }
   .masthead-links { gap: 0 var(--space-md); }
+  /* The footer keeps this link; the phone masthead stays on one line. */
+  .masthead-links a[href^="https:"] { display: none; }
 }
 
 @media (width < 375px) {
