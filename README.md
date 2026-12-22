@@ -28,7 +28,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
 - [`skills/`](skills/) — eighteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
-  Only `verify`’s review question [has been tested](evals/README.md). Every other skill is advice, not tested yet.
+  Two skills have a tested part: `design`’s page checker and `verify`’s review question ([results](evals/README.md)). Everything else is advice, not tested yet.
 
   | Skill | Use it for |
   | --- | --- |

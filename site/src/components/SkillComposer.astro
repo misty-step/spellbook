@@ -1,5 +1,6 @@
 ---
 import { icon } from '@misty-step/brand/spine';
+import { tested } from '../copy/home.mjs';
 import { previewComposition } from '../lib/composer.mjs';
 
 const { catalog, projectSkills = [] } = Astro.props;
@@ -10,7 +11,7 @@ const preview = previewComposition(initial, skills);
 <skill-composer class="composer" aria-labelledby="composer-title">
   <div class="composer-inputs">
     <h2 id="composer-title">Combine skills</h2>
-    <p class="status">Only Verify’s review question has been tested. The rest are advice.</p>
+    <p class="status">{tested}.</p>
     <div class="skill-options" role="group" aria-label="Core Spellbook skills">
       {catalog.skills.map(({ name, path, sha256, description }) => (
         <button type="button" disabled data-skill={name} data-source-kind="core" data-path={path} data-sha256={sha256} title={description} aria-pressed={String(initial.includes(name))}>{name}</button>

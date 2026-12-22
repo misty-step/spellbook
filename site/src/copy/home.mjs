@@ -1,6 +1,9 @@
 // Single copy home for the spellbook.mistystep.io home page.
 // Counts, core rules, and the catalog are read from the repository by src/lib/home.mjs.
 
+// Said beside the composer and the skill list. scripts/evidence.test.mjs keeps it matched to the results.
+export const tested = 'Two skills have a tested part: Design’s page checker and Verify’s review question. Everything else is advice';
+
 export const home = {
   title: 'spellbook',
   hero: {
@@ -11,7 +14,7 @@ export const home = {
   },
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,
-    intro: 'So far we’ve tested one thing: Verify’s review question. The rest is advice, marked “not tested yet”.',
+    intro: `${tested}, marked “not tested yet”.`,
     library: { label: 'Open the library', href: '/library/' },
   }),
   core: (facts) => ({

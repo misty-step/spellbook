@@ -16,14 +16,22 @@ export const shortMethod = results.review.arms['verify-minimal'];
 export const longMethod = results.review.arms['verify-current'];
 export const pageCheck = results.pages;
 
-// What a reader of one skill should know before trusting it. Anything unlisted hasn't been replayed.
-const known = {
-  design: `Its page checker missed ${count(pageCheck.missed)} broken pages (${worst(pageCheck.missed)}) and wrongly flagged ${count(pageCheck.falseAlarms)} good ones (${worst(pageCheck.falseAlarms)}). The rest is advice we haven’t tested.`,
+// The skills with a measured part, and what a reader should know before trusting it.
+const measured = {
+  design: {
+    tag: 'Page checker tested',
+    text: `Its page checker missed ${count(pageCheck.missed)} broken pages (${worst(pageCheck.missed)}) and wrongly flagged ${count(pageCheck.falseAlarms)} good ones (${worst(pageCheck.falseAlarms)}). The rest is advice we haven’t tested.`,
+  },
+  verify: {
+    tag: 'Review question tested',
+    text: `In our test, its review question missed ${count(plain.missed)} planted faults (at worst ${percent(plain.missed.high)}) and rejected ${count(plain.falseAlarms)} good changes (at worst ${percent(plain.falseAlarms.high)}). Its advice on running products is not tested yet.`,
+  },
+};
+const untested = {
   'animation-review': 'Not tested yet. It judges finished work, and we don’t know how often it’s wrong. Treat a pass as an opinion.',
-  verify: `In our test, its review question missed ${count(plain.missed)} planted faults (at worst ${percent(plain.missed.high)}) and rejected ${count(plain.falseAlarms)} good changes (at worst ${percent(plain.falseAlarms.high)}). Its advice on running products is not tested yet.`,
 };
 export const statusFor = ({ name }) => ({
-  measured: name === 'verify',
-  tag: name === 'verify' ? 'Review question tested' : 'Not tested yet',
-  text: known[name] ?? 'Not tested yet. It’s advice, and you can judge it for yourself.',
+  measured: Object.hasOwn(measured, name),
+  tag: measured[name]?.tag ?? 'Not tested yet',
+  text: measured[name]?.text ?? untested[name] ?? 'Not tested yet. It’s advice, and you can judge it for yourself.',
 });
