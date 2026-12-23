@@ -123,10 +123,10 @@
     },
     {
       "name": "system1-decisions",
-      "description": "Classify, route or screen evidence with calibrated System 1 probabilities. Keep decisions in code and escalate uncertainty.",
+      "description": "Classify, route or screen evidence with calibrated System 1 probabilities. Audit an app for random picks, word lists and cutoffs that should be a model’s judgment.",
       "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "f40b23f540c4e3e0020770687bbc1506880779f766f6bad8580b3c4dbd7b96d1",
-      "bytes": 812,
+      "sha256": "c9e91d5afd005be68f359c2b58a216a3705ac100ab0d241da0e1d1fe20d10dbc",
+      "bytes": 933,
       "category": "method"
     },
     {

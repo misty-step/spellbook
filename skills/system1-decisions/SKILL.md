@@ -1,6 +1,6 @@
 ---
 name: system1-decisions
-description: "Classify, route or screen evidence with calibrated System 1 probabilities. Keep decisions in code and escalate uncertainty."
+description: "Classify, route or screen evidence with calibrated System 1 probabilities. Audit an app for random picks, word lists and cutoffs that should be a model’s judgment."
 category: method
 ---
 
@@ -12,4 +12,4 @@ Start with `google/gemini-decision-2` for text and screenshots. Ask one yes/no q
 
 [Calibrate](../eval-engineering/SKILL.md) pass and fail thresholds on real labeled cases for each model and task. Escalate the middle to a capable agent or human. Escalate or fail on missing answers, malformed results and errors. Check whether decisions improve as cost and latency fall.
 
-[Decision CLI and API](references/api.md)
+[Decision CLI and API](references/api.md) · [Audit an app for rules that should be judgments](references/rule-audit.md)

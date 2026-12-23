@@ -34,7 +34,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | --- | --- |
   | `misty` | Product intent, first-principles redesign, cleanup and simplification |
   | `overmind` | Write a product intent in plain words, start one run, steer it and check the result |
-  | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation |
+  | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation, and an audit for rules that should be judgments |
   | `research` | Prior art, primary evidence and decisive experiments |
   | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
