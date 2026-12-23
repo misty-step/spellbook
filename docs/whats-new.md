@@ -2,7 +2,11 @@
 
 Spellbook is version 0: useful now, still changing. The newest changes come first. Your installed copy changes only when you update it.
 
-## New since 0.7.6
+## New since 0.7.7
+
+**Find the rules that should be judgments.** Apps fill up with random picks, word lists and cutoffs that decide what something means. One of ours ended a line of a prayer after “St.”. System 1 decisions now has [an audit for them](../skills/system1-decisions/references/rule-audit.md): find each one on a real case, let someone else try to disprove it, then move the judgment to a model and keep the guarantee in code. In its first run, 50 of 68 finds held up, and about half of those needed only a plain fix.
+
+## 0.7.7
 
 **Agents test on a separate machine, never on yours.** Verify now sends all testing, and anything that drives a browser or a desktop, to an isolated [Boat](https://docs.boat.dev) box made for the job. Anywhere else, the agent stops, unless you’ve expressly allowed it for that one task. The ten other skills that open a browser or a desktop app say the same.
 
