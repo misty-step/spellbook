@@ -1,6 +1,6 @@
 ---
 name: overmind
-description: "Write a product intent, then launch, steer, verify or recover the Overmind run that builds it. Follow one request from intent through live proof."
+description: "Write a product intent, then launch, steer or recover its Overmind job through live proof. Not for: design concepts or standalone verification."
 category: method
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: animation-direction
-description: "Direct an animated scene, from dialogue timing and character acting to action choreography, continuity and motion tests."
+description: "Direct an animated scene through character acting, dialogue timing, action choreography and motion tests. Not for: reviewing rendered animation or UI motion."
 metadata:
   category: design
 ---

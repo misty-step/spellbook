@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Learn taste from logs with 100 commandments. Review a session, investigate recurring mistakes or redesign the repository as a commercial kitchen for agents."
+description: "Review agent session logs to learn taste, diagnose recurring mistakes and improve repository ergonomics. Not for: production refactoring or status briefings."
 category: reflection
 ---
 

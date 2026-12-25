@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance."
+description: "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references."
 metadata:
   category: design
 ---

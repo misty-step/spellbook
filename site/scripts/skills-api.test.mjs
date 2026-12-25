@@ -67,3 +67,9 @@ test('/api/skills honors scope, status, HEAD, and 405 Method Not Allowed', async
   assert.equal(post.status, 405);
   assert.equal(post.headers.get('allow'), 'GET, HEAD');
 });
+
+test('/api/skills keeps exclusions visible without matching them as triggers', async () => {
+  const { results } = await call('?scope=core&q=switchable').json();
+  assert.deepEqual(results.map(skill => skill.name), ['design-exploration']);
+  assert.match(results[0].description, /Not for:/);
+});

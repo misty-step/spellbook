@@ -1,6 +1,6 @@
 ---
 name: system1-decisions
-description: "Classify, route or screen evidence with calibrated System 1 probabilities. Audit an app for random picks, word lists and cutoffs that should be a model’s judgment."
+description: "Classify or route evidence with calibrated System 1 probabilities. Audit apps for random picks, word lists and cutoffs that need judgment. Not for: offline model benchmarks."
 category: method
 ---
 

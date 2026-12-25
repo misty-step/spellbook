@@ -1,6 +1,6 @@
 ---
 name: video-craft
-description: "Make a product launch film, teaser or paid video ad. Write the spoken hook, lock the voice and beat grid, choreograph real product proof in Remotion and gate release on blind audio-and-video review."
+description: "Make a product launch film, teaser or paid video ad in Remotion, from spoken hook through blind review. Not for: character animation or still imagery."
 category: design
 ---
 

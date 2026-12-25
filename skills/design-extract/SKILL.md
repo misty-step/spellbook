@@ -1,6 +1,6 @@
 ---
 name: design-extract
-description: "Collect aesthetic references shared as inspiration, or extract the visual system behind an image, URL or video and test what transfers."
+description: "Save aesthetic references or extract the visual system behind a screenshot, URL or video. Test what transfers. Not for: building prototypes or polishing an interface."
 category: design
 ---
 

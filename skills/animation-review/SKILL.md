@@ -1,6 +1,6 @@
 ---
 name: animation-review
-description: "Review animation for acting, lip sync, playback cadence, action clarity, contact, continuity and edit decisions."
+description: "Review rendered animation for acting, lip sync, playback cadence, contact and continuity. Not for: directing new scenes or testing UI motion."
 metadata:
   category: verification
 ---
