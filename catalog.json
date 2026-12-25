@@ -45,8 +45,8 @@
       "name": "eval-engineering",
       "description": "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "560efff05add3537e676471d57107fd11d80d0ce0c35a148078967404ed6b336",
-      "bytes": 1649,
+      "sha256": "7bbc0bfcf95973796afd8f02b73bac6a83b663ff6e8beb814bc4b9fbba3fad1e",
+      "bytes": 1657,
       "category": "verification"
     },
     {
@@ -83,10 +83,10 @@
     },
     {
       "name": "present",
-      "description": "Make the result clear to its reader. Use for decisions, handoffs, visual comparisons, interactive briefings and project maps.",
+      "description": "Show, don’t tell: pick the fastest medium for the reader, catch a human up after a long or multi-variant run, and draw trace-backed route maps or project maps.",
       "path": "skills/present/SKILL.md",
-      "sha256": "fb2947de72f2d6859fa469c7fd69ed6a7607e734cac115ad12f7c7e105a4dda4",
-      "bytes": 1381,
+      "sha256": "9088f1d1671a746e92fd3927913a0c9b7602b5d04920a34b6722c02bf0c51a71",
+      "bytes": 2528,
       "category": "communication"
     },
     {
@@ -133,8 +133,8 @@
       "name": "verify",
       "description": "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "62a8e02100c8d482e63d419e94bd50e1eef29b84b7f1900f2f243a002fda3564",
-      "bytes": 4915,
+      "sha256": "564c2f685da60d09ef6343683aad86e253f84feacbae64faad1c983c9b10420f",
+      "bytes": 4883,
       "category": "verification"
     },
     {
