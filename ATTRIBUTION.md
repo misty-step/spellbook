@@ -28,6 +28,8 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Measures that become targets stop measuring (`docs/verification-philosophy.md`) | Charles Goodhart |
 | UI Design Vocabulary taxonomy (`skills/design/references/vocabulary.md`), restated in our words | Chris Ashby (`@chris_bgp`) |
 | [Semantic spacing](skills/design/references/polish.md) and nested surfaces, [thumbnail and skin-swap critiques](skills/design/references/anti-slop.md) | Michael Barsky (Rogo) and [Tone UI](https://tonenote.chendahuang.com/packs/tone/SKILL.md), adapted |
+| Goal-oriented subagent briefs (`prompting-models`: Goal, Finish Line, Unique Context; constraint scope/reason/exception; delete stale cautions) | Josh (`@jjpcodes`) |
+| Non-overlapping UI craft behaviors (URL-synced tabs/filters, zero font-weight shift on active/selected states, full-row click cue, single focal element per viewport) | `@gwevans6` |
 
 ## Original prompts and sources
 

@@ -1,7 +1,5 @@
 # Council
 
-What would a brilliant dissenter see that we’ve missed?
+What would a brilliant dissenter see?
 
-Give independent thinkers the same goal, constraints, evidence and way to test success. Let each reason from scratch. Find the disagreement that changes the decision and settle it against reality. Own the choice.
-
-Bring the result back to the original participants to check what survived. [Independent end-user proof](../../verify/SKILL.md) still applies.
+Brief each independent thinker with only **Goal**, **Finish Line**, and **Unique Context** — never a step-by-step itinerary. Give any constraint its scope, reason and exception, and delete stale cautions. Let each reason from scratch, settle the decisive disagreement against reality, recheck what survived, and keep [independent end-user proof](../../verify/SKILL.md).
