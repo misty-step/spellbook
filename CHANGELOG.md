@@ -1,3 +1,9 @@
+# [0.7.8](https://github.com/misty-step/spellbook/compare/v0.7.7...v0.7.8) (2026-12-25)
+<!-- landmark:protected-release previous=v0.7.7 source=59c694e603c3fdd417e44bbcd81a2787eff30a5b572c94ed92dab55ef14f3294 -->
+
+### Features
+
+* **system1-decisions:** audit apps for rules that should be judgments (#848) ([bc2e091](https://github.com/misty-step/spellbook/commit/bc2e091230c0d7c1672294f7d3084d76fecf62b2))
 # [0.7.7](https://github.com/misty-step/spellbook/compare/v0.7.6...v0.7.7) (2026-12-22)
 <!-- landmark:protected-release previous=v0.7.6 source=e46684bb414ec46f66b30fe54e3b5a3e60ea223ed4f26c0ed20b8a8f344917c8 -->
 
