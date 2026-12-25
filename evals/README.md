@@ -35,6 +35,21 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 - **Untested guidance.** On 22 December 2026 the owner decided to keep the 17 skills without a result, the two safeguards and Verify’s other advice, clearly marked “not tested”, so nobody loses a skill they use while testing catches up.
 - **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
 
+## Skill routing
+
+Run `node --test evals/skill-triggers.test.mjs` or `./scripts/check fast`. Each row in
+`skill-triggers.json` gives the expected skill (`null` means abstain), a prompt and
+optionally a competing skill whose `Not for:` clause must match. Add a positive
+and a near miss whenever a skill joins the catalog.
+
+The first 114 cases adapt the Wave 6 corpus to the 18 core skills, omitting six
+prompts for a separate skill. The rest probe exclusions and everyday requests.
+These are regression cases, no longer a blind holdout. The test scores live
+frontmatter with Wave 6 word and phrase weights. It requires two distinct matches
+unless a slash command invokes the skill. Manual skills require that command. A wrong winner,
+miss, false activation or close tie fails the run. Only a live agent trial can
+measure actual invocations.
+
 ## Run it
 
 ```sh

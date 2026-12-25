@@ -407,3 +407,10 @@ test('CLI list, search, and registry commands cleanly surface core and project s
   assert.equal(repoSearch.results[0].name, 'parlor');
   assert.equal(repoSearch.results[0].source_ref, 'misty-step/parlor@skills/parlor/SKILL.md');
 });
+
+test('search never treats an exclusion as a trigger', () => {
+  const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
+  const { results } = searchUnifiedSkills(REPO, catalog, 'switchable', { scope: 'core' });
+  assert.deepEqual(results.map(skill => skill.name), ['design-exploration']);
+  assert.match(results[0].description, /Not for:/);
+});

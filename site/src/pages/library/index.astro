@@ -20,7 +20,7 @@ const projectSkills = [...(projectRegistry.skills ?? [])].sort((a, b) => (
 const totalEntries = documents.length + projectSkills.length;
 
 const searchable = ({ title, skill }) => [
-  title, skill?.name, skill?.description,
+  title, skill?.name, skill?.description?.split('Not for:', 1)[0],
   ...(skill?.references ?? []).flatMap(({ id }) => graph.byId.get(id).headings.map(({ label }) => label)),
 ].join(' ').toLowerCase();
 

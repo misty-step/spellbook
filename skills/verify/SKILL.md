@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "Independently test a running change, review interaction stability or security, and give a PASS or FAIL with evidence. Follow a release into production."
+description: "Independently test a running build or security patch through deployment to live production. Report PASS or FAIL with evidence. Not for: model benchmarks, assumption checks or animation critique."
 category: verification
 ---
 

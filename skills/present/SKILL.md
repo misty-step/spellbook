@@ -1,6 +1,6 @@
 ---
 name: present
-description: "Show, don’t tell: pick the fastest medium for the reader, catch a human up after a long or multi-variant run, and draw trace-backed route maps or project maps."
+description: "Catch a reader up with a scannable visual briefing, trace-backed route map or project diagram. Not for: exploring design variants or investigating recurring mistakes."
 category: communication
 ---
 

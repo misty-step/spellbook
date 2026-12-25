@@ -1,6 +1,6 @@
 ---
 name: eval-engineering
-description: "Build an evaluation that catches real failures. Calibrate a judge or measure whether a model, skill or harness improves outcomes."
+description: "Build an offline evaluation suite, run a paired model or skill bake-off, or calibrate a judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification."
 category: verification
 ---
 

@@ -453,7 +453,8 @@ function scoreEntry(entry, rawQuery, tokens) {
   const repoShort = repo.includes('/') ? repo.split('/')[1] : repo;
   const sourceRef = (entry.source_ref ?? '').toLowerCase();
   const category = (entry.category ?? '').toLowerCase();
-  const description = (entry.description ?? '').toLowerCase();
+  // Keep exclusions visible in results without indexing them as triggers.
+  const description = (entry.description ?? '').split('Not for:', 1)[0].toLowerCase();
   const when = (entry.when_to_mount ?? '').toLowerCase();
   const haystack = [name, repo, sourceRef, category, description, when].join(' ');
 

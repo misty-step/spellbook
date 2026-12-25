@@ -1,6 +1,6 @@
 ---
 name: sci-fi-capabilities-codex
-description: "Explore radical new capabilities when an old limit on cost, speed or quality falls away. Check what is possible now."
+description: "Explore radical capabilities unlocked when a cost, speed or quality limit disappears. Test what’s possible now. Not for: choosing between existing libraries."
 category: research
 ---
 

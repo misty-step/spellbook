@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Choose an architecture, dependency or direction. Test the assumption that would change the decision against primary sources and real use."
+description: "Compare dependencies or architectures. Verify the key assumption against primary docs and real limits on memory or API usage. Not for: model benchmarks or release verification."
 category: research
 ---
 

@@ -381,6 +381,7 @@ async function runFast(root: string, args: string[]): Promise<number> {
 		["node", "--test", "bin/workstation-tools.test.mjs"],
 		["node", "--test", "scripts/compose.test.mjs"],
 		["node", "--test", "scripts/project-skills.test.mjs"],
+		["node", "--test", "evals/skill-triggers.test.mjs"],
 		["node", "scripts/compose.mjs", "catalog", "--check"],
 		["node", "scripts/compose.mjs", "registry", "--check"],
 		...SHELL_SCRIPTS.map((script) => ["sh", "-n", script]),

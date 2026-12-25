@@ -1,6 +1,6 @@
 ---
 name: i-have-adhd
-description: "Use only on request for ADHD-friendly responses. Keep the full ambition and make the next action obvious."
+description: "Give ADHD-friendly responses only on explicit request. Keep the full ambition and clarify the next action. Not for: brevity alone."
 disable-model-invocation: true
 license: MIT
 metadata:

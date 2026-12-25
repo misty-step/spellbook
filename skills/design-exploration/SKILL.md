@@ -1,6 +1,6 @@
 ---
 name: design-exploration
-description: "Explore a real design choice through 5–8 distinct working directions in a live, navigable Exploratory Playground."
+description: "Compare 5–8 interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references."
 metadata:
   category: design
 ---
