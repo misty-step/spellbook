@@ -10,7 +10,7 @@ Overmind turns one written intent into one run: a lead agent builds it, a fresh 
 
 ## Write the intent
 
-Save it as `intent/<slug>.md`. Tell the story of a person getting something they want. The builder chooses how.
+Save `intent/<slug>.md` as a person getting what they want. The builder chooses how.
 
 ```md
 # Pick up where I left off
@@ -21,56 +21,45 @@ Reading should feel like opening a paper book at the ribbon.
 
 ## What Dana can do
 - Open any book on any device at the last line they read.
-- Keep reading through a tunnel. The place is right when the signal returns.
-- Go back to the earlier place after jumping ahead by accident.
+- Keep reading through a tunnel; the place is right when signal returns.
+- Return to the earlier place after jumping ahead by accident.
 
 ## What must stay true
 - Notes and highlights stay private to Dana.
-- The page keeps its cream paper, its serif type and the word “ribbon”.
+- Cream paper, serif type and the word “ribbon” stay.
 
 ## How we’ll know
-- A stranger closes a book on a phone, opens it on a laptop and lands on the same line.
-- They do it again offline and lose nothing.
+- A stranger closes a book on a phone, opens it on a laptop and lands on the same line, including offline.
 
 ## Assumed until you say otherwise
-- A place is kept for as long as the book is in the library.
+- A place is kept while the book stays in the library.
 ```
 
-- **Why** names one person, their moment and how it should feel.
-- **What they can do** lists claims that person could check by using the product.
-- **What must stay true** holds business rules, promises to existing users and exact brand choices: names, words, colors, type, art.
-- **How we’ll know** describes what a stranger does and sees.
-
-Then read each line as that person. Would they notice if it were false? Turn a technical request into the reason behind it:
+Read every line as Dana — would they notice if it were false? **Why** names person, moment and feel; **What they can do** lists user-checkable claims; **What must stay true** holds business rules, existing promises and brand choices; **How we’ll know** describes what a stranger does and sees. Turn technical requests into human outcomes:
 
 | Asked for | Write |
 | --- | --- |
 | Cache search in Redis | Repeating a search feels instant |
-| Add a retry queue | A message sent offline arrives once, after the signal returns |
-| Use OAuth with roles | Only the people Dana invites can open the book |
+| Add a retry queue | An offline message arrives once when signal returns |
+| Use OAuth with roles | Only people Dana invites can open the book |
 
-Give a number when the person feels it: “ready within a second”, “free for the first three books”. A tool the owner merely mentions is a suggestion: keep its reason and leave out its name. Keep the name only when they say why it can’t change, like a contract already paid for, and give it one line under **What must stay true**. When a decision is missing, choose and list it as an assumption. In your reply, name any tools you left out and ask what only the owner can answer. Finish when someone could rebuild the experience on a different stack and Dana would feel at home.
-
-Brand promises belong in the intent. Layout and other visual decisions go in `DESIGN.md`. Give each product its own identity.
+Give felt numbers (“ready within a second”, “free for three books”). Treat a mentioned tool as a suggestion — keep its reason, drop its name unless locked by contract (one line under **What must stay true**). List missing decisions as assumptions, name omitted tools in your reply, and ask only what the owner must answer. Finish when someone could rebuild on another stack and Dana feels at home. Put layout and visual choices in `DESIGN.md`.
 
 ## Run it
 
-[Check the project and its existing runs](references/api.md) first. Follow a delivery already under way. For advice or status, report what you found.
-
-Choose the automation: `intent-changed` builds, `reality-drift` repairs a gap between the product and its intent, `simulacra` sends a simulated user on a read-only walkthrough. Keep the receipt and link `/#runs/<id>`.
+[Check existing runs](references/api.md) first; follow active work or report status. Launch `intent-changed` (build), `reality-drift` (repair intent gap) or `simulacra` (read-only walkthrough), keeping the receipt and `/#runs/<id>`.
 
 ## Lead it
 
-Build in the first sandbox. Use native subagents for parallel work. Share live previews, and keep moving while an owner decision is open.
+Build in the first sandbox, share live previews and keep moving while owner choices are open.
 
-- **Look outward and inward.** Reuse prior art and sibling packages before building a primitive. Keep internal packages on their latest default branch. Prefer Go for services and CLIs, TypeScript for web and edge.
-- **Real intelligence, never fake AI.** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../system1-decisions/SKILL.md) or frontier reasoning. Report a missing engine. Reviewers treat fake intelligence as a blocker.
+- **Goal-oriented subagent briefs.** Use native subagents for parallel work, giving each only **Goal**, **Finish Line**, and **Unique Context** — never step-by-step micromanagement itineraries. Every constraint must state its **scope, reason, and exception**; delete stale cautions as code and tooling evolve.
+- **Look outward and inward.** Reuse prior art and sibling packages on their latest default branch before building primitives. Prefer Go for services and CLIs, TypeScript for web and edge.
+- **Real intelligence, never fake AI.** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../system1-decisions/SKILL.md) or frontier reasoning. Report missing engines; reviewers treat fake intelligence as a blocker.
 - **Open design choices** go to the owner as a live [Exploratory Playground](../design-exploration/SKILL.md).
 
 ## Prove it and ship
 
-[Review each changed candidate](../verify/SKILL.md) independently.
+[Review each changed candidate](../verify/SKILL.md) independently. Drive any browser or desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
 
-Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
-
-Deploy production from the default branch; feature branches get previews. Once release is authorized and no blocker remains, ship, then dispatch the small fixes. Tag a semantic version with plain-language notes. Show the live revision, the evidence and the gaps.
+Deploy production from the default branch; feature branches get previews. Once authorized with no blockers, ship, then dispatch small fixes. Tag a semantic version with plain-language notes and show live revision, evidence and gaps.

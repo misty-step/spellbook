@@ -21,8 +21,8 @@
       "name": "design",
       "description": "Design, build or critique a distinctive interface. Use for AI for UI prompts, polish, motion, keyboard access, layout shifts and first-load performance.",
       "path": "skills/design/SKILL.md",
-      "sha256": "60982897f680fa749750cb98114be5ae1396b2aaa588fab23f483b5ab2a34a55",
-      "bytes": 3486,
+      "sha256": "45ac86cba3c4c2f714a4da2ec94932c325d73615a7e4e96ad1acdfe021765f6c",
+      "bytes": 3428,
       "category": "design"
     },
     {
@@ -61,8 +61,8 @@
       "name": "misty",
       "description": "Rethink a product from first principles, simplify its architecture or clean up a codebase while preserving what users rely on.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "eafeb18d0412778f24f8a648a66a1fc04f8cde59618fdfa2380ab133b0e04523",
-      "bytes": 1361,
+      "sha256": "2ef474872c78b758bd5aa78e1a7e0def4d6cb5bec7742baf2997b1d86ee883f0",
+      "bytes": 1623,
       "category": "method"
     },
     {
@@ -77,8 +77,8 @@
       "name": "overmind",
       "description": "Write a product intent, then launch, steer, verify or recover the Overmind run that builds it. Follow one request from intent through live proof.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "db0e1e7cfc4f24c939e1adbe207e854170e4927ada88b3166fc2e47d1889dfdb",
-      "bytes": 4465,
+      "sha256": "b030bb989c1c18b83277a8d551a373643a1a29129d3828aa027a7450d6b8d032",
+      "bytes": 4055,
       "category": "method"
     },
     {

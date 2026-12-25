@@ -8,12 +8,12 @@ category: method
 
 If we started over today, what could disappear while the product got better?
 
-Recover the [promise](references/define-product.md) from the user’s words and the working product. Find the decision that makes everything else complicated. Try removing it on the hardest real example.
+Recover the [promise](references/define-product.md) from user words and working behavior. Find the decision complicating everything else, try removing it on the hardest real case, and give each fact one owner (derive a cart total from its lines and drop sync rules).
 
-Give each fact one owner. A cart can derive its total from its lines; it can drop a stored total and every rule that keeps it in sync. [Replay the journey](../verify/SKILL.md) before and after, including recovery from a mistake. Keep the simpler version when the whole promise holds.
+Once code works, run a subtract-and-inline pass in order: (1) inline single-use functions, (2) replace internal redundant defensive checks with plain assertions while keeping strict validation at external untrusted boundaries, (3) flatten nesting via inverted guards and early returns, (4) co-optimize multi-caller functions with callers, and (5) format last. Ban production test-only shims and banner-comment bloat.
 
-Take screenshots, and drive any browser or desktop, [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+[Replay the journey](../verify/SKILL.md) before and after, including recovery from mistakes; keep the simpler version when the whole promise holds. Drive any browser or desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
 
-When the same engineering, operational or go-to-market friction recurs across projects, ask whether reusable software or a standalone product belongs there instead of more local glue.
+When friction recurs across projects, ask whether reusable software or a standalone product belongs there instead of local glue.
 
 [Master prompt](references/be-delusional.md) · [Codebase cleanup](references/cleanup.md) · [Simplification](references/simplify.md) · [Council](references/council.md)
