@@ -47,7 +47,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `verify` | Independent proof, a measured review question, interaction stability, release watch and security review |
   | `eval-engineering` | Evals, paired experiments, harness experiments |
   | `reflect` | Session retros, recurring failures, repository feedback and taste from history |
-  | `present` | Reader-first handoffs and project anatomy snapshots |
+  | `present` | Show, don’t tell: medium selection, 5-question catch-ups, trace route maps and project anatomy |
   | `socratic-tutor` | Teaching to mastery on request |
   | `i-have-adhd` | Output shaped for ADHD readers (manual only) |
 

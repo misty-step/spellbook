@@ -8,23 +8,23 @@ category: verification
 
 Would this score reward a result the user would hate?
 
-Calibrate on real wins and failures. Predict tries to success, count every attempt and investigate surprises. Ban shortcuts explicitly: reject hard-coded answers, skipped steps and grader edits.
+Calibrate on real wins and failures. State expected tries upfront and count every attempt so silent retries never hide flakes. Ban cheat modes: reject weakened assertions, mocked-away paths, hard-coded answers, skipped steps, grader edits, and visual passes from DOM geometry alone (inspect rendered pixels for tofu glyphs or clipped mobile tabs).
 
-Give a canonical example to copy for form. Score outcomes against an independent reference. Inject a plausible bug into a working control: the same grader must pass the original, fail on that bug and pass again when restored.
+Grade against the canonical target artifact or contract — never a paraphrased proxy — with a canonical copy-target for form. Before keeping a regression check or grader, run a bug-injection self-test: prove it fails on unfixed or mutated code, then passes once restored.
 
 ## Before you trust a checker
 
-Plant realistic faults in finished work, and give it good work too. Include a correct answer that works differently and a near miss that looks right. Then report four things together:
+Feed realistic faults and good work — including an alternate valid fix and a plausible near miss — and report four numbers:
 
-- how many faults it missed
-- how much good work it rejected
-- how many tries that covers
-- the worst rate that still fits (95% interval, upper end)
+- faults missed
+- good work rejected
+- tries covered
+- worst rate that fits (95% upper bound)
 
-Zero misses in 12 tries can still mean one in four. Never write “0% failure”. A checker without these numbers is an opinion. Spellbook’s own tasks and runner are in its repository under `evals/`, ready to copy.
+0/12 misses can still be 1 in 4; never write “0% failure”. Without these numbers, a checker is an opinion. Copy the tasks and runner in `evals/`.
 
 ## Compare
 
-Compare subjective judgments blind against held-out human decisions. For code review, [measure recall and noise on past PRs](references/review-replay.md).
+Judge subjective scores blind against held-out human calls; for code review, [measure recall and noise on past PRs](references/review-replay.md).
 
-[Run a fair comparison](references/experiment-designer.md). Track cost and time. [Test prompt framing](references/harness-experiments.md) and delete instructions when agents do as well without them.
+[Run a fair comparison](references/experiment-designer.md). Track cost and time. [Test prompt framing](references/harness-experiments.md) and delete instructions that don’t earn their keep.
