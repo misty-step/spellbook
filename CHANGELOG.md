@@ -1,3 +1,8 @@
+# [0.7.9](https://github.com/misty-step/spellbook/compare/v0.7.8...v0.7.9) (2026-12-26)
+
+### Features
+
+* **present:** open with impetus/stakes, 5-step linear flow & project-native design (-25 words) (#853) ([ef0eef1](https://github.com/misty-step/spellbook/commit/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d))
 # [0.7.8](https://github.com/misty-step/spellbook/compare/v0.7.7...v0.7.8) (2026-12-25)
 <!-- landmark:protected-release previous=v0.7.7 source=59c694e603c3fdd417e44bbcd81a2787eff30a5b572c94ed92dab55ef14f3294 -->
 
