@@ -3,16 +3,14 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { playwrightEntries } from './resolve-playwright.mjs';
 
 const viewport = { width: 390, height: 844 };
 const usage = 'Usage: node scripts/check-mobile-fold.mjs [--json] report.html [more.html ...]';
 
 async function launch() {
   const require = createRequire(import.meta.url);
-  for (const name of ['playwright', 'playwright-core']) {
-    let entry;
-    try { entry = require.resolve(name, { paths: [import.meta.dirname, process.cwd()] }); }
-    catch { continue; }
+  for (const entry of playwrightEntries()) {
     const { chromium } = require(entry);
     const executablePath = process.env.CHROME_PATH ||
       ['/usr/bin/google-chrome', '/usr/bin/chromium', chromium.executablePath()].find(existsSync);
