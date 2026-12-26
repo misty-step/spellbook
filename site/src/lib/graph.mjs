@@ -48,7 +48,6 @@ export const publicTools = [
   ...TOOL_SCRIPTS.map((tool) => tool.path),
   'DESIGN.md',
   'scripts/compose.mjs',
-  'scripts/check-mobile-fold.mjs',
   'scripts/project-skills.mjs',
   'skills/design/scripts/audit.mjs',
   'skills/design/scripts/references.mjs',

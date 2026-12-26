@@ -6,19 +6,9 @@ category: communication
 
 # Present
 
-Assume no prior context. Name the thing and its purpose in plain English before using shorthand. Can a newcomer tell what happened and why it matters from the first screen alone?
+Assume no prior context. Name the thing and its purpose in plain English before using shorthand.
 
-## 390×844 above-the-fold contract
-
-Every report must tell a newcomer **what happened, why it matters and what comes next** without scrolling.
-
-- At most **one compact status line** across the whole opening, e.g. `FYI` or `DECISION`. Never stack pills or repeat the status in the masthead.
-- Make the headline the plain-English answer or recommendation in **9 words or fewer**. Replace “Overmind 10x Wins & Adversarial Slop Audit” with “Cut 6,300 dead lines & fix 5 waits”.
-- Keep the lede to **2 plain sentences and 220 characters at most**. Explain the stakes and next step. Distinguish estimates from results.
-- Start the first concrete visual or three plain-English takeaways **before y = 520 CSS pixels**. Show all three points on that screen. A logo, section heading or empty container doesn't count.
-- Keep file and repository paths, job IDs, commit SHAs, SQL, raw event or trace counts, methodology and deep evidence **below y = 844** or inside closed `<details>`. Keep the visible summary plain too.
-
-On a [Boat box](../verify/SKILL.md#only-on-a-boat-box), run `node scripts/check-mobile-fold.mjs report.html` from Spellbook with Playwright and Chrome. Use a device-width viewport, `h1`, a short paragraph and a real chart, image, table or three-item `ol`/`ul`. For custom layouts mark the status with `data-status`, the visual itself with `data-visual` or the three items’ parent with `data-takeaways`. Fix failures, then read the rendered phone screen. The [checker](../../scripts/check-mobile-fold.mjs) measures layout and flags common technical text. Judge clarity and relevance yourself.
+Look at the report on a phone with fresh eyes. Before you scroll, you should be able to tell what happened and why it matters, with technical details tucked below.
 
 ## Give the evidence a reading order
 
