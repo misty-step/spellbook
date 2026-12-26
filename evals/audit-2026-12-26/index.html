@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spellbook · The 18-skill audit</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body id="top">
+<header>
+<div class="brand"><svg viewBox="0 0 84.785 60" fill="currentColor" aria-hidden="true"><path d="M23.094 0H55.094L32 40H0Z"/><path opacity=".66" d="M52.785 20H84.785L61.691 60H29.691Z"/></svg>spellbook</div>
+<nav aria-label="Report"><a href="#audit">18 skills</a><a href="#proof">Evidence</a><a href="#plan">V2 plan</a><a href="#trial">Trial</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="label">Skill audit &nbsp; / &nbsp; 26 Dec 2026</div>
+<h1>Three skills account for <span>70% of use.</span></h1>
+<p>In 704 archived Overmind runs, agents called Verify, Design and Overmind 191 times. I found no reliable evidence that any complete guide improved outcomes over the same task without it.</p>
+</div>
+<figure>
+<svg viewBox="0 0 520 374" role="img" aria-labelledby="bookTitle bookDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="bookTitle">Invocations by skill</title><desc id="bookDesc">The thickness of each volume shows use. Verify 82, Design 61, Overmind 48, the remaining fifteen combined 81.</desc>
+<defs><pattern id="paper" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="3" fill="#fafbff"/><path d="M0 1H4" stroke="#adbfda" stroke-width=".75"/></pattern>
+<linearGradient id="spine"><stop stop-color="#000" stop-opacity=".16"/><stop offset=".025" stop-color="#fff" stop-opacity=".13"/><stop offset=".065" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".13"/></linearGradient>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V5" stroke="white" opacity=".25" stroke-width="1.5"/></pattern></defs>
+<path d="M23 347H416L507 296L122 293Z" fill="#203c74" opacity=".13"/><g transform="translate(22 258)">
+ <path d="M4 0L82 -38H458L380 0Z" fill="#354459"/><path d="M4 0L82 -38H458L380 0Z" fill="url(#hatch)"/>
+ <path d="M378 0L458 -38V-33L452 -30V41L458 38V43L378 81Z" fill="#354459"/>
+ <path d="M377 6L452 -30V41L377 76Z" fill="url(#paper)"/>
+ <rect width="383" height="81" rx="5" fill="#354459"/><rect width="383" height="81" rx="5" fill="url(#spine)"/>
+ <path d="M19 0V81M25 0V81M292 0V81M298 0V81" stroke="#fff" stroke-opacity=".62"/>
+ <g fill="#fff"><text x="50" y="51.5" font-family="Instrument,serif" font-size="35">Other 15</text><text x="340" y="49.5" font-family="Mono,monospace" text-anchor="middle" font-size="26">81</text></g></g><g transform="translate(35 202)">
+ <path d="M4 0L82 -38H458L380 0Z" fill="#103a9a"/><path d="M4 0L82 -38H458L380 0Z" fill="url(#hatch)"/>
+ <path d="M378 0L458 -38V-33L452 -30V8L458 5V10L378 48Z" fill="#103a9a"/>
+ <path d="M377 6L452 -30V8L377 43Z" fill="url(#paper)"/>
+ <rect width="383" height="48" rx="5" fill="#103a9a"/><rect width="383" height="48" rx="5" fill="url(#spine)"/>
+ <path d="M19 0V48M25 0V48M292 0V48M298 0V48" stroke="#fff" stroke-opacity=".62"/>
+ <g fill="#fff"><text x="50" y="35.0" font-family="Instrument,serif" font-size="35">Overmind</text><text x="340" y="33.0" font-family="Mono,monospace" text-anchor="middle" font-size="26">48</text></g></g><g transform="translate(16 132)">
+ <path d="M4 0L82 -38H458L380 0Z" fill="#055bdd"/><path d="M4 0L82 -38H458L380 0Z" fill="url(#hatch)"/>
+ <path d="M378 0L458 -38V-33L452 -30V21L458 18V23L378 61Z" fill="#055bdd"/>
+ <path d="M377 6L452 -30V21L377 56Z" fill="url(#paper)"/>
+ <rect width="383" height="61" rx="5" fill="#055bdd"/><rect width="383" height="61" rx="5" fill="url(#spine)"/>
+ <path d="M19 0V61M25 0V61M292 0V61M298 0V61" stroke="#fff" stroke-opacity=".62"/>
+ <g fill="#fff"><text x="50" y="41.5" font-family="Instrument,serif" font-size="35">Design</text><text x="340" y="39.5" font-family="Mono,monospace" text-anchor="middle" font-size="26">61</text></g></g><g transform="translate(29 41)">
+ <path d="M4 0L82 -38H458L380 0Z" fill="#066afc"/><path d="M4 0L82 -38H458L380 0Z" fill="url(#hatch)"/>
+ <path d="M378 0L458 -38V-33L452 -30V42L458 39V44L378 82Z" fill="#066afc"/>
+ <path d="M377 6L452 -30V42L377 77Z" fill="url(#paper)"/>
+ <rect width="383" height="82" rx="5" fill="#066afc"/><rect width="383" height="82" rx="5" fill="url(#spine)"/>
+ <path d="M19 0V82M25 0V82M292 0V82M298 0V82" stroke="#fff" stroke-opacity=".62"/>
+ <g fill="#fff"><text x="50" y="52.0" font-family="Instrument,serif" font-size="35">Verify</text><text x="340" y="50.0" font-family="Mono,monospace" text-anchor="middle" font-size="26">82</text></g></g></svg>
+<figcaption>272 recorded skill calls · 10–23 Dec 2026</figcaption>
+</figure>
+</section>
+<div class="recommend">
+<div><div class="label">Recommendation &nbsp; / &nbsp; No changes made</div>
+<p><strong>Build three optional guides for testing, design and briefing.</strong> Move operating instructions into the tools themselves. Retire six prompts, compress seven and rebuild five.</p></div>
+<div><div class="eyebrow">Decision for Phaedrus &nbsp; / &nbsp; Later</div>
+<p><strong>Keep all 18 available for now.</strong> Only Phaedrus can lift the hold on retiring untested skills. My recommendation is to first <a href="#trial">test whether reports help you act</a>.</p></div>
+</div>
+<section id="audit">
+<div class="label">01 &nbsp; / &nbsp; Findings and recommendations</div>
+<div class="heading"><h2>All 18 skills</h2><p>Calls cover 704 archived runs. Reads count visible returns in 840 newer jobs and may miss real use. Open a row for the evidence and proposed cut.</p></div>
+<div class="tools" hidden><div><label for="filter">Show</label><select id="filter"><option value="">All skills</option><option value="Kill">Kill · 6</option><option value="Merge">Merge / slash · 7</option><option value="Rewrite">Rewrite · 5</option></select><span class="count" aria-live="polite"></span></div><button id="expand" type="button">Expand all</button></div>
+<div class="axis grid" aria-hidden="true"><span>Skill</span><span>Calls</span><span>Reads</span><span>Lift evidence</span><span>Drag</span><span>Overlap</span><span>Stale</span><span>Proposal</span></div>
+<details class="skill Rewrite" id="skill-verify">
+<summary class="grid"><span class="name">verify</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>82</span><span class="track"><i style="width:100.00%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Tested part</span><span class="score"><span class="v">Drag</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Overlap</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Stale</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+<span class="decision">Rewrite</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 701 words</dt><dd>The plain question missed 2/32 faults and rejected 6/32 correct fixes. Longer instructions missed the same two. The strict question caught both but rejected eight more good fixes.</dd></dl>
+<p class="meta">162 mounted · 82 invoked · 55 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/verify/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>A reviewer verdict, a live walkthrough, release lineage and a model-specific film critique share one prompt. Common testing advice obscures the special case where two different correct solutions must pass.</dd></dl></div>
+<div><dl><dt>Proposed · Prove</dt><dd>Start cold from the user’s goal. Try the hardest changed promise on the real candidate, then try recovery. Return the failing input or the observed result. Reproduce a rejection independently. Escalate unresolved trust boundaries.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Try alternate fixes and plausible failures on held-out tasks. Track false alarms separately. Preserve independent review even if the wording loses.</dd></dl></div>
+</div></details>
+<details class="skill Rewrite" id="skill-design">
+<summary class="grid"><span class="name">design</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>61</span><span class="track"><i style="width:74.39%"></i></span></span>
+<span><span class="v">Reads</span>10</span><span><span class="v">Lift</span>One pair</span><span class="score"><span class="v">Drag</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Overlap</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Stale</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="decision">Rewrite</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 458 words</dt><dd>Moneyball improved from 37 to 46 out of 50 in one same-model comparison of two prompts. The browser script separately caught 14/24 faults and flagged 0/12 good pages.</dd></dl>
+<p class="meta">66 mounted · 61 invoked · 46 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/design/SKILL.md">Original skill</a> · Steps 68693, 68776, 69629, 125898, 299734, 299784, 319551, 336705, 344768, 356431</p></div>
+<div><dl><dt>Assessment</dt><dd>A six-row spacing scale and 16px padding default compete with the project’s own design. Models already know tab order. They cannot infer which past direction the reader preferred.</dd></dl></div>
+<div><dl><dt>Proposed · Design</dt><dd>Name the user’s first choice. Open one approved reference and the current product. Identify what must survive and what may move. Try the hardest interaction on phone and desktop. Keep the original in the comparison.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Blindly compare the current, short and unaided designs with the same references. Require better task completion or human preference without new access failures.</dd></dl></div>
+</div></details>
+<details class="skill Rewrite" id="skill-overmind">
+<summary class="grid"><span class="name">overmind</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>48</span><span class="track"><i style="width:58.54%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Related only</span><span class="score"><span class="v">Drag</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+<span class="decision">Rewrite</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 620 words</dt><dd>A separate two-file guide helped newcomers handle 60/60 requests versus 50/60 unaided. This file describes intent-changed and run receipts. The current CLI exposes hand-off, jobs and standing orders.</dd></dl>
+<p class="meta">55 mounted · 48 invoked · 35 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/overmind/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>Agents need the local operating contract. A copied API, a Go preference, release advice and a product-writing lesson can drift independently. A different interface does not prove that the older API is down.</dd></dl></div>
+<div><dl><dt>Proposed · Overmind help</dt><dd>Read the effective intent and authority. Find an existing job before starting one. Keep its receipt. Reopen the result as its user. Check uncertain effects before retrying.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Move live examples beside the commands. Test a new operator on interrupted work, duplicated requests and restricted actions. Reject any duplicate side effect.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-design-exploration">
+<summary class="grid"><span class="name">design-exploration</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>21</span><span class="track"><i style="width:25.61%"></i></span></span>
+<span><span class="v">Reads</span>8</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Stale</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 239 words</dt><dd>The guide requires 5–8 directions and a durable HTTPS preview. Three separate jobs returned it alongside Design and Animation Direction. One of those briefs called for four directions.</dd></dl>
+<p class="meta">21 mounted · 21 invoked · 12 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/design-exploration/SKILL.md">Original skill</a> · Steps 68693, 68776, 69629, 111691, 120490, 266526, 301529, 356431</p></div>
+<div><dl><dt>Assessment</dt><dd>A fixed count can reward filling slots. Publishing also depends on the host’s permissions. The transferable idea is to vary the user’s first decision and keep the task constant.</dd></dl></div>
+<div><dl><dt>27 words · 89% cut · Design · compare</dt><dd>Name the unresolved choice. Vary the first action. Match finish and content. Let the reader try the same task in each version. Keep the existing design eligible.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Check whether readers can name a consequential difference before choosing. Honor any explicit count or delivery contract.</dd></dl></div>
+</div></details>
+<details class="skill Rewrite" id="skill-eval-engineering">
+<summary class="grid"><span class="name">eval-engineering</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>20</span><span class="track"><i style="width:24.39%"></i></span></span>
+<span><span class="v">Reads</span>3</span><span><span class="v">Lift</span>Related only</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="decision">Rewrite</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 219 words</dt><dd>The guide already calls for held-out human judgments, alternate correct answers and injected faults. In the rules replay, changing two checks flipped 13 of 16 rescored attempts to passes.</dd></dl>
+<p class="meta">22 mounted · 20 invoked · 17 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/eval-engineering/SKILL.md">Original skill</a> · Steps 180185, 266873, 289326</p></div>
+<div><dl><dt>Assessment</dt><dd>Good advice sits in a file a trial can skip. Verify repeats the warnings. The runner should expose changed rubrics, missed faults and uncalibrated judges by construction.</dd></dl></div>
+<div><dl><dt>Proposed · Evaluation runner</dt><dd>Freeze the case and counterexample. Record every attempt. Reject a grader that misses the planted fault or penalizes the alternate valid answer. Require held-out human labels for subjective claims. Publish both error rates and uncertainty.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Run the old flawed checks through this gate. A human-label-free taste verdict or an undisclosed rescore must fail.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-misty">
+<summary class="grid"><span class="name">misty</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>15</span><span class="track"><i style="width:18.29%"></i></span></span>
+<span><span class="v">Reads</span>1</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Stale</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 191 words</dt><dd>The skill pairs first-principles product thinking with a mandatory five-step refactor. One old comparison reported a faster attempt without it that broke settings.</dd></dl>
+<p class="meta">15 mounted · 15 invoked · 6 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/misty/SKILL.md">Original skill</a> · Steps 125657</p></div>
+<div><dl><dt>Assessment</dt><dd>Inlining every single-use function ignores why a boundary exists. The durable part is the user journey that must survive subtraction. Refactoring mechanics are common model knowledge.</dd></dl></div>
+<div><dl><dt>25 words · 87% cut · Prove · simplify</dt><dd>Name the promise. Remove one source of complexity. Replay the hardest case and recovery before and after. Keep the simpler version only if both hold.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Replay settings recovery and count lost behavior. Preserve the misty command and checker.</dd></dl></div>
+</div></details>
+<details class="skill Kill" id="skill-research">
+<summary class="grid"><span class="name">research</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>14</span><span class="track"><i style="width:17.07%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Overlap</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Kill</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 86 words</dt><dd>The body asks for alternatives, primary sources, internal work and a decisive test. This host already asks agents to search inside and outside before implementing.</dd></dl>
+<p class="meta">15 mounted · 14 invoked · 7 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/research/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>Fourteen invocations warrant a regression sample. The portable prompt adds no private source, reusable fixture or unique method beyond standard research practice.</dd></dl></div>
+<div><dl><dt>Proposed · Delete</dt><dd>Retire the standalone prompt. Keep source access and the host’s research instructions intact.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Reverse if unaided recommendations miss a primary constraint or reuse opportunity more often on past dependency choices.</dd></dl></div>
+</div></details>
+<details class="skill Kill" id="skill-nano-banana-3">
+<summary class="grid"><span class="name">nano-banana-3</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>4</span><span class="track"><i style="width:4.88%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Stale</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+<span class="decision">Kill</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 169 words</dt><dd>All four invoking runs settled. The guide wraps a named CLI with cap, balance and ledger flags. Settlement says nothing about image quality or safe spend.</dd></dl>
+<p class="meta">4 mounted · 4 invoked · 4 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/nano-banana-3/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>The CLI owns the flags and budget checks. Design already covers the reference and crop. A prose copy can fall behind an executable limit.</dd></dl></div>
+<div><dl><dt>Proposed · Delete</dt><dd>Remove the skill entry. Keep the binary, its help, private-reference boundary, approval checks and spend ledger.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Test discoverability with a dry run and a simulated over-cap request. Any lost protection blocks removal.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-video-craft">
+<summary class="grid"><span class="name">video-craft</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>3</span><span class="track"><i style="width:3.66%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 552 words</dt><dd>Three historical invocations, none settled. The guide fixes provider names, a cut rhythm and four model scores of at least 8.5 as the release gate.</dd></dl>
+<p class="meta">3 mounted · 3 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/video-craft/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>A single model can approve a persuasive film that real viewers misunderstand. Preserve the audio-first technique. Leave pricing and version checks with the media tools.</dd></dl></div>
+<div><dl><dt>32 words · 94% cut · Design · film</dt><dd>Record one continuous read. Show the real benefit on the first beat. Sync proof to speech. Watch muted in the delivery crop, then listen at speed. Ask cold viewers what they believe.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Check unaided viewer takeaway, claim accuracy and caption legibility. No model score can authorize release.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-system1-decisions">
+<summary class="grid"><span class="name">system1-decisions</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>3</span><span class="track"><i style="width:3.66%"></i></span></span>
+<span><span class="v">Reads</span>9</span><span><span class="v">Lift</span>Related only</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 98 words</dt><dd>A 720-request benchmark measures models. The guide starts text and screenshots on Gemini Decision 2, while the research ledger now favors Liquid for text.</dd></dl>
+<p class="meta">4 mounted · 3 invoked · 1 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/system1-decisions/SKILL.md">Original skill</a> · Steps 19897, 29027, 165560, 180187, 193598, 240749, 266225, 269409, 341703</p></div>
+<div><dl><dt>Assessment</dt><dd>A fixed provider ages faster than the method. The part worth saving is the distinction between an uncertain judgment and the action authorized by code.</dd></dl></div>
+<div><dl><dt>19 words · 81% cut · Prove · routing</dt><dd>Label real cases. Calibrate per model and task. Keep actions in tested code. Escalate uncertainty, missing results and errors.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Replay ambiguous inputs and outages. Reject increased costly errors even when classification is cheaper.</dd></dl></div>
+</div></details>
+<details class="skill Kill" id="skill-reflect">
+<summary class="grid"><span class="name">reflect</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>1</span><span class="track"><i style="width:1.22%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Overlap</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Kill</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 77 words</dt><dd>One archived invocation. The prompt asks what went well, what keeps going wrong and whether repeat friction suggests a product. Misty asks the same product question.</dd></dl>
+<p class="meta">3 mounted · 1 invoked · 1 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/reflect/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>The trace is valuable. A generic retrospective gives no rule for distinguishing repeated user harm from repeated agent complaints.</dd></dl></div>
+<div><dl><dt>Proposed · Delete</dt><dd>Remove the prompt. Leave original essays and private history with their existing access controls.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Reopen only if dropping it loses a recurring failure that can be independently reproduced.</dd></dl></div>
+</div></details>
+<details class="skill Rewrite" id="skill-present">
+<summary class="grid"><span class="name">present</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>2</span><span><span class="v">Lift</span>Proxy only</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Stale</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="decision">Rewrite</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 332 words</dt><dd>No archived invocation. The later Theory of Mind trial compared additions to earlier Present versions. It never tested today’s file against no guide or measured the intended reader.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/present/SKILL.md">Original skill</a> · Steps 336087, 336705</p></div>
+<div><dl><dt>Assessment</dt><dd>A fixed five-part research story and narration instructions can bury the one thing the reader needs. A reader model marked clarity perfect despite unexplained revision numbers.</dd></dl></div>
+<div><dl><dt>Proposed · Brief</dt><dd>State what changed and why it matters. Show the smallest decisive comparison. Label uncertainty. If a choice remains, name who owns it and what each option costs. Otherwise say no action is needed. Remove any term that requires the chat.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Test first. Compare actual reader decisions and false requests for approval. Keep the better original if the rewrite loses.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-animation-direction">
+<summary class="grid"><span class="name">animation-direction</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>3</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 549 words</dt><dd>The guide covers silent blocking, grip and foot placement, dialogue, continuity, model inputs and paid tests. Three recent reads came bundled with two design guides.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/animation-direction/SKILL.md">Original skill</a> · Steps 68693, 68776, 69629</p></div>
+<div><dl><dt>Assessment</dt><dd>Physical continuity is valuable specialist knowledge. Buying tests and attaching references depend on the production tool. Joint reads cannot isolate the contribution.</dd></dl></div>
+<div><dl><dt>28 words · 95% cut · Design · stage</dt><dd>Block the change of advantage in silence. Track gaze, grip, support foot and consequence across cuts. Check contact from a second angle. Time the spoken performance before rendering.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Have a cold viewer identify who acted and what changed. Compare repairs per approved second.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-animation-review">
+<summary class="grid"><span class="name">animation-review</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 407 words</dt><dd>The skill explicitly disclaims measured miss rates. It calls for an unaided playback before seeing the brief. Direction also asks for a muted pass.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/animation-review/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>Keep review separate from the maker. Fuse the repeated instructions while retaining the order that prevents a reviewer from filling in missing action.</dd></dl></div>
+<div><dl><dt>27 words · 93% cut · Prove · motion</dt><dd>Watch cold at speed, muted then with sound. Retell the cause. Locate the first unsupported frame. Compare the brief only now. Recheck the repair between neighboring cuts.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Seed swapped contacts and lip-sync faults beside intentional ellipses. Count both misses and needless repairs.</dd></dl></div>
+</div></details>
+<details class="skill Merge" id="skill-design-extract">
+<summary class="grid"><span class="name">design-extract</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>1</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Overlap</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Stale</span><em>2</em><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="decision">Merge / slash</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 208 words</dt><dd>The file distinguishes capture from analysis and links a measurement tool and Taste Canvas. A recent Manaburn study returned it with Exploration.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/design-extract/SKILL.md">Original skill</a> · Steps 120490</p></div>
+<div><dl><dt>Assessment</dt><dd>Reference storage belongs to Marmalade. Teaching a model to distinguish observations from invented rules still matters. Browser setup repeats elsewhere.</dd></dl></div>
+<div><dl><dt>26 words · 88% cut · Design · reference</dt><dd>Save the source privately with rights and cue. Separate measurement from inference. Try one feature on new material at matching scale. Record what failed to transfer.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Ask a blind reviewer to identify the transferred property on a new screen. Check provenance and permissions independently.</dd></dl></div>
+</div></details>
+<details class="skill Kill" id="skill-i-have-adhd">
+<summary class="grid"><span class="name">i-have-adhd</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Overlap</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Kill</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 51 words</dt><dd>Manual only. The prompt requests a useful first line, manageable steps and an explicit stop condition. Run logs miss private opt-in sessions.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/i-have-adhd/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>A preference with session duration belongs in Context. Automatic inference from brevity would violate the express trigger. Zero archived calls cannot establish absence of need.</dd></dl></div>
+<div><dl><dt>Proposed · Delete</dt><dd>Retire the standalone file only after explicit opt-in, reset and the original alias work in session preferences.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Replay opt-in, ordinary brevity and reset. Any lost detail, inference or persistence error blocks removal.</dd></dl></div>
+</div></details>
+<details class="skill Kill" id="skill-sci-fi-capabilities-codex">
+<summary class="grid"><span class="name">sci-fi-capabilities-codex</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Overlap</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Kill</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 76 words</dt><dd>The prompt asks what becomes possible if a constraint disappears and tells the agent to test the boldest idea against an alternative.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/sci-fi-capabilities-codex/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>A brainstorming question rarely needs its own route. It repeats Research’s primary-source and decisive-test advice without adding a studio-specific capability.</dd></dl></div>
+<div><dl><dt>Proposed · Delete</dt><dd>Remove the entry. A product brief can still ask what a tenfold change enables.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Reverse if blind product review finds more feasible, genuinely distinct options with this prompt.</dd></dl></div>
+</div></details>
+<details class="skill Kill" id="skill-socratic-tutor">
+<summary class="grid"><span class="name">socratic-tutor</span>
+<span class="cells"><span class="uses"><span class="v">Calls</span><span>0</span><span class="track"><i style="width:0.00%"></i></span></span>
+<span><span class="v">Reads</span>0</span><span><span class="v">Lift</span>Unknown</span><span class="score"><span class="v">Drag</span><em>1</em><i class="on"></i><i></i><i></i></span><span class="score"><span class="v">Overlap</span><em>3</em><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score"><span class="v">Stale</span><em>1</em><i class="on"></i><i></i><i></i></span></span>
+<span class="decision">Kill</span></summary>
+<div class="notes">
+<div><dl><dt>Finding · 70 words</dt><dd>Manual only. It prescribes one question at a time, spaced practice and a transfer test, with a longer original prompt linked.</dd></dl>
+<p class="meta">0 mounted · 0 invoked · 0 settled<br><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/socratic-tutor/SKILL.md">Original skill</a></p></div>
+<div><dl><dt>Assessment</dt><dd>A competent model can follow an explicit tutoring request. Learner state, resumption and assessment belong with the learning product. External use is unknown.</dd></dl></div>
+<div><dl><dt>Proposed · Delete</dt><dd>Retire the general prompt. Preserve attribution and original material. Check explicit callers before retiring the route.</dd></dl></div>
+<div><dl><dt>What could change the call</dt><dd>Use an unfamiliar transfer problem after a delay. Reinstate locally if recall or resumption drops.</dd></dl></div>
+</div></details>
+
+<div class="key">Lift describes the evidence for better outcomes. I scored unnecessary instructions (drag), overlap with model defaults and risk of stale advice from 1 (low) to 3 (high).</div>
+<details class="more"><summary>How to read the scores and proposed cuts</summary>
+<div class="split">
+<div><b>Measured</b><p>Calls count runs that invoked the skill out of 704, including unsuccessful runs. The row also shows how often the skill was made available and how many invoking runs reached SETTLED. Reads count matching returns in 840 newer jobs outside Spellbook. Zero reads means no qualifying text was visible. Neither series covers private manual use.</p>
+<p>“Tested part” means one component faced known answers. “One pair” and “Proxy only” rely on model judgments. “Related only” tests another guide, a grader or the underlying tool. “Unknown” means no credible comparison located. No score here establishes negative lift.</p></div>
+<div><b>Judgment</b><p>Drag rises from one focused instruction to repetition or fixed rituals, then competing jobs or brittle gates. Overlap rises from local knowledge to mixed advice to ordinary frontier-model behavior. Staleness rises from stable technique to policy-sensitive guidance to volatile or mismatched interfaces. All 18 files were touched on 25 December.</p>
+<p>Kill deletes the standalone prompt. Merge / slash replaces the body with the checklist shown. Rewrite starts from the failure to prevent. Counts use whitespace words after frontmatter, including headings and links. Source links pin the exact files reviewed.</p></div></div></details>
+</section>
+<section id="proof">
+<div class="label">02 &nbsp; / &nbsp; Findings</div>
+<h2>Where the evidence stops</h2>
+<div class="thirds">
+<article><div class="stat">159 / 704</div><h3>Used a core skill</h3><p>Overmind logged at least one core invocation on 159 runs. Of those, 109 settled. The other 545 runs settled 380 times. Work differed, and runs could use several guides. This comparison cannot tell us what caused success.</p></article>
+<article><div class="stat">397 / 736</div><h3>Received a list</h3><p>Newer logs show 832 skill entries across 397 jobs with instructions. All 832 say “The list it could choose from.” None identifies a selection. I found skill text in 25 jobs after exclusions, including nine that returned System 1 and two that returned Present.</p></article>
+<article><div class="stat">60 / 62</div><h3>Passed at first check</h3><p>Among 200 handovers, 62 had checks. Overmind logged zero owner judgments in that sample. We lack checks for the other 138. A checker’s pass cannot tell us whether the reader knew what to do.</p></article>
+</div>
+<div class="split story">
+<article><h3>What extra instructions bought</h3><p>Eight coding tasks yielded <strong>47/48 successes in each arm</strong> with long, minimal and absent rules. That ceiling says little about visual work. Two revised checks also flipped 13 failures to passes. A scoring rule alone can change the conclusion.</p><p>On four real jobs, normal guidance and bare instructions split the wins <strong>2–2</strong>. Normal won on a mobile podium and subscription recovery. Bare won on a jumping button and leaked progress text. Whole briefs changed. No individual prompt gets credit.</p></article>
+<article><h3>The cost of a stricter reviewer</h3>
+<table><thead><tr><th>Review prompt</th><th>Faults missed</th><th>Good fixes rejected</th></tr></thead>
+<tbody><tr><th>Plain</th><td>2 / 32</td><td>6 / 32</td></tr><tr><th>Short</th><td>2 / 32</td><td>8 / 32</td></tr><tr><th>Long</th><td>2 / 32</td><td>9 / 32</td></tr><tr class="blue"><th>Strict</th><td>0 / 32</td><td>14 / 32</td></tr></tbody></table>
+<p>Strict caught the same access fault twice more and rejected eight more good fixes than plain. Its 95% upper miss bound is still 11%. These are repeated reviews of eight cases.</p>
+<p><a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/evals/README.md">Replay protocol</a> · <a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/evals/results.json">Results and uncertainty</a></p></article>
+</div>
+<div class="split story">
+<article><h3>Did Theory of Mind help?</h3>
+<p><strong>We still don’t know whether it helped Phaedrus.</strong> In the first twelve cases, adding a perspective-taking prompt improved recall by two but introduced two more instances of missing context. Model readers passed the same number overall.</p><p>The second trial changed the baseline, model and reading protocol. DeepSeek gave all 36 outputs full clarity marks despite unexplained revision numbers. Neither trial measured what Phaedrus understood from a rendered report.</p></article>
+<article>
+<table><thead><tr><th>Codex readers</th><th>Present</th><th>+ Full</th><th>+ 4 lines</th></tr></thead>
+<tbody><tr><th>Two facts recalled</th><td>7</td><td>9</td><td>9</td></tr><tr><th>Self-contained</th><td>11</td><td>9</td><td>9</td></tr><tr class="blue"><th>Passed all / 12</th><td>6</td><td>6</td><td>5</td></tr></tbody></table>
+<table><thead><tr><th>DeepSeek readers</th><th>Draft</th><th>+ Full</th><th>+ 4 lines</th></tr></thead>
+<tbody><tr class="blue"><th>Passed all / 12</th><td>10</td><td>9</td><td>9</td></tr></tbody></table>
+<p class="meta">Overmind · Should Spellbook add Theory of Mind? Both trials · 26 Dec. Earlier Present versions, no unaided arm.</p></article>
+</div>
+<details class="more"><summary>Trace notes, counting rules and source records</summary>
+<div class="inside">
+<div class="split">
+<article><h3>Two clocks, two measures</h3>
+<p><b>Archive, 10–23 Dec UTC.</b> All 704 unique legacy runs had both arrays. Count distinct run IDs for each exact skill. Exclude project-prefixed skills. All invocations matched a mount. Multi-skill runs count once per name. Verify alone was available 162 times and called 82. Earlier revisions and unequal availability limit comparisons.</p>
+<p><b>Current, 23–26 Dec UTC.</b> Through event 361906, before this audit, 85,227 job steps covered 848 jobs. Removing Spellbook left 84,859 steps on 840 jobs. I checked 447 inputs mentioning SKILL.md and separately searched returned text for each exact name line followed by a description, allowing quotes and both line endings.</p>
+<p>Count a completed return once per skill and job. Exclude other plugins, skill writing, bulk inventories, ablation and prompt review jobs. First matching event numbers appear inside rows. Text may be truncated, copied or merely skimmed. Reads cannot establish application.</p></article>
+<article><h3>From a file to an outcome</h3>
+<p>At step 68776, an agent received Design, Exploration and Animation Direction together. The brief requested four directions and the agent returned four working designs. Exploration calls for five to eight. A successful read does not even imply following the numeric rule.</p>
+<p>At 266526 a Cantrip agent opened Exploration and delivered six directions. At 332283 a report job opened Present while rewriting the skill. I excluded that job from field reads. Its briefs received praise, but the redesign changed several things at once.</p>
+<p><b>Live snapshots, 26 Dec.</b> The earned view grouped 152 change jobs under skills with 82 marked held, averaging 5,640 characters per entry in that group. The 116 check jobs in that view had zero held. These are different job roles. The handing-over sample above has its own moving window. No cross-window ratios.</p></article>
+</div>
+<pre aria-label="Read-only replay query">SELECT k.value AS skill, count(DISTINCT o.old_id) AS calls,
+ count(DISTINCT CASE WHEN json_extract(o.row,'$.status')='SETTLED'
+ THEN o.old_id END) AS settled
+FROM old_rows o, json_each(o.row,'$.skills_invoked') k
+WHERE o.source='overmind' AND o.tbl='runs'
+ AND k.value NOT LIKE 'project-%'
+GROUP BY 1 ORDER BY 2 DESC</pre>
+<p>Repeat with <code>skills_mounted</code> for availability. An absent row means zero logged calls. Run through Overmind’s SQL view. Live records came from <code>job_steps</code>, <code>jobs</code>, <code>job_loads</code>, <code>see earned</code> and <code>see handing-over</code>. The paired comparisons are recorded in lessons 257599 and 259760. The prompt compression study at job sequence 271547 checked retained rules without replaying the redrafts on live coding tasks.</p>
+<p>Related evidence includes the <a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills/design/references/anti-slop.md">Moneyball pair</a>, <a href="https://research.mistystep.io/experiments/overmind-intent-ergonomics.json">newcomer study</a>, <a href="https://research.mistystep.io/experiments/decision-model-bakeoff.json">decision model comparison</a> and <a href="https://research.mistystep.io/experiments/taste-critic-stage2.json">taste benchmark</a>. The older settings failure comes from the 23 Dec archive review, <i>Kaylee and the agents, lighter</i>. The <a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/evals/skill-triggers.json">160 routing examples</a> now serve as regression tests. They cannot establish real invocation or lift.</p>
+</div></details>
+</section>
+<section id="plan">
+<div class="label">03 &nbsp; / &nbsp; Proposed architecture</div>
+<div class="heading"><h2>Three guides, on demand</h2><p>Keep the two core safeguards on budget and genuine model capabilities. Remove repeated advice from the catalog and let each project supply the facts a model cannot know.</p></div>
+<div class="flow">
+<div><span class="label">01 &nbsp; Promise</span><h3>Intents</h3><p>Who needs what, which data and entitlements survive, which visual details are fixed, what may change and how to prove it.</p></div>
+<div><span class="label">02 &nbsp; Trigger</span><h3>Automations</h3><p>Overmind matches an event or schedule to the affected promises, checks authority and selects the smallest relevant test.</p></div>
+<div><span class="label">03 &nbsp; Evidence</span><h3>Context</h3><p>Resolve current facts, rulings and approved Marmalade references by ID. Keep exploratory examples and rejected work clearly labeled.</p></div>
+<div><span class="label">04 &nbsp; Method</span><h3>Spellbook</h3><p>Start without a guide. Load Design for visual choices, Prove for independent checks or Brief when a reader must understand a result.</p></div>
+</div>
+<div class="split">
+<article><h3>One project record</h3><p>Use one versioned project manifest with stable IDs for promises, triggers and context links. Import a shared pack once for the studio or a group. Resolve studio → group → project, pin versions, reject unresolved conflicts and show where each effective rule came from. A local override cannot weaken a human boundary.</p>
+<p>Generate views such as DESIGN.md from the same record. Keep the actual images, comparisons, permissions and preference labels in Marmalade. Preserve spacing, typography, motion, component states and accessibility constraints as testable design intent. A reference alone never becomes a requirement.</p></article>
+<article><h3>Example · A returning subscriber</h3><p>An intent promises that existing purchases and progress survive a redesign. It fixes visible access and a readable resume control, leaving ornament open. Context supplies an approved control and a rejected low-contrast example.</p>
+<p>A changed access rule triggers an old-account replay and recovery check. A color change triggers the relevant visual check. Run the full simulated-user suite on a schedule. Overmind records the result against the promise and sends a brief only for a material change or unresolved choice.</p></article>
+</div>
+<details class="more"><summary>What moves, what stays and how to undo it</summary>
+<div class="split">
+<article><h3>Keep interfaces stable</h3><p>Eleven entry files mention Boat. Keep the isolation rule in the host and verify enforcement before removing copies. Keep human approval boundaries, independent end-user proof, data protections, licenses and public commands. Prototype redirects for merged names. Check explicit callers, manual preferences and project-owned skills before retirement.</p>
+<p>Overmind owns operational help. Spellbook’s evaluation runner owns the grading protocol. Keep <a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/project-skills.json">project skills</a> beside their product. Retain the current catalog and compose interface. Preserve the <a href="https://agentskills.io/specification">standard skill format</a> and its on-demand references.</p></article>
+<article><h3>Remove prompts in stages</h3><p>Across 18 files, 5,103 body words become 355 draft words in this report, counting even the two moved rewrites. The seven merged bodies shrink 81–95% each. These are editorial sizes, with no measured token or time savings per job.</p>
+<p>After approval, compare the proposed route with the active one in shadow mode first. Keep the previous manifest pinned. Restore it on a missing caller, boundary violation or worse held-out outcome. The <a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/evals/README.md">22 December decision</a> keeps untested skills available until the owner changes it.</p></article>
+</div></details>
+</section>
+<section id="trial">
+<div class="label">04 &nbsp; / &nbsp; Highest priority experiment · Proposed only</div>
+<div class="heading"><h2>Can the reader act?</h2><p>The old study measured what a model could recall. Test the actual failure first. Can someone tell what changed, what remains uncertain and whether they owe a decision?</p></div>
+<ol class="steps">
+<li><span class="num">01</span><h3>Freeze the comparison</h3><p>Reserve 12 unseen report briefs across projects, six with a real decision and six informational. Before writing, record the correct action, two essential facts and one costly misunderstanding per case. Keep later history and answers hidden. Use the same source pack, renderer, model settings and budget.</p></li>
+<li><span class="num">02</span><h3>Vary one instruction</h3><p>Make 48 outputs, one per case with no guide, current Present, Present plus Theory of Mind, or the Brief draft above. Randomize generation order and blind authorship. Log every retry, failure, cost and elapsed time. Count missing outputs as failures. This is a proposal only.</p></li>
+<li><span class="num">03</span><h3>Ask real readers</h3><p>Four independent readers each see one version of each case, balanced across arms and devices. After 30 seconds, hide the report. Ask for the two facts and the action, including “nothing needed.” Score against the fixed key. Separately, Phaedrus compares 12 anonymous rendered pairs of the strongest challenger and current guide. Randomize order, allow ties and ask which makes the decision easier. Rank challengers by correct reads, then fewer false requests, then brevity.</p></li>
+<li><span class="num">04</span><h3>Let the original win</h3><p>Pass requires both facts and the right action. Advance a challenger only if it beats current by at least 3 of 12 passes, creates no extra false approval requests, loses no critical fact and wins at least 9 of 12 owner comparisons. If unaided wins, drop the guide from routine reports. If a prompt wins, require it to beat unaided by at least two passes too. Otherwise hold. Confirm on fresh projects and a second model before changing defaults.</p></li>
+</ol>
+<div class="split story">
+<article><h3>How every guide earns a place</h3><p>Log the eligible task, offered and opened versions, actual use, attempt, outcome and later owner correction under one ID. Compare no guide, shortest and current on pinned tasks. Test routing separately on fresh positives and near misses. Keep boundaries outside the competition.</p>
+<p>For code, use hidden checks with a valid alternative and a near miss. Keep longer guidance only at a ten-point gain across at least two tasks with no new critical misses. Report costs, both error rates and paired uncertainty by task. Mark small or mixed results inconclusive. Rerun after model or tool changes.</p></article>
+<article><h3>Where the taste model fits</h3><p>Use Marmalade to store blind picks, ties and reasons separately for clarity and visual taste. Keep whole projects and later dates out of training. Calibrate candidate judges against those human calls, compare different model families and report disagreement and errors by category.</p>
+<p>A judge may prioritize examples. It cannot certify its own work or override failed tasks. Require human agreement on at least 90% of a fresh 100-pair set before using it for triage. Check for systematic misses on phone layouts and no-action reports. Return uncertain cases and a random sample of agreements to humans. The 12-case screen is too small to validate a critic. Keep the final evaluation set separate from preference training.</p></article>
+</div>
+<details class="more"><summary>Priority, effort and risk after the first trial</summary>
+<div class="inside">
+<p><b>1 · Brief trial.</b> High learning value, moderate coordination. Budget 48 generations, 48 short reads and 12 owner comparisons. The blind first read prevents one version teaching the answer to the next. Small samples and reader differences still require confirmation.</p>
+<p><b>2 · Verify replay.</b> Highest historical reach, moderate effort with existing fixtures. Add unseen trust and recovery failures, then compare plain, strict and task-specific checks. Measure missed harm and wasted rework separately. Avoid turning a high-rejection reviewer into a universal gate.</p>
+<p><b>3 · Catalog reduction.</b> Low editing cost, higher compatibility risk. Measure missed routes, unnecessary loads and cost per correct outcome on the same eligible jobs before and after the shadow change. Keep specialist material available on demand if it wins in its niche.</p>
+</div></details>
+</section>
+</main>
+<footer><span>Spellbook &nbsp; / &nbsp; <a href="https://github.com/misty-step/spellbook/blob/ef0eef10bc06b1c241c5b9e0cdd3ece8c2300d0d/skills">ef0eef1</a> &nbsp; · &nbsp; 26 Dec 2026</span><a href="#top">Back to top ↑</a></footer>
+<script src="report.js"></script>
+</body>
+</html>
