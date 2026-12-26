@@ -69,9 +69,9 @@ test('static CSS mode reads files and authored HTML styles with local links', as
   const html = join(directory, 'source.html');
   await writeFile(css, `
     /* --ground: red; */
-    :root { --ground: #f2ecdc; --Weight: 400; --caption: 'A; B'; }
+    :root { --ground: #f0fafb; --Weight: 400; --caption: 'A; B'; }
     .note {
-      font-family: Georgia, serif;
+      font-family: Trebuchet MS, sans-serif;
       color: rebeccapurple;
       background: url(data:image/svg+xml;base64,abc) linear-gradient(#abc, rgb(24 42 39 / 14%));
       border-top-left-radius: 2px;
@@ -81,7 +81,7 @@ test('static CSS mode reads files and authored HTML styles with local links', as
   `);
   await writeFile(html, `
     <!doctype html><link rel="stylesheet" href="theme.css">
-    <style>h1 { font: 400 52px/54px Georgia, serif; } </style>
+    <style>h1 { font: 400 52px/54px Trebuchet MS, sans-serif; } </style>
     <script>const falsePositive = '<style>p { color: red; }</style>';</script>
     <h1 style="border-radius: 4px; animation-duration: 4s">Tides</h1>
   `);
@@ -89,10 +89,10 @@ test('static CSS mode reads files and authored HTML styles with local links', as
   await measure('css', css, directory);
   const authored = await digest(directory);
   assert.deepEqual(authored.customProperties, {
-    '--ground': ['#f2ecdc', '#fff'], '--Weight': ['400'], '--caption': ["'A; B'"],
+    '--ground': ['#f0fafb', '#fff'], '--Weight': ['400'], '--caption': ["'A; B'"],
   });
-  assert.deepEqual(authored.colors, ['#abc', '#f2ecdc', '#fff', 'rebeccapurple', 'rgb(24 42 39 / 14%)']);
-  assert.deepEqual(authored.fonts, ['Georgia, serif']);
+  assert.deepEqual(authored.colors, ['#abc', '#f0fafb', '#fff', 'rebeccapurple', 'rgb(24 42 39 / 14%)']);
+  assert.deepEqual(authored.fonts, ['Trebuchet MS, sans-serif']);
   assert.deepEqual(authored.radii, ['2px']);
   assert.deepEqual(authored.timings, { transition: ['opacity 160ms cubic-bezier(.2, .75, .3, 1)'] });
   assert.equal(authored.mode, 'css');
@@ -100,7 +100,7 @@ test('static CSS mode reads files and authored HTML styles with local links', as
   await measure('css', html, directory);
   const linked = await digest(directory);
   assert.deepEqual(linked.colors, authored.colors);
-  assert.deepEqual(linked.fonts, ['400 52px/54px Georgia, serif', 'Georgia, serif']);
+  assert.deepEqual(linked.fonts, ['400 52px/54px Trebuchet MS, sans-serif', 'Trebuchet MS, sans-serif']);
   assert.deepEqual(linked.radii, ['2px', '4px']);
   assert.deepEqual(linked.timings['animation-duration'], ['4s']);
 });
@@ -108,6 +108,9 @@ test('static CSS mode reads files and authored HTML styles with local links', as
 test('canvas template has the semantic tokens, numeric rules and editable pieces', async () => {
   const html = await readFile(new URL('index.html', canvas), 'utf8');
   const js = await readFile(new URL('canvas.js', canvas), 'utf8');
+  for (const source of [html, await readFile(fixture, 'utf8')]) {
+    assert.doesNotMatch(source, /Georgia|#(?:f2ecdc|e8dfca|ece7db)|--paper\b/i);
+  }
   assert.match(html, /<meta name="viewport"/);
   assert.match(html, /<script defer src="canvas\.js"><\/script>/);
   for (const token of ['ground', 'surface', 'ink', 'ink-soft', 'line', 'accent', 'display', 'sans', 'mono', 'radius', 'ease']) {
@@ -138,8 +141,8 @@ test('site mode measures Chrome pixels, glyph fonts, layout and active CSS at bo
     const pixels = view.pixels;
     assert.equal(pixels.totalPixels, width * height);
     assert.equal(Object.values(pixels.histogram).reduce((sum, count) => sum + count, 0), width * height);
-    assert.equal(pixels.palette[0].color, '#f2ecdc');
-    assert.equal(pixels.palette[0].sharePercent, pixels.histogram['#f2ecdc'] / pixels.totalPixels * 100);
+    assert.equal(pixels.palette[0].color, '#f0fafb');
+    assert.equal(pixels.palette[0].sharePercent, pixels.histogram['#f0fafb'] / pixels.totalPixels * 100);
     assert.ok(view.fonts.some(({ familyName, glyphCount }) => familyName && glyphCount > 0));
     const reading = view.typeScale.find((row) => row.text === '2.84');
     assert.equal(reading.weight, '400');
@@ -147,8 +150,8 @@ test('site mode measures Chrome pixels, glyph fonts, layout and active CSS at bo
     assert.equal(reading.lineHeight, '64px');
     assert.equal(reading.tracking, '-4.76px');
     assert.ok(reading.renderedFamilies.length > 0);
-    assert.equal(view.customProperties['--paper'], '#f2ecdc');
-    assert.ok(view.borders.some(({ width, color }) => width === '1px' && color === 'rgba(23, 58, 53, 0.24)'));
+    assert.equal(view.customProperties['--ground'], '#f0fafb');
+    assert.ok(view.borders.some(({ width, color }) => width === '1px' && color === 'rgba(6, 43, 64, 0.24)'));
     assert.ok(view.radii.some(({ corners }) => corners.every((radius) => radius === '2px')));
     assert.ok(view.shadows.some(({ property }) => property === 'box-shadow'));
     assert.ok(view.transitions.some(({ duration }) => duration === '0.16s, 0.16s'));
@@ -206,7 +209,20 @@ test('canvas controls and specimens work in Chromium', { skip: skipBrowser }, as
   await page.getByRole('button', { name: 'Fit to width' }).click();
   assert.equal((await board.boundingBox()).width, width);
   await page.getByRole('button', { name: 'Copy tokens' }).click();
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /--taste-ground: #f2ecdc;/);
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /--taste-ground: #f0fafb;/);
+  // A different source can replace both type and palette without restyling the viewer.
+  const viewer = () => page.locator('h1').evaluate((node) => getComputedStyle(node).fontFamily);
+  const viewerFont = await viewer();
+  const override = await page.addStyleTag({ content: ':root { --taste-ground: #181522; --taste-display: monospace; }' });
+  assert.equal(await signature.evaluate((node) => getComputedStyle(node).backgroundColor), 'rgb(24, 21, 34)');
+  assert.equal(await signature.locator('.reading').evaluate((node) => getComputedStyle(node).fontFamily), 'monospace');
+  assert.equal(await viewer(), viewerFont);
+  await page.locator('#copy').click();
+  const tokens = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(tokens, /--taste-ground: #181522;/);
+  assert.match(tokens, /--taste-display: monospace;/);
+  assert.doesNotMatch(tokens, /--viewer-/);
+  await override.evaluate((node) => node.remove());
   const summary = page.locator('#control-piece summary');
   await summary.focus();
   await page.keyboard.press('Enter');

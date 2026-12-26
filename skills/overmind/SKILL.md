@@ -17,7 +17,7 @@ Save `intent/<slug>.md` as a person getting what they want. The builder chooses 
 
 ## Why
 Dana reads on the train and loses the page whenever the signal drops.
-Reading should feel like opening a paper book at the ribbon.
+Dana wants to resume mid-sentence without hunting for the spot.
 
 ## What Dana can do
 - Open any book on any device at the last line they read.
@@ -26,7 +26,7 @@ Reading should feel like opening a paper book at the ribbon.
 
 ## What must stay true
 - Notes and highlights stay private to Dana.
-- Cream paper, serif type and the word “ribbon” stay.
+- Changing text size keeps Dana on the same sentence.
 
 ## How we’ll know
 - A stranger closes a book on a phone, opens it on a laptop and lands on the same line, including offline.

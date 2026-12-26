@@ -13,7 +13,9 @@ Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKI
 
 [Consult the configured reference library](../design/references/exemplars.md) before sketching. For moving work run `find --motion` by application or material. Play the examples. Give each direction a different observation to test and keep a private link to its source and cue. Capture new references the owner offers.
 
-Present 5–8 distinct directions and name the choice each one offers. Vary the first decision: would someone plan a journey by tracing a map or by choosing a departure? Palette swaps, crops, themes and breakpoints are variations within a direction. Where identity is open, vary type, color worlds, rhythm and art direction. Keep established identity where it belongs.
+Present 5–8 distinct directions and name the choice each one offers. Vary the first decision: would someone plan a journey by tracing a map or by choosing a departure? Palette swaps, crops, themes and breakpoints are variations within a direction. Keep an established identity.
+
+When identity is open, span at least three [Marmalade families](../design/SKILL.md#choose-a-visual-family) or project-native alternatives. Try Linear Hairline Dark for triage, Technical Instrument for inspection, Stripe Crisp Precision for comparison or Tactile Arcade for play. Vary type, rhythm and art direction. Compare silhouettes and interactions in grayscale. Merge lookalikes, reject generic broadsheets and score interchangeable Generic SaaS low on originality.
 
 Publish them as a live [Exploratory Playground](references/prototype.md) at a durable HTTPS URL, so the owner can try real tasks at comparable finish and combine parts. [linen-keel](https://spellbook-a0fdd7e6.overmind-labs.pages.dev), a winning studio playground, is a good model: each direction gets one plain sentence and a drawing of its idea, then all of them do the same job on the page.
 

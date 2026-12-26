@@ -21,6 +21,22 @@ test('both design entry points deliver the same exploration range to installed p
   }
 });
 
+test('visual prompts keep product identity and offer multiple routes without the old intent cues', () => {
+  for (const name of ['design', 'design-exploration', 'present', 'overmind,design,design-extract,present']) {
+    const { code, stdout, stderr } = run(['compose', '--skills', name], REPO);
+    assert.equal(code, 0, stderr);
+    assert.doesNotMatch(stdout, /paper book|cream paper|serif type|at the ribbon|#(?:f2ecdc|ece7db)/i);
+    for (const cue of [/Marmalade/, /identity/i, /reject generic broadsheets/i, /Generic SaaS/]) {
+      assert.match(stdout, cue, name);
+    }
+    if (name === 'design' || name === 'design-exploration') {
+      for (const family of ['Linear Hairline Dark', 'Technical Instrument', 'Stripe Crisp Precision', 'Tactile Arcade']) {
+        assert.ok(stdout.includes(family), family);
+      }
+    }
+  }
+});
+
 after(() => {
   for (const dir of created) rmSync(dir, { recursive: true, force: true });
 });

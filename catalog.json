@@ -21,24 +21,24 @@
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "7b5973369782be5737385f9f9772f00cea54b15011d364c45f911e6c59864436",
-      "bytes": 3513,
+      "sha256": "bfd3e40a1522fc156b13ad8d40b1e0aa45fc0768ce4817955359323b7d39b9b0",
+      "bytes": 4698,
       "category": "design"
     },
     {
       "name": "design-exploration",
       "description": "Compare 5–8 interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "c54a1dbcc385b1251222a11f495d77d62c437ba8d8fa8d2295e0a1a71c676db2",
-      "bytes": 1920,
+      "sha256": "4b3afeb00093498492f3b4d91e64cb5dc21665b06a5cd7ff831d985a6e60d005",
+      "bytes": 2303,
       "category": "design"
     },
     {
       "name": "design-extract",
       "description": "Save aesthetic references or extract the visual system behind a screenshot, URL or video. Test what transfers. Not for: building prototypes or polishing an interface.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "cfdd8f382deaae61852163adfaa227eaecd3f09e57c71d383113d60a6f15c6cb",
-      "bytes": 1725,
+      "sha256": "b94d6d091a4151cc15738386b8c12385c6c344e1241f318ba0a885b58c19a605",
+      "bytes": 1871,
       "category": "design"
     },
     {
@@ -77,16 +77,16 @@
       "name": "overmind",
       "description": "Write a product intent, then launch, steer or recover its Overmind job through live proof. Not for: design concepts or standalone verification.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "0623c517fa0ac23d41fd820ea3ff770f5804d332364cf3f27cc72857fa0019e0",
-      "bytes": 4053,
+      "sha256": "cbf4e74b3257f1ae79568c90122db265b548258c6e937cb66864cfa98ed41d98",
+      "bytes": 4052,
       "category": "method"
     },
     {
       "name": "present",
       "description": "Catch a reader up with a scannable visual briefing, trace-backed route map or project diagram. Not for: exploring design variants or investigating recurring mistakes.",
       "path": "skills/present/SKILL.md",
-      "sha256": "0334612e82414c05835510f9f0d9765cbfecd3c2ef0c3e582b9c812e0bc70411",
-      "bytes": 2412,
+      "sha256": "2fbd9edc939a9a94242c69dab08bdf8f194c4495a2c96a9387b6f1a1ced737ee",
+      "bytes": 2856,
       "category": "communication"
     },
     {

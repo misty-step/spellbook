@@ -24,6 +24,8 @@ Use three lines for a simple answer. After a long run, show where to look, what 
 
 For **every project-specific report**, open the product and its design sources first. Use its own design system, typography, palette, logo and visual language throughout.
 
+For a brief, name the decision needed or mark it FYI. Where identity is open, choose a [Marmalade family](../design/SKILL.md#choose-a-visual-family) that makes the evidence easier to read. Try a Technical Instrument trace for timing or a Stripe Crisp Precision comparison for costs. Set the Manaburn register explicitly when using it. Reject generic broadsheets. Penalize interchangeable Generic SaaS layouts. Let the evidence shape the page.
+
 For a route map, draw expected and actual paths side by side from run traces. Mark the first divergence. Link rules, tools and branches to evidence.
 
 Open the result as the recipient will. Inspect pixels and try drill-downs at 1440px and 390px. Drive a browser or desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allows it for this task.

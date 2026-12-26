@@ -19,4 +19,4 @@ Build an editable study of the original and a new application side by side. Comp
 ## Optional tools
 
 - [measure.mjs](measure.mjs) writes `digest.json`. Run `node measure.mjs <site|image|css> <source> <out-dir>`. Site and image modes need Playwright and Chrome. Use still frames for video.
-- For a ready-made Taste Canvas, save [index.html](canvas/index.html) and [canvas.js](canvas/canvas.js) together.
+- For a ready-made Taste Canvas, save [index.html](canvas/index.html) and [canvas.js](canvas/canvas.js) together. The tide study is an example. Replace its tokens, specimens and pixel shares with measurements from the source. Keep viewer controls independent.

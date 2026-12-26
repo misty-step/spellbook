@@ -6,15 +6,15 @@
   <title>Tide tables · Taste Canvas</title>
   <style id="taste-tokens">
     :root {
-      --taste-ground: #f2ecdc;
-      --taste-surface: #e8dfca;
-      --taste-ink: #173a35;
-      --taste-ink-soft: #415b50;
-      --taste-line: rgb(23 58 53 / 24%);
-      --taste-accent: #a63e2f;
-      --taste-display: Georgia, serif;
-      --taste-sans: Arial, sans-serif;
-      --taste-mono: "Courier New", monospace;
+      --taste-ground: #f0fafb;
+      --taste-surface: #d8eef2;
+      --taste-ink: #062b40;
+      --taste-ink-soft: #38566a;
+      --taste-line: rgb(6 43 64 / 24%);
+      --taste-accent: #006c82;
+      --taste-display: system-ui;
+      --taste-sans: sans-serif;
+      --taste-mono: monospace;
       --taste-radius: 2px;
       --taste-ease: cubic-bezier(.2, .75, .3, 1);
     }
@@ -22,19 +22,19 @@
   <style>
     :root {
       color-scheme: light;
-      --viewer-ground: #f7f6f2;
-      --viewer-ink: #222820;
-      --viewer-muted: #545950;
-      --viewer-line: #d3d4ca;
-      --viewer-surface: #fffefa;
+      --viewer-ground: #fafafa;
+      --viewer-ink: #171717;
+      --viewer-muted: #525252;
+      --viewer-line: #d4d4d4;
+      --viewer-surface: #fff;
     }
     :root[data-viewer-theme="dark"] {
       color-scheme: dark;
-      --viewer-ground: #20231f;
-      --viewer-ink: #f4f3eb;
-      --viewer-muted: #bfc2b8;
-      --viewer-line: #51564e;
-      --viewer-surface: #2b2f29;
+      --viewer-ground: #171717;
+      --viewer-ink: #fafafa;
+      --viewer-muted: #d4d4d4;
+      --viewer-line: #525252;
+      --viewer-surface: #262626;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--viewer-ground); color: var(--viewer-ink); font: 15px/1.5 system-ui, sans-serif; }
@@ -44,12 +44,12 @@
       max-width: 1280px; margin: auto; min-height: 60px; padding-block: 8px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
     }
-    .toolbar strong { font-family: Georgia, serif; font-size: 19px; font-weight: normal; }
+    .toolbar strong { font-size: 19px; font-weight: 650; }
     .tools, .zoom-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .tools { gap: 8px; }
     .tools button, dialog button {
       background: var(--viewer-surface); color: var(--viewer-ink); border: 1px solid var(--viewer-line);
-      border-radius: 4px; min-height: 36px; min-width: 34px; padding: 4px 8px; font: inherit; font-size: 13px;
+      border-radius: 4px; min-height: 44px; min-width: 44px; padding: 4px 8px; font: inherit; font-size: 13px;
       cursor: pointer;
     }
     .tools button:hover, .tools button[aria-pressed="true"], dialog button:hover { border-color: var(--viewer-muted); }
@@ -63,9 +63,9 @@
       max-width: 1280px; margin: 0 auto; padding-block: clamp(24px, 5vw, 64px) 24px;
       border-bottom: 1px solid var(--viewer-line);
     }
-    h1 { margin: 0; font: normal clamp(46px, 6vw, 84px)/.95 Georgia, serif; letter-spacing: -.06em; }
+    h1 { margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -.04em; }
     h2 { margin: 0; font-size: 15px; font-weight: 650; }
-    .rules summary { font-weight: 650; cursor: pointer; }
+    .rules summary { padding-block: 11px; font-weight: 650; cursor: pointer; }
     .rules ul { margin: 8px 0 0; padding-inline-start: 16px; color: var(--viewer-muted); }
     .rules li + li { margin-top: 4px; }
     #workspace { max-width: 1280px; margin: 0 auto; overflow: auto; }
@@ -110,12 +110,12 @@
     <div class="brief">
       <h1>Tide tables</h1>
       <details class="rules" open>
-        <summary>Sauce rules</summary>
+        <summary>Example study · Measured rules</summary>
         <ul>
           <li>Give the plot 62% of the signature at desktop width. Stack it below the reading under 600px.</li>
-          <li>Set the reading in Georgia 400 at 68/64px with −0.07em tracking. Keep units at 12/16px.</li>
-          <li>Grid at 25% intervals with 1px rules at 24% ink. Shade under the trace at 9% rust.</li>
-          <li>Use rust for readings, traces and focus rings. Give the disclosure a 2px radius.</li>
+          <li>Set the reading in system-ui 400 at 68/64px with −0.07em tracking. Keep units at 12/16px.</li>
+          <li>Grid at 25% intervals with 1px rules at 24% ink. Shade under the trace at 9% signal color.</li>
+          <li>Use the signal color for readings, traces and focus rings. Give the disclosure a 2px radius.</li>
           <li>Move the press down 1px over 160ms with cubic-bezier(.2, .75, .3, 1).</li>
           <li>Draw through the first 80% of a 4s linear loop. Show the full trace with reduced motion.</li>
         </ul>
@@ -193,20 +193,20 @@
       li:last-child { border-bottom: 0; }
     </style>
     <div class="strip" aria-hidden="true">
-      <span style="--share: 91.65; --swatch: var(--taste-ground)"></span>
-      <span style="--share: 4.51; --swatch: #ebdccc"></span>
+      <span style="--share: 91.49; --swatch: var(--taste-ground)"></span>
+      <span style="--share: 4.51; --swatch: #daedf0"></span>
       <span style="--share: 2.22; --swatch: var(--taste-surface)"></span>
-      <span style="--share: .15; --swatch: var(--taste-ink)"></span>
-      <span style="--share: .12; --swatch: var(--taste-accent)"></span>
-      <span style="--share: 1.36; --swatch: var(--taste-ink-soft)"></span>
+      <span style="--share: .23; --swatch: var(--taste-ink)"></span>
+      <span style="--share: .17; --swatch: var(--taste-accent)"></span>
+      <span style="--share: 1.38; --swatch: var(--taste-ink-soft)"></span>
     </div>
     <ul class="mono">
-      <li><span>Ground</span><span>#F2ECDC · 91.65%</span></li>
-      <li><span>Plot fill</span><span>#EBDCCC · 4.51%</span></li>
-      <li><span>Surface</span><span>#E8DFCA · 2.22%</span></li>
-      <li><span>Ink</span><span>#173A35 · 0.15%</span></li>
-      <li><span>Accent</span><span>#A63E2F · 0.12%</span></li>
-      <li><span>Other pixels</span><span>1.36%</span></li>
+      <li><span>Ground</span><span>#F0FAFB · 91.49%</span></li>
+      <li><span>Plot fill</span><span>#DAEDF0 · 4.51%</span></li>
+      <li><span>Surface</span><span>#D8EEF2 · 2.22%</span></li>
+      <li><span>Ink</span><span>#062B40 · 0.23%</span></li>
+      <li><span>Accent</span><span>#006C82 · 0.17%</span></li>
+      <li><span>Other pixels</span><span>1.38%</span></li>
     </ul>
   </template>
 
@@ -217,9 +217,9 @@
       .charset { font-size: 16px; }
       small { display: block; font: 400 12px/16px var(--taste-mono); }
     </style>
-    <p class="display"><small class="ink-soft">Georgia · 400</small>Aa Qq 0123456789</p>
-    <p class="charset"><small class="ink-soft">Arial · 400</small>Aa Bb Cc Dd Ee Ff Gg Hh 0123456789</p>
-    <p class="mono"><small class="ink-soft">Courier New · 400</small>Aa Bb Cc Dd Ee Ff Gg Hh 0123456789</p>
+    <p class="display"><small class="ink-soft">system-ui · 400</small>Aa Qq 0123456789</p>
+    <p class="charset"><small class="ink-soft">sans-serif · 400</small>Aa Bb Cc Dd Ee Ff Gg Hh 0123456789</p>
+    <p class="mono"><small class="ink-soft">monospace · 400</small>Aa Bb Cc Dd Ee Ff Gg Hh 0123456789</p>
   </template>
 
   <template id="type-scale" data-piece="Type scale">
@@ -246,7 +246,7 @@
     <style>
       details {
         border: 1px solid var(--taste-line); border-radius: var(--taste-radius); background: var(--taste-surface);
-        box-shadow: 0 1px 3px rgb(23 58 53 / 10%); margin-bottom: 12px;
+        box-shadow: 0 1px 3px rgb(6 43 64 / 10%); margin-bottom: 12px;
       }
       details p { padding: 0 8px 8px; }
       .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
