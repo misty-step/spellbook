@@ -30,8 +30,11 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | [Semantic spacing](skills/design/references/polish.md) and nested surfaces, [thumbnail and skin-swap critiques](skills/design/references/anti-slop.md) | Michael Barsky (Rogo) and [Tone UI](https://tonenote.chendahuang.com/packs/tone/SKILL.md), adapted |
 | Goal-oriented subagent briefs (`prompting-models`: Goal, Finish Line, Unique Context; constraint scope/reason/exception; delete stale cautions) | Josh (`@jjpcodes`) |
 | Non-overlapping UI craft behaviors (URL-synced tabs/filters, zero font-weight shift on active/selected states, full-row click cue, single focal element per viewport) | `@gwevans6` |
+| [UI Unslop](skills/design/SKILL.md#ui-unslop) geometry, interactions, surfaces and copy | `@jaimintf`, `@gkurttech`, Pablo / Serval and `@batukrskl` |
 
 ## Original prompts and sources
+
+- The opt-in [pre-PR self-review](skills/verify/references/pre-pr-self-review.md) prompt is from `@1337isnot1337`.
 
 - The [framing experiment](skills/eval-engineering/references/harness-experiments.md) tests a short excerpt from Matt Shumer’s ambition prompt, “Be as ambitious as John Carmack.” The [collaboration audit](skills/reflect/references/session-retro.md) adapts Varun Srinivasan’s idea in our own words.
 

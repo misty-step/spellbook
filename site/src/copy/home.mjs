@@ -11,7 +11,7 @@ export const home = {
   },
   skills: (facts) => ({
     title: `${facts.Skills} skills. Three levels deep.`,
-    intro: 'So far we’ve tested one thing: Verify’s review question. The rest is advice, marked “not tested yet”.',
+    intro: 'Each skill shows which parts we’ve tested. Most still need a trial.',
     library: { label: 'Open the library', href: '/library/' },
   }),
   core: (facts) => ({

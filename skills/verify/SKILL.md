@@ -1,7 +1,9 @@
 ---
 name: verify
 description: "Independently test a running build or security patch through deployment to live production. Report PASS or FAIL with evidence. Not for: model benchmarks, assumption checks or animation critique."
-category: verification
+metadata:
+  usage_pruning: never
+  category: verification
 ---
 
 # Verify
@@ -23,6 +25,10 @@ Give a fresh agent only the request and the change, and ask: “Review this chan
 It missed 2/32 planted faults (at worst 20%) and rejected 6/32 good changes (at worst 35%). Reproduce a rejection before acting: another solution keeping every promise passes. Ask what the reviewer waved through; a pass isn’t proof.
 
 It passed the same sign-in hole twice. For sign-in, payments, secrets or private data, ask: “Review this change. Fail it if any input breaks what was asked, however unlikely or minor it looks.” That missed 0/32 (at worst 11%) and rejected 14/32 good changes (at worst 61%).
+
+For signed webhooks, check signatures against the raw body in constant time. Reject missing or empty secrets and stale timestamps. Keep secrets out of errors. Only trusted deployment settings can enable preview access.
+
+For queues, replay a delivery and try completing work with an expired or superseded lease. Expect one job per key, only the current lease to mutate it, bounded retries and immutable terminal states.
 
 ## Use the running product (not tested)
 

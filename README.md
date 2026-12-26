@@ -11,6 +11,7 @@ Maximize ambition, always. Keep prompts exceedingly simple. Give the agent the g
 - [The master prompt](skills/misty/references/be-delusional.md)
 - [Keeping codebases clean](skills/misty/references/cleanup.md)
 - [Simplification](skills/misty/references/simplify.md)
+- [Opt-in self-critique for architecture or pre-PR review](skills/verify/references/pre-pr-self-review.md)
 - [Commercial kitchen](skills/reflect/references/commercial-kitchen.md)
 - [100 commandments](skills/reflect/references/taste.md)
 - [All 16 AI for UI originals](skills/design/references/ai-for-ui.md)
@@ -28,7 +29,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
 - [`skills/`](skills/) — eighteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
-  Only `verify`’s review question [has been tested](evals/README.md). Every other skill is advice, not tested yet.
+  [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `verify`, `system1-decisions` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
 
   | Skill | Use it for |
   | --- | --- |

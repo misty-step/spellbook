@@ -132,10 +132,11 @@ const description = 'Which Spellbook rules help, which were cut, and how often o
 
     <section class="proof" aria-labelledby="limits">
       <div class="proof-say">
-        <h2 id="limits">What we haven’t tested</h2>
-        <p>{untested.length} of {skills.length} skills have no result yet, apart from the design skill’s page checker above. Neither do our two safeguards, or the parts of Verify beyond its review question.</p>
-        <p>We’ve kept them so nobody loses a skill they use today. Each one is marked “not tested yet” until we have a result.</p>
-        <p>All the bugs came from our own projects, and one AI model, Claude Sonnet 5.6, did the work. Your code and your model could give a different answer.</p>
+        <h2 id="limits">What the trials cover</h2>
+        <p>The bug replays used our projects and one model, Claude Sonnet 5.6. Wave 2 compared individual prompts. Those results don’t measure whole skills.</p>
+        <p>Across four interface tasks, the combination of Marmalade visual families and eight UI rules ranked first. The browser checks found no targeted defects, though a blind reviewer still judged one design generic.</p>
+        <p>Two models each faced the same 16 planted traps. With task-specific safeguards they caught 16 each. With no guidance or with self-critique alone they caught 15 each. Both tuned on test labels without the safeguard. Self-critique alone used more output tokens and caught nothing extra, so it stays opt-in.</p>
+        <p>{untested.length} of {skills.length} skills still have no trial result here.</p>
       </div>
       <ul class="untested" role="list">{untested.map((skill) => <li><a class="sp-link" href={skill.url}>{skill.name}</a></li>)}</ul>
     </section>
