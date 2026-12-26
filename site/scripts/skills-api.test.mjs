@@ -18,6 +18,9 @@ test('/api/skills lists all 18 core and 7 project skills together with zero dupl
   assert.equal(body.schema, 'spellbook.skills-list/v1');
   assert.deepEqual(body.counts, { total: 25, core: 18, project: 7, available: 20, pending: 5 });
   assert.equal(new Set(body.skills.map((s) => s.name)).size, 25);
+  for (const skill of catalog.skills) {
+    assert.equal(body.skills.find(s => s.name === skill.name).usage_pruning, skill.usage_pruning, skill.name);
+  }
 });
 
 test('/api/skills?skills= resolves ordered core + available project + pending project subset and fails closed on unknown names', async () => {

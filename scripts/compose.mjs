@@ -164,7 +164,9 @@ export function buildCatalog(root) {
     if (!name) throw new Error(`${rel}: frontmatter is missing name`);
     if (!description) throw new Error(`${rel}: frontmatter is missing description`);
     if (name !== dir) throw new Error(`${rel}: frontmatter name "${name}" does not match directory "${dir}"`);
-    skills.push({ name, description, path: rel, sha256: sha256Hex(bytes), bytes: bytes.length, category: categoryFor(name, data) });
+    const entry = { name, description, path: rel, sha256: sha256Hex(bytes), bytes: bytes.length, category: categoryFor(name, data) };
+    if (data.metadata?.usage_pruning === 'never') entry.usage_pruning = 'never';
+    skills.push(entry);
   }
   skills.sort((a, b) => byCodepoint(a.name, b.name));
   const catalog = { schema: CATALOG_SCHEMA, skills };
@@ -262,7 +264,7 @@ export function compose(root, names) {
           `file sha256 ${digest}, ${bytes.length} bytes)`,
       );
     }
-    skills.push({ name, path: entry.path, sha256: digest, bytes: bytes.length, category: entry.category });
+    skills.push({ name, path: entry.path, sha256: digest, bytes: bytes.length, category: entry.category, usage_pruning: entry.usage_pruning });
     const { body } = parseFrontmatter(bytes.toString('utf8'), entry.path);
     sections.push(`## Skill: ${name}\n\n<!-- source: ${entry.path} sha256: ${digest} -->\n\n${body.trim()}\n`);
   }

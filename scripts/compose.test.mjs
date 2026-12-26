@@ -37,6 +37,19 @@ test('visual prompts keep product identity and offer multiple routes without the
   }
 });
 
+test('rare safeguards stay protected from usage pruning across discovery and composition', () => {
+  const safeguards = ['eval-engineering', 'system1-decisions', 'verify'];
+  const names = ['design', ...safeguards];
+  for (const args of [['catalog'], ['list', '--scope', 'core'], ['compose', '--skills', names.join(',')]]) {
+    const { code, stdout, stderr } = run([...args, '--json'], REPO);
+    assert.equal(code, 0, stderr);
+    const { skills, prompt_markdown } = JSON.parse(stdout);
+    const protectedNames = skills.filter(skill => skill.usage_pruning === 'never').map(skill => skill.name);
+    assert.deepEqual(protectedNames, safeguards, args.join(' '));
+    if (prompt_markdown) assert.ok(!prompt_markdown.includes('usage_pruning'));
+  }
+});
+
 after(() => {
   for (const dir of created) rmSync(dir, { recursive: true, force: true });
 });

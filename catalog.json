@@ -21,8 +21,8 @@
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "bfd3e40a1522fc156b13ad8d40b1e0aa45fc0768ce4817955359323b7d39b9b0",
-      "bytes": 4698,
+      "sha256": "e649162910f1857e8b142837fd251bc59437200f2c055282b09e7fcd7906b89a",
+      "bytes": 5707,
       "category": "design"
     },
     {
@@ -45,9 +45,10 @@
       "name": "eval-engineering",
       "description": "Build an offline evaluation suite, run a paired model or skill bake-off, or calibrate a judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "eb310a37ff11e1e2fbbb48ec2061f9a9f08ce3e42453388d44ac43fdaa24886c",
-      "bytes": 1725,
-      "category": "verification"
+      "sha256": "768b7711d97426bf05b4b875b45872d7bed3e57e17c37462436544ffbc4be4c2",
+      "bytes": 1983,
+      "category": "verification",
+      "usage_pruning": "never"
     },
     {
       "name": "i-have-adhd",
@@ -125,17 +126,19 @@
       "name": "system1-decisions",
       "description": "Classify or route evidence with calibrated System 1 probabilities. Audit apps for random picks, word lists and cutoffs that need judgment. Not for: offline model benchmarks.",
       "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "ce172a722e3de9649fb1a77a9d10d5c6da82db8887be35f14386bf99d7d2ecd0",
-      "bytes": 941,
-      "category": "method"
+      "sha256": "ad0e71dcb32a704321515e6bbfbd4e2d02639cc4ab0555a72b2d45cc709891a3",
+      "bytes": 1076,
+      "category": "method",
+      "usage_pruning": "never"
     },
     {
       "name": "verify",
       "description": "Independently test a running build or security patch through deployment to live production. Report PASS or FAIL with evidence. Not for: model benchmarks, assumption checks or animation critique.",
       "path": "skills/verify/SKILL.md",
-      "sha256": "abc9e3cd49bf2dfea329b9738af438099032200ffa3dbf91071fb7e6cbe00cba",
-      "bytes": 4926,
-      "category": "verification"
+      "sha256": "5e5d5d433b91806b6a11b06f9ae36d65d2586e396b3fedb54a5fc2788f659fc5",
+      "bytes": 5381,
+      "category": "verification",
+      "usage_pruning": "never"
     },
     {
       "name": "video-craft",
