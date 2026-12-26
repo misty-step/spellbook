@@ -85,8 +85,8 @@
       "name": "present",
       "description": "Catch a reader up with a scannable visual briefing, trace-backed route map or project diagram. Not for: exploring design variants or investigating recurring mistakes.",
       "path": "skills/present/SKILL.md",
-      "sha256": "f95005f8d9387b1232aa538cc3762f805f1a502f69013e11e49e1f4486e7b2ff",
-      "bytes": 2533,
+      "sha256": "0334612e82414c05835510f9f0d9765cbfecd3c2ef0c3e582b9c812e0bc70411",
+      "bytes": 2412,
       "category": "communication"
     },
     {
