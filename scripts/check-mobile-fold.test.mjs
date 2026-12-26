@@ -6,7 +6,9 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { playwrightEntries } from './resolve-playwright.mjs';
 
+const skip = playwrightEntries().length ? false : 'Playwright unavailable';
 const cli = fileURLToPath(new URL('./check-mobile-fold.mjs', import.meta.url));
 const documentStart = '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">';
 const title = '<h1>Skip empty saves and speed up searches</h1>';
@@ -31,13 +33,14 @@ async function check(t, pages, expectedExit = 1) {
     process.execPath, [cli, '--json', ...files], { timeout: 30000 },
   ).catch(error => error);
   assert.equal(code, expectedExit, stderr || stdout);
+  assert.ok(stdout.trim(), stderr || 'Expected a JSON report');
   const reports = stdout.trim().split('\n').map(line => JSON.parse(line));
   assert.equal(reports.length, pages.length, stderr);
   return reports;
 }
 
 // Reduced replay of the Overmind audit. Keep live identifiers and traces out of fixtures.
-test('five badges and a long audit become one proposal with the same findings', async t => {
+test('five badges and a long audit become one proposal with the same findings', { skip }, async t => {
   const evidence = 'We found five delays that could cost workers a combined 20–26 hours a day. ' +
     'This is an estimate, and nothing has changed yet.';
   const [before, after] = await check(t, [
@@ -63,7 +66,7 @@ test('five badges and a long audit become one proposal with the same findings', 
   assert.ok(after.ok, after.errors.join(' '));
 });
 
-test('enforces exact limits in the mobile layout and returns zero on success', async t => {
+test('enforces exact limits in the mobile layout and returns zero on success', { skip }, async t => {
   const nine = '<h1>Fix five waits and review six thousand unused lines</h1>';
   const copy = 'A '.repeat(107) + '<b>trial</b>.';
   const [atLimit, plain] = await check(t, [
@@ -80,7 +83,7 @@ test('enforces exact limits in the mobile layout and returns zero on success', a
   assert.equal(plain.badges, 0);
 });
 
-test('no padding, hidden list, icon or off-screen item can stand in for the takeaway', async t => {
+test('no padding, hidden list, icon or off-screen item can stand in for the takeaway', { skip }, async t => {
   const failures = [
     [title + chart(520), /y=520/],
     [title + '<figure><figcaption>Chart</figcaption>' + chart(650) + '</figure>', /y=520/],
@@ -97,7 +100,7 @@ test('no padding, hidden list, icon or off-screen item can stand in for the take
   results.forEach((result, i) => assert.match(result.errors.join(' '), failures[i][1]));
 });
 
-test('rejects split prose, wrapped tags and exposed technical text anywhere on screen', async t => {
+test('rejects split prose, wrapped tags and exposed technical text anywhere on screen', { skip }, async t => {
   const failures = [
     ['<h1>One two three four five six seven eight nine ten</h1>' + list, /headline/],
     [title + '<p>' + 'a '.repeat(75) + '</p><p>' + 'b '.repeat(35) + 'c</p>' + list, /221/],
