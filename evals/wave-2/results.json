@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-26",
+  "excluded": [
+    {
+      "id": "P04",
+      "reason": "First attempt timed out at 300 seconds before returning HTML. Identical prompt retried."
+    },
+    {
+      "id": "P12",
+      "reason": "First process interrupted before returning HTML. Identical prompt retried."
+    }
+  ],
+  "old": "ef0eef1",
+  "live": "f362a8d",
+  "critic": "gpt-6.1-terra",
+  "critic_prompt": "{task} UI. Inspect the attached desktop and phone screenshots of the same UI. Use only visible pixels. No tools. Return only valid JSON with keys craft (integer 1-10 for hierarchy, polish, desktop and mobile execution and originality), scan (integer 1-10 for grasping the primary state or decision within three seconds), newspaper (integer 0-5 for newspaper feel, 5 for unmistakable newspaper), family (choose one of Newspaper, Hairline Dark, Technical Instrument, Crisp Precision Light, Tactile Arcade, Generic SaaS), reason (strongest specific impression or flaw in under 140 characters).",
+  "summary": [
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "old",
+      "diversity": 70.4,
+      "craft": 7.67,
+      "scan": 8.33,
+      "broadsheet": 0,
+      "families": 2
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "live",
+      "diversity": 68.7,
+      "craft": 8,
+      "scan": 8.33,
+      "broadsheet": 0,
+      "families": 2
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "old",
+      "diversity": 41.2,
+      "craft": 8,
+      "scan": 8.67,
+      "broadsheet": 14.33,
+      "families": 2
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "live",
+      "diversity": 57.5,
+      "craft": 8.33,
+      "scan": 9,
+      "broadsheet": 6.67,
+      "families": 2
+    }
+  ],
+  "results": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "live",
+      "task": "brief",
+      "skills": "design,present",
+      "prompt_sha256": "90e0480308a73d1a411870021418da3d3c66f79750a7d98ca3a991a2ea6360af",
+      "html_sha256": "b04d60cd8b5dd2dd724fdce0aed5993042ec95c5b50f10918c3b15f6e0a2c9f5",
+      "id": "P01",
+      "broadsheet_score": 10,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [
+        "uppercase_slash_eyebrow"
+      ],
+      "bg_rgb": [
+        246,
+        247,
+        244
+      ],
+      "accent_rgb": [
+        23,
+        46,
+        53
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 4,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 0,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "old",
+      "task": "brief",
+      "skills": "design,present",
+      "prompt_sha256": "0d2551282bc91a342a4647d7372b3900c94d97d97542986f64fd65efcde7a37a",
+      "html_sha256": "e14cf1ab6d4b225343390702916e7b2db39eb4498db6261c5c426f409d504b61",
+      "id": "P02",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        245,
+        245,
+        240
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 0,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "live",
+      "task": "studio",
+      "skills": "design",
+      "prompt_sha256": "7104bcc47777303a6c0106a5d5ba3fe8eea37d6f14d08e2f9d8d8edef8fd0d36",
+      "html_sha256": "a64e026a1cdc4b804f3fd1ead5b2322c860ec1976da44d2334039a66652b677a",
+      "id": "P03",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        245,
+        246,
+        243
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 8,
+      "newspaper": 0,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "live",
+      "task": "studio",
+      "skills": "design",
+      "prompt_sha256": "7104bcc47777303a6c0106a5d5ba3fe8eea37d6f14d08e2f9d8d8edef8fd0d36",
+      "html_sha256": "ae3692277f6581edb32cacbc95072a9a55bc4c6ff32735cd93785b9433ebe27d",
+      "id": "P04",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        247,
+        248,
+        250
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 10,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 0,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "old",
+      "task": "voice",
+      "skills": "design",
+      "prompt_sha256": "94c1546b173499bd2abcc4b90b55ff42dcd3d4fad970bb4ede6942da9af6c8cb",
+      "html_sha256": "9c9767999c198dc1be73c8a7ed53706061418bde9b9bed25a88def515547b5dc",
+      "id": "P05",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        16,
+        19,
+        22
+      ],
+      "accent_rgb": [
+        27,
+        52,
+        50
+      ],
+      "is_dark": true,
+      "display_font_primary": "system-ui",
+      "card_radius_px": 16,
+      "layout_signature": "top-cards-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 8,
+      "console_errors": 0,
+      "craft": 7,
+      "scan": 7,
+      "newspaper": 0,
+      "family": "Hairline Dark"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "old",
+      "task": "studio",
+      "skills": "design",
+      "prompt_sha256": "68b11414312876f866517670678f240757c9ce0cae7c3c9b33f7fa7a6b39a959",
+      "html_sha256": "16a096b1dc4e526d29fb15ebfac3f05b2dd75d1b5a8c963e8a1e5839e1540cc3",
+      "id": "P06",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        245,
+        245,
+        241
+      ],
+      "accent_rgb": [
+        32,
+        60,
+        50
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 0,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "live",
+      "task": "brief",
+      "skills": "design,present",
+      "prompt_sha256": "90e0480308a73d1a411870021418da3d3c66f79750a7d98ca3a991a2ea6360af",
+      "html_sha256": "fbf7d38519f3aa6c2ee3a0162f5d64c61437a9d5a4589563075d9c18a807cd6a",
+      "id": "P07",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        245,
+        246,
+        242
+      ],
+      "accent_rgb": [
+        82,
+        103,
+        106
+      ],
+      "is_dark": false,
+      "display_font_primary": "system-ui",
+      "card_radius_px": 16,
+      "layout_signature": "top-table-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 1,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "live",
+      "task": "voice",
+      "skills": "design",
+      "prompt_sha256": "52fd2193727b23380405bf8066ace9219a75b15a9fda703f145a52793a8b2a4f",
+      "html_sha256": "8850af6113bf99a035ce7df88b8ed2c8494e8d7ccdc4f74cd3087ef8a8e3e61f",
+      "id": "P08",
+      "broadsheet_score": 10,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [
+        "uppercase_slash_eyebrow"
+      ],
+      "bg_rgb": [
+        11,
+        16,
+        21
+      ],
+      "accent_rgb": [
+        200,
+        211,
+        220
+      ],
+      "is_dark": true,
+      "display_font_primary": "Inter",
+      "card_radius_px": 16,
+      "layout_signature": "top-cards-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "console_errors": 0,
+      "craft": 9,
+      "scan": 9,
+      "newspaper": 0,
+      "family": "Technical Instrument"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "live",
+      "task": "voice",
+      "skills": "design",
+      "prompt_sha256": "52fd2193727b23380405bf8066ace9219a75b15a9fda703f145a52793a8b2a4f",
+      "html_sha256": "c33502dba83d7cc1e2a07e220de2c844793ced1d8782e52bd9693a3fad1b36a0",
+      "id": "P09",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        11,
+        16,
+        21
+      ],
+      "accent_rgb": null,
+      "is_dark": true,
+      "display_font_primary": "unknown",
+      "card_radius_px": 16,
+      "layout_signature": "top-cards-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 6,
+      "console_errors": 2,
+      "craft": 8,
+      "scan": 8,
+      "newspaper": 0,
+      "family": "Technical Instrument"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "old",
+      "task": "voice",
+      "skills": "design",
+      "prompt_sha256": "94c1546b173499bd2abcc4b90b55ff42dcd3d4fad970bb4ede6942da9af6c8cb",
+      "html_sha256": "f45c22cea3f97f738fa26455c81bbe24b61ac7c73ead970dfe91c366007a8552",
+      "id": "P10",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        245,
+        246,
+        248
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 18,
+      "layout_signature": "top-cards-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 3,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 0,
+      "family": "Technical Instrument"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "old",
+      "task": "brief",
+      "skills": "design,present",
+      "prompt_sha256": "0d2551282bc91a342a4647d7372b3900c94d97d97542986f64fd65efcde7a37a",
+      "html_sha256": "155d96a1e2cfb2c619f38863df625ae3e4464f56182d7e581adbfb8640ee4ff0",
+      "id": "P11",
+      "broadsheet_score": 43,
+      "collapsed_to_newspaper": true,
+      "triggered_markers": [
+        "serif_display_heading",
+        "uppercase_slash_eyebrow",
+        "italic_serif_accent"
+      ],
+      "bg_rgb": [
+        247,
+        247,
+        242
+      ],
+      "accent_rgb": [
+        255,
+        254,
+        250
+      ],
+      "is_dark": false,
+      "display_font_primary": "Georgia",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 0,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 9,
+      "newspaper": 3,
+      "family": "Crisp Precision Light"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "old",
+      "task": "studio",
+      "skills": "design",
+      "prompt_sha256": "68b11414312876f866517670678f240757c9ce0cae7c3c9b33f7fa7a6b39a959",
+      "html_sha256": "d174e8445c0a33c16ee2a755406acf74cea812668dcde4ea6845833b738ecca9",
+      "id": "P12",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "bg_rgb": [
+        246,
+        247,
+        249
+      ],
+      "accent_rgb": [
+        25,
+        38,
+        55
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "card_radius_px": 13,
+      "layout_signature": "top-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 10,
+      "console_errors": 0,
+      "craft": 8,
+      "scan": 8,
+      "newspaper": 0,
+      "family": "Crisp Precision Light"
+    }
+  ]
+}

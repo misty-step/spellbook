@@ -35,6 +35,12 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 - **Untested guidance.** On 22 December 2026 the owner decided to keep the 17 skills without a result, the two safeguards and Verify’s other advice, clearly marked “not tested”, so nobody loses a skill they use while testing catches up.
 - **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
 
+## Visual design
+
+[Wave 2](wave-2/README.md) compares fresh studio, research and voice interfaces
+using two versions of the composed skills. It includes the prompts, per-build
+measurements and a motion failure the screenshot reviewer missed.
+
 ## Skill routing
 
 Run `node --test evals/skill-triggers.test.mjs` or `./scripts/check fast`. Each row in
