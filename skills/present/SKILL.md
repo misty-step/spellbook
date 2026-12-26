@@ -6,34 +6,27 @@ category: communication
 
 # Present
 
-Show, don’t tell. What should the reader understand, feel or decide at a glance?
+Assume no prior context. Name the thing and its purpose in plain English before using shorthand. Can a newcomer tell what happened and why it matters from the first screen alone?
 
-Lead with the thing itself in the medium the reader absorbs fastest, not a wall of prose. Use the reader’s words before shorthand; keep raw depth on demand. [river-loom](https://report-craft-arena.overmind-labs.pages.dev/c/river-loom/) shows the shape: the decision is the headline, one button leads to it, a drawn map shows where advisers agree, and sources wait behind a tap.
+## Give the evidence a reading order
 
-## Pick the medium
+Summarize research up front. Unfold the evidence in the same linear order.
 
-Choose the lowest rung that keeps the meaning — reader fit, not shorter replies:
+1. **Impetus and stakes** — What triggered this? Who stands to gain or lose what?
+2. **Observation** — What did we see? Show the baseline.
+3. **Hypothesis** — What might explain or improve it? Predict a visible difference.
+4. **Experiment** — What did we actually compare, on how many cases? Separate live observations, simulations and proposals.
+5. **Conclusion and confidence** — What changed, by how much? Give the confidence level, why and what could reverse it. End with the decision, recommended action and tradeoff, or “Nothing needed.”
 
-- **Three lines of text** — one fact, answer or verdict.
-- **Chart, table or diagram** — trends, sequences, architectures or multi-source views.
-- **Side-by-side** — before/after, diffs or options aligned so differences map themselves.
-- **Interactive playground** — live UI states, multi-variant prototypes or long multi-thread runs.
+## Show the work
 
-Open the result as the recipient will. Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+Use three lines for a simple answer. After a long run, show where to look, what differs, risks, reasons and the decision. For a report, put the strongest visual on the first screen. Draw sequences, chart quantities, tabulate exact values, align before and after, show real captures. Animate a transition or let readers try a choice when that explains the result. Label the takeaway beside each visual. Keep methods, traces and raw data expandable. Avoid dashboard grids.
 
-## Catch up after a long run
+For **every project-specific report**, open the product and its design sources first. Use its own design system, typography, palette, logo and visual language throughout.
 
-After overnight or multi-variant work, answer five questions in order (collapse for small work; always answer the last):
+For a route map, draw expected and actual paths side by side from run traces. Mark the first divergence. Link rules, tools and branches to evidence.
 
-1. **What to look at** — the rendered artifact, diagram or live view first.
-2. **What differs** — before/after or variant against variant at a glance.
-3. **What to pay attention to** — surprises, risks, caveats and anything unverified.
-4. **Why** — judgment calls, tradeoffs, what could reverse them and the runner-up you rejected.
-5. **What needs a decision** — crisp choices with consequences and a recommended default, or “Nothing needed.”
-
-## Route maps
-
-To explain why an agent took a path, draw the execution route from real run traces — which rules, skills, tools and branches fired, never a self-report — beside the expected path, and mark the first divergence. Build every visual from real captures, traces and diffs, linked to evidence.
+Open the result as the recipient will. Inspect pixels and try drill-downs at 1440px and 390px. Drive a browser or desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allows it for this task.
 
 For narration, check [voice-distill](../../bin/voice-distill) with `--check-tts`, render with [openrouter-tts](../../bin/openrouter-tts) and listen.
 
