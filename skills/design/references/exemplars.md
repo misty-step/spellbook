@@ -14,7 +14,7 @@ Run [the reference helper](../scripts/references.mjs) from the design skill dire
 
 ```sh
 node scripts/references.mjs find --motion
-node scripts/references.mjs find --motion movement:lift material:paper
+node scripts/references.mjs find --motion movement:press material:rubber
 node scripts/references.mjs find --motion application:selection --with-study
 ```
 
