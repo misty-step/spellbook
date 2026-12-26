@@ -80,6 +80,19 @@ test('enforces exact limits in the mobile layout and returns zero on success', a
   assert.equal(plain.badges, 0);
 });
 
+test('allows everyday slash pairs and counts in the opening', async t => {
+  const lines = [
+    'Save 2 hours/day.',
+    'Compare before/after photos.',
+    'Compare <b>before</b>/after photos.',
+    'Give a yes/no answer.',
+    'Finish in 3 steps.',
+    'The team handles 4 calls per hour.',
+    'We can ship today/tomorrow.',
+  ];
+  await check(t, lines.map(line => title + '<p>' + line + '</p>' + list), 0);
+});
+
 test('no padding, hidden list, icon or off-screen item can stand in for the takeaway', async t => {
   const failures = [
     [title + chart(520), /y=520/],
@@ -106,12 +119,22 @@ test('rejects split prose, wrapped tags and exposed technical text anywhere on s
     ['<span class=chip>FYI<br>Today</span>' + title + list, /one visible line/],
     ['<span class=pill>FYI</span><span class=chip>Today</span>' + title + list, /status badge/],
     [title + '<p>Read misty-step/spellbook</p>' + list, /repo path/],
+    [title + '<p>Read the repository owner/project</p>' + list, /repo path/],
+    [title + '<p>See src/main.js</p>' + list, /repo path/],
+    [title + '<p>See /tmp/report</p>' + list, /repo path/],
+    [title + '<p>See ../output</p>' + list, /repo path/],
+    [title + '<p>See C:\\work\\report</p>' + list, /repo path/],
+    [title + '<p>See project/build/output</p>' + list, /repo path/],
+    [title + '<p>See src/components</p>' + list, /repo path/],
     [title + '<p>See <code>README.md</code></p>' + list, /repo path/],
     [title + '<p>job-<strong>abc123</strong></p>' + list, /job ID/],
     [title + '<p>SELECT COUNT(*) FROM runs</p>' + list, /SQL/],
     [title + list + '<details><summary>job-123abc</summary>Info</details>', /job ID/],
     [title + list + '<details open><summary>Info</summary>f00ba47</details>', /commit SHA/],
     [title + list + '<div>Events: 100,000</div>', /raw counts/],
+    [title + '<p>We counted 3 trace steps.</p>' + list, /raw counts/],
+    [title + '<p>We made 2.5k tool calls.</p>' + list, /raw counts/],
+    [title + '<p>We reviewed 4 traces.</p>' + list, /raw counts/],
     [title + list + '<div class=methodology>Study design</div>', /methods/],
   ];
   const results = await check(t, failures.map(([html]) => html));

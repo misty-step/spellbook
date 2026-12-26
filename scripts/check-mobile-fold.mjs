@@ -145,16 +145,24 @@ function inspect({ width, height }) {
   // Include text outside the hero, right down to the fold. Do not scan markup,
   // links' destinations, scripts, or evidence that requires opening a disclosure.
   const fragments = [...new Set([...screen, ...opening])].map(run => run.node.data);
-  const text = [content(screen), content(opening), clean(fragments.join(' '))].join('\n');
+  const rendered = [content(screen), content(opening)].join('\n');
+  const text = rendered + '\n' + clean(fragments.join(' '));
   const forbidden = [
     ['job ID', /\bjob-[a-z0-9][\w-]*\b/i],
     ['commit SHA', /\b(?:(?=[a-f0-9]*[a-f])[a-f0-9]{7,40}|[a-f0-9]{64}|(?:head|sha|commit)\s+\d{7,40})\b/i],
-    ['file or repo path', /(?:^|[\s("'‘“])(?:[a-z]:|[.~a-z_-][\w.-]*)?[\\/][\w.-]+|\b[\w.-]+\.(?:md|go|[cm]?[jt]sx?|py|rs|rb|sh|sql|db|json|ya?ml|html?|css|txt|log|csv)\b/i],
+    // Joining fragments with spaces would turn <b>before</b>/after into an absolute path.
+    ['file or repo path', /(?:^|[\s("'‘“])(?:[a-z]:|~|\.{1,2})?[\\/][\w.-]+/i, rendered],
+    ['file or repo path', /(?:^|[\s("'‘“])[\w.-]+(?:\\|\/[\w.-]+\/)[\w.-]+/],
+    // A single slash between words needs a directory, repository cue or punctuation.
+    ['file or repo path', /\b(?:src|lib|bin|docs|scripts|tests?|repo(?:sitory)?\s+[\w.-]+)\/\w/i],
+    ['file or repo path', /(?:^|[\s("'‘“])(?:[\w.-]*[._-][\w.-]+\/\w|[\w.-]+\/[\w.-]*[._-]\w)/],
+    ['file or repo path', /\b[\w.-]+\.(?:md|go|[cm]?[jt]sx?|py|rs|rb|sh|sql|db|json|ya?ml|html?|css|txt|log|csv)\b/i],
     ['SQL', /\b(?:select\b.{0,100}\bfrom\b|count\s*\(\s*\*|insert\s+into\b|group\s+by\b)/i],
-    ['raw counts', /\b\d[\d,.]*\s*[kmb]?\s*(?:raw |sql |trace |tool |database |log )*(?:events?|rows?|traces?|queries|calls?|steps?|records?)\b/i],
+    ['raw counts', /\b\d[\d,.]*\s*[kmb]?\s*(?:events?|rows?|traces?|queries|records?)\b/i],
+    ['raw counts', /\b\d[\d,.]*\s*[kmb]?\s*(?:raw |sql |trace |tool |database |log |api )+(?:events?|rows?|traces?|queries|calls?|steps?|records?)\b/i],
     ['raw counts', /\b(?:events|rows|traces|queries|records)\s*[:=]\s*\d/i],
   ];
-  const found = forbidden.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
+  const found = forbidden.filter(([, pattern, source = text]) => pattern.test(source)).map(([label]) => label);
   for (const label of new Set(found)) errors.push('Move ' + label + ' below the fold or into closed details.');
   if (screen.some(run => run.el.closest('.hero-meta,.methodology,[data-methodology],pre'))) {
     errors.push('Move metadata, methods and deep evidence below the fold or into closed details.');
