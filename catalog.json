@@ -41,8 +41,8 @@
       "name": "design-exploration",
       "description": "Compare six independent interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "0768bbd2484fedd5f7a7d6bae76374194601e823866e83664a3f2ade8083edd3",
-      "bytes": 1913,
+      "sha256": "9b24c6cee10abd8e7c85ca718a6c9ab4de252e64c4777748f4aba9edb7ad29eb",
+      "bytes": 2061,
       "category": "design",
       "bucket": "positive-craft"
     },

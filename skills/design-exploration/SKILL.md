@@ -10,6 +10,8 @@ metadata:
 
 ## Fan out
 
+The coordinator chooses six radically different aesthetic worlds without waiting for input and weaves in any seeds or references the owner offers.
+
 Six independent Boat agents work in parallel. One fresh sandbox, one private brief, one build each. Each agent sees only its own brief and work. A single session never designs multiple directions.
 
 Give each a distinct [Marmalade anchor](../design/references/exemplars.md), surface material, typography pairing and layout grammar. Change the first decision. Trace a route on luminous glass or pick a departure from a monospaced timetable on brushed aluminum. Preserve product identity, actions and saved state.
