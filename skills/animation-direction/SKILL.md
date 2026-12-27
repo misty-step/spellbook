@@ -10,7 +10,7 @@ metadata:
 
 What should a stranger understand from one silent viewing?
 
-Open players, browsers and other desktop apps [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+Open players, browsers and other desktop apps only on a Boat box made for the job, never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
 
 Open the project’s latest decision, its approved designs and the last comparable take. Separate fixed choices from experiments, and preserve the performance the audience already loves. When reopening a design, distinguish what the source describes, what related artifacts suggest and what you invent.
 

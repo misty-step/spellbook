@@ -12,7 +12,7 @@ executable instructions are removed; the other owner rulings remain.
 
 The owner reviewed the nine Misty overrides on 2026-11-03 for MIS-746. A vendored
 foundation is not the baseline if its router replaces most of its behavior.
-This ruling changes no vendored bytes. [The lock](../../vendor/pstack.lock.json)
+This ruling changes no vendored bytes. [The lock](https://github.com/misty-step/spellbook/blob/a8c877edff14408338b7908618529ea24593556f/vendor/pstack.lock.json)
 owns the source pin, provenance and recorded portability transforms.
 Historical decisions, postmortems and evals retain the rules and evidence that
 applied when they were written.
@@ -32,7 +32,7 @@ applied when they were written.
 | 9. Prose | Drop the override and delete Misty's prose skill and its publications guide. Pstack's unslop, technical-writing and Writing the reply govern, including punctuation bans and claim labels. The forge adapter owns the single Linear closing-reference line. |
 
 [The Misty router](../../skills/misty/SKILL.md) owns the surviving method deltas.
-[The names adapter](../../skills/misty/harnesses/pstack-names.md) owns native role,
+[The names adapter](https://github.com/misty-step/spellbook/blob/a8c877edff14408338b7908618529ea24593556f/skills/misty/harnesses/pstack-names.md) owns native role,
 execution and forge mappings. [The core](../../rules/core.md) stays at most 20
 lines and keeps only guidance pstack does not already provide.
 

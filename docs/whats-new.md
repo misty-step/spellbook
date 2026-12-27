@@ -8,7 +8,7 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 
 ## 0.7.7
 
-**Agents test on a separate machine, never on yours.** Verify now sends all testing, and anything that drives a browser or a desktop, to an isolated [Boat](https://docs.boat.dev) box made for the job. Anywhere else, the agent stops, unless you’ve expressly allowed it for that one task. The ten other skills that open a browser or a desktop app say the same.
+**Agents test on a separate machine, never on yours.** Skills that drive a browser or desktop require an isolated [Boat](https://docs.boat.dev) box made for the job. Anywhere else, the agent stops, unless you’ve expressly allowed it for that one task.
 
 **If you don’t use Boat,** expect your agent to stop and ask before it opens a browser.
 
@@ -27,11 +27,11 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 
 **The page checker’s blind spots are written down.** It caught 14 of 24 broken pages, so it could miss up to 61%, and wrongly flagged 0 of 12 good ones, which could still mean up to 24%. It never noticed faint text, overlapping lines, dead links or an empty page.
 
-**Every skill says whether it’s been tested.** So far only Verify’s review question has. We’re keeping the rest, marked “not tested yet”, so nobody loses a skill they use today.
+**Every skill says whether it’s been tested.** Skills without a trial result say “not tested yet”.
 
 **See it for yourself.** The [evidence page](https://spellbook.mistystep.io/evidence/) shows every result, lists the skills we haven’t tested and tells you how to test your own rules.
 
-**If you relied on the longer rules,** most of their advice on design, writing and proof lives in the design, present and verify skills, which load when a task needs them. Saving visual inspiration to a reference library now happens only when the design skill is in use.
+**If you relied on the longer rules,** their advice on design and writing lives in the design and present skills, which load when a task needs them. Saving visual inspiration to a reference library now happens only when the design skill is in use.
 
 ## 0.7.5
 
@@ -47,7 +47,6 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 
 | Guide | Words before | Words now |
 | --- | ---: | ---: |
-| Verify | 754 | 569 |
 | Animation direction | 723 | 468 |
 | Video craft | 627 | 481 |
 | Animation review | 461 | 308 |

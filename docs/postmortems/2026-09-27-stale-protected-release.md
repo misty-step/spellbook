@@ -93,5 +93,5 @@ not reasons to rewrite notes or claim a release.
 MIS-177
 owns the fix PR, actual master run, replacement release PR/tag, and final closure
 evidence. It stays open until those online postconditions are observed. The
-[verification procedure](../verification.md#protected-release-walk-us-015)
+[verification procedure](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/docs/verification.md#protected-release-walk-us-015)
 records the repeatable checks, recovery path, and read-only ruleset inspection.

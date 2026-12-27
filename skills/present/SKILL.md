@@ -32,7 +32,7 @@ Where identity is open, choose a [Marmalade family](../design/SKILL.md#choose-a-
 
 For a route map, draw expected and actual paths side by side from run traces. Mark the first divergence. Link rules, tools and branches to evidence.
 
-Open the result as the recipient will. Inspect pixels and try drill-downs at 1440px and 390px. Drive a browser or desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allows it for this task.
+Open the result as the recipient will. Inspect pixels and try drill-downs at 1440px and 390px. Drive a browser or desktop only on a Boat box made for the job, never on the owner’s own computer. Anywhere else, stop unless the owner expressly allows it for this task.
 
 For narration, check [voice-distill](../../bin/voice-distill) with `--check-tts`, render with [openrouter-tts](../../bin/openrouter-tts) and listen.
 

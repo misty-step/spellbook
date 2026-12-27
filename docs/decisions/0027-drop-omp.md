@@ -37,7 +37,7 @@ shape, and a stale adapter would keep telling agents to use a harness we do not.
 - Drop the OMP install proof, its `--model` option, its manifest lint and the
   harness-URI isolation rule, which existed only for OMP.
 - Native adapters remain for Claude Code, Codex and pi. Antigravity, Prime Agent
-  and Cursor use the [universal install](../../skills/misty/harnesses/any.md).
+  and Cursor use the [universal install](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/misty/harnesses/any.md).
 
 ## Consequences
 

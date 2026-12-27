@@ -16,7 +16,7 @@ const intro = 'Describe a task. A small, fast AI model ranks every skill by how 
       <h1 class="page-title"><HeadlineText text="Find a skill" stop /></h1>
       <p class="lede">{intro}</p>
       <form class="sp-card tool-form find-form" action="/find/" method="get" role="search" novalidate data-find-form>
-        <div class="sp-field"><label class="sp-label" for="find-q">Task</label><textarea class="sp-input" id="find-q" name="q" rows="3" autocomplete="off" enterkeyhint="search" data-max-length={MAX_QUERY_LENGTH} placeholder="Try “review a pull request for security issues”"></textarea><p class="sp-field-note" id="find-q-error" hidden></p></div>
+        <div class="sp-field"><label class="sp-label" for="find-q">Task</label><textarea class="sp-input" id="find-q" name="q" rows="3" autocomplete="off" enterkeyhint="search" data-max-length={MAX_QUERY_LENGTH} placeholder="Try “run a fine-tuning notebook on a Colab GPU”"></textarea><p class="sp-field-note" id="find-q-error" hidden></p></div>
         <button class="sp-button" type="submit">Find skills</button>
       </form>
       <noscript><p class="status">The skill finder needs JavaScript. <a class="sp-link" href="/library/">Browse the library</a> instead.</p></noscript>

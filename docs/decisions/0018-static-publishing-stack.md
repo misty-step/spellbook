@@ -6,14 +6,14 @@ Delivery placement and scheduling are superseded by
 
 ## Context
 
-The [public-site consumer contract](../../SPEC.md#public-site) is a pitch and
+The [public-site consumer contract](https://github.com/misty-step/spellbook/blob/0d334f7b42100c77b9bd84941332f287a0422883/SPEC.md#public-site) is a pitch and
 searchable handbook for the method already maintained in this repository.
 Visitors need readable pages, truthful installation/proof boundaries, source
 provenance and linked evaluation evidence, not accounts or server-owned state.
 The Agent Skills tree must remain usable without website tooling or a second
 copy of the method.
 
-[Foundation's stack defaults](../../skills/foundation/SKILL.md#stack-defaults)
+[Foundation's stack defaults](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/foundation/SKILL.md#stack-defaults)
 prefer full-stack Rust on Cloudflare and permit story-driven exceptions recorded
 beside the code and linked from SPEC. A publishing pipeline does not earn a Rust
 service or a WebAssembly program merely to display Markdown.
@@ -75,9 +75,9 @@ rehearsed rollback) is open in
 browser review or repository gate is not a production Foundation pass.
 Real-path production proof, delivery/recovery and PostHog/Sentry receipt/alert
 evidence remain unverified under
-[articles 4](../../skills/foundation/checklist.md#article-4),
-[6](../../skills/foundation/checklist.md#article-6) and
-[8](../../skills/foundation/checklist.md#article-8) until those issues close.
+[articles 4](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/foundation/checklist.md#article-4),
+[6](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/foundation/checklist.md#article-6) and
+[8](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/foundation/checklist.md#article-8) until those issues close.
 Static output does not silently waive these obligations; a later justified
 deviation needs its own record. No live release or telemetry success is
 claimed here.

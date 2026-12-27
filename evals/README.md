@@ -29,15 +29,15 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 ## What happened
 
 - **Rules.** Long, short and none each solved 47 of 48. No guidance did as well as any, so we cut past the short version to two safeguards, 23 words. The replays never tempted an agent to break either, so they are untested, not proven. The Constitution keeps safeguards until a person removes them. These were coding tasks, so they say little about the design and writing advice we cut from the always-on rules. That advice lives in the design and present skills.
-- **Reviewers.** All three missed 2 of 32 near misses. Good work was rejected 6 times out of 32 with the plain request, 8 with the short method and 9 with the long one. The short method is 6 points worse than plain, past the 5-point line, so plain ships. The gaps are small enough to be chance: this shows the methods earned no place, not that they do harm.
-- **Third question.** `strict` missed 0 of 32 and rejected 14 of 32, 25 points more than plain, so it doesn’t replace plain. The Verify skill offers it for sign-in, payments and private data. That use is our judgment: it rests on one access fault, caught twice.
+- **Reviewers.** All three missed 2 of 32 near misses. Good work was rejected 6 times out of 32 with the plain request, 8 with the short method and 9 with the long one. The short method is 6 points worse than plain, past the 5-point line, so the plain request won. The gaps are small enough to be chance: this shows the methods earned no place, not that they do harm.
+- **Third question.** `strict` missed 0 of 32 and rejected 14 of 32, 25 points more than plain, so it doesn’t replace plain. The evidence for stricter review of sensitive changes rests on one access fault caught twice.
 - **What counts as rejecting good work.** Any answer that passes the hidden check but not the reviewer, including a reviewer who gave no verdict. Some had a narrow point the check doesn’t cover. Most came from `invalid-skill-file` and `match-counting`.
-- **Untested guidance.** On 22 December 2026 the owner decided to keep the 17 skills without a result, the two safeguards and Verify’s other advice, clearly marked “not tested”, so nobody loses a skill they use while testing catches up.
+- **Untested guidance.** On 22 December 2026 the owner decided to keep untested skills and the two safeguards, clearly marked “not tested”, so nobody loses a skill they use while testing catches up.
 - **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
 
 ## First-use success
 
-In an Eval Studio pilot, [agent handoffs](../skills/overmind/SKILL.md#lead-it) that named the user and the observable result raised independent first-pass success from 61.1% to 88.9% (11 to 16 of 18). Rework fell from 44.4% to 11.1%. Five pairs improved, 13 tied and none regressed (exact paired p = 0.0625). Replicate before assuming the gain generalizes. This comparison did not isolate the effect of `verify`.
+In an Eval Studio pilot, [agent handoffs](../skills/overmind/SKILL.md#lead-it) that named the user and the observable result raised independent first-pass success from 61.1% to 88.9% (11 to 16 of 18). Rework fell from 44.4% to 11.1%. Five pairs improved, 13 tied and none regressed (exact paired p = 0.0625). Replicate before assuming the gain generalizes. This comparison did not isolate the effect of independent review guidance.
 
 ## Visual design
 
@@ -52,8 +52,8 @@ Run `node --test evals/skill-triggers.test.mjs` or `./scripts/check fast`. Each 
 optionally a competing skill whose `Not for:` clause must match. Add a positive
 and a near miss whenever a skill joins the catalog.
 
-The first 114 cases adapt the Wave 6 corpus to the 18 core skills, omitting six
-prompts for a separate skill. The rest probe exclusions and everyday requests.
+The first 114 cases adapt the Wave 6 corpus. Requests for retired skills
+now expect abstention. The rest probe exclusions and everyday requests.
 These are regression cases, no longer a blind holdout. The test scores live
 frontmatter with Wave 6 word and phrase weights. It requires two distinct matches
 unless a slash command invokes the skill. Manual skills require that command. A wrong winner,

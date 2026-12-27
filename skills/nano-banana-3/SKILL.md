@@ -23,6 +23,6 @@ Use `--dry-run` to preview and `--edit <file>` to refine. Use a configured image
 
 Serve the finished asset and check crop, contrast, alt text and loading at delivery size.
 
-Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+Drive a browser or a desktop only on a Boat box made for the job, never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
 
 For moving crops use subpixel positioning to avoid jitter.

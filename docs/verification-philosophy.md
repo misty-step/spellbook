@@ -1,10 +1,10 @@
 # Verification philosophy: why adversarial critics bloat code, and the goal-driven fix
 
-This page is for human readers. The agent-facing rules live in [`skills/verify/SKILL.md`](../skills/verify/SKILL.md); this explains why they are shaped that way.
+This page explains the case for a shorter review.
 
 ## The primitive comes first
 
-Verification is one principle: **observed proof, on the real running artifact, that the change keeps what its intent promises.** Every rule in the skill follows from it. The real artifact is why mocks, summaries and green CI are never proof. The intent's promises are why the review starts from the intent and acts as the user it describes, and why findings outside those promises do not block. Independence — someone other than the builder, ideally from another model family, doing the breaking — is preferred because builders see what they meant to build.
+Verification is one principle: **observed proof, on the real running artifact, that the change keeps what its intent promises.** The real artifact is why mocks, summaries and green CI are never proof. The intent's promises are why the review starts from the intent and acts as the user it describes, and why findings outside those promises do not block. Independence — someone other than the builder, ideally from another model family, doing the breaking — is preferred because builders see what they meant to build.
 
 The principle also says what verification is not. Refactoring, tidying, redesign and full-project recompilation are valuable, but they answer a different question ("is this the codebase we would build today?") on a different cadence. Folded into a slice's review, they turn a bounded proof into an open-ended rewrite, so they run in separately scheduled passes: the [`reflect`](../skills/reflect/SKILL.md) loops, a recompile, a [design exploration](../skills/design-exploration/SKILL.md).
 
@@ -23,7 +23,7 @@ That is not one bad review. It recurs wherever a strong model is handed an open-
 
 ## The redesign
 
-The [`verify`](../skills/verify/SKILL.md) skill removes each cause by giving the verifier one goal instead of a recipe: act as the intent's real user on the live artifact, try to break what this intent promises, and return `PASS` or `FAIL` with observed proof.
+Give the reviewer one goal. Then ask them to act as the intent's real user on the live artifact, try to break what this intent promises, and return `PASS` or `FAIL` with observed proof.
 
 - **Delta-scoped blocking** answers the incentive and scope problems. `FAIL` is reserved for a broken intent promise, a security, auth or data flaw, or a regression the change introduced. Pre-existing UI or hygiene debt and hypotheticals outside the real operating contract are recorded as one-line follow-up and never block, so there is nothing to gain from inventing the next guard.
 - **Right-sizing to blast radius** replaces scripted rituals. A backend or config change is checked against real endpoints and inputs in minutes; a UI change is checked in its real rendered states. Fixed checklists of viewports, videos and crawls spent twenty minutes proving things the change never touched and gave the reviewer more surface to fail on.
@@ -37,6 +37,6 @@ It states a goal and a boundary, not a procedure. Frontier models are good at de
 
 ## How to tell it works
 
-Count, in fresh traces, verify wall-clock time, passes to convergence and net lines added per review pass after the first. All three should fall without an increase in post-merge regressions. If regressions rise, intents are promising too little; fix them there, not by reopening the gate. The [trace mining](../skills/reflect/references/trace-mining.md) skill owns that measurement, and the [`reflect`](../skills/reflect/SKILL.md) loops keep the verification suite itself lean.
+Count, in fresh traces, review time, passes to convergence and net lines added per review pass after the first. All three should fall without an increase in post-merge regressions. If regressions rise, intents are promising too little; fix them there, not by reopening the gate. The [trace mining](../skills/reflect/references/trace-mining.md) skill owns that measurement, and the [`reflect`](../skills/reflect/SKILL.md) loops keep the verification suite itself lean.
 
 Named credit for the ideas here lives in [`ATTRIBUTION.md`](../ATTRIBUTION.md).

@@ -36,7 +36,7 @@ statechart and formal-verification scripts. `poteto-mode` and `poteto-help`
 install as explicit-only skills alongside Misty. Agent definitions install as
 reference files consumed by native briefs, without a new installer.
 
-Try [the harness-name map](../../skills/misty/harnesses/pstack-names.md) first.
+Try [the harness-name map](https://github.com/misty-step/spellbook/blob/a8c877edff14408338b7908618529ea24593556f/skills/misty/harnesses/pstack-names.md) first.
 A mapping row is not a modification. Retain upstream text except its one-line
 harness pointer and the smallest portability patch needed when the core
 mechanism cannot run in OMP, Claude Code, Codex or pi. Each patched primitive has
@@ -49,12 +49,12 @@ Wholesale availability alone did not change Misty's nine overrides, core,
 ship-loop or routing policy. [0022](0022-pstack-governs-owner-rulings.md)
 subsequently changes those method restrictions through the owner's rulings.
 
-[The lock](../../vendor/pstack.lock.json) is the one home for the source pin,
+[The lock](https://github.com/misty-step/spellbook/blob/a8c877edff14408338b7908618529ea24593556f/vendor/pstack.lock.json) is the one home for the source pin,
 complete source/destination inventory, patch reasons and patch hashes,
 executable files, and hashes of final patched bytes. There are no excluded
 top-level primitives. Upstream documentation and Cursor-only
 `automations/benny/` (including its nested skills) remain lock references.
-[The sync command](../../scripts/sync-pstack.ts) verifies the source tree, copies
+[The sync command](https://github.com/misty-step/spellbook/blob/a8c877edff14408338b7908618529ea24593556f/scripts/sync-pstack.ts) verifies the source tree, copies
 the recorded foundation, applies patches and regenerates the lock. Its offline
 `--check` rejects edits, missing or unlisted files, executable-bit drift, changed
 patches, stale patch output, inventory drift and uncovered native-name routes.

@@ -37,7 +37,7 @@ const clean = {
   'a different layout': { extra: css('main{direction:rtl}main *{direction:ltr}main h1{font-size:2rem}') },
   'a slow script that finishes': { extra: ['/planted.js', 'await new Promise((r)=>setTimeout(r,300));document.documentElement.dataset.ready="";'] },
 };
-const routes = ['/', '/library/skills/verify/'];
+const routes = ['/', '/library/skills/design/'];
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' };
 
 async function trial(kind, name, { edit = (h) => h, extra, ask = [] }, route) {

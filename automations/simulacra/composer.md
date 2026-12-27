@@ -8,4 +8,4 @@ I need to replay yesterday’s skill comparison from the same checkout. I want a
 
 ## Observer
 
-Keep the revision, ordered names and hashes for each arm. Check that verify appears only in the full arm, labels stay out of prompts and a changed file stops composition. Compare available and pending project sources with the registry. Open an installed reference and check that manual guidance requires explicit selection in ordinary use.
+Keep the revision, ordered names and hashes for each arm. Check that procedural guidance appears only in the full arm, labels stay out of prompts and a changed file stops composition. Compare available and pending project sources with the registry. Open an installed reference and check that manual guidance requires explicit selection in ordinary use.

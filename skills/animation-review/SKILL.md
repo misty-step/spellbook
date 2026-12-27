@@ -10,7 +10,7 @@ metadata:
 
 We haven’t measured how often this review misses a fault or rejects good work. Treat a pass as an opinion.
 
-Open players, browsers and other desktop apps [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+Open players, browsers and other desktop apps only on a Boat box made for the job, never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
 
 Start with the movie alone. If you already know the intended action, get a cold reading and say whose it is.
 
