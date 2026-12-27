@@ -34,7 +34,7 @@ Study the interaction in a relevant example. Leave its styling behind.
 - **Tactile playground:** [slate-prism](https://mb-craft-os-82c076f9.overmind-labs.pages.dev) — each title letter is a touchable world explaining the idea through play.
 - **Visual-first brief:** [river-loom](https://report-craft-arena.overmind-labs.pages.dev/c/river-loom/) — one decision, one button, and a drawn agreement map before prose.
 
-[Search the reference library](references/exemplars.md) for a detail worth trying. For UI motion, run `find --motion` with the action and test its timing on the real control. For [exploration](../design-exploration/SKILL.md), present 5–8 distinct directions. Vary materials, typography and layout while preserving real workflows. Keep house mechanics and System/Light/Dark parity. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
+[Search the reference library](references/exemplars.md) for a detail worth trying. For UI motion, run `find --motion` with the action and test its timing on the real control. For [exploration](../design-exploration/SKILL.md), run six independent Boat agents in parallel, one private direction each. Stitch their builds around the same live data. Keep house mechanics and System/Light/Dark parity. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
 
 ## Build in order
 

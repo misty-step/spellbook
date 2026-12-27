@@ -1,6 +1,6 @@
 ---
 name: design-exploration
-description: "Compare 5–8 interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references."
+description: "Compare six independent interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references."
 metadata:
   bucket: positive-craft
   category: design
@@ -8,20 +8,20 @@ metadata:
 
 # Design exploration
 
-What’s the most interesting choice still open?
+## Fan out
 
-Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner has expressly allowed it for this one task.
+Six independent Boat agents work in parallel. One fresh sandbox, one private brief, one build each. Each agent sees only its own brief and work. A single session never designs multiple directions.
 
-[Consult the configured reference library](../design/references/exemplars.md) before sketching. For moving work run `find --motion` by application or material. Play the examples. Give each direction a different observation to test and keep a private link to its source and cue. Capture new references the owner offers.
+Give each a distinct [Marmalade anchor](../design/references/exemplars.md), surface material, typography pairing and layout grammar. Change the first decision. Trace a route on luminous glass or pick a departure from a monospaced timetable on brushed aluminum. Preserve product identity, actions and saved state.
 
-Present 5–8 distinct directions in each studio. Make each a different visual world. Vary materials, typography, layout and the first decision. Would you trace a route on a luminous map or pick a time from a dense, monospaced timetable? Palette swaps, crops, breakpoints and lookalike particle-cloud icons count as one direction.
+[Mix families](../design/SKILL.md#choose-a-visual-family) where identity is open. Try Linear Hairline Dark for triage, Technical Instrument for inspection, Stripe Crisp Precision for comparison and Tactile Arcade for play. Reject generic broadsheets and interchangeable Generic SaaS.
 
-Preserve established identity. Keep secondary screens faithful to the working product’s workflows, including actions and saved state. A traveler who picks a departure must still be able to change seats, review the fare and return to the same trip.
+Every visualization reveals real data or system structure. [Motion](../design/references/motion-audit.md) shows where trains bunch up. No decorative WebGL blobs.
 
-When identity is open, span at least three [Marmalade families](../design/SKILL.md#choose-a-visual-family) or project-native alternatives. Try Linear Hairline Dark for triage, Technical Instrument for inspection, Stripe Crisp Precision for comparison or Tactile Arcade for play. Compare silhouettes and interactions in grayscale. Merge lookalikes, reject generic broadsheets and score interchangeable Generic SaaS low on originality.
+## Stitch
 
-Publish them as a live [Exploratory Playground](references/prototype.md) at a durable HTTPS URL, so the owner can try real tasks at comparable finish and combine parts. [linen-keel](https://spellbook-a0fdd7e6.overmind-labs.pages.dev), a winning studio playground, is a good model: each direction gets one plain sentence and a drawing of its idea, then all of them do the same job on the page.
+[Run the studio](scripts/studio.mjs) with `node scripts/studio.mjs < studio.json` from this skill. Share only the goal and live data contract. The lightweight assembler joins all six finished builds in one [navigable gallery](references/prototype.md) with a switcher outside the work.
 
-For moving studies, [review the recording](../design/references/motion-audit.md) of each direction. In a [visualization](../design/SKILL.md), motion must explain real data or system structure. Show where trains bunch up. Let the next input take over.
+Publish at a durable HTTPS URL. Like [linen-keel](https://spellbook-a0fdd7e6.overmind-labs.pages.dev), let people try the same task at equal finish and return to a favorite. The owner chooses what carries forward.
 
-Share the playground before replacing an established direction. Carry what mattered into the finished product.
+Browser and desktop work runs [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box).

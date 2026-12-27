@@ -27,7 +27,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — nineteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — 22 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `verify`, `system1-decisions` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
 
@@ -40,7 +40,10 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `research` | Prior art, primary evidence and decisive experiments |
   | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
-  | `design-exploration` | Divergent live directions in navigable Exploratory Playgrounds |
+  | `design-exploration` | Six independent Boat builds in one live gallery |
+  | `live-feel-probe` | Deployed HTTPS waterfall and click feedback in Chrome |
+  | `cf-edge-media` | Direct R2 media and static assets at the Cloudflare edge |
+  | `optimistic-action` | Instant HTML and Blood form updates with rollback |
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
   | `animation-direction` | Plan a scene, stage contact and run a motion test |

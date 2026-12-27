@@ -116,6 +116,13 @@
   [null, "Format this 4-row CSV snippet into a Markdown table."],
   [null, "Remove the unused console.log statement on line 88 of server.js."],
 
+  ["live-feel-probe", "Measure deployed HTTPS TTFB, cache headers and click feedback in Chrome."],
+  ["cf-edge-media", "Stream our media from R2 in the Cloudflare Worker and serve static assets at the edge."],
+  ["optimistic-action", "Give Blood forms instant updates on submit with rollback and zero reloads."],
+  [null, "Compare these localhost benchmarks for a JSON parser.", "live-feel-probe"],
+  [null, "Which video encoding makes this clip smallest?", "cf-edge-media"],
+  [null, "Explain database transactions in plain English.", "optimistic-action"],
+
   ["design-exploration", "Give me six switchable prototypes for the checkout interface in a playground.", "design"],
   ["design", "We have chosen the UI. Polish its typography and mobile spacing before launch.", "design-exploration"],
   ["design", "Polish the interface for mobile, keeping the screenshot’s typography and contrast.", "design-extract"],
