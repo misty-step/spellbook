@@ -406,9 +406,11 @@ test('one lean studio pointer delivers the tools and runtime primitives together
     'typesafe/jev-1.16', 'google/gemini-decision-2', 'Exa Search', 'Exa Monitors', 'Radar', 'Firecrawl',
     'Fal', 'Muse Video 2', 'marmalade pack', 'marmalade similar', 'Blood', 'verify.spec', 'blood test',
     './optimistic-action.mjs', 'mountOptimisticActions', './cf-edge-media.mjs', 'edgeMedia', 'R2',
-    '@misty-step/manaburn', './canvas-viz.mjs', 'mountCanvasViz(host, { label, webgl2, fallback })', 'WebGL2', '2D fallback',
+    './canvas-viz.mjs', 'mountCanvasViz(host, { label, webgl2, fallback })', 'WebGL2', '2D fallback',
   ]) assert.ok(body.includes(term), term);
   assert.match(body, /node scripts\/live-feel-probe\.mjs https:\/\/\S+ --selector '\S+'/);
   const probe = path.join(REPO, path.dirname(skills[0].path), 'references/probe.md');
-  assert.ok(readFileSync(probe, 'utf8').includes('supercortex/scripts/live-feel-probe.mjs'));
+  const examples = readFileSync(probe, 'utf8');
+  assert.ok(examples.includes('supercortex/scripts/live-feel-probe.mjs'));
+  assert.ok(examples.includes("import { mountCanvasViz } from '@misty-step/manaburn/canvas-viz.mjs'"));
 });

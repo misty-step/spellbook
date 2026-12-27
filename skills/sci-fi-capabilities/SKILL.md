@@ -15,7 +15,7 @@ metadata:
   - CLI · `uv tool install google-colab-cli` → `colab run --gpu L4 job.py` or `colab run --gpu A100 job.py`
   - Notebook · `colab new -s job --gpu L4` → `colab exec -s job -f notebook.ipynb` → `colab stop -s job`
   - MCP · `https://colaboratory.googleapis.com/mcp`
-- **OpenRouter** · Overmind provisions per-job budgets for cheap multimodal models and image, audio or video generation.
+- **OpenRouter** · Overmind provisions per-job POST budgets for cheap multimodal models and image, audio or video generation.
 - **System 1 Decision Models** · [Yes/no probabilities](references/api.md) for routing and [rule audits](references/rule-audit.md) via `POST /api/alpha/decisions`.
   `liquid/d1.3-ultra` · `typesafe/jev-1.16` · `google/gemini-decision-2`
 
@@ -29,10 +29,10 @@ metadata:
 ## Runtime and verification
 
 - **[Blood verify](https://github.com/anomalyco/blood/tree/dev/pkg/verify)** · The model checker explores queue races with `verify.spec(...).explore(...)` under `blood test`. Linear resource types catch leaks and double consumption at compile time.
-- **Manaburn** · `@misty-step/manaburn` · source in `src/primitives/`
+- **Manaburn** · Runtime primitives in `src/primitives/`
   - **Optimistic Action** · `mountOptimisticActions(region)` from `./optimistic-action.mjs` gives forms 0ms feedback with rollback and zero reloads.
   - **Cloudflare Edge Media** · `edgeMedia(request, env, authorize)` from `./cf-edge-media.mjs` streams authenticated media directly from R2.
-  - **Canvas** · Named export `mountCanvasViz(host, { label, webgl2, fallback })` from `./canvas-viz.mjs` requires a label and a 2D fallback factory. WebGL2 is optional.
+  - **Canvas** · [Named export](references/probe.md#manaburn-canvas) `mountCanvasViz(host, { label, webgl2, fallback })` from `./canvas-viz.mjs` requires a label and a 2D fallback factory. WebGL2 is optional.
 - **Live Feel & Waterfall Probe** · Chrome traces TTFB, cache headers, parallel requests, click latency, reloads and scroll jumps.
   - From the [probe repository](references/probe.md) · `node scripts/live-feel-probe.mjs https://deployed-preview/ --selector '#toggle'`
   - Optional `--selector` for a real click on a safe control.
