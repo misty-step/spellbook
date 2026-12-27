@@ -2,6 +2,7 @@
 name: animation-review
 description: "Review rendered animation for acting, lip sync, playback cadence, contact and continuity. Not for: directing new scenes or testing UI motion."
 metadata:
+  bucket: positive-craft
   category: verification
 ---
 

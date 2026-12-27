@@ -31,6 +31,7 @@ export const CATALOG_FILE = 'catalog.json';
 export const ROOT_ENV = 'SPELLBOOK_ROOT';
 
 const SKILL_PATH_RE = /^skills\/[^/\\]+\/SKILL\.md$/;
+const BUCKETS = ['positive-craft', 'tool-and-primitive-pointers', 'procedural-nag'];
 const CATEGORY_RE = /^[a-z0-9][a-z0-9-]*$/;
 
 const USAGE = `Usage:
@@ -67,6 +68,8 @@ Options:
   -h, --help          Show this help.
 
 Category: frontmatter \`category\` (or \`metadata.category\`); a skill without one fails.
+
+Evaluation bucket: required in \`metadata.bucket\` (${BUCKETS.join(', ')}).
 
 Exit codes: 0 ok, 1 stale catalog/registry or integrity failure, 2 usage error.`;
 
@@ -116,6 +119,7 @@ export function parseFrontmatter(text, file = 'SKILL.md') {
     if (indented && !parent) continue;
     if (!indented) parent = null;
     const target = indented ? parent : data;
+    if (Object.hasOwn(target, key)) throw new Error(`${file}: duplicate frontmatter key ${key}`);
     if (/^[|>][+-]?$/.test(rest.trim())) {
       const folded = rest.trim().startsWith('>');
       const block = [];
@@ -144,6 +148,13 @@ export function categoryFor(name, data) {
   return category;
 }
 
+function requireBucket(name, bucket) {
+  if (!BUCKETS.includes(bucket)) {
+    throw new Error(`skill ${name}: metadata.bucket must be one of ${BUCKETS.join(', ')}`);
+  }
+  return bucket;
+}
+
 const byCodepoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Build the catalog object from skills/<dir>/SKILL.md under root. */
@@ -164,7 +175,10 @@ export function buildCatalog(root) {
     if (!name) throw new Error(`${rel}: frontmatter is missing name`);
     if (!description) throw new Error(`${rel}: frontmatter is missing description`);
     if (name !== dir) throw new Error(`${rel}: frontmatter name "${name}" does not match directory "${dir}"`);
-    const entry = { name, description, path: rel, sha256: sha256Hex(bytes), bytes: bytes.length, category: categoryFor(name, data) };
+    const entry = {
+      name, description, path: rel, sha256: sha256Hex(bytes), bytes: bytes.length,
+      category: categoryFor(name, data), bucket: requireBucket(name, data.metadata?.bucket),
+    };
     if (data.metadata?.usage_pruning === 'never') entry.usage_pruning = 'never';
     skills.push(entry);
   }
@@ -238,6 +252,7 @@ function loadCatalog(root) {
   if (catalog?.schema !== CATALOG_SCHEMA || !Array.isArray(catalog.skills)) {
     throw new Error(`${CATALOG_FILE} is not a ${CATALOG_SCHEMA} catalog`);
   }
+  for (const skill of catalog.skills) requireBucket(skill.name, skill.bucket);
   return { catalog, catalogSha256: sha256Hex(bytes) };
 }
 
@@ -264,8 +279,12 @@ export function compose(root, names) {
           `file sha256 ${digest}, ${bytes.length} bytes)`,
       );
     }
-    skills.push({ name, path: entry.path, sha256: digest, bytes: bytes.length, category: entry.category, usage_pruning: entry.usage_pruning });
-    const { body } = parseFrontmatter(bytes.toString('utf8'), entry.path);
+    const { data, body } = parseFrontmatter(bytes.toString('utf8'), entry.path);
+    if (data.metadata?.bucket !== entry.bucket) throw new Error(`skill ${name}: bucket mismatch for ${entry.path}`);
+    skills.push({
+      name, path: entry.path, sha256: digest, bytes: bytes.length,
+      category: entry.category, bucket: entry.bucket, usage_pruning: entry.usage_pruning,
+    });
     sections.push(`## Skill: ${name}\n\n<!-- source: ${entry.path} sha256: ${digest} -->\n\n${body.trim()}\n`);
   }
   const header = `# Composed skills\n\n<!-- ${COMPOSE_SCHEMA} catalog_sha256: ${catalogSha256} -->\n\nSkills in order: ${names.join(', ')}.\n`;

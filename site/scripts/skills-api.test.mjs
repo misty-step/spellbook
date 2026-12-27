@@ -11,14 +11,15 @@ const call = (query = '', method = 'GET') => handleSkills(
   { catalog, projectSkills },
 );
 
-test('/api/skills lists all 18 core and 7 project skills together with zero duplicates', async () => {
+test('/api/skills lists all 19 core and 7 project skills together with zero duplicates', async () => {
   const res = call();
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.schema, 'spellbook.skills-list/v1');
-  assert.deepEqual(body.counts, { total: 25, core: 18, project: 7, available: 20, pending: 5 });
-  assert.equal(new Set(body.skills.map((s) => s.name)).size, 25);
+  assert.deepEqual(body.counts, { total: 26, core: 19, project: 7, available: 21, pending: 5 });
+  assert.equal(new Set(body.skills.map((s) => s.name)).size, 26);
   for (const skill of catalog.skills) {
+    assert.equal(body.skills.find(s => s.name === skill.name).bucket, skill.bucket, skill.name);
     assert.equal(body.skills.find(s => s.name === skill.name).usage_pruning, skill.usage_pruning, skill.name);
   }
 });
@@ -51,6 +52,9 @@ test('/api/skills?q= searches across both core and project skills cleanly', asyn
   assert.deepEqual(body.results.map((r) => r.name), ['overmind', 'overmind-project']);
   assert.equal(body.counts.core, 1);
   assert.equal(body.counts.project, 1);
+
+  const pointers = await call('?q=firecrawl').json();
+  assert.deepEqual(pointers.results.map(r => [r.name, r.bucket]), [['studio-tools', 'tool-and-primitive-pointers']]);
 
   const scryRes = await call('?q=scry').json();
   assert.equal(scryRes.results[0].name, 'scry');

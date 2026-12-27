@@ -4,6 +4,7 @@ description: "Give ADHD-friendly responses only on explicit request. Keep the fu
 disable-model-invocation: true
 license: MIT
 metadata:
+  bucket: positive-craft
   tags: "ADHD, Output Style, Productivity, Formatting"
   category: communication
 ---

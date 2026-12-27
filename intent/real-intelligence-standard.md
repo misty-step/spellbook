@@ -1,8 +1,3 @@
-# Real Intelligence Standard (Ban Fake-AI Heuristics)
+# Trust a claim of judgment
 
-Never accept hardcoded heuristics, canned phrase matchers, or toy rule-bots masquerading as intelligence in Misty Step products.
-
-## Enforce genuine intelligence during build and blind verification
-As the studio owner, whenever a product promises AI judgment, coaching, classification, game-playing intelligence, or semantic understanding, builders must back it with real intelligence: a genuine domain engine (such as KataGo for Go), calibrated System 1 Decision Models, or System 2 frontier reasoning — never a hardcoded if/else heuristic or canned text generator pretending to be smart.
-
-Independent blind verifiers and Bitter-Lesson close-out checks must actively inspect whether claimed intelligence is real and flag fake-AI heuristics as a blocker.
+- A user promised intelligent classification, coaching or game play gets a real domain engine or model. Builders and reviewers can distinguish a reasoned result from a canned response to familiar words. Missing evidence, uncertainty or a missing engine stays visible. Simulated judgment blocks acceptance.

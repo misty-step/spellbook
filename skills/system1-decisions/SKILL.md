@@ -2,6 +2,7 @@
 name: system1-decisions
 description: "Classify or route evidence with calibrated System 1 probabilities. Audit apps for random picks, word lists and cutoffs that need judgment. Not for: offline model benchmarks."
 metadata:
+  bucket: tool-and-primitive-pointers
   usage_pruning: never
   category: method
 ---

@@ -2,6 +2,8 @@
 name: reflect
 description: "Review agent session logs to learn taste, diagnose recurring mistakes and improve repository ergonomics. Not for: production refactoring or status briefings."
 category: reflection
+metadata:
+  bucket: procedural-nag
 ---
 
 # Reflect

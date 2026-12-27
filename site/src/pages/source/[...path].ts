@@ -21,7 +21,9 @@ export async function getStaticPaths() {
           : 'text/plain; charset=utf-8',
     },
   }));
-  return [...docs, ...scripts];
+  // The original design download remains a permalink after the repository move.
+  const design = scripts.find(file => file.params.path === 'intent/design/README.md')!;
+  return [...docs, ...scripts, { ...design, params: { path: 'DESIGN.md' } }];
 }
 
 export function GET({ props }) {

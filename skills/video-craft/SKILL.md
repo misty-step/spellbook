@@ -2,6 +2,8 @@
 name: video-craft
 description: "Make a product launch film, teaser or paid video ad in Remotion, from spoken hook through blind review. Not for: character animation or still imagery."
 category: design
+metadata:
+  bucket: positive-craft
 ---
 
 # Video craft

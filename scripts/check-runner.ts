@@ -51,7 +51,6 @@ const SHARED_EXACT = new Set([
 const SITE_ROOT_DOCS = new Set([
 	"ATTRIBUTION.md",
 	"CONTRIBUTING.md",
-	"DESIGN.md",
 	"README.md",
 ]);
 
@@ -80,6 +79,7 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 	if (
 		SHARED_EXACT.has(p) ||
 		p.startsWith("scripts/") ||
+		p.startsWith("automations/") ||
 		p.startsWith(".github/") ||
 		p.startsWith(".githooks/")
 	) {

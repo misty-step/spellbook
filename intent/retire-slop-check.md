@@ -1,21 +1,3 @@
-# Retire `slop-check.mjs` Regex Linter
+# Judge the rendered experience
 
-Visual judgment belongs in review of the live work. See [design judgment](design-craft-and-flexible-explore.md).
-
-## Outcome
-- `skills/design/scripts/slop-check.mjs`, its unit test, its static fixtures (`left-border-slop`, `calm-editorial`), and the `/tools/slop-check/` site page are permanently removed from the repository and generated catalog.
-- `/tools/slop-check/` permanently redirects (`301`) to `/library/skills/design/` in both Astro config and `_redirects`.
-- `skills/design`, `skills/design-exploration`, `skills/verify`, and site/repo checks rely solely on rendered checks (`audit.mjs`, `site/scripts/check.mjs`), prose craft guidance, and real browser/visual proof — zero references or `slop-check-allow` comments remain in live skills, scripts, or docs (historical `intent/*.md` records stay untouched).
-
-## Boundaries
-- The optional browser audit measures breakage and explicitly requested outcomes.
-- Keep `site/scripts/check.mjs` built-HTML checks and all remaining 15 skills in `catalog.json` intact.
-- Preserve upstream attribution notes in `ATTRIBUTION.md` without referencing the deleted script.
-
-## Proof
-- `./scripts/check doctor && ./scripts/check fast` passes with zero failures and zero skips.
-- `npm --prefix site run build && npm --prefix site run check` passes with zero failures, confirming `/tools/slop-check/` redirects cleanly and no broken links or missing tool-page assertions remain.
-- `git grep -n "slop-check" -- ':!intent/'` returns zero matches.
-
-## Authority
-- Pure subtraction and skill/site cleanup — direct merge to `master`, deploy `site/`, and report `SETTLED` on cross-family blind `PASS`.
+- A designer can try an unconventional page without being rejected for a stylistic pattern. A broken interaction is reported with the observed failure. Anyone following the retired visual checker link lands on design guidance.

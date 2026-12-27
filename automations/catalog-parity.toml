@@ -1,0 +1,4 @@
+trigger = "release"
+action = "Compare the released /catalog.json and /api/skills?scope=core with the same revision of Spellbook. Compose the full ordered catalog locally and compare each name, bucket and digest. Check the registry separately."
+fence = "Read only. Use a disposable checkout. No model calls, installs on a user machine, deployments or changes to skills."
+proof = "Report release revision, catalog digest, totals by bucket and the first differing entry or endpoint. If the revision is unavailable, report the gap."

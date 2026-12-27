@@ -2,6 +2,8 @@
 name: research
 description: "Compare dependencies or architectures. Verify the key assumption against primary docs and real limits on memory or API usage. Not for: model benchmarks or release verification."
 category: research
+metadata:
+  bucket: procedural-nag
 ---
 
 # Research

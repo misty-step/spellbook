@@ -1,0 +1,4 @@
+trigger = "promise"
+action = "Replay evals/skill-triggers.test.mjs on the previous and current revisions. For changed skill promises, compare positive matches, exclusions and abstentions."
+fence = "Offline in a scratch checkout. Leave the corpus, thresholds and prompts untouched. No paid inference or skill removal."
+proof = "Record both revisions and case counts. For each changed result show the query, expected skill and observed match or abstention. Identify uncovered promises."

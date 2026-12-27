@@ -282,13 +282,15 @@ async function main() {
   required('library/core/index.html');
   required('library/misty/index.html');
   required('library/skills/verify/index.html');
-  for (const { name } of JSON.parse(catalog?.toString('utf8') ?? '{"skills":[]}').skills) {
+  const coreSkills = JSON.parse(catalog?.toString('utf8') ?? '{"skills":[]}').skills;
+  for (const { name } of coreSkills) {
     const page = files.get(name === 'misty' ? 'library/misty/index.html' : `library/skills/${name}/index.html`)?.toString('utf8') ?? '';
     expect(page.includes(`<code class="sp-code-inline">${name}</code>`), `${name}: skill page must show its exact name so search finds it`);
   }
   required('philosophy/index.html');
   required('library/constitution/index.html');
   required('source/CONSTITUTION.md');
+  expect(required('source/DESIGN.md')?.equals(required('source/intent/design/README.md')), 'legacy design source must match the current contract');
   required('about/index.html');
   required('changelog/index.html');
   const identity = required('source/IDENTITY.md')?.toString('utf8') ?? '';
@@ -312,7 +314,7 @@ async function main() {
   }
   expect(files.get('.assetsignore')?.toString('utf8').split('\n').includes('.worker/'), '.assetsignore: Worker code and index must not be public assets');
 
-  // Design rules from DESIGN.md and the design skill, checked on every built page.
+  // Design rules from intent/design/ and the design skill, checked on every built page.
   const glyphs = /[\u2600\u2601\u263C\u263D\u263E\u25D0-\u25D3\u2630\u2699\u2715\u2716]/u;
   for (const [file, page] of pages) {
     if (!file.endsWith('.html') || !page.tags.some(({ name }) => name === 'main')) continue;
@@ -340,7 +342,7 @@ async function main() {
     expect(/404|not found/i.test(notFound), '404.html: must explain the missing page');
     const recovery = pages.get('404.html')?.links.some(({ value }) => /^\/(search|library)\/(?:[?#]|$)/.test(value));
     expect(recovery, '404.html: must link to search or library recovery');
-    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/(?:skills\/[^/]+\/|misty\/)$/.test(value)).length ?? 0) >= 18, '404.html: must be the bespoke torn-page 404 with a route to every skill');
+    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/(?:skills\/[^/]+\/|misty\/)$/.test(value)).length ?? 0) >= coreSkills.length, '404.html: must be the bespoke torn-page 404 with a route to every skill');
   }
 
   const index = json('content-index.json');
@@ -381,7 +383,8 @@ async function main() {
 
   for (const [file, bytes] of files) {
     if (!file.startsWith('source/')) continue;
-    const source = publicTools.find((tool) => downloadPath(tool) === file.slice(7)) ?? file.slice(7);
+    const download = file === 'source/DESIGN.md' ? 'intent/design/README.md' : file.slice(7);
+    const source = publicTools.find((tool) => downloadPath(tool) === download) ?? download;
     if (!publicSource(source)) { fail(`${file}: unexpected non-public raw projection`); continue; }
     try { expect(bytes.equals(await readFile(path.join(root, source))), `${file}: raw projection differs from canonical repository bytes`); }
     catch (error) { fail(`${file}: cannot read canonical source: ${error.message}`); }

@@ -2,6 +2,7 @@
 name: design
 description: "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references."
 metadata:
+  bucket: positive-craft
   category: design
 ---
 
@@ -66,6 +67,6 @@ Study the interaction in a relevant example. Leave its styling behind.
 
 After a clean build, give a fresh subagent only the goal and preview. It captures one real task on desktop and mobile in Light and Dark on one sheet and names the top impediment before reading code. Fix that, [recheck behavior](scripts/audit.mjs) and recapture — that script caught 14/24 planted faults (up to 61% miss rate) and misses faint text, overlaps, dead links and empty pages. Keep only visible gains.
 
-[Show the hardest interaction](../verify/SKILL.md) with before/after sheets and record choices in `DESIGN.md`.
+[Show the hardest interaction](../verify/SKILL.md) with before/after sheets and record choices in `intent/design/`.
 
 [AI for UI](references/ai-for-ui.md) · [Interaction](references/interaction-craft.md) · [Motion](references/motion.md) · [Review](references/motion-audit.md) · [Vocabulary](references/vocabulary.md)

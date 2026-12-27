@@ -2,6 +2,8 @@
 name: nano-banana-3
 description: "Generate or edit original imagery with the nano-banana-3 CLI, spending cap and cost ledger. Not for: extracting visual references or making films."
 category: design
+metadata:
+  bucket: tool-and-primitive-pointers
 ---
 
 # Nano Banana 3 studio

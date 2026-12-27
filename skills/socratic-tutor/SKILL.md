@@ -2,6 +2,8 @@
 name: "socratic-tutor"
 description: "Teach, quiz or drill a learner to mastery on explicit request. Not for: one-off questions or quick explanations."
 category: communication
+metadata:
+  bucket: procedural-nag
 ---
 
 # Socratic tutoring

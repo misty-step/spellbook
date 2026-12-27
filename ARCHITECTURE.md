@@ -1,6 +1,12 @@
 # Spellbook architecture
 
-How the repository runs today. This page is descriptive; intent lives in [`intent/`](intent/) and visual intent in [DESIGN.md](DESIGN.md). When this page and the code disagree, the code is right and this page is stale.
+How the repository runs today. This page is descriptive; intent lives in [`intent/`](intent/) and visual intent in [the design contract](intent/design/README.md). When this page and the code disagree, the code is right and this page is stale.
+
+## Promises and checks
+
+Each domain lives in `intent/<slug>.md`. A top-level dash starts a promise, numbered from one in file order. Prose alone is one promise. Keep existing slugs and ordinals stable when editing. The design directory can change without renumbering promises.
+
+[Shared packs](automations/packs.toml) supply foundations and craft. Each sibling TOML file declares a single trigger, action, fence and proof. A [scheduled walk](automations/simulacra/) names its schedule and `verifies` IDs in TOML frontmatter. Only the visitor story goes to the visitor. The observer gets the evidence questions separately. The fast suite checks coverage in both directions. A mapping is an assignment, and a live verdict requires evidence on the tested revision.
 
 ## Components
 
@@ -9,7 +15,7 @@ How the repository runs today. This page is descriptive; intent lives in [`inten
 | Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | The skills, in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
 | Identity | `IDENTITY.md` | What Spellbook is and is not, in twelve lines or fewer. |
 | Core | `rules/core.md` | Always-on standing rules injected by each harness. |
-| Catalog and compose | `catalog.json`, `scripts/compose.mjs` | `catalog --write/--check` index every `SKILL.md` by name, description, frontmatter `category`, SHA-256 and bytes. `compose --skills a,b [--json]` re-hashes each file and fails closed on unknown names or digest drift. |
+| Catalog and compose | `catalog.json`, `scripts/compose.mjs` | `catalog --write/--check` index every `SKILL.md` by name, description, frontmatter `category`, evaluation `bucket`, SHA-256 and bytes. `compose --skills a,b [--json]` re-hashes each file and fails closed on unknown names or digest drift. |
 | Workstation CLIs | `bin/` | Zero-dependency Node tools (`gemini-decision-2`, `nano-banana-3`, `openrouter-tts`, `voice-distill`) exposed through `package.json` `bin`. |
 | Claude adapter | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | The `mistystack@mistystack` plugin: `./skills` plus a SessionStart hook that prints `rules/core.md`. |
 | Agents manifests | `.agents/skills.json`, `.agents/rules.json` | Point harnesses that read them at `skills/` and `rules/`. |
