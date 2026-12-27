@@ -1,4 +1,7 @@
 [
+  ["studio-capabilities", "What studio capabilities do we have for cheap models, GPUs and media generation?"],
+  ["studio-capabilities", "Which Manaburn primitives and Blood proofs can I reuse?"],
+  ["google-colab-cli", "Help with notebook setup on a headless Colab GPU.", "studio-capabilities"],
   ["studio-tools", "Choose between Exa, Firecrawl and Radar for discovery."],
   ["research", "I need architecture comparisons for two databases. Compare dependencies and verify memory limits against primary docs.", "studio-tools"],
   ["design", "The Atlas study card jumps vertically when web fonts finish loading—fix the layout shift and tighten keyboard focus rings."],

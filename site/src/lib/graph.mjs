@@ -25,6 +25,7 @@ const SKILL_ORDER = [
   'overmind',
   'system1-decisions',
   'research',
+  'studio-capabilities',
   'studio-tools',
   'google-colab-cli',
   'sci-fi-capabilities-codex',

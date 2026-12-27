@@ -207,11 +207,11 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the 22 domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists exactly the 23 domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
     'animation-direction', 'animation-review', 'cf-edge-media', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'google-colab-cli', 'i-have-adhd', 'live-feel-probe', 'misty', 'nano-banana-3', 'optimistic-action',
-    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-tools', 'system1-decisions', 'video-craft',
+    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-capabilities', 'studio-tools', 'system1-decisions', 'video-craft',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
   for (const skill of catalog.skills) {
@@ -389,6 +389,7 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
   }
   assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
   const pointers = replay(buckets['tool-and-primitive-pointers']);
+  assert.ok(pointers.skills.some(skill => skill.name === 'studio-capabilities'));
   const colab = pointers.skills.find(skill => skill.name === 'google-colab-cli');
   assert.ok(colab);
   const { body } = parseFrontmatter(readFileSync(path.join(REPO, colab.path), 'utf8'));
