@@ -390,6 +390,7 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
   }
   assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
   const pointers = replay(buckets['tool-and-primitive-pointers']);
+  assert.doesNotMatch(pointers.prompt_markdown, /live-feel-probe\.mjs\s+--help/);
   assert.ok(pointers.skills.some(skill => skill.name === 'sci-fi-capabilities'));
 });
 
@@ -405,8 +406,9 @@ test('one lean studio pointer delivers the tools and runtime primitives together
     'typesafe/jev-1.16', 'google/gemini-decision-2', 'Exa Search', 'Exa Monitors', 'Radar', 'Firecrawl',
     'Fal', 'Muse Video 2', 'marmalade pack', 'marmalade similar', 'Blood', 'verify.spec', 'blood test',
     './optimistic-action.mjs', 'mountOptimisticActions', './cf-edge-media.mjs', 'edgeMedia', 'R2',
-    'mountCanvasViz', 'WebGL2', 'scripts/live-feel-probe.mjs',
+    '@misty-step/manaburn', './canvas-viz.mjs', 'mountCanvasViz(host, { label, webgl2, fallback })', 'WebGL2', '2D fallback',
   ]) assert.ok(body.includes(term), term);
+  assert.match(body, /node scripts\/live-feel-probe\.mjs https:\/\/\S+ --selector '\S+'/);
   const probe = path.join(REPO, path.dirname(skills[0].path), 'references/probe.md');
   assert.ok(readFileSync(probe, 'utf8').includes('supercortex/scripts/live-feel-probe.mjs'));
 });
