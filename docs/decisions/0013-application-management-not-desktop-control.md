@@ -34,7 +34,7 @@ queued connections for the new executable. The initial legacy upgrade has no
 such protocol and requires a coordinated exclusive host-install maintenance
 window before staging; a capabilities reply is not an admission lock. Its
 fallback restarts only the broker unit.
-The [runbook](../../omp-config/README.md#authorized-application-management) records the
+The [runbook](https://github.com/misty-step/spellbook/blob/d61f40c849a4fed66347bf060c8e4333ce1bcc91/omp-config/README.md#authorized-application-management) records the
 concrete bootstrap and explicit Cantrip install/readback commands.
 
 ## Consequences

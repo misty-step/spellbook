@@ -11,9 +11,9 @@ Mistystack's loop already held most of this in seven numbered steps. It lacked t
 
 ## Decision
 
-- [Misty's loop](../../skills/misty/SKILL.md#the-loop) is the five stages. Each stage names its pstack skill and keeps Misty Step's own rules for approvals, models and delivery; a harness without pstack does the stage's job directly.
+- [Misty's loop](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/misty/SKILL.md#the-loop) is the five stages. Each stage names its pstack skill and keeps Misty Step's own rules for approvals, models and delivery; a harness without pstack does the stage's job directly.
 - pstack is pinned by full SHA in `.claude-plugin/marketplace.json` (`cursor/plugins` `536a3352a050e47cb75f86be497ea304ef342301`, path `pstack`). This reverses 0026's "pstack is not added" line only; nothing is vendored.
-- [Principles](../../skills/misty/principles.md#structure-over-vigilance) gain: explicit state machines by default, formal verification for machines whose order or concurrency matters, every bug becomes a lint rule, and context in the path.
+- [Principles](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/misty/principles.md#structure-over-vigilance) gain: explicit state machines by default, formal verification for machines whose order or concurrency matters, every bug becomes a lint rule, and context in the path.
 - Rules live here; repository tooling (lint packs, the `.hot.ts` rule, model-checker wiring, Boat snapshots that install pstack at this pin) is Hopper's, tracked separately.
 
 ## Consequences

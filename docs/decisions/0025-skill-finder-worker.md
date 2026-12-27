@@ -5,7 +5,7 @@ Supersedes [0018](0018-static-publishing-stack.md)'s assets-only restriction for
 
 ## Context
 
-[US-067](../../USER_STORIES.md#us-067-find-a-skill-by-the-work) needs natural-language discovery across the preferred set, including upstream catalog skills. A keyword index cannot judge whether a procedure helps with an arbitrary task. Calling Jev from the browser would expose the provider credential.
+[US-067](https://github.com/misty-step/spellbook/blob/47598b404a78a83539ace9ba5c89d28d765857d6/USER_STORIES.md#us-067-find-a-skill-by-the-work) needs natural-language discovery across the preferred set, including upstream catalog skills. A keyword index cannot judge whether a procedure helps with an arbitrary task. Calling Jev from the browser would expose the provider credential.
 
 ## Decision
 

@@ -23,7 +23,7 @@ is neither isolation nor proof.
   they run unless their harness note says otherwise.
 - **Isolated execution** defaults to Boat workers dispatched by the working
   agent. The agent loop and credentials stay with the dispatcher. The
-  [boat-workers](../../skills/boat-workers/SKILL.md) skill owns the worker and
+  [boat-workers](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/boat-workers/SKILL.md) skill owns the worker and
   own-environment cases, lifecycle and cleanup.
 - **Own-environment execution** remains for platform, device,
   signed-in-session, private-network and non-transferable-data checks, and for

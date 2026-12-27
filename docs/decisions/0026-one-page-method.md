@@ -70,7 +70,7 @@ Rigor roles on Claude Code inherit the session's model and vary effort.
 No harness is the reference harness. We use Claude Code, Codex, OMP, pi, Prime
 Agent, Antigravity, Cursor and others, and the set changes faster than this
 repository does. The contract is the
-[universal install](../../skills/misty/harnesses/any.md): the content tree in the
+[universal install](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/misty/harnesses/any.md): the content tree in the
 harness's Agent Skills directory and the core in its always-on instruction file.
 The native adapters for Claude Code, Codex, OMP and pi stay as conveniences over
 it. Shared skills name no harness's tools; that detail lives in the harness

@@ -12,7 +12,7 @@ fast CI and one critical-correctness/security review occur only before deploy.
 CI does not run on PRs or pushes. Historical tool contracts and measurements
 below do not restore the retired workflow or require bulk adopter repinning.
 
-The [2026-10-02 lean CI amendment](../../principles/007-braver-engineers-continuous-deployment.md#lean-ci-amendment-2026-10-02)
+The [2026-10-02 lean CI amendment](https://github.com/misty-step/spellbook/blob/d61f40c849a4fed66347bf060c8e4333ce1bcc91/docs/principles/007-braver-engineers-continuous-deployment.md#lean-ci-amendment-2026-10-02)
 was an intermediate delivery policy. Its earlier cadence and review requirements
 are superseded by ADR 0023.
 Pilot repository: Scry.
@@ -277,7 +277,7 @@ does not prove that authorization. Preserve capability or obtain the real owner
 decision, then prove affected behavior and use ADR 0023's normal delivery path.
 
 The two public historical replays, model identity, timing and measured cost are
-recorded in [verification](../../verification.md#story-deletion-replays-us-051).
+recorded in [verification](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/docs/verification.md#story-deletion-replays-us-051).
 They establish the commissioned loss/preservation cases, not general classifier
 accuracy or server enforcement. Existing fleet pins and live installations are
 unchanged until their owner explicitly deploys the source change.

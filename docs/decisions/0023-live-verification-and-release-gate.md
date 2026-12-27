@@ -54,8 +54,8 @@ build the slice
   → read back live identity and exercise a critical live journey
 ```
 
-[Ship-loop](../../skills/ship-loop/SKILL.md) is the single delivery authority.
-[Verification](../../skills/verification/SKILL.md) uses pstack's canonical
+[Ship-loop](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/ship-loop/SKILL.md) is the single delivery authority.
+[Verification](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/verification/SKILL.md) uses pstack's canonical
 `create-verification-skill`; consequential ordering, concurrency and durability
 use `create-formal-verification-skill` for explicit specs, properties and proofs.
 A passing unit test, mock, build or sender-side success does not replace the real
@@ -80,14 +80,14 @@ GitHub merge settings must not require checks or reviews.
 
 ## Execution and supervision
 
-[Boat workers](../../skills/boat-workers/SKILL.md) owns one worker per slice.
+[Boat workers](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/boat-workers/SKILL.md) owns one worker per slice.
 Save the clean toolchain with `boat snapshot <id> <name>` and start from it with
 `boat new --from <name>`. Stop the worker when idle, resume for the same slice,
 retain its evidence and delete it at slice end. Fresh-per-command isolation is
 for untrusted code, not routine builds or test commands. Credentials do not go
 into snapshots; hostile-code egress and privilege controls remain required.
 
-[Watchdog](../../skills/watchdog/SKILL.md) replaces agent run caps with periodic
+[Watchdog](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/watchdog/SKILL.md) replaces agent run caps with periodic
 supervision using the harness's native observations and controls. Compare the
 agent's observable actions with its brief: progress, drift, stalls and wasted
 spend. Steer a recoverable run; interrupt only the exact failed run and restart
@@ -106,7 +106,7 @@ watchdog reading journey. [The release convention](../release-convention.md)
 owns the commands and evidence boundary.
 
 After publication, refresh the native installed plugin through
-[setup-mistystack](../../skills/setup-mistystack/SKILL.md). Observe a fresh
+[setup-mistystack](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/setup-mistystack/SKILL.md). Observe a fresh
 session's core and skill loading, not just the catalog version. Audit maintained
 source and installed skills for surviving obsolete guidance; report excluded
 historical/provenance matches distinctly from active instructions.

@@ -37,7 +37,7 @@ Model and runtime choices belong in harness-native configuration.
 
 OMP, Claude Code, Codex and pi use native adapters; their mechanics and proof
 boundaries live in the [harness references](../../skills/misty/SKILL.md). The Grok
-target is the [Grok Bot runtime](../../skills/misty/harnesses/grok-bot.md): Maren
+target is the [Grok Bot runtime](https://github.com/misty-step/spellbook/blob/e0277e6449e261c56dbea014e0e1f47430ba998f/skills/misty/harnesses/grok-bot.md): Maren
 and Shipwright install Mistystack themselves from a brief and establish the
 runtime's loading contract. the owner, 2026-10-28: "i don't think we'll ever use
 grok build". Grok Build CLI is not supported and no `.grok-plugin` is shipped.

@@ -420,8 +420,8 @@ engineering plans/dispatch and keeps driving full delivery; the coordinator owns
 commitments and gets board-ready refinements, results and genuine approval
 blockers, not raw worker chatter.
 
-Sources: [constitution](../../../agent-config/skills/foundation/constitution.md),
-[normative catalog](../../../agent-config/skills/foundation/foundation-standard-v1.json),
-[adoption/cadence](../../../agent-config/skills/foundation/foundation-standard-v1.md),
-[ADR-007](../../principles/007-braver-engineers-continuous-deployment.md),
-[ADR-009](../../principles/009-nothing-fails-silently.md).
+Sources: [constitution](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/agent-config/skills/foundation/constitution.md),
+[normative catalog](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/agent-config/skills/foundation/foundation-standard-v1.json),
+[adoption/cadence](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/agent-config/skills/foundation/foundation-standard-v1.md),
+[ADR-007](https://github.com/misty-step/spellbook/blob/d61f40c849a4fed66347bf060c8e4333ce1bcc91/docs/principles/007-braver-engineers-continuous-deployment.md),
+[ADR-009](https://github.com/misty-step/spellbook/blob/d61f40c849a4fed66347bf060c8e4333ce1bcc91/docs/principles/009-nothing-fails-silently.md).

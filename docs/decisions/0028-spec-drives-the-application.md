@@ -25,7 +25,7 @@ specification without ticket-backlog drift.
 ## Decision
 
 1. **One shared `spec` skill.** Author, consolidate and reconcile `SPEC.md`
-   through one maintained [define-product](../../skills/define-product/SKILL.md) skill rather than
+   through one maintained [define-product](https://github.com/misty-step/spellbook/blob/dbed86f261eee0516867abac3456c61d9259fa50/skills/define-product/SKILL.md) skill rather than
    generating per-repository spec skills. Unlike per-app verification,
    spec-writing and drift reconciliation follow one universal method, with prose
    structure adapted freely to the program surface (narrative feel and journeys
@@ -34,10 +34,10 @@ specification without ticket-backlog drift.
    and `USER_STORIES.md` (user capabilities) into root `SPEC.md` (or
    `<program>/SPEC.md` only where a repository houses separate small programs),
    rejecting `.spec/` or split `spec/` directories. Keep Google-standard
-   `DESIGN.md` separate on UI projects so [recompile](../../skills/recompile/SKILL.md)
+   `DESIGN.md` separate on UI projects so [recompile](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/recompile/SKILL.md)
    can choose case by case whether to keep or regenerate aesthetic craft. Relocate
    the maintainer-only skill frontmatter contract to
-   [agent-design](../../skills/agent-design/SKILL.md#skill-frontmatter).
+   [agent-design](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/agent-design/SKILL.md#skill-frontmatter).
 3. **Bitter Lesson + Amnesia razors.** `SPEC.md` carries purpose, non-goals,
    domain terms, invariants, product experience (feel and hierarchy, not layout
    or routing boilerplate), user capabilities, and any trust or compatibility
@@ -52,13 +52,13 @@ specification without ticket-backlog drift.
    homeostasis), citing
    [Nate Berkopec](https://x.com/nateberkopec/status/2121374054016028943). Delete
    `skills/to-spec/` and `skills/to-tickets/` and drop them from
-   [`vendor/pocock.lock.json`](../../vendor/pocock.lock.json). Any automated bot
+   [`vendor/pocock.lock.json`](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/vendor/pocock.lock.json). Any automated bot
    dispatch or webhook scheduling triggered by `SPEC.md` diffs belongs in private
    operator’s private runtime repository, not shared method prose.
 
 ## Consequences
 
-- Shaping flows from [grilling](../../skills/grilling/SKILL.md) straight into
+- Shaping flows from [grilling](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/grilling/SKILL.md) straight into
   `SPEC.md` (product truth and terms) and `docs/decisions/` (architecture and
   stack exceptions).
 - Retired site routes (`/domain/`, `/stories/`, `/library/skills/to-spec/`,

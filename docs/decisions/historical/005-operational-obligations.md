@@ -6,10 +6,10 @@ we work on in both orgs." This record adds three obligations to the Foundation
 Standard catalog (version 1.4.0 at acceptance) and to `foundation-check`. It
 amends ADR-003's enforcement and builds on ADR-004's core project documents.
 
-[ADR-007](../../principles/007-braver-engineers-continuous-deployment.md) added
+[ADR-007](https://github.com/misty-step/spellbook/blob/d61f40c849a4fed66347bf060c8e4333ce1bcc91/docs/principles/007-braver-engineers-continuous-deployment.md) added
 production-like QA/data, story walks and automatic rollback on 2026-09-30.
 Catalog 1.6.0 recorded that decision; 1.7.0 recorded the intermediate
-[lean CI amendment](../../principles/007-braver-engineers-continuous-deployment.md#lean-ci-amendment-2026-10-02).
+[lean CI amendment](https://github.com/misty-step/spellbook/blob/d61f40c849a4fed66347bf060c8e4333ce1bcc91/docs/principles/007-braver-engineers-continuous-deployment.md#lean-ci-amendment-2026-10-02).
 Those version numbers and 1.8.1's later catalog state remain historical evidence,
 not repinning instructions. The
 [2026-11-03 delivery decision](../0023-live-verification-and-release-gate.md)

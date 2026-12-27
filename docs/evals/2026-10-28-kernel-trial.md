@@ -225,7 +225,7 @@ agent naturally finished or that the Oracle failed.
 
 ## Method
 
-The maintained [instruction-eval rule](../../skills/agent-design/SKILL.md#instruction-eval) describes the
+The maintained [instruction-eval rule](https://github.com/misty-step/spellbook/blob/e45695541349df3d061bb6812fd14bb10374a8f8/skills/agent-design/SKILL.md#instruction-eval) describes the
 kernel comparison. This particular trial's private `rubric.json` records its
 rubric as frozen before candidate runs. The recovered full historical prompts
 were replayed against recoverable bases with independent Oracles; no genuine

@@ -54,7 +54,7 @@ system-wide swap exhaustion. September 26 was pressure-triggered. User-owned
 
 ## Pokayoke
 
-[The native guard](../desktop-memory-guard.md) starts unmodified Herdr as a user
+[The native guard](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/docs/desktop-memory-guard.md) starts unmodified Herdr as a user
 service under `dev-fleet.slice`, outside the currently monitored application tree.
 Restored and explicit-command panes inherit that boundary. The launcher refuses
 unmanaged servers, missing/oversized bounds, covering oomd monitors and unreviewed
@@ -101,7 +101,7 @@ the restoration/OOM paths were unchanged.
 
 ## Follow-up
 
-**the owner owns the cutover time.** Follow the [exact cutover and rollback](../desktop-memory-guard.md#operator-cutover--restarts-every-engineer)
+**the owner owns the cutover time.** Follow the [exact cutover and rollback](https://github.com/misty-step/spellbook/blob/afbaf33b3f940108ccaf06c74841c9fbfa812bd0/docs/desktop-memory-guard.md#operator-cutover--restarts-every-engineer)
 from an ordinary terminal outside Herdr. Cutover stops and restores the fleet;
 staging is not live protection. Do not close this operational follow-up until
 the default managed server and restored engineers have been read back after that

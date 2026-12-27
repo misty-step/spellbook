@@ -45,13 +45,13 @@ Measured on trail 140 and change `workstation/6` with Entire CLI 0.12.2:
 - `entire trail merge` checks the gates and uses the backing repository's
   allowed merge method. It has no method flag. The owner approved and verified
   squash-only settings on all 36 non-archived `misty-step` repositories on
-  2026-10-30. The [merge procedure](../../skills/misty/entire.md#merge-and-forge-exceptions)
+  2026-10-30. The [merge procedure](https://github.com/misty-step/spellbook/blob/aed5ec9bc7b8ae9b15d7ae373a7890412f9c2509/skills/misty/entire.md#merge-and-forge-exceptions)
   requires a current settings read before merging, not reliance on that snapshot.
 
 ## Decision
 
 - **Entire owns changes, findings and merge.** The
-  [forge procedure](../../skills/misty/entire.md) is the one home for commands,
+  [forge procedure](https://github.com/misty-step/spellbook/blob/aed5ec9bc7b8ae9b15d7ae373a7890412f9c2509/skills/misty/entire.md) is the one home for commands,
   backing-forge exceptions, ticket scope and cutover rules. DOMAIN.md owns terms.
 - **Migrated tickets are trails.** Within the forge procedure's migrated scope,
   intent-only trails form the backlog and delivery changes link to that same
