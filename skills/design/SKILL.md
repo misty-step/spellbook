@@ -67,7 +67,7 @@ Study the interaction in a relevant example. Leave its styling behind.
 
 ## Blind polish pass
 
-The [vision taste critic](../system1-decisions/SKILL.md) is advisory only. Never let it block a release.
+The [vision taste critic](../sci-fi-capabilities/references/api.md) is advisory only. Never let it block a release.
 
 After a clean build, give a fresh subagent only the goal and preview. It captures one real task on desktop and mobile in Light and Dark on one sheet and names the top impediment before reading code. Fix that, [recheck behavior](scripts/audit.mjs) and recapture — that script caught 14/24 planted faults (up to 61% miss rate) and misses faint text, overlaps, dead links and empty pages. Keep only visible gains.
 

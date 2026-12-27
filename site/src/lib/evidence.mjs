@@ -19,12 +19,10 @@ export const pageCheck = results.pages;
 const tested = {
   design: 'Design prompt tested',
   'eval-engineering': 'Safeguard prompt tested',
-  'system1-decisions': 'Safeguard prompt tested',
 };
 const known = {
   design: `Its page checker missed ${count(pageCheck.missed)} broken pages (${worst(pageCheck.missed)}) and wrongly flagged ${count(pageCheck.falseAlarms)} good ones (${worst(pageCheck.falseAlarms)}). On four interface tasks, pairing visual families with eight craft rules beat either prompt alone.`,
   'eval-engineering': 'In a calibration task, both models kept test labels out of tuning with the safeguard prompt. Both missed that boundary without it.',
-  'system1-decisions': 'We tested a routing prompt on two models with uncertain and invalid scores. Check calibration on your own data.',
   'animation-review': 'Not tested yet. It judges finished work, and we don’t know how often it’s wrong. Treat a pass as an opinion.',
 };
 export const statusFor = ({ name }) => ({

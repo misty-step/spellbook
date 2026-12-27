@@ -59,7 +59,7 @@ Build in the first sandbox, share live previews and keep moving while owner choi
   - Define **First-Use Success** in the Finish Line. Who can do what on their first try, unaided?
   - Name the observable result. “Dana reopens the book offline and sees the exact sentence they were reading.”
 - **Look outward and inward.** Reuse prior art and sibling packages on their latest default branch before building primitives. Prefer Go for services and CLIs, TypeScript for web and edge.
-- **Real intelligence, never fake AI.** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../system1-decisions/SKILL.md) or frontier reasoning. Report missing engines; reviewers treat fake intelligence as a blocker.
+- **Real intelligence, never fake AI.** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../sci-fi-capabilities/SKILL.md) or frontier reasoning. Report missing engines; reviewers treat fake intelligence as a blocker.
 - **Open design choices** go to the owner as a live [Exploratory Playground](../design-exploration/SKILL.md).
 
 ## Prove it and ship
