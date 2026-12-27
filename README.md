@@ -26,7 +26,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — 22 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — 23 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `system1-decisions` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
 
@@ -35,6 +35,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `misty` | Product intent, first-principles redesign, cleanup and simplification |
   | `overmind` | Write a product intent in plain words, start one run, steer it and check the result |
   | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation, and an audit for rules that should be judgments |
+  | [`studio-capabilities`](skills/studio-capabilities/SKILL.md) | Find included GPUs, model budgets, media tools, web monitors, formal proofs and UI primitives |
   | `studio-tools` | Choose Overmind, Marmalade, Exa, Firecrawl, Supercortex Radar, Decision Models or System 1 batteries |
   | `google-colab-cli` | Headless Google Colab GPUs for fine-tuning, evals and renders |
   | `research` | Prior art, primary evidence and decisive experiments |

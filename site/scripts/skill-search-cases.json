@@ -9,6 +9,7 @@
   {"id":"design-4","phase":"design","split":"holdout","query":"Stress-test this interface with empty states, huge numbers, long names, and broken images.","expected":["design"]},
   {"id":"design-5","phase":"design","split":"holdout","query":"Build several genuinely different UI directions so I can compare them in a live picker.","expected":["design-exploration"]},
   {"id":"delivery-1","phase":"delivery","split":"tune","query":"The implementation is ready. Prove it on the running app, open a PR, and merge it.","expected":["misty"]},
+  {"id":"capabilities-1","phase":"orientation","split":"tune","query":"What does the studio already have for GPU experiments, cheap classification and generating ad clips?","expected":["studio-capabilities"]},
   {"id":"compute-1","phase":"compute","split":"tune","query":"I need a headless GPU to fine-tune a model from a notebook. Can I do this from the terminal?","expected":["google-colab-cli"]},
   {"id":"incident-4","phase":"incident","split":"holdout","query":"We have a confusing dependency API error. Find the official contract before changing our code.","expected":["research"]},
   {"id":"retro-1","phase":"retro","split":"tune","query":"What do I run after a session to improve things? Review the work and capture durable lessons.","expected":["reflect"]},
