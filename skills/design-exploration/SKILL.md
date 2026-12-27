@@ -24,6 +24,11 @@ Every visualization reveals real data or system structure. [Motion](../design/re
 
 [Run the studio](scripts/studio.mjs) with `node scripts/studio.mjs < studio.json` from this skill. Share only the goal and live data contract. The lightweight assembler joins all six finished builds in one [navigable gallery](references/prototype.md) with a switcher outside the work.
 
-Publish at a durable HTTPS URL. Like [linen-keel](https://spellbook-a0fdd7e6.overmind-labs.pages.dev), let people try the same task at equal finish and return to a favorite. The owner chooses what carries forward.
+Publish the generated gallery at a durable HTTPS URL that allows frames. Like [linen-keel](https://spellbook-a0fdd7e6.overmind-labs.pages.dev), let people try the same task at equal finish and return to a favorite. The owner chooses what carries forward.
+
+**On Overmind, do not stage the generated `index.html`.** The CSP on `/things/{id}` sets `frame-src 'none'`. Staged galleries MUST NOT nest directions in `<iframe src="./...">`. The overview can load while every direction shows “Content is blocked”.
+
+- Inline all six views and switch between them in one self-contained DOM.
+- Or stage each independent direction as its own `/things/thing-...` and use normal links such as `<a href="/things/thing-...">Open direction</a>` for top-level navigation.
 
 Browser and desktop work runs only on a Boat box made for the job.

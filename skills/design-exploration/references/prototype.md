@@ -12,6 +12,8 @@
 }
 ```
 
-The example shows one entry. The runner prints the finished directory. Serve it alongside the live API at a durable HTTPS URL. Each direction has a direct link and keeps its place when switching.
+The example shows one entry. The runner prints the finished directory. Serve it alongside the live API at a durable HTTPS URL that allows frames. Each direction has a direct link and keeps its place when switching.
+
+For [Overmind staging](../SKILL.md#stitch), the generated `index.html` creates iframes that `frame-src 'none'` blocks. Switch inline views in one document or link directly to separately staged directions. Replace each build’s `parent.loadData()` call with a data source it can use on its own. Open all six directions from the staged overview to verify them.
 
 Show both desktop and mobile layouts even on a phone. For marks, compare light and dark lockups, 16px and 32px favicons and native in-app placements.
