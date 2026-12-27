@@ -85,6 +85,14 @@
 /tools/extract-conflict-context/ /library/ 301
 /tools/slop-check/ /library/skills/design/ 301
 /tools/arena/ /library/skills/design-exploration/ 301
+/library/skills/cf-edge-media/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/google-colab-cli/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/live-feel-probe/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/optimistic-action/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/sci-fi-capabilities-codex/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/studio-capabilities/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/studio-tools/ /library/skills/sci-fi-capabilities/ 301
+/library/skills/system1-decisions/ /library/skills/sci-fi-capabilities/ 301
 /library/skills/security-audit/references/AI-AND-LLM/ /evidence/#reviews 301
 /library/skills/security-audit/references/ATTACK-CLASSES/ /evidence/#reviews 301
 /library/skills/security-audit/references/CLIENT-SIDE/ /evidence/#reviews 301
