@@ -16,7 +16,7 @@ Check input support before sending images. Examples:
 
 - `--model liquid/d1.3-ultra`
 - `--model cloudflare/clef-2`
-- `--model typesafe/jev-1.14` or another versioned `typesafe/jev-*` model
+- `--model typesafe/jev-1.16` or another versioned `typesafe/jev-*` model
 
 ## Which thresholds apply?
 
@@ -27,3 +27,9 @@ Exit codes: `0` pass or dry run, `1` failure or error, `2` usage error, `3` esca
 ## Direct requests
 
 Use the scoped decisions key to `POST /api/alpha/decisions` on OpenRouter. Supply `model`, evidence in `state` and keyed yes/no `questions` with true/false criteria. Set `type` to `noul` to request a probability rather than prose. Read the yes probability from `answers.<id>.noul`. Expect zero output tokens. Stop on authorization, billing or validation failures.
+
+## System 1 batteries
+
+Diff Smell flags suspicious changes. Pre-Stage Eyes spots visual issues before a demo. The vision taste critic is advisory only. It agreed with the owner on 62.7% of comparisons and falsely flagged 41.9% of clean screens.
+
+[Calibrate](../../eval-engineering/SKILL.md) each task on labeled cases. Keep the truth table in code and escalate uncertain, missing or invalid scores. [Which rules should be judgments?](rule-audit.md)

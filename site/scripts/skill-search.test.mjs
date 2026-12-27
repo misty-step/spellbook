@@ -142,8 +142,8 @@ test('skill-finder result anchors open external GitHub URLs in a new tab with no
     assert.equal(anchor.rel, 'noopener noreferrer');
     assert.equal(anchor.textContent, indexed.name);
   }
-  const local = resultAnchor('google-colab-cli', '/library/skills/google-colab-cli/', base, create);
-  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/google-colab-cli/');
+  const local = resultAnchor('sci-fi-capabilities', '/library/skills/sci-fi-capabilities/', base, create);
+  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/sci-fi-capabilities/');
   assert.equal(local.target, undefined);
   assert.equal(local.rel, undefined);
   assert.equal(resultAnchor('unsafe', 'javascript:alert(1)', base, create), null);

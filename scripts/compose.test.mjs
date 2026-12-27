@@ -39,7 +39,7 @@ test('visual prompts keep product identity and offer multiple routes without the
 });
 
 test('rare safeguards stay protected from usage pruning across discovery and composition', () => {
-  const safeguards = ['eval-engineering', 'system1-decisions'];
+  const safeguards = ['eval-engineering', 'sci-fi-capabilities'];
   const names = ['design', ...safeguards];
   for (const args of [['catalog'], ['list', '--scope', 'core'], ['compose', '--skills', names.join(',')]]) {
     const { code, stdout, stderr } = run([...args, '--json'], REPO);
@@ -207,11 +207,12 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the 23 domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists exactly the 16 domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
-    'animation-direction', 'animation-review', 'cf-edge-media', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'google-colab-cli', 'i-have-adhd', 'live-feel-probe', 'misty', 'nano-banana-3', 'optimistic-action',
-    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-capabilities', 'studio-tools', 'system1-decisions', 'video-craft',
+    'animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'eval-engineering',
+    'i-have-adhd', 'misty', 'nano-banana-3', 'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities',
+    'socratic-tutor', 'video-craft',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
   for (const skill of catalog.skills) {
@@ -335,7 +336,7 @@ test('Overmind and the core rules set the real-intelligence standard: fake AI he
   const read = (file) => readFileSync(path.join(REPO, file), 'utf8');
   const overmind = read('skills/overmind/SKILL.md');
   assert.match(overmind, /Real intelligence, never fake AI/);
-  assert.match(overmind, /System 1 decision models\]\(\.\.\/system1-decisions\/SKILL\.md\)/);
+  assert.match(overmind, /System 1 decision models\]\(\.\.\/sci-fi-capabilities\/SKILL\.md\)/);
   assert.match(overmind, /treat fake intelligence as a blocker/);
   assert.match(read('rules/core.md'), /Promised intelligence must be real/);
 });
@@ -390,30 +391,26 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
   assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
   const pointers = replay(buckets['tool-and-primitive-pointers']);
   assert.doesNotMatch(pointers.prompt_markdown, /live-feel-probe\.mjs\s+--help/);
-  assert.match(pointers.prompt_markdown, /live-feel-probe\.mjs https:\/\/\S+ --selector /);
-  assert.ok(pointers.prompt_markdown.includes('./canvas-viz.mjs'));
-  assert.ok(pointers.prompt_markdown.includes('mountCanvasViz'));
-  assert.ok(pointers.skills.some(skill => skill.name === 'studio-capabilities'));
-  const colab = pointers.skills.find(skill => skill.name === 'google-colab-cli');
-  assert.ok(colab);
-  const { body } = parseFrontmatter(readFileSync(path.join(REPO, colab.path), 'utf8'));
-  assert.equal(body.trim().split('\n').length, 4);
-  for (const term of ['uv tool install google-colab-cli', 'colab run --gpu L4', 'A100', 'colab exec', 'https://colaboratory.googleapis.com/mcp']) {
-    assert.ok(body.includes(term), term);
-  }
-  for (const name of ['live-feel-probe', 'cf-edge-media', 'optimistic-action']) {
-    const entry = pointers.skills.find(skill => skill.name === name);
-    assert.ok(entry, name);
-    const { body } = parseFrontmatter(readFileSync(path.join(REPO, entry.path), 'utf8'));
-    assert.ok(body.trim().split('\n').length <= 5, name);
-    if (name === 'live-feel-probe') {
-      assert.ok(body.includes('scripts/live-feel-probe.mjs'), name);
-    } else {
-      assert.ok(body.includes(`src/primitives/${name}.mjs`), name);
-      assert.ok(body.includes(`./${name}.mjs`), name);
-    }
-  }
-  for (const tool of ['Overmind', 'Marmalade', 'Exa', 'Firecrawl', 'Radar', 'Decision Models', 'System 1 batteries']) {
-    assert.ok(pointers.prompt_markdown.includes(tool), tool);
-  }
+  assert.ok(pointers.skills.some(skill => skill.name === 'sci-fi-capabilities'));
+});
+
+test('one lean studio pointer delivers the tools and runtime primitives together', () => {
+  const result = run(['compose', '--skills', 'sci-fi-capabilities', '--json'], REPO);
+  assert.equal(result.code, 0, result.stderr);
+  const { skills, prompt_markdown: body } = JSON.parse(result.stdout);
+  assert.equal(skills[0].bucket, 'tool-and-primitive-pointers');
+  assert.ok(body.trim().split(/\s+/).length <= 350);
+  for (const term of [
+    'uv tool install google-colab-cli', 'colab run --gpu L4', 'A100', 'colab exec', 'https://colaboratory.googleapis.com/mcp',
+    'Overmind', 'OpenRouter', 'System 1', 'Decision Models', '/api/alpha/decisions', 'liquid/d1.3-ultra',
+    'typesafe/jev-1.16', 'google/gemini-decision-2', 'Exa Search', 'Exa Monitors', 'Radar', 'Firecrawl',
+    'Fal', 'Muse Video 2', 'marmalade pack', 'marmalade similar', 'Blood', 'verify.spec', 'blood test',
+    './optimistic-action.mjs', 'mountOptimisticActions', './cf-edge-media.mjs', 'edgeMedia', 'R2',
+    './canvas-viz.mjs', 'mountCanvasViz(host, { label, webgl2, fallback })', 'WebGL2', '2D fallback',
+  ]) assert.ok(body.includes(term), term);
+  assert.match(body, /node scripts\/live-feel-probe\.mjs https:\/\/\S+ --selector '\S+'/);
+  const probe = path.join(REPO, path.dirname(skills[0].path), 'references/probe.md');
+  const examples = readFileSync(probe, 'utf8');
+  assert.ok(examples.includes('supercortex/scripts/live-feel-probe.mjs'));
+  assert.ok(examples.includes("import { mountCanvasViz } from '@misty-step/manaburn/canvas-viz.mjs'"));
 });

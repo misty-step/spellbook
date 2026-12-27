@@ -11,13 +11,13 @@ const call = (query = '', method = 'GET') => handleSkills(
   { catalog, projectSkills },
 );
 
-test('/api/skills lists all 23 core and 7 project skills together with zero duplicates', async () => {
+test('/api/skills lists all 16 core and 7 project skills together with zero duplicates', async () => {
   const res = call();
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.schema, 'spellbook.skills-list/v1');
-  assert.deepEqual(body.counts, { total: 30, core: 23, project: 7, available: 25, pending: 5 });
-  assert.equal(new Set(body.skills.map((s) => s.name)).size, 30);
+  assert.deepEqual(body.counts, { total: 23, core: 16, project: 7, available: 18, pending: 5 });
+  assert.equal(new Set(body.skills.map((s) => s.name)).size, 23);
   for (const skill of catalog.skills) {
     assert.equal(body.skills.find(s => s.name === skill.name).bucket, skill.bucket, skill.name);
     assert.equal(body.skills.find(s => s.name === skill.name).usage_pruning, skill.usage_pruning, skill.name);
@@ -53,12 +53,19 @@ test('/api/skills?q= searches across both core and project skills cleanly', asyn
   assert.equal(body.counts.core, 1);
   assert.equal(body.counts.project, 1);
 
-  const pointers = await call('?q=firecrawl').json();
-  assert.deepEqual(pointers.results.map(r => [r.name, r.bucket]), [['studio-tools', 'tool-and-primitive-pointers']]);
-
   const scryRes = await call('?q=scry').json();
   assert.equal(scryRes.results[0].name, 'scry');
   assert.equal(scryRes.results[0].source_ref, 'misty-step/scry@skills/scry/SKILL.md');
+});
+
+test('studio tools lead to one core pointer in search', async () => {
+  for (const query of [
+    'Colab', 'OpenRouter', 'Decision Models', 'Exa', 'Firecrawl', 'Fal', 'Marmalade', 'Blood',
+    'Manaburn', 'optimistic', 'R2', 'WebGL2', 'waterfall',
+  ]) {
+    const { results } = await call('?scope=core&q=' + encodeURIComponent(query)).json();
+    assert.deepEqual(results.map(r => [r.name, r.bucket]), [['sci-fi-capabilities', 'tool-and-primitive-pointers']], query);
+  }
 });
 
 test('/api/skills honors scope, status, HEAD, and 405 Method Not Allowed', async () => {

@@ -20,20 +20,11 @@
       "bucket": "positive-craft"
     },
     {
-      "name": "cf-edge-media",
-      "description": "Stream Cloudflare Worker media from R2 and static assets at the edge. Not for: uploads or video encoding.",
-      "path": "skills/cf-edge-media/SKILL.md",
-      "sha256": "bd3eef084f3a7fa2b8c733e757e43e49782d8bff3e204197c530c11674201302",
-      "bytes": 555,
-      "category": "method",
-      "bucket": "tool-and-primitive-pointers"
-    },
-    {
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "f6e2c7293ba5137626e4029811652fe90f42b6eafc0cd3eeeec0aeb9208e6c46",
-      "bytes": 6124,
+      "sha256": "a1eb6cc5f1d6fe78485a9be04d0df4ccb4f509a949688db55a20e363d4b1d003",
+      "bytes": 6135,
       "category": "design",
       "bucket": "positive-craft"
     },
@@ -66,15 +57,6 @@
       "usage_pruning": "never"
     },
     {
-      "name": "google-colab-cli",
-      "description": "Run notebooks on headless Google Colab GPUs for fine-tuning, evals or GPU renders. Not for: benchmark design or local rendering.",
-      "path": "skills/google-colab-cli/SKILL.md",
-      "sha256": "64a079e26e4fac99bdc68bcff30b36fbe7a0628d98f47c5b268fd753bf114882",
-      "bytes": 616,
-      "category": "method",
-      "bucket": "tool-and-primitive-pointers"
-    },
-    {
       "name": "i-have-adhd",
       "description": "Give ADHD-friendly responses only on explicit request. Keep the full ambition and clarify the next action. Not for: brevity alone.",
       "path": "skills/i-have-adhd/SKILL.md",
@@ -82,15 +64,6 @@
       "bytes": 680,
       "category": "communication",
       "bucket": "positive-craft"
-    },
-    {
-      "name": "live-feel-probe",
-      "description": "Measure deployed HTTPS performance in Chrome, from TTFB and cache headers to click feedback and scroll jumps. Not for: localhost benchmarks, screenshot reviews or deployment checks.",
-      "path": "skills/live-feel-probe/SKILL.md",
-      "sha256": "ccbd805ced5ab3303393c4833e2035fd5b5ffe4d474b34eb0b7d6821aef59070",
-      "bytes": 599,
-      "category": "verification",
-      "bucket": "tool-and-primitive-pointers"
     },
     {
       "name": "misty",
@@ -111,20 +84,11 @@
       "bucket": "tool-and-primitive-pointers"
     },
     {
-      "name": "optimistic-action",
-      "description": "Give HTML and Blood forms instant optimistic updates with rollback and zero reloads. Not for: form validation or database transactions.",
-      "path": "skills/optimistic-action/SKILL.md",
-      "sha256": "19cd1854f752617b6275b6e10dba2ebc720b8e1dd8957d5d9d2a495e9a303371",
-      "bytes": 582,
-      "category": "method",
-      "bucket": "tool-and-primitive-pointers"
-    },
-    {
       "name": "overmind",
       "description": "Write a product intent, then launch, steer or recover its Overmind job through delivery. Not for: design concepts or standalone verification.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "b6fac7322f91c5cdad8df6cdbffcb3dbdaa0fd9e425003031c54423ee47e6b91",
-      "bytes": 4368,
+      "sha256": "b753a87328116dfb1c0af247acb0709e6b33554e2ff45faa151f0a57ed7fc397",
+      "bytes": 4370,
       "category": "method",
       "bucket": "tool-and-primitive-pointers"
     },
@@ -156,13 +120,14 @@
       "bucket": "procedural-nag"
     },
     {
-      "name": "sci-fi-capabilities-codex",
-      "description": "Explore radical capabilities unlocked when a cost, speed or quality limit disappears. Test what’s possible now. Not for: choosing between existing libraries.",
-      "path": "skills/sci-fi-capabilities-codex/SKILL.md",
-      "sha256": "e29291496f4a0328f5a19f2332b4de6b4e85df43aecd277dcf56251f336a4087",
-      "bytes": 757,
-      "category": "research",
-      "bucket": "procedural-nag"
+      "name": "sci-fi-capabilities",
+      "description": "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits. Not for: architecture comparisons or offline benchmarks.",
+      "path": "skills/sci-fi-capabilities/SKILL.md",
+      "sha256": "0095653e9748dc8952eba4affb6e42fd6bd27bff6e12e8858d97324e7f006689",
+      "bytes": 3090,
+      "category": "method",
+      "bucket": "tool-and-primitive-pointers",
+      "usage_pruning": "never"
     },
     {
       "name": "socratic-tutor",
@@ -172,34 +137,6 @@
       "bytes": 667,
       "category": "communication",
       "bucket": "procedural-nag"
-    },
-    {
-      "name": "studio-capabilities",
-      "description": "Find studio capabilities for Colab GPUs, cheap OpenRouter models, Fal media generation, web monitors, Blood proofs and Manaburn primitives. Not for: notebook setup or benchmark design.",
-      "path": "skills/studio-capabilities/SKILL.md",
-      "sha256": "9c864d78973b1c6aac45031b38937231dad2f46f21f0a1ccbd7fb0ee7dba11cf",
-      "bytes": 3078,
-      "category": "method",
-      "bucket": "tool-and-primitive-pointers"
-    },
-    {
-      "name": "studio-tools",
-      "description": "Choose between Exa, Firecrawl, Radar, Marmalade and System 1 batteries for discovery or triage. Not for: architecture comparisons or offline benchmarks.",
-      "path": "skills/studio-tools/SKILL.md",
-      "sha256": "e921bb924b61fdde78ab6d8b3c280bc7715bd0c7d3946dc9969321575b5f832c",
-      "bytes": 1445,
-      "category": "research",
-      "bucket": "tool-and-primitive-pointers"
-    },
-    {
-      "name": "system1-decisions",
-      "description": "Classify or route evidence with calibrated System 1 probabilities. Audit apps for random picks, word lists and cutoffs that need judgment. Not for: offline model benchmarks.",
-      "path": "skills/system1-decisions/SKILL.md",
-      "sha256": "0d1e78fee4f6e1a626a3ba31174d6c5483b260efa43121f8ba25b54bb83c3004",
-      "bytes": 1333,
-      "category": "method",
-      "bucket": "tool-and-primitive-pointers",
-      "usage_pruning": "never"
     },
     {
       "name": "video-craft",

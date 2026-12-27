@@ -26,25 +26,18 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — 23 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — 16 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
-  [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `system1-decisions` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
+  [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `sci-fi-capabilities` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
 
   | Skill | Use it for |
   | --- | --- |
   | `misty` | Product intent, first-principles redesign, cleanup and simplification |
   | `overmind` | Write a product intent in plain words, start one run, steer it and check the result |
-  | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation, and an audit for rules that should be judgments |
-  | [`studio-capabilities`](skills/studio-capabilities/SKILL.md) | Find included GPUs, model budgets, media tools, web monitors, formal proofs and UI primitives |
-  | `studio-tools` | Choose Overmind, Marmalade, Exa, Firecrawl, Supercortex Radar, Decision Models or System 1 batteries |
-  | `google-colab-cli` | Headless Google Colab GPUs for fine-tuning, evals and renders |
+  | [`sci-fi-capabilities`](skills/sci-fi-capabilities/SKILL.md) | Find Colab GPUs, OpenRouter Decision Models, Exa, Firecrawl, Fal, Marmalade, Blood, Manaburn and the live waterfall probe |
   | `research` | Prior art, primary evidence and decisive experiments |
-  | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
   | `design-exploration` | Six independent Boat builds in one live gallery |
-  | `live-feel-probe` | Deployed HTTPS waterfall and click feedback in Chrome |
-  | `cf-edge-media` | Direct R2 media and static assets at the Cloudflare edge |
-  | `optimistic-action` | Instant HTML and Blood form updates with rollback |
   | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
   | `animation-direction` | Plan a scene, stage contact and run a motion test |
@@ -129,7 +122,7 @@ For a launch read, follow [video craft](skills/video-craft/SKILL.md). Send one c
 
 Mix aligned stems with `audio-mix --voice voice.wav --music bed.wav --foley clicks.wav --out master.wav --beats grid.json`. Music, pre-balanced Foley and timing output are optional. Use fresh output paths. The JSON report measures the finished WAV; the grid estimates a steady pulse in seconds, not guaranteed downbeats. The speech test uses FFmpeg built with libflite.
 
-Both `gemini-decision-2` and the compatible `gemini-decision-1` command default to `google/gemini-decision-2` for text and screenshots. Use `--model liquid/d1.3-ultra`, `--model cloudflare/clef-2` or a versioned `typesafe/jev-*` slug for supported inputs. The [calibrated checks](skills/system1-decisions/references/api.md) stay on their fitted model.
+Both `gemini-decision-2` and the compatible `gemini-decision-1` command default to `google/gemini-decision-2` for text and screenshots. Use `--model liquid/d1.3-ultra`, `--model cloudflare/clef-2` or a versioned `typesafe/jev-*` slug for supported inputs. The [calibrated checks](skills/sci-fi-capabilities/references/api.md) stay on their fitted model.
 
 ## Simplify an interface
 
@@ -139,7 +132,7 @@ After installing the CLI, compose [Misty](skills/misty/SKILL.md) with [Design](s
 spellbook compose --skills misty,design --json
 ```
 
-The local repository scorecard and its allow file are retired. Remove those steps from automation. For portfolio health, use live evidence in Overmind’s portfolio view and calibrated [decision models](skills/system1-decisions/SKILL.md).
+The local repository scorecard and its allow file are retired. Remove those steps from automation. For portfolio health, use live evidence in Overmind’s portfolio view and calibrated [decision models](skills/sci-fi-capabilities/SKILL.md).
 
 ## Stable names
 

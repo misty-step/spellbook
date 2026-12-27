@@ -4,7 +4,9 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 
 ## New since 0.7.7
 
-**Find the rules that should be judgments.** Apps fill up with random picks, word lists and cutoffs that decide what something means. One of ours ended a line of a prayer after “St.”. System 1 decisions now has [an audit for them](../skills/system1-decisions/references/rule-audit.md): find each one on a real case, let someone else try to disprove it, then move the judgment to a model and keep the guarantee in code. In its first run, 50 of 68 finds held up, and about half of those needed only a plain fix.
+**One place to find studio tools.** [Sci-fi capabilities](../skills/sci-fi-capabilities/SKILL.md) brings eight overlapping skills together. Use `spellbook compose --skills sci-fi-capabilities` for the whole list, from included GPUs to instant form feedback.
+
+**Find the rules that should be judgments.** Apps fill up with random picks, word lists and cutoffs that decide what something means. One of ours ended a line of a prayer after “St.”. The [System 1 audit](../skills/sci-fi-capabilities/references/rule-audit.md) helps you find each one on a real case, let someone else try to disprove it, then move the judgment to a model and keep the guarantee in code. In its first run, 50 of 68 finds held up, and about half of those needed only a plain fix.
 
 ## 0.7.7
 

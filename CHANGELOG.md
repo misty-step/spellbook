@@ -8,7 +8,7 @@
 
 ### Features
 
-* **system1-decisions:** audit apps for rules that should be judgments (#848) ([bc2e091](https://github.com/misty-step/spellbook/commit/bc2e091230c0d7c1672294f7d3084d76fecf62b2))
+* **Decision Models:** audit apps for rules that should be judgments (#848) ([bc2e091](https://github.com/misty-step/spellbook/commit/bc2e091230c0d7c1672294f7d3084d76fecf62b2))
 # [0.7.7](https://github.com/misty-step/spellbook/compare/v0.7.6...v0.7.7) (2026-12-22)
 <!-- landmark:protected-release previous=v0.7.6 source=e46684bb414ec46f66b30fe54e3b5a3e60ea223ed4f26c0ed20b8a8f344917c8 -->
 
@@ -259,7 +259,7 @@
 * **skills:** Phaedrus-calibrated anti-median design gate & Chrome 151 anti-slop linter (#787) ([a1439e5](https://github.com/misty-step/spellbook/commit/a1439e5e69bb4a8d54aeb6e50278d32be66360c2))
 * require canonical design runs and cold UI proof (#794) ([c8a14a6](https://github.com/misty-step/spellbook/commit/c8a14a667fd88a4c7276856b6e670196ec0966dd))
 * **skills:** vendor gemini-frontend-design and add nano-banana-3 skill (#795) ([21be87d](https://github.com/misty-step/spellbook/commit/21be87daf06ff7b4988590f4284b70c3be56bbb5))
-* **skills:** add Sci-Fi Capabilities Codex & research-depth skill (#796) ([04913aa](https://github.com/misty-step/spellbook/commit/04913aac97220928b7ee0285fea8b122df15102d))
+* **skills:** add sci-fi capability exploration & research-depth skill (#796) ([04913aa](https://github.com/misty-step/spellbook/commit/04913aac97220928b7ee0285fea8b122df15102d))
 * Six Foundations lens, media/explore craft laws, standalone workstation CLIs, and subtraction pass (#798) ([3cd3748](https://github.com/misty-step/spellbook/commit/3cd3748269ebe0ddc29498b527d64f62f7874bae))
 * **skills:** vendor Jane Street socratic-tutor (#799) ([7bb8da7](https://github.com/misty-step/spellbook/commit/7bb8da70b358fb9d4d52e5b751b34bfdb0183009))
 * **skills:** sync emilkowalski/skills to fba220c and vendor five motion skills (#803) ([199f09f](https://github.com/misty-step/spellbook/commit/199f09f4e17509a2c4b01aee162490eb8b625917))
