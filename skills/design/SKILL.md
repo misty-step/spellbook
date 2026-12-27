@@ -12,7 +12,7 @@ Who’s here, what do they know, and what must they see first? Give each viewpor
 
 Every visualization, from a chart or SVG to a WebGL or Three.js canvas, must reveal something useful about real data or system structure. Show dispatchers which trucks will miss their slots and by how much. Never use decorative spinning filler or meaningless abstract blobs.
 
-Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
+Drive a browser or a desktop only on a Boat box made for the job, never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
 
 ## Choose a visual family
 
@@ -71,6 +71,6 @@ The [vision taste critic](../system1-decisions/SKILL.md) is advisory only. Never
 
 After a clean build, give a fresh subagent only the goal and preview. It captures one real task on desktop and mobile in Light and Dark on one sheet and names the top impediment before reading code. Fix that, [recheck behavior](scripts/audit.mjs) and recapture — that script caught 14/24 planted faults (up to 61% miss rate) and misses faint text, overlaps, dead links and empty pages. Keep only visible gains.
 
-[Show the hardest interaction](../verify/SKILL.md) with before/after sheets and record choices in `intent/design/`.
+Show the hardest interaction with before/after sheets and record choices in `intent/design/`.
 
 [AI for UI](references/ai-for-ui.md) · [Interaction](references/interaction-craft.md) · [Motion](references/motion.md) · [Review](references/motion-audit.md) · [Vocabulary](references/vocabulary.md)

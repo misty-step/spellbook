@@ -5,8 +5,8 @@
       "name": "animation-direction",
       "description": "Direct an animated scene through character acting, dialogue timing, action choreography and motion tests. Not for: reviewing rendered animation or UI motion.",
       "path": "skills/animation-direction/SKILL.md",
-      "sha256": "db7f13fa28a1cacba998e0de69564edc8a5c9114b384dea344340ae3e436785f",
-      "bytes": 3733,
+      "sha256": "1968d9de673e19d36b8d895d61b29aed1b48a7da174542d4c02fb1cbd3a95e4d",
+      "bytes": 3692,
       "category": "design",
       "bucket": "positive-craft"
     },
@@ -14,8 +14,8 @@
       "name": "animation-review",
       "description": "Review rendered animation for acting, lip sync, playback cadence, contact and continuity. Not for: directing new scenes or testing UI motion.",
       "path": "skills/animation-review/SKILL.md",
-      "sha256": "eddf7febb38fd7294eb76b52723875979519166518ccc4b86a0822af5db7ce7e",
-      "bytes": 2979,
+      "sha256": "5a07a5558333ce6480254847010a2d445e20170b26af7f707c692d484cb2380b",
+      "bytes": 2938,
       "category": "verification",
       "bucket": "positive-craft"
     },
@@ -32,8 +32,8 @@
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "45d4004f1609eb260e52795b778335db72b058d0a4bc461c9df238e271a8bab0",
-      "bytes": 6187,
+      "sha256": "f6e2c7293ba5137626e4029811652fe90f42b6eafc0cd3eeeec0aeb9208e6c46",
+      "bytes": 6124,
       "category": "design",
       "bucket": "positive-craft"
     },
@@ -41,8 +41,8 @@
       "name": "design-exploration",
       "description": "Compare six independent interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "9b24c6cee10abd8e7c85ca718a6c9ab4de252e64c4777748f4aba9edb7ad29eb",
-      "bytes": 2061,
+      "sha256": "c64a3726e2eac6fa0cce26cb16e546a232646d0dd6666043af843ac66372b521",
+      "bytes": 2020,
       "category": "design",
       "bucket": "positive-craft"
     },
@@ -50,8 +50,8 @@
       "name": "design-extract",
       "description": "Save aesthetic references or extract the visual system behind a screenshot, URL or video. Test what transfers. Not for: building prototypes or polishing an interface.",
       "path": "skills/design-extract/SKILL.md",
-      "sha256": "1110dedfd58c34588093bd81900992cba63c24129ab3871853383579c0c7e90c",
-      "bytes": 1906,
+      "sha256": "9415e9cf5a3e5ebf96b939c187e0549b6f328e98f49091f958fa896f6a9785a2",
+      "bytes": 1865,
       "category": "design",
       "bucket": "positive-craft"
     },
@@ -66,6 +66,15 @@
       "usage_pruning": "never"
     },
     {
+      "name": "google-colab-cli",
+      "description": "Run notebooks on headless Google Colab GPUs for fine-tuning, evals or GPU renders. Not for: benchmark design or local rendering.",
+      "path": "skills/google-colab-cli/SKILL.md",
+      "sha256": "64a079e26e4fac99bdc68bcff30b36fbe7a0628d98f47c5b268fd753bf114882",
+      "bytes": 616,
+      "category": "method",
+      "bucket": "tool-and-primitive-pointers"
+    },
+    {
       "name": "i-have-adhd",
       "description": "Give ADHD-friendly responses only on explicit request. Keep the full ambition and clarify the next action. Not for: brevity alone.",
       "path": "skills/i-have-adhd/SKILL.md",
@@ -76,10 +85,10 @@
     },
     {
       "name": "live-feel-probe",
-      "description": "Measure deployed HTTPS performance in Chrome, from TTFB and cache headers to click feedback and scroll jumps. Not for: localhost benchmarks or screenshot reviews.",
+      "description": "Measure deployed HTTPS performance in Chrome, from TTFB and cache headers to click feedback and scroll jumps. Not for: localhost benchmarks, screenshot reviews or deployment checks.",
       "path": "skills/live-feel-probe/SKILL.md",
-      "sha256": "4de3ba68cd11afa325508b23080f5d13879bbb836fa438d1e4120ee925cc5c64",
-      "bytes": 580,
+      "sha256": "ccbd805ced5ab3303393c4833e2035fd5b5ffe4d474b34eb0b7d6821aef59070",
+      "bytes": 599,
       "category": "verification",
       "bucket": "tool-and-primitive-pointers"
     },
@@ -87,8 +96,8 @@
       "name": "misty",
       "description": "Rethink a product from first principles. Untangle adapter hierarchies and remove dead wrapper code to simplify a codebase while preserving behavior. Not for: trivial edits or session reviews.",
       "path": "skills/misty/SKILL.md",
-      "sha256": "71e5414ab7edae556227dcd66618f09fc8a3c30baee8395ea3e9780ab78b8e54",
-      "bytes": 1723,
+      "sha256": "6f9ed564ac675db259f095326edcfb9ece1393ab95feb78af1d25b38104f7951",
+      "bytes": 1660,
       "category": "method",
       "bucket": "procedural-nag"
     },
@@ -96,8 +105,8 @@
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, spending cap and cost ledger. Not for: extracting visual references or making films.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "96710cc046f097a6739846ffee0064c2ade9aaf36703f790ba099db7a348e486",
-      "bytes": 1443,
+      "sha256": "d9da8b139d5cb2b1caa047fad99f8eef7a3fe79c7008ffff3a33ddaf6678d78b",
+      "bytes": 1402,
       "category": "design",
       "bucket": "tool-and-primitive-pointers"
     },
@@ -112,10 +121,10 @@
     },
     {
       "name": "overmind",
-      "description": "Write a product intent, then launch, steer or recover its Overmind job through live proof. Not for: design concepts or standalone verification.",
+      "description": "Write a product intent, then launch, steer or recover its Overmind job through delivery. Not for: design concepts or standalone verification.",
       "path": "skills/overmind/SKILL.md",
-      "sha256": "1b56b7ddb5e001aca638bab04cf57b1843b96051f87c33fd57a93ec6ebf2fba0",
-      "bytes": 4433,
+      "sha256": "b6fac7322f91c5cdad8df6cdbffcb3dbdaa0fd9e425003031c54423ee47e6b91",
+      "bytes": 4368,
       "category": "method",
       "bucket": "tool-and-primitive-pointers"
     },
@@ -123,8 +132,8 @@
       "name": "present",
       "description": "Catch a reader up with a scannable visual briefing, trace-backed route map or project diagram. Not for: exploring design variants or investigating recurring mistakes.",
       "path": "skills/present/SKILL.md",
-      "sha256": "1612fc9d9d3916322426f7d6e6143d32e739b12be459504843c47fecb2cee866",
-      "bytes": 2838,
+      "sha256": "9cd36902f63915aa5d0e7e97a47f3276ce884fcc22264bd27228f00a436dd83a",
+      "bytes": 2797,
       "category": "communication",
       "bucket": "positive-craft"
     },
@@ -184,21 +193,11 @@
       "usage_pruning": "never"
     },
     {
-      "name": "verify",
-      "description": "Independently test a running build or security patch through deployment to live production. Report PASS or FAIL with evidence. Not for: model benchmarks, assumption checks or animation critique.",
-      "path": "skills/verify/SKILL.md",
-      "sha256": "d33bb965d09ffbc3d7e51a36224ada48b5ff9614b85ffe1d1cdf970420cad71b",
-      "bytes": 5406,
-      "category": "verification",
-      "bucket": "procedural-nag",
-      "usage_pruning": "never"
-    },
-    {
       "name": "video-craft",
       "description": "Make a product launch film, teaser or paid video ad in Remotion, from spoken hook through blind review. Not for: character animation or still imagery.",
       "path": "skills/video-craft/SKILL.md",
-      "sha256": "ee8895fc51810e49326f7f3cce13828766f455c72a4371c678b53b85e44a98e5",
-      "bytes": 3800,
+      "sha256": "3e0fbdf7a5ea779178de33cde5be1b6e93369c1d2b4eae05a6fbb84601a966d0",
+      "bytes": 3759,
       "category": "design",
       "bucket": "positive-craft"
     }

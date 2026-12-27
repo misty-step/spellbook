@@ -17,7 +17,7 @@ test('the catalog the composer reads has no presets', () => {
 
 test('composer reproduces the CLI manifest for any selection, in selection order', () => {
   const names = catalog.skills.map(({ name }) => name);
-  for (const selection of [['misty', 'verify'], ['verify', 'misty'], names, [...names].reverse().slice(0, 4)]) {
+  for (const selection of [['misty', 'design'], ['design', 'misty'], names, [...names].reverse().slice(0, 4)]) {
     const preview = previewComposition(selection, skills);
     const [, ...args] = preview.command.split(' ');
     assert.deepEqual(args.slice(0, 2), ['compose', '--skills']);

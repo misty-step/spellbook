@@ -118,7 +118,7 @@ export function siteRoutes(context) {
       request: {
         contentType: JSON_TYPE,
         schema: { type: 'object', required: ['query'], properties: { query: { type: 'string', minLength: 1, maxLength: MAX_QUERY_LENGTH } } },
-        example: { query: 'review a pull request for security issues' },
+        example: { query: 'run a fine-tuning notebook on a Colab GPU' },
       },
       responses: {
         200: { description: 'Ranked skills', contentType: JSON_TYPE, schema: findSchema },
@@ -160,9 +160,9 @@ const QUICKSTART = [
   'curl -s {origin}/index.md',
   'curl -s {origin}/catalog.json',
   'curl -s {origin}/project-skills.json',
-  'curl -s "{origin}/api/skills?skills=misty,verify,scry"',
+  'curl -s "{origin}/api/skills?skills=misty,design,scry"',
   'curl -s {origin}/release.json',
-  `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"review a pull request for security issues"}'`,
+  `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"run a fine-tuning notebook on a Colab GPU"}'`,
   'curl -s {origin}/content-index.json',
   'curl -s {origin}/source/scripts/compose.mjs',
   'curl -s {origin}/source/scripts/project-skills.mjs',

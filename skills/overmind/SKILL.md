@@ -1,6 +1,6 @@
 ---
 name: overmind
-description: "Write a product intent, then launch, steer or recover its Overmind job through live proof. Not for: design concepts or standalone verification."
+description: "Write a product intent, then launch, steer or recover its Overmind job through delivery. Not for: design concepts or standalone verification."
 category: method
 metadata:
   bucket: tool-and-primitive-pointers
@@ -64,6 +64,6 @@ Build in the first sandbox, share live previews and keep moving while owner choi
 
 ## Prove it and ship
 
-[Review each changed candidate](../verify/SKILL.md) independently. Drive any browser or desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
+Review each changed candidate independently. Drive any browser or desktop only on a Boat box made for the job, never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
 
 Deploy production from the default branch; feature branches get previews. Once authorized with no blockers, ship, then dispatch small fixes. Tag a semantic version with plain-language notes and show live revision, evidence and gaps.

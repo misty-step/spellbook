@@ -26,4 +26,4 @@ Every visualization reveals real data or system structure. [Motion](../design/re
 
 Publish at a durable HTTPS URL. Like [linen-keel](https://spellbook-a0fdd7e6.overmind-labs.pages.dev), let people try the same task at equal finish and return to a favorite. The owner chooses what carries forward.
 
-Browser and desktop work runs [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box).
+Browser and desktop work runs only on a Boat box made for the job.

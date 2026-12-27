@@ -12,7 +12,7 @@ Obtain explicit human authorization before significant real spend, external comm
 
 ## Article 2 · D-192 Independent End-User Proof
 
-An independent reviewer must start cold from the goal and exercise the real artifact as its user. A fresh conversation with the same model counts. Self-review does not. Show [observed proof](skills/verify/SKILL.md) with browser walkthrough video and screenshots for visual/UI changes, real inputs and outputs for backend or CLI changes.
+An independent reviewer must start cold from the goal and exercise the real artifact as its user. A fresh conversation with the same model counts. Self-review does not. Show observed proof with browser walkthrough video and screenshots for visual/UI changes, real inputs and outputs for backend or CLI changes.
 
 ## Article 3 · Zero Committed Secrets or PII
 

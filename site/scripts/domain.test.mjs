@@ -10,7 +10,7 @@ import { createWorker } from '../src/lib/site-worker.mjs';
 const SHA = '6bcc05cd320c5ebd5f7c51aa602bc8e1fc4d8122';
 const SPELLBOOK = 'https://spellbook.mistystep.io';
 const STACK = 'https://stack.mistystep.io';
-const index = { revision: SHA, skills: [{ id: 'mistystack:verify', name: 'verify', description: 'Review a running change.', core: 'x' }] };
+const index = { revision: SHA, skills: [{ id: 'mistystack:google-colab-cli', name: 'google-colab-cli', description: 'Run a notebook on a Colab GPU.', core: 'x' }] };
 const builtIndex = new URL('../dist/content-index.json', import.meta.url);
 const documents = existsSync(builtIndex)
   ? readFileSync(builtIndex, 'utf8')
@@ -60,9 +60,9 @@ function suite(label, load) {
   test(`${label}: stack.mistystep.io 301-redirects to spellbook.mistystep.io keeping path and query`, async () => {
     const worker = await load();
     const store = assets();
-    const response = await worker.fetch(new Request(`${STACK}/library/skills/verify/?q=test`), env(store));
+    const response = await worker.fetch(new Request(`${STACK}/library/skills/google-colab-cli/?q=test`), env(store));
     assert.equal(response.status, 301);
-    assert.equal(response.headers.get('location'), `${SPELLBOOK}/library/skills/verify/?q=test`);
+    assert.equal(response.headers.get('location'), `${SPELLBOOK}/library/skills/google-colab-cli/?q=test`);
     assert.deepEqual(store.seen, [], 'a legacy-host request must never be served from assets');
     for (const path of ['/', '/llms.txt', '/openapi.json', '/api/', '/api/nope', '/find/?q=a%20b&x=1#ignored', '/library/a%20b/?x=1&y=2', '/no-such-page']) {
       const redirect = await call(worker, `${STACK}${path}`, { method: 'HEAD' });
@@ -187,10 +187,10 @@ function suite(label, load) {
   test(`${label}: canonical-host pages pass through to assets and unknown API paths stay JSON 404`, async () => {
     const worker = await load();
     const store = assets();
-    const page = await worker.fetch(new Request(`${SPELLBOOK}/library/skills/verify/?q=test`), env(store));
+    const page = await worker.fetch(new Request(`${SPELLBOOK}/library/skills/google-colab-cli/?q=test`), env(store));
     assert.equal(page.status, 200);
-    assert.equal(await page.text(), 'asset /library/skills/verify/');
-    assert.deepEqual(store.seen, ['/library/skills/verify/']);
+    assert.equal(await page.text(), 'asset /library/skills/google-colab-cli/');
+    assert.deepEqual(store.seen, ['/library/skills/google-colab-cli/']);
     for (const path of ['/privacy', '/terms']) {
       const legal = await worker.fetch(new Request(SPELLBOOK + path), env(store));
       assert.equal(legal.status, 200);

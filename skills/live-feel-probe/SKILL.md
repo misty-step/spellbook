@@ -1,6 +1,6 @@
 ---
 name: live-feel-probe
-description: "Measure deployed HTTPS performance in Chrome, from TTFB and cache headers to click feedback and scroll jumps. Not for: localhost benchmarks or screenshot reviews."
+description: "Measure deployed HTTPS performance in Chrome, from TTFB and cache headers to click feedback and scroll jumps. Not for: localhost benchmarks, screenshot reviews or deployment checks."
 metadata:
   category: verification
   bucket: tool-and-primitive-pointers

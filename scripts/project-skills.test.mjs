@@ -308,7 +308,7 @@ test('local sibling checkout resolution handles live local files, root SKILL.md,
   // Misidentified local file (frontmatter name belongs to another skill) must be rejected
   writeFileSync(
     path.join(badWs, 'scry', 'skills', 'scry', 'SKILL.md'),
-    '---\nname: verify\ndescription: Different skill.\n---\n\n# Verify\n',
+    '---\nname: another\ndescription: Different skill.\n---\n\n# Another\n',
   );
   const wrongName = resolveProjectSkill(byName.get('scry'), { workspaceDirs: [badWs] });
   assert.equal(wrongName.present, false);

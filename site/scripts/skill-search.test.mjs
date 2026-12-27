@@ -15,6 +15,11 @@ test('all indexed skills are judged once within byte and Worker subrequest limit
   assert.equal(index.coreTextLimitBytes, 8000);
   assert(index.skills.length > 0);
   assert.equal(new Set(index.skills.map(skill => skill.id)).size, index.skills.length);
+  const cases = JSON.parse(await readFile(new URL('./skill-search-cases.json', import.meta.url), 'utf8'));
+  const names = new Set(index.skills.map(skill => skill.name));
+  for (const { id, expected } of cases) {
+    for (const name of expected) assert.ok(names.has(name), id + ': unindexed skill ' + name);
+  }
   const batches = batchesFor(index.skills, 'How do I plan a safe data migration?');
   assert(batches.length <= MAX_BATCHES);
   const questionIDs = batches.flatMap(batch => Object.keys(batch.questions));
@@ -137,8 +142,8 @@ test('skill-finder result anchors open external GitHub URLs in a new tab with no
     assert.equal(anchor.rel, 'noopener noreferrer');
     assert.equal(anchor.textContent, indexed.name);
   }
-  const local = resultAnchor('verify', '/library/skills/verify/', base, create);
-  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/verify/');
+  const local = resultAnchor('google-colab-cli', '/library/skills/google-colab-cli/', base, create);
+  assert.equal(local.href, 'https://spellbook.mistystep.io/library/skills/google-colab-cli/');
   assert.equal(local.target, undefined);
   assert.equal(local.rel, undefined);
   assert.equal(resultAnchor('unsafe', 'javascript:alert(1)', base, create), null);

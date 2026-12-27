@@ -39,7 +39,7 @@ test('visual prompts keep product identity and offer multiple routes without the
 });
 
 test('rare safeguards stay protected from usage pruning across discovery and composition', () => {
-  const safeguards = ['eval-engineering', 'system1-decisions', 'verify'];
+  const safeguards = ['eval-engineering', 'system1-decisions'];
   const names = ['design', ...safeguards];
   for (const args of [['catalog'], ['list', '--scope', 'core'], ['compose', '--skills', names.join(',')]]) {
     const { code, stdout, stderr } = run([...args, '--json'], REPO);
@@ -210,8 +210,8 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
 test('the repository catalog lists exactly the 22 domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
-    'animation-direction', 'animation-review', 'cf-edge-media', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'live-feel-probe', 'misty', 'nano-banana-3', 'optimistic-action',
-    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-tools', 'system1-decisions', 'verify', 'video-craft',
+    'animation-direction', 'animation-review', 'cf-edge-media', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'google-colab-cli', 'i-have-adhd', 'live-feel-probe', 'misty', 'nano-banana-3', 'optimistic-action',
+    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-tools', 'system1-decisions', 'video-craft',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
   for (const skill of catalog.skills) {
@@ -230,17 +230,17 @@ test('the npm package ships the references and attribution needed after composit
   }
 });
 
-test('the quickstart composes simplification and interaction review from the shipped skills', () => {
-  const result = run(['compose', '--skills', 'misty,verify', '--json'], REPO);
+test('the quickstart composes simplification and interface design from the shipped skills', () => {
+  const result = run(['compose', '--skills', 'misty,design', '--json'], REPO);
   assert.equal(result.code, 0, result.stderr);
   const { skills, prompt_markdown } = JSON.parse(result.stdout);
-  assert.deepEqual(skills.map(s => s.name), ['misty', 'verify']);
+  assert.deepEqual(skills.map(s => s.name), ['misty', 'design']);
   for (const skill of skills) {
     const body = readFileSync(path.join(REPO, skill.path), 'utf8').split('---\n').at(-1).trim();
     assert.ok(prompt_markdown.includes(body), skill.path);
   }
-  assert.match(prompt_markdown, /zero layout shift/i);
-  assert.match(prompt_markdown, /reduced motion/i);
+  assert.match(prompt_markdown, /Replay the journey/i);
+  assert.match(prompt_markdown, /Stable layout/i);
 });
 
 test('compose fails closed on unknown, duplicate or empty skill lists', () => {
@@ -325,23 +325,14 @@ test('catalog, composer, and the fully composed library carry zero private data'
 
 test('every skill that drives a browser or a desktop stops anywhere but a Boat box', () => {
   const read = (name) => readFileSync(path.join(REPO, 'skills', name, 'SKILL.md'), 'utf8');
-  const verify = read('verify');
-  assert.match(verify, /## Only on a Boat box\n\nRun all QA, and anything that drives a browser or a desktop/);
-  assert.match(verify, /\*\*stop\*\*/);
-  assert.match(verify, /express permission for this one task/);
-  assert.ok(read('design-exploration').includes('[only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box)'));
+  assert.ok(read('design-exploration').includes('only on a Boat box made for the job'));
   for (const name of ['animation-direction', 'animation-review', 'design', 'design-extract', 'misty', 'nano-banana-3', 'overmind', 'present', 'video-craft']) {
-    assert.match(read(name), /only on a Boat box made for the job\]\(\.\.\/verify\/SKILL\.md#only-on-a-boat-box\), never on the owner’s own computer\. Anywhere else, stop/, name);
+    assert.match(read(name), /only on a Boat box made for the job, never on the owner’s own computer\. Anywhere else, stop/, name);
   }
 });
 
-test('builders and blind reviewers read the real-intelligence standard: fake AI heuristics block', () => {
+test('Overmind and the core rules set the real-intelligence standard: fake AI heuristics block', () => {
   const read = (file) => readFileSync(path.join(REPO, file), 'utf8');
-  const verify = read('skills/verify/SKILL.md');
-  assert.match(verify, /## Claimed intelligence/);
-  assert.match(verify, /KataGo/);
-  assert.match(verify, /fake intelligence\. Report them as `BLOCKING`/);
-  assert.match(verify, /`BLOCKING` means[^\n]*promised intelligence faked with heuristics or canned text/);
   const overmind = read('skills/overmind/SKILL.md');
   assert.match(overmind, /Real intelligence, never fake AI/);
   assert.match(overmind, /System 1 decision models\]\(\.\.\/system1-decisions\/SKILL\.md\)/);
@@ -392,10 +383,19 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
   const full = replay(skills);
   const selected = replay(skills.filter(s => s.bucket !== 'procedural-nag'));
   assert.equal(selected.catalog_sha256, full.catalog_sha256);
-  assert.match(full.prompt_markdown, /^## Skill: verify$/m);
-  assert.doesNotMatch(selected.prompt_markdown, /^## Skill: verify$/m);
+  for (const { name } of buckets['procedural-nag']) {
+    assert.ok(full.prompt_markdown.includes('## Skill: ' + name + '\n'));
+    assert.ok(!selected.prompt_markdown.includes('## Skill: ' + name + '\n'));
+  }
   assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
   const pointers = replay(buckets['tool-and-primitive-pointers']);
+  const colab = pointers.skills.find(skill => skill.name === 'google-colab-cli');
+  assert.ok(colab);
+  const { body } = parseFrontmatter(readFileSync(path.join(REPO, colab.path), 'utf8'));
+  assert.equal(body.trim().split('\n').length, 4);
+  for (const term of ['uv tool install google-colab-cli', 'colab run --gpu L4', 'A100', 'colab exec', 'https://colaboratory.googleapis.com/mcp']) {
+    assert.ok(body.includes(term), term);
+  }
   for (const name of ['live-feel-probe', 'cf-edge-media', 'optimistic-action']) {
     const entry = pointers.skills.find(skill => skill.name === name);
     assert.ok(entry, name);
