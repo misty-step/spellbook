@@ -31,7 +31,7 @@ Dana wants to resume mid-sentence without hunting for the spot.
 - Changing text size keeps Dana on the same sentence.
 
 ## How we’ll know
-- A stranger closes a book on a phone, opens it on a laptop and lands on the same line, including offline.
+- Dana closes a book on a phone. Once it syncs, opening it on a laptop shows the same sentence.
 
 ## Assumed until you say otherwise
 - A place is kept while the book stays in the library.
@@ -55,7 +55,9 @@ Give felt numbers (“ready within a second”, “free for three books”). Tre
 
 Build in the first sandbox, share live previews and keep moving while owner choices are open.
 
-- **Goal-oriented subagent briefs.** Use native subagents for parallel work, giving each only **Goal**, **Finish Line**, and **Unique Context** — never step-by-step micromanagement itineraries. Every constraint must state its **scope, reason, and exception**; delete stale cautions as code and tooling evolve.
+- **Agent handoffs.** For parallel work, give each native subagent only **Goal**, **Finish Line** and **Unique Context**. Leave the method open. Give constraints a scope, reason and exception. Drop stale cautions.
+  - Define **First-Use Success** in the Finish Line. Who can do what on their first try, unaided?
+  - Name the observable result. “Dana reopens the book offline and sees the exact sentence they were reading.”
 - **Look outward and inward.** Reuse prior art and sibling packages on their latest default branch before building primitives. Prefer Go for services and CLIs, TypeScript for web and edge.
 - **Real intelligence, never fake AI.** Back judgment, coaching, classification and game play with a domain engine, calibrated [System 1 decision models](../system1-decisions/SKILL.md) or frontier reasoning. Report missing engines; reviewers treat fake intelligence as a blocker.
 - **Open design choices** go to the owner as a live [Exploratory Playground](../design-exploration/SKILL.md).

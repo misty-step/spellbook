@@ -35,6 +35,10 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 - **Untested guidance.** On 22 December 2026 the owner decided to keep the 17 skills without a result, the two safeguards and Verify’s other advice, clearly marked “not tested”, so nobody loses a skill they use while testing catches up.
 - **Page checker.** `node evals/pages.mjs` breaks this site’s built pages and runs the design skill’s browser check on them.
 
+## First-use success
+
+In an Eval Studio pilot, [agent handoffs](../skills/overmind/SKILL.md#lead-it) that named the user and the observable result raised independent first-pass success from 61.1% to 88.9% (11 to 16 of 18). Rework fell from 44.4% to 11.1%. Five pairs improved, 13 tied and none regressed (exact paired p = 0.0625). Replicate before assuming the gain generalizes. This comparison did not isolate the effect of `verify`.
+
 ## Visual design
 
 [Wave 2](wave-2/README.md) compares fresh studio, research and voice interfaces
