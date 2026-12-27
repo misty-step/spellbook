@@ -13,6 +13,11 @@ const retiredSkills = [
   'watchdog', 'whiteboard-defense', 'wiki',
 ];
 
+const legacyCapabilitySkills = [
+  'cf-edge-media', 'google-colab-cli', 'live-feel-probe', 'optimistic-action',
+  'sci-fi-capabilities-codex', 'studio-capabilities', 'studio-tools', 'system1-decisions',
+];
+
 const legacyPlaybooks = [
   'authoring-a-skill', 'autonomous-run', 'bug-fix', 'eval', 'feature', 'hillclimb', 'investigation',
   'multi-phase-plan', 'orchestrate', 'pause-safely', 'perf-issue', 'prototype', 'refactoring', 'runtime-forensics',
@@ -147,6 +152,7 @@ export const siteRedirects = {
   '/tools/extract-conflict-context/': '/library/',
   '/tools/slop-check/': '/library/skills/design/',
   '/tools/arena/': '/library/skills/design-exploration/',
+  ...retired('/library/skills/', legacyCapabilitySkills, '/library/skills/sci-fi-capabilities/'),
   ...retired('/library/skills/security-audit/references/', legacySecurityRefs, '/evidence/#reviews'),
   ...retired('/library/playbooks/', legacyPlaybooks, '/library/misty/'),
   ...retired('/library/principles/', legacyPrinciples, '/philosophy/'),
