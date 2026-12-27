@@ -42,8 +42,8 @@ metadata:
 ## Manaburn primitives
 - [Optimistic Action](../optimistic-action/SKILL.md) · `mountOptimisticActions(region)` for 0ms form feedback with rollback.
 - [Cloudflare Edge Media](../cf-edge-media/SKILL.md) · `edgeMedia(request, env, authorize)` streams directly from R2.
-- `canvas-viz.mjs` · `mountCanvasViz(host, { label, webgl2, fallback })` for interactive WebGL2 without a CDN.
+- Manaburn’s `./canvas-viz.mjs` exports `mountCanvasViz(host, { label, webgl2, fallback })`. WebGL2 is optional. Supply a label and a 2D fallback factory.
 
 ## Live Feel & Waterfall Probe
 - Real Chrome on HTTPS traces TTFB, request parallelism, cache headers and 304s. Clicks reveal interaction latency and full-page reloads.
-- [`node scripts/live-feel-probe.mjs --help`](../live-feel-probe/references/probe.md)
+- From the [probe repository](../live-feel-probe/references/probe.md), run `node scripts/live-feel-probe.mjs https://deployed-preview/ --selector '#toggle'`. The optional `--selector` targets a safe control for a real click.
