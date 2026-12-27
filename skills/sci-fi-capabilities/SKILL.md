@@ -11,10 +11,10 @@ metadata:
 
 ## Compute and models
 
-- **Google Colab CLI & MCP** · Google AI Ultra includes GPU units for fine-tuning, evals and renders.
-  - CLI · `uv tool install google-colab-cli` → `colab run --gpu L4 job.py` or `colab run --gpu A100 job.py`
-  - Notebook · `colab new -s job --gpu L4` → `colab exec -s job -f notebook.ipynb` → `colab stop -s job`
-  - MCP · `https://colaboratory.googleapis.com/mcp`
+- **Google Colab** ([MCP](https://colaboratory.googleapis.com/mcp)) · Google AI Ultra GPUs for fine-tuning, evals and renders.
+  - `uv tool install google-colab-cli` → `colab run --gpu L4 job.py` or `colab run --gpu A100 job.py`
+  - Blender · Confirm A100 GPU rendering in Cycles logs. Reject CPU fallback.
+  - `colab new -s job --gpu L4` → `colab exec -s job -f notebook.ipynb` → `colab stop -s job`
 - **OpenRouter** · Overmind provisions per-job POST budgets for cheap multimodal models and image, audio or video generation.
 - **System 1 Decision Models** · [Yes/no probabilities](references/api.md) for routing and [rule audits](references/rule-audit.md) via `POST /api/alpha/decisions`.
   `liquid/d1.3-ultra` · `typesafe/jev-1.16` · `google/gemini-decision-2`
@@ -24,7 +24,9 @@ metadata:
 - **Exa Search** · Semantic search (`POST /search`) replaces retired Context7. **Exa Monitors** (`POST /monitors`) power recurring [Radar watches](references/radar.md).
 - **Firecrawl** · A known URL becomes Markdown or structured fields via `POST /v2/scrape`.
 - **Fal** · Fast video with audio from text or a still. Muse Video 2 (~$0.08/s) · `meta/muse-video-2/text-to-video` or `meta/muse-video-2/image-to-video`.
-- **Marmalade** · `marmalade pack` builds reference packs from the owner’s taste. `marmalade similar <id> --owner-only --limit 3 --json` finds visual and semantic matches live.
+- **Marmalade** · Palette → `marmalade pack color='#f59ab9'`. Inspect images.
+  - Owner-only packs may be empty. Never include unpromoted scouts, even those marked `keep`.
+  - By ID → `marmalade similar <id> --owner-only --limit 3 --json`
 
 ## Runtime and verification
 
@@ -33,6 +35,6 @@ metadata:
   - **Optimistic Action** · `mountOptimisticActions(region)` from `./optimistic-action.mjs` gives forms 0ms feedback with rollback and zero reloads.
   - **Cloudflare Edge Media** · `edgeMedia(request, env, authorize)` from `./cf-edge-media.mjs` streams authenticated media directly from R2.
   - **Canvas** · [Named export](references/probe.md#manaburn-canvas) `mountCanvasViz(host, { label, webgl2, fallback })` from `./canvas-viz.mjs` requires a label and a 2D fallback factory. WebGL2 is optional.
-- **Live Feel & Waterfall Probe** · Chrome traces TTFB, cache headers, parallel requests, click latency, reloads and scroll jumps.
-  - From the [probe repository](references/probe.md) · `node scripts/live-feel-probe.mjs https://deployed-preview/ --selector '#toggle'`
-  - Optional `--selector` for a real click on a safe control.
+- **[Live Feel & Waterfall Probe](references/probe.md)** · Chrome traces TTFB, cache headers, parallel requests, click latency, reloads and scroll jumps.
+  - `node scripts/live-feel-probe.mjs https://deployed-preview/ --selector '#toggle'`
+  - Optional `--selector` clicks a safe control.
