@@ -177,8 +177,8 @@
       "name": "studio-capabilities",
       "description": "Find studio capabilities for Colab GPUs, cheap OpenRouter models, Fal media generation, web monitors, Blood proofs and Manaburn primitives. Not for: notebook setup or benchmark design.",
       "path": "skills/studio-capabilities/SKILL.md",
-      "sha256": "ade00b4e3bbc12bba654b344bf09b7653284652c1e882016744038bbf96200f8",
-      "bytes": 2894,
+      "sha256": "9c864d78973b1c6aac45031b38937231dad2f46f21f0a1ccbd7fb0ee7dba11cf",
+      "bytes": 3078,
       "category": "method",
       "bucket": "tool-and-primitive-pointers"
     },

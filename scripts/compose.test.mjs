@@ -389,6 +389,10 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
   }
   assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
   const pointers = replay(buckets['tool-and-primitive-pointers']);
+  assert.doesNotMatch(pointers.prompt_markdown, /live-feel-probe\.mjs\s+--help/);
+  assert.match(pointers.prompt_markdown, /live-feel-probe\.mjs https:\/\/\S+ --selector /);
+  assert.ok(pointers.prompt_markdown.includes('./canvas-viz.mjs'));
+  assert.ok(pointers.prompt_markdown.includes('mountCanvasViz'));
   assert.ok(pointers.skills.some(skill => skill.name === 'studio-capabilities'));
   const colab = pointers.skills.find(skill => skill.name === 'google-colab-cli');
   assert.ok(colab);
