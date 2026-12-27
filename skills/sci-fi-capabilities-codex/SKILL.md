@@ -2,6 +2,8 @@
 name: sci-fi-capabilities-codex
 description: "Explore radical capabilities unlocked when a cost, speed or quality limit disappears. Test what’s possible now. Not for: choosing between existing libraries."
 category: research
+metadata:
+  bucket: procedural-nag
 ---
 
 # Sci-Fi Capabilities Codex

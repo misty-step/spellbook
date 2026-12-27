@@ -96,6 +96,7 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 	expect(classifyRepoPath("AGENTS.md")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("skills/verification/LICENSE")).toEqual({ kind: "non-exec" });
 	expect(classifyRepoPath("docs/decisions/0000-template.md")).toEqual({ kind: "non-exec" });
+	expect(classifyRepoPath("automations/packs.toml")).toEqual({ kind: "shared" });
 	expect(classifyRepoPath("intent/overview.md")).toEqual({ kind: "surfaces", surfaces: ["site"] });
 
 	expect(resolveChangedSurfaces(["AGENTS.md", ".gitignore", ".landmark.yml"])).toEqual({
@@ -105,7 +106,7 @@ test("surface closure classifies non-exec, site, plugin, shared and fail-closed 
 		nonExec: ["AGENTS.md", ".gitignore", ".landmark.yml"],
 	});
 
-	expect(resolveChangedSurfaces(["DESIGN.md", "site/src/pages/index.astro"]).surfaces).toEqual(["site"]);
+	expect(resolveChangedSurfaces(["intent/design/README.md", "site/src/pages/index.astro"]).surfaces).toEqual(["site"]);
 	expect(resolveChangedSurfaces([".claude-plugin/plugin.json", ".agents/skills.json"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["bin/nano-banana-3", "bin/gemini-decision-1", "bin/voice-distill"]).surfaces).toEqual(["plugin"]);
 	expect(resolveChangedSurfaces(["skills/misty/SKILL.md"]).surfaces).toEqual(["plugin", "site"]);

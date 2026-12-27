@@ -27,7 +27,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — eighteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — nineteen domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `verify`, `system1-decisions` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
 
@@ -36,6 +36,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
   | `misty` | Product intent, first-principles redesign, cleanup and simplification |
   | `overmind` | Write a product intent in plain words, start one run, steer it and check the result |
   | `system1-decisions` | Calibrated System 1 decision models with truth tables in code and mid-band escalation, and an audit for rules that should be judgments |
+  | `studio-tools` | Choose Overmind, Marmalade, Exa, Firecrawl, Supercortex Radar, Decision Models or System 1 batteries |
   | `research` | Prior art, primary evidence and decisive experiments |
   | `sci-fi-capabilities-codex` | Radical possibilities tested against current evidence |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
@@ -56,10 +57,30 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste
 - Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes). It caught 14 of 24 planted faults (it could miss up to 61%) and wrongly flagged 0 of 12 good pages (at worst 24%).
 - [`evals/`](evals/README.md) — real past bugs that decide which guidance stays, and planted faults that show how often a reviewer misses. [Read the results](https://spellbook.mistystep.io/evidence/).
 - Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.
-- [`catalog.json`](catalog.json) — generated skill index (name, description, category from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
+- [`catalog.json`](catalog.json) — generated skill index (name, description, category and evaluation bucket from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design,verify --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`project-skills.json`](project-skills.json) — declarative project-skill registry indexing canonical project-owned skills directly in their repositories (supporting both root `SKILL.md` and `skills/<name>/SKILL.md`) with zero duplicate `SKILL.md` copies inside Spellbook. Run `spellbook list`, `spellbook search <query>`, or `spellbook registry --resolve <name>` (and `registry --check` to validate) to inspect core and project skills together with live sibling-checkout resolution and `.agents/skills/` mount paths.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).
 - [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and why `verify` is one goal instead of a checklist.
+
+## Select skills for the Studio Eval Ledger
+
+Read [catalog.json](catalog.json) at one pinned revision. The CLI and [public catalog](https://spellbook.mistystep.io/catalog.json) expose each core skill’s `metadata.bucket` as `skills[].bucket`. The discovery category and usage safeguards remain independent. Project-owned skills have their own registry.
+
+| Bucket | Primary contribution |
+| --- | --- |
+| `positive-craft` | Shows what good work looks, sounds or reads like, including critique of the artifact itself. |
+| `tool-and-primitive-pointers` | Identifies a specific capability, when it helps and where to start. |
+| `procedural-nag` | Prescribes how to work or check the work. Its value is an open empirical question. |
+
+Classify mixed skills by their primary job. For example, animation review teaches the eye to see broken contact. Verify directs an independent review process.
+
+For A, inject no skills. For B, select craft and pointers in catalog order. For C, compose the entire catalog, including `verify`. Record the revision, `catalog_sha256`, ordered names and `file_hashes`. Pass only `prompt_markdown` to the model. Keep the same task and harness across arms, with automatic skill loading off.
+
+```sh
+node scripts/compose.mjs catalog --check
+node scripts/compose.mjs compose --skills "$(jq -r '[.skills[] | select(.bucket == "positive-craft" or .bucket == "tool-and-primitive-pointers") | .name] | join(",")' catalog.json)" --json
+node scripts/compose.mjs compose --skills "$(jq -r '[.skills[].name] | join(",")' catalog.json)" --json
+```
 
 ## Install
 

@@ -1,4 +1,6 @@
 [
+  ["studio-tools", "Choose between Exa, Firecrawl and Radar for discovery."],
+  ["research", "I need architecture comparisons for two databases. Compare dependencies and verify memory limits against primary docs.", "studio-tools"],
   ["design", "The Atlas study card jumps vertically when web fonts finish loading—fix the layout shift and tighten keyboard focus rings."],
   ["design", "Polish the Orbit pricing page typography, mobile padding, and first-load CSS speed so it feels crisp."],
   ["design", "Build the new settings drawer UI for Echo with clean keyboard shortcuts and gentle micro-motion."],

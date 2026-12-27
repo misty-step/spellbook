@@ -48,11 +48,11 @@ function makeWorkspaceFixture() {
   mkdirSync(path.join(root, 'skills', 'overmind'), { recursive: true });
   writeFileSync(
     path.join(root, 'skills', 'core-alpha', 'SKILL.md'),
-    '---\nname: core-alpha\ndescription: Core alpha workflow.\ncategory: method\n---\n\n# Core Alpha\n\nBody.\n',
+    '---\nname: core-alpha\ndescription: Core alpha workflow.\ncategory: method\nmetadata:\n  bucket: procedural-nag\n---\n\n# Core Alpha\n\nBody.\n',
   );
   writeFileSync(
     path.join(root, 'skills', 'overmind', 'SKILL.md'),
-    '---\nname: overmind\ndescription: Launch and verify an Overmind run.\ncategory: method\n---\n\n# Overmind\n\nBody.\n',
+    '---\nname: overmind\ndescription: Launch and verify an Overmind run.\ncategory: method\nmetadata:\n  bucket: procedural-nag\n---\n\n# Overmind\n\nBody.\n',
   );
   const writeCatalog = run(['catalog', '--write'], root);
   assert.equal(writeCatalog.code, 0, writeCatalog.stderr);
@@ -224,7 +224,7 @@ test('registry validation rejects duplicate names, core collisions, duplicate re
   // Duplicated SKILL.md body copied inside Spellbook's skills/ tree
   writeFileSync(path.join(root, PROJECT_SKILLS_FILE), JSON.stringify(registry, null, 2));
   mkdirSync(path.join(root, 'skills', 'scry'), { recursive: true });
-  writeFileSync(path.join(root, 'skills', 'scry', 'SKILL.md'), '---\nname: scry\ndescription: Copied.\ncategory: method\n---\n');
+  writeFileSync(path.join(root, 'skills', 'scry', 'SKILL.md'), '---\nname: scry\ndescription: Copied.\ncategory: method\nmetadata:\n  bucket: procedural-nag\n---\n');
   res = validateProjectRegistry(root, coreCatalog);
   assert.equal(res.ok, false);
   assert.ok(res.problems.some((p) => /duplicated SKILL\.md found inside Spellbook/.test(p)));
@@ -395,13 +395,13 @@ test('CLI list, search, and registry commands cleanly surface core and project s
   assert.equal(textSearch.code, 0, textSearch.stderr);
   assert.match(textSearch.stdout, /parlor \[project\/remote\]/);
 
-  // Real repository combined listing check (18 core + 7 project = 25 unique skills)
+  // Real repository combined listing check (19 core + 7 project = 26 unique skills)
   const repoCatalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   const repoList = listUnifiedSkills(REPO, repoCatalog, { workspaceDirs: [makeTempDir('no-siblings-')] });
-  assert.equal(repoList.counts.core, 18);
+  assert.equal(repoList.counts.core, 19);
   assert.equal(repoList.counts.project, 7);
-  assert.equal(repoList.counts.total, 25);
-  assert.equal(new Set(repoList.skills.map((s) => s.name)).size, 25);
+  assert.equal(repoList.counts.total, 26);
+  assert.equal(new Set(repoList.skills.map((s) => s.name)).size, 26);
 
   const repoSearch = searchUnifiedSkills(REPO, repoCatalog, 'parlor', { workspaceDirs: [makeTempDir('no-siblings-2-')] });
   assert.equal(repoSearch.results[0].name, 'parlor');

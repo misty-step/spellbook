@@ -25,6 +25,7 @@ const SKILL_ORDER = [
   'overmind',
   'system1-decisions',
   'research',
+  'studio-tools',
   'sci-fi-capabilities-codex',
   'design',
   'design-exploration',
@@ -46,7 +47,7 @@ export const TOOL_SCRIPTS = [];
 // Public companions may be fetched next to a single raw skill. Keep HTML inert.
 export const publicTools = [
   ...TOOL_SCRIPTS.map((tool) => tool.path),
-  'DESIGN.md',
+  'intent/design/README.md',
   'scripts/compose.mjs',
   'scripts/project-skills.mjs',
   'skills/design/scripts/audit.mjs',

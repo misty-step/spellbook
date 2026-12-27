@@ -57,9 +57,9 @@ after(() => {
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 const SKILLS = {
-  zeta: '---\nname: zeta\ndescription: "Last skill, with a quoted: colon and \\"escapes\\"."\ncategory: Design\n---\n\n# Zeta\n\nZeta body.\n',
-  alpha: "---\nname: alpha\ndescription: 'Single-quoted, it''s fine.'\nmetadata:\n  category: research\n---\n# Alpha\n\nAlpha body.\n",
-  mid: '---\nname: mid\ndescription: Plain unquoted scalar — with a dash\ncategory: method\n---\n\n# Mid\n\nMid body.\n',
+  zeta: '---\nname: zeta\ndescription: "Last skill, with a quoted: colon and \\"escapes\\"."\ncategory: Design\nmetadata:\n  bucket: positive-craft\n---\n\n# Zeta\n\nZeta body.\n',
+  alpha: "---\nname: alpha\ndescription: 'Single-quoted, it''s fine.'\nmetadata:\n  category: research\n  bucket: tool-and-primitive-pointers\n---\n# Alpha\n\nAlpha body.\n",
+  mid: '---\nname: mid\ndescription: Plain unquoted scalar — with a dash\ncategory: method\nmetadata:\n  bucket: procedural-nag\n---\n\n# Mid\n\nMid body.\n',
 };
 
 function makeFixture(skills = SKILLS) {
@@ -87,9 +87,10 @@ test('frontmatter parser handles quoted, unquoted and nested scalars', () => {
     name: 'zeta',
     description: 'Last skill, with a quoted: colon and "escapes".',
     category: 'Design',
+    metadata: { bucket: 'positive-craft' },
   });
   assert.equal(parseFrontmatter(SKILLS.alpha).data.description, "Single-quoted, it's fine.");
-  assert.deepEqual(parseFrontmatter(SKILLS.alpha).data.metadata, { category: 'research' });
+  assert.deepEqual(parseFrontmatter(SKILLS.alpha).data.metadata, { category: 'research', bucket: 'tool-and-primitive-pointers' });
   assert.equal(parseFrontmatter(SKILLS.mid).data.description, 'Plain unquoted scalar — with a dash');
   assert.equal(parseFrontmatter(SKILLS.mid).body, '\n# Mid\n\nMid body.\n');
 });
@@ -111,7 +112,7 @@ test('catalog --write is deterministic, sorted by name, and hashes raw bytes', (
   assert.deepEqual(catalog.skills.map((s) => s.name), ['alpha', 'mid', 'zeta']);
   for (const entry of catalog.skills) {
     const raw = readFileSync(path.join(root, entry.path));
-    assert.deepEqual(Object.keys(entry), ['name', 'description', 'path', 'sha256', 'bytes', 'category']);
+    assert.deepEqual(Object.keys(entry), ['name', 'description', 'path', 'sha256', 'bytes', 'category', 'bucket']);
     assert.equal(entry.path, `skills/${entry.name}/SKILL.md`);
     assert.equal(entry.sha256, sha(raw));
     assert.equal(entry.bytes, raw.length);
@@ -137,7 +138,7 @@ test('catalog --check passes in sync and detects modified, added and removed ski
   assert.match(modified.stderr, /changed: skills\/mid\/SKILL\.md/);
   assert.equal(run(['catalog', '--write'], root).code, 0);
 
-  writeSkill(root, 'beta', '---\nname: beta\ndescription: Added later.\ncategory: method\n---\n# Beta\n');
+  writeSkill(root, 'beta', '---\nname: beta\ndescription: Added later.\ncategory: method\nmetadata:\n  bucket: procedural-nag\n---\n# Beta\n');
   const added = run(['catalog', '--check'], root);
   assert.equal(added.code, 1);
   assert.match(added.stderr, /added: skills\/beta\/SKILL\.md/);
@@ -170,7 +171,9 @@ test('compose emits a verified manifest with skills in requested order', () => {
   }
   assert.deepEqual(manifest.file_hashes, expectedHashes);
   assert.deepEqual(manifest.skills.map((s) => s.category), ['design', 'research']);
+  assert.deepEqual(manifest.skills.map(s => s.bucket), ['positive-craft', 'tool-and-primitive-pointers']);
   const md = manifest.prompt_markdown;
+  assert.doesNotMatch(md, /positive-craft|tool-and-primitive-pointers/);
   assert.ok(md.indexOf('## Skill: zeta') < md.indexOf('## Skill: alpha'));
   assert.ok(md.indexOf('Zeta body.') < md.indexOf('Alpha body.'));
   assert.ok(!md.includes('description:'), 'frontmatter must not leak into prompt bodies');
@@ -203,11 +206,11 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the eighteen domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists exactly the nineteen domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
     'animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'misty', 'nano-banana-3',
-    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'system1-decisions', 'verify', 'video-craft',
+    'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-tools', 'system1-decisions', 'verify', 'video-craft',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
   for (const skill of catalog.skills) {
@@ -342,4 +345,56 @@ test('builders and blind reviewers read the real-intelligence standard: fake AI 
   assert.match(overmind, /System 1 decision models\]\(\.\.\/system1-decisions\/SKILL\.md\)/);
   assert.match(overmind, /treat fake intelligence as a blocker/);
   assert.match(read('rules/core.md'), /Promised intelligence must be real/);
+});
+
+test('missing, unknown and duplicate bucket labels fail before writing a catalog', () => {
+  for (const bad of ['', 'bucket: nice', 'bucket: positive-craft\n  bucket: procedural-nag']) {
+    const root = makeFixture({ mid: SKILLS.mid.replace('bucket: procedural-nag', bad) });
+    assert.throws(() => buildCatalog(root), /bucket/);
+    assert.equal(run(['catalog', '--write'], root).code, 1);
+  }
+});
+
+test('relabeling a skill in the manifest alone cannot change an experiment', () => {
+  const root = makeFixture();
+  const catalog = buildCatalog(root);
+  for (const bucket of ['positive-craft', 'invalid', undefined]) {
+    const entry = catalog.skills.find(s => s.name === 'mid');
+    entry.bucket = bucket;
+    writeFileSync(path.join(root, 'catalog.json'), JSON.stringify(catalog));
+    assert.equal(checkCatalog(root).ok, false);
+    const result = run(['compose', '--skills', entry.name, '--json'], root);
+    assert.equal(result.code, 1);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /bucket/);
+  }
+});
+
+test('the Ledger can select craft plus tools and replay the full catalog at the same revision', () => {
+  const { skills } = buildCatalog(REPO);
+  const buckets = Object.groupBy(skills, skill => skill.bucket);
+  assert.deepEqual(Object.keys(buckets).sort(), ['positive-craft', 'procedural-nag', 'tool-and-primitive-pointers']);
+  const list = JSON.parse(run(['list', '--scope', 'core', '--json'], REPO).stdout);
+  const labels = entries => entries.map(({ name, bucket }) => [name, bucket]);
+  assert.deepEqual(labels(list.skills), labels(skills));
+
+  function replay(entries) {
+    const result = run(['compose', '--skills', entries.map(s => s.name).join(','), '--json'], REPO);
+    assert.equal(result.code, 0, result.stderr);
+    const manifest = JSON.parse(result.stdout);
+    assert.deepEqual(labels(manifest.skills), labels(entries));
+    assert.deepEqual(manifest.file_hashes, Object.fromEntries(entries.map(s => [s.path, s.sha256])));
+    return manifest;
+  }
+
+  const full = replay(skills);
+  const selected = replay(skills.filter(s => s.bucket !== 'procedural-nag'));
+  assert.equal(selected.catalog_sha256, full.catalog_sha256);
+  assert.match(full.prompt_markdown, /^## Skill: verify$/m);
+  assert.doesNotMatch(selected.prompt_markdown, /^## Skill: verify$/m);
+  assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
+  const pointers = replay(buckets['tool-and-primitive-pointers']);
+  for (const tool of ['Overmind', 'Marmalade', 'Exa', 'Firecrawl', 'Radar', 'Decision Models', 'System 1 batteries']) {
+    assert.ok(pointers.prompt_markdown.includes(tool), tool);
+  }
 });

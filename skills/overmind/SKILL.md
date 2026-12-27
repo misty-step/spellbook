@@ -2,6 +2,8 @@
 name: overmind
 description: "Write a product intent, then launch, steer or recover its Overmind job through live proof. Not for: design concepts or standalone verification."
 category: method
+metadata:
+  bucket: tool-and-primitive-pointers
 ---
 
 # Overmind
@@ -43,7 +45,7 @@ Read every line as Dana — would they notice if it were false? **Why** names pe
 | Add a retry queue | An offline message arrives once when signal returns |
 | Use OAuth with roles | Only people Dana invites can open the book |
 
-Give felt numbers (“ready within a second”, “free for three books”). Treat a mentioned tool as a suggestion — keep its reason, drop its name unless locked by contract (one line under **What must stay true**). List missing decisions as assumptions, name omitted tools in your reply, and ask only what the owner must answer. Finish when someone could rebuild on another stack and Dana feels at home. Put layout and visual choices in `DESIGN.md`.
+Give felt numbers (“ready within a second”, “free for three books”). Treat a mentioned tool as a suggestion — keep its reason, drop its name unless locked by contract (one line under **What must stay true**). List missing decisions as assumptions, name omitted tools in your reply, and ask only what the owner must answer. Finish when someone could rebuild on another stack and Dana feels at home. Keep the aesthetic contract in `intent/design/`. Declare shared packs in `automations/packs.toml`, one trigger, action, fence and proof per `automations/<id>.toml`, and scheduled walks in `automations/simulacra/*.md` with `verifies` pointing to promise IDs like `reading/1`.
 
 ## Run it
 

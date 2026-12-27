@@ -2,6 +2,8 @@
 name: misty
 description: "Rethink a product from first principles. Untangle adapter hierarchies and remove dead wrapper code to simplify a codebase while preserving behavior. Not for: trivial edits or session reviews."
 category: method
+metadata:
+  bucket: procedural-nag
 ---
 
 # Misty

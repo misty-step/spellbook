@@ -385,6 +385,7 @@ function mapCoreSkill(root, entry) {
     name: entry.name,
     source_kind: 'core',
     category: entry.category,
+    bucket: entry.bucket,
     usage_pruning: entry.usage_pruning,
     path: entry.path,
     status: 'available',

@@ -47,6 +47,7 @@ function coreEntry(skill) {
     name: skill.name,
     source_kind: 'core',
     category: skill.category,
+    bucket: skill.bucket,
     usage_pruning: skill.usage_pruning,
     path: skill.path,
     status: 'available',

@@ -2,6 +2,7 @@
 name: eval-engineering
 description: "Build an offline evaluation suite, run a paired model or skill bake-off, or calibrate a judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification."
 metadata:
+  bucket: procedural-nag
   usage_pruning: never
   category: verification
 ---

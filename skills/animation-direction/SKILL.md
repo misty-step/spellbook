@@ -2,6 +2,7 @@
 name: animation-direction
 description: "Direct an animated scene through character acting, dialogue timing, action choreography and motion tests. Not for: reviewing rendered animation or UI motion."
 metadata:
+  bucket: positive-craft
   category: design
 ---
 

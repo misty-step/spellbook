@@ -1,0 +1,4 @@
+trigger = "0 9 * * 1"
+action = "Compare published skill evidence with the pinned catalog and available Studio Eval Ledger records. Flag stale claims, missing attempts, mismatched tasks or cost gaps in the no-skills, craft-plus-tools and full-library comparison."
+fence = "Read existing records only. Do not start runs, publish results, change labels or prune skills. Separate unavailable data from measured losses."
+proof = "Cite the catalog digest, run IDs and paired sample size. Report unsupported claims and uncertainty, or state which evidence was unavailable."

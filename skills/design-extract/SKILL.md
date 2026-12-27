@@ -2,6 +2,8 @@
 name: design-extract
 description: "Save aesthetic references or extract the visual system behind a screenshot, URL or video. Test what transfers. Not for: building prototypes or polishing an interface."
 category: design
+metadata:
+  bucket: positive-craft
 ---
 
 # Design extract
