@@ -8,7 +8,9 @@ metadata:
 
 # Design
 
-Who’s here, what do they know, and what must they see first? Give each viewport one focal point. At a dispatch desk, draw the gap between the promised arrival and the truck’s actual position.
+Who’s here, what do they know, and what must they see first? Give each viewport one focal point.
+
+Every visualization, from a chart or SVG to a WebGL or Three.js canvas, must reveal something useful about real data or system structure. Show dispatchers which trucks will miss their slots and by how much. Never use decorative spinning filler or meaningless abstract blobs.
 
 Drive a browser or a desktop [only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box), never on the owner’s own computer. Anywhere else, stop unless the owner expressly allowed it for this one task.
 
@@ -32,7 +34,7 @@ Study the interaction in a relevant example. Leave its styling behind.
 - **Tactile playground:** [slate-prism](https://mb-craft-os-82c076f9.overmind-labs.pages.dev) — each title letter is a touchable world explaining the idea through play.
 - **Visual-first brief:** [river-loom](https://report-craft-arena.overmind-labs.pages.dev/c/river-loom/) — one decision, one button, and a drawn agreement map before prose.
 
-[Search the reference library](references/exemplars.md) for a detail worth trying. For UI motion, run `find --motion` with the action and test its timing on the real control. For [exploration](../design-exploration/SKILL.md), present 5–8 distinct directions. Keep house mechanics and System/Light/Dark parity. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
+[Search the reference library](references/exemplars.md) for a detail worth trying. For UI motion, run `find --motion` with the action and test its timing on the real control. For [exploration](../design-exploration/SKILL.md), present 5–8 distinct directions. Vary materials, typography and layout while preserving real workflows. Keep house mechanics and System/Light/Dark parity. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
 
 ## Build in order
 
@@ -48,8 +50,8 @@ Study the interaction in a relevant example. Leave its styling behind.
 3. **Nest corners.** For [concentric radii](references/polish.md), subtract the inset from the outer radius, stopping at zero.
 4. **Compare across cards.** Share grid rows for prices, metrics and actions so a wrapping title leaves their baselines aligned.
 5. **Leave space.** Shorten each ring segment by a stroke width for round caps. Give QR codes a four-module quiet zone on all sides.
-6. **Keep interaction steady.** Give clickable rows a full-row target and hover cue. Keep font weight, border width and padding stable on hover, press and selection. Open details inline instead of stacking modals. Reserve badges for exceptions and skip colored edge stripes.
-7. **Separate surfaces.** Choose a border or a shadow. Check that dividers stay visible and labels meet WCAG AA contrast in each theme.
+6. **Keep interaction steady.** Give clickable rows a full-row target and hover cue. Keep font weight, border width and padding stable on hover, press and selection. Open details inline instead of stacking modals. Reserve badges for exceptions.
+7. **Separate surfaces.** Choose a border or a shadow. Colored top-border or left-border accent stripes on rounded cards and containers are AI slop. Never use them. Check that dividers stay visible and labels meet WCAG AA contrast in each theme.
 8. **Name the action.** Use sentence case and exact verbs like “Save draft”. Cut filler and hype. Show particle states through color, shape and motion, never static icons.
 
 ## What does the gap mean?
@@ -64,6 +66,8 @@ Study the interaction in a relevant example. Leave its styling behind.
 | Separate page regions? | 40px |
 
 ## Blind polish pass
+
+The [vision taste critic](../system1-decisions/SKILL.md) is advisory only. Never let it block a release.
 
 After a clean build, give a fresh subagent only the goal and preview. It captures one real task on desktop and mobile in Light and Dark on one sheet and names the top impediment before reading code. Fix that, [recheck behavior](scripts/audit.mjs) and recapture — that script caught 14/24 planted faults (up to 61% miss rate) and misses faint text, overlaps, dead links and empty pages. Keep only visible gains.
 
