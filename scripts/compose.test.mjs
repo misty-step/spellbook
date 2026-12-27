@@ -401,7 +401,12 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
     assert.ok(entry, name);
     const { body } = parseFrontmatter(readFileSync(path.join(REPO, entry.path), 'utf8'));
     assert.ok(body.trim().split('\n').length <= 5, name);
-    assert.ok(body.includes(name + '.'), name);
+    if (name === 'live-feel-probe') {
+      assert.ok(body.includes('scripts/live-feel-probe.mjs'), name);
+    } else {
+      assert.ok(body.includes(`src/primitives/${name}.mjs`), name);
+      assert.ok(body.includes(`./${name}.mjs`), name);
+    }
   }
   for (const tool of ['Overmind', 'Marmalade', 'Exa', 'Firecrawl', 'Radar', 'Decision Models', 'System 1 batteries']) {
     assert.ok(pointers.prompt_markdown.includes(tool), tool);

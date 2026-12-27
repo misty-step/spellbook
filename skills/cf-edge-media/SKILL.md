@@ -8,5 +8,5 @@ metadata:
 
 # Cloudflare edge media
 
-Manaburn’s `src/primitives/cf-edge-media.ts` serves authenticated `/media/*` directly from R2. Static files go straight to Workers Assets.
-Both paths stream in parallel, bypassing Containers and serialized Durable Object queues.
+Manaburn’s package export `./cf-edge-media.mjs` maps to `src/primitives/cf-edge-media.mjs` and provides `edgeMedia` and `bearer`.
+Use `edgeMedia` to stream authenticated `/media/<sha256>` requests directly from R2. Route static files to Workers Assets so both paths bypass Containers and Durable Object queues.

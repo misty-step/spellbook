@@ -23,8 +23,8 @@
       "name": "cf-edge-media",
       "description": "Stream Cloudflare Worker media from R2 and static assets at the edge. Not for: uploads or video encoding.",
       "path": "skills/cf-edge-media/SKILL.md",
-      "sha256": "abd85cc1ee76ce32efef610cc392603dba8035b8c9b2c1a7964bb2949beeff6f",
-      "bytes": 473,
+      "sha256": "bd3eef084f3a7fa2b8c733e757e43e49782d8bff3e204197c530c11674201302",
+      "bytes": 555,
       "category": "method",
       "bucket": "tool-and-primitive-pointers"
     },
@@ -105,8 +105,8 @@
       "name": "optimistic-action",
       "description": "Give HTML and Blood forms instant optimistic updates with rollback and zero reloads. Not for: form validation or database transactions.",
       "path": "skills/optimistic-action/SKILL.md",
-      "sha256": "9d68786f14e0f52e57914943a1aa0cf076874f91f31704742738e3c65e73accb",
-      "bytes": 498,
+      "sha256": "19cd1854f752617b6275b6e10dba2ebc720b8e1dd8957d5d9d2a495e9a303371",
+      "bytes": 582,
       "category": "method",
       "bucket": "tool-and-primitive-pointers"
     },

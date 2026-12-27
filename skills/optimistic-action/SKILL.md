@@ -8,5 +8,5 @@ metadata:
 
 # Optimistic action
 
-Manaburn’s `src/primitives/optimistic-action.ts` (~1 KB) updates HTML or Blood forms on submit with 0 ms of network wait.
-A background fetch commits the change or rolls it back in place, without a 303 reload or scroll jump.
+Manaburn’s package export `./optimistic-action.mjs` maps to `src/primitives/optimistic-action.mjs`.
+Call `mountOptimisticActions(region)` or embed `optimisticActionScript` for the whole document. Same-origin HTML or Blood POST forms update immediately and roll back failures without a reload or scroll jump.
