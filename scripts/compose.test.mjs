@@ -12,12 +12,13 @@ const SCRIPT = fileURLToPath(new URL('./compose.mjs', import.meta.url));
 const REPO = path.resolve(path.dirname(SCRIPT), '..');
 const created = [];
 
-test('both design entry points deliver the same exploration range to installed prompts', () => {
+test('both design entry points deliver six isolated directions to installed prompts', () => {
   for (const name of ['design', 'design-exploration']) {
     const result = run(['compose', '--skills', name], REPO);
     assert.equal(result.code, 0, result.stderr);
-    assert.match(result.stdout, /present 5–8 distinct directions/i);
-    assert.doesNotMatch(result.stdout, /3[–-]8/);
+    assert.match(result.stdout, /six independent Boat agents.*parallel/i);
+    assert.match(result.stdout, /stitch/i);
+    assert.doesNotMatch(result.stdout, /[35][–-]8/);
   }
 });
 
@@ -206,10 +207,10 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the nineteen domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists exactly the 22 domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
-    'animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'misty', 'nano-banana-3',
+    'animation-direction', 'animation-review', 'cf-edge-media', 'design', 'design-exploration', 'design-extract', 'eval-engineering', 'i-have-adhd', 'live-feel-probe', 'misty', 'nano-banana-3', 'optimistic-action',
     'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities-codex', 'socratic-tutor', 'studio-tools', 'system1-decisions', 'verify', 'video-craft',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
@@ -328,7 +329,8 @@ test('every skill that drives a browser or a desktop stops anywhere but a Boat b
   assert.match(verify, /## Only on a Boat box\n\nRun all QA, and anything that drives a browser or a desktop/);
   assert.match(verify, /\*\*stop\*\*/);
   assert.match(verify, /express permission for this one task/);
-  for (const name of ['animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'misty', 'nano-banana-3', 'overmind', 'present', 'video-craft']) {
+  assert.ok(read('design-exploration').includes('[only on a Boat box made for the job](../verify/SKILL.md#only-on-a-boat-box)'));
+  for (const name of ['animation-direction', 'animation-review', 'design', 'design-extract', 'misty', 'nano-banana-3', 'overmind', 'present', 'video-craft']) {
     assert.match(read(name), /only on a Boat box made for the job\]\(\.\.\/verify\/SKILL\.md#only-on-a-boat-box\), never on the owner’s own computer\. Anywhere else, stop/, name);
   }
 });
@@ -394,6 +396,13 @@ test('the Ledger can select craft plus tools and replay the full catalog at the 
   assert.doesNotMatch(selected.prompt_markdown, /^## Skill: verify$/m);
   assert.ok(buckets['positive-craft'].some(s => s.name === 'design'));
   const pointers = replay(buckets['tool-and-primitive-pointers']);
+  for (const name of ['live-feel-probe', 'cf-edge-media', 'optimistic-action']) {
+    const entry = pointers.skills.find(skill => skill.name === name);
+    assert.ok(entry, name);
+    const { body } = parseFrontmatter(readFileSync(path.join(REPO, entry.path), 'utf8'));
+    assert.ok(body.trim().split('\n').length <= 5, name);
+    assert.ok(body.includes(name + '.'), name);
+  }
   for (const tool of ['Overmind', 'Marmalade', 'Exa', 'Firecrawl', 'Radar', 'Decision Models', 'System 1 batteries']) {
     assert.ok(pointers.prompt_markdown.includes(tool), tool);
   }

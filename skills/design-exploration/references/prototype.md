@@ -1,8 +1,17 @@
 # Exploratory Playgrounds
 
-Publish fully navigable directions to a durable HTTPS URL, such as Cloudflare Pages. Keep the switcher accessible and outside the work, so people can move between alternatives without losing their place and return to a favorite.
+[Studio](../scripts/studio.mjs) takes JSON on stdin. `goal` names the first-use task and response shape. `data` is the live JSON path on the gallery host. Each of six `directions` has its own fresh Boat sandbox and private design brief.
 
-- **Pages and layouts:** Keep both desktop and mobile viewports inspectable, even on a phone, so desktop craft can be judged from anywhere.
-- **Logos, marks and icons:** Show real dark and light lockups, 16px and 32px favicons and in-app placements at native size.
+```json
+{
+  "goal": "Choose a departure from an array of {route, time, seats}.",
+  "data": "/api/trips",
+  "directions": [
+    { "boat": "bx_f7k2q9hd", "anchor": "Technical Instrument · signal dial", "material": "brushed aluminum", "type": "Inter Tight + IBM Plex Mono", "layout": "radial timetable" }
+  ]
+}
+```
 
-Try the whole playground on the devices that matter before sharing the URL.
+The example shows one entry. The runner prints the finished directory. Serve it alongside the live API at a durable HTTPS URL. Each direction has a direct link and keeps its place when switching.
+
+Show both desktop and mobile layouts even on a phone. For marks, compare light and dark lockups, 16px and 32px favicons and native in-app placements.

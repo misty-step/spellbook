@@ -12,7 +12,7 @@ const cli = (args) => JSON.parse(execFileSync(process.execPath, [fileURLToPath(n
 
 test('the catalog the composer reads has no presets', () => {
   assert.equal(catalog.presets, undefined);
-  assert.equal(catalog.skills.length, 19);
+  assert.equal(catalog.skills.length, 22);
 });
 
 test('composer reproduces the CLI manifest for any selection, in selection order', () => {

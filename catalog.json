@@ -20,20 +20,29 @@
       "bucket": "positive-craft"
     },
     {
+      "name": "cf-edge-media",
+      "description": "Stream Cloudflare Worker media from R2 and static assets at the edge. Not for: uploads or video encoding.",
+      "path": "skills/cf-edge-media/SKILL.md",
+      "sha256": "abd85cc1ee76ce32efef610cc392603dba8035b8c9b2c1a7964bb2949beeff6f",
+      "bytes": 473,
+      "category": "method",
+      "bucket": "tool-and-primitive-pointers"
+    },
+    {
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "8f1e89a19b016a90c00501a547685316a0643821d4a33acb20245836ac3db273",
-      "bytes": 6173,
+      "sha256": "45d4004f1609eb260e52795b778335db72b058d0a4bc461c9df238e271a8bab0",
+      "bytes": 6187,
       "category": "design",
       "bucket": "positive-craft"
     },
     {
       "name": "design-exploration",
-      "description": "Compare 5–8 interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references.",
+      "description": "Compare six independent interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "55071b73a79067be8ed3399110aff75a646d1cd2e188be80d3d62549d2c185ab",
-      "bytes": 2682,
+      "sha256": "9b24c6cee10abd8e7c85ca718a6c9ab4de252e64c4777748f4aba9edb7ad29eb",
+      "bytes": 2061,
       "category": "design",
       "bucket": "positive-craft"
     },
@@ -66,6 +75,15 @@
       "bucket": "positive-craft"
     },
     {
+      "name": "live-feel-probe",
+      "description": "Measure deployed HTTPS performance in Chrome, from TTFB and cache headers to click feedback and scroll jumps. Not for: localhost benchmarks or screenshot reviews.",
+      "path": "skills/live-feel-probe/SKILL.md",
+      "sha256": "4de3ba68cd11afa325508b23080f5d13879bbb836fa438d1e4120ee925cc5c64",
+      "bytes": 580,
+      "category": "verification",
+      "bucket": "tool-and-primitive-pointers"
+    },
+    {
       "name": "misty",
       "description": "Rethink a product from first principles. Untangle adapter hierarchies and remove dead wrapper code to simplify a codebase while preserving behavior. Not for: trivial edits or session reviews.",
       "path": "skills/misty/SKILL.md",
@@ -81,6 +99,15 @@
       "sha256": "96710cc046f097a6739846ffee0064c2ade9aaf36703f790ba099db7a348e486",
       "bytes": 1443,
       "category": "design",
+      "bucket": "tool-and-primitive-pointers"
+    },
+    {
+      "name": "optimistic-action",
+      "description": "Give HTML and Blood forms instant optimistic updates with rollback and zero reloads. Not for: form validation or database transactions.",
+      "path": "skills/optimistic-action/SKILL.md",
+      "sha256": "9d68786f14e0f52e57914943a1aa0cf076874f91f31704742738e3c65e73accb",
+      "bytes": 498,
+      "category": "method",
       "bucket": "tool-and-primitive-pointers"
     },
     {

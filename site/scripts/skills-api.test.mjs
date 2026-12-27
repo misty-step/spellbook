@@ -11,13 +11,13 @@ const call = (query = '', method = 'GET') => handleSkills(
   { catalog, projectSkills },
 );
 
-test('/api/skills lists all 19 core and 7 project skills together with zero duplicates', async () => {
+test('/api/skills lists all 22 core and 7 project skills together with zero duplicates', async () => {
   const res = call();
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.schema, 'spellbook.skills-list/v1');
-  assert.deepEqual(body.counts, { total: 26, core: 19, project: 7, available: 21, pending: 5 });
-  assert.equal(new Set(body.skills.map((s) => s.name)).size, 26);
+  assert.deepEqual(body.counts, { total: 29, core: 22, project: 7, available: 24, pending: 5 });
+  assert.equal(new Set(body.skills.map((s) => s.name)).size, 29);
   for (const skill of catalog.skills) {
     assert.equal(body.skills.find(s => s.name === skill.name).bucket, skill.bucket, skill.name);
     assert.equal(body.skills.find(s => s.name === skill.name).usage_pruning, skill.usage_pruning, skill.name);
