@@ -2,77 +2,32 @@
   "schema": "spellbook.catalog/v1",
   "skills": [
     {
-      "name": "animation-direction",
-      "description": "Direct an animated scene through character acting, dialogue timing, action choreography and motion tests. Not for: reviewing rendered animation or UI motion.",
-      "path": "skills/animation-direction/SKILL.md",
-      "sha256": "1968d9de673e19d36b8d895d61b29aed1b48a7da174542d4c02fb1cbd3a95e4d",
-      "bytes": 3692,
-      "category": "design",
-      "bucket": "positive-craft"
-    },
-    {
-      "name": "animation-review",
-      "description": "Review rendered animation for acting, lip sync, playback cadence, contact and continuity. Not for: directing new scenes or testing UI motion.",
-      "path": "skills/animation-review/SKILL.md",
-      "sha256": "5a07a5558333ce6480254847010a2d445e20170b26af7f707c692d484cb2380b",
-      "bytes": 2938,
-      "category": "verification",
-      "bucket": "positive-craft"
-    },
-    {
       "name": "design",
-      "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile typography, spacing, motion, tab order, keyboard navigation and first-load layout. Not for: comparing design concepts, switchable prototypes or extracting references.",
+      "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile layout, typography hierarchy, spacing, tap targets, motion, tab order, keyboard navigation and first-load layout. Not for: comparing navigation concepts, comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "a1eb6cc5f1d6fe78485a9be04d0df4ccb4f509a949688db55a20e363d4b1d003",
-      "bytes": 6135,
+      "sha256": "037816f863a1bfc94ed6ea7a98c41ce70f51c90a2a01c2d57e481d3fbf221470",
+      "bytes": 6197,
       "category": "design",
       "bucket": "positive-craft"
     },
     {
       "name": "design-exploration",
-      "description": "Compare six independent interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references.",
+      "description": "Compare six independent interactive themes, navigation concepts or visual directions with switchable prototypes in a navigable browser playground. Not for: polishing a chosen UI or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "34cb702e79b50325888185d6b30ab8f6cd9230d9c9b5568c2076e532fafb5f94",
-      "bytes": 2564,
-      "category": "design",
-      "bucket": "positive-craft"
-    },
-    {
-      "name": "design-extract",
-      "description": "Save aesthetic references or extract the visual system behind a screenshot, URL or video. Test what transfers. Not for: building prototypes or polishing an interface.",
-      "path": "skills/design-extract/SKILL.md",
-      "sha256": "9415e9cf5a3e5ebf96b939c187e0549b6f328e98f49091f958fa896f6a9785a2",
-      "bytes": 1865,
+      "sha256": "9cfd613f43a796a6749b49a31a31963e17bd845d38d2b2e56239c0bbeb342297",
+      "bytes": 2572,
       "category": "design",
       "bucket": "positive-craft"
     },
     {
       "name": "eval-engineering",
-      "description": "Build an offline evaluation suite, run a paired model or skill bake-off, or calibrate a judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification.",
+      "description": "Build an offline benchmark or evaluation suite, run a paired model or skill bake-off, or calibrate an LLM judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "e0ac941aa61501f42523559639d15ea77a9ada52db384a801c55dfdd98648960",
-      "bytes": 2008,
+      "sha256": "25716b3443082af9e517101988a4c963163d71a5875e7b7fbf12533e3f228a90",
+      "bytes": 2026,
       "category": "verification",
       "bucket": "procedural-nag",
       "usage_pruning": "never"
-    },
-    {
-      "name": "i-have-adhd",
-      "description": "Give ADHD-friendly responses only on explicit request. Keep the full ambition and clarify the next action. Not for: brevity alone.",
-      "path": "skills/i-have-adhd/SKILL.md",
-      "sha256": "aef420d26d489bd55d4d7202a9ab830187641986d1cb0edc151b2a3d46487b86",
-      "bytes": 680,
-      "category": "communication",
-      "bucket": "positive-craft"
-    },
-    {
-      "name": "misty",
-      "description": "Rethink a product from first principles. Untangle adapter hierarchies and remove dead wrapper code to simplify a codebase while preserving behavior. Not for: trivial edits or session reviews.",
-      "path": "skills/misty/SKILL.md",
-      "sha256": "6f9ed564ac675db259f095326edcfb9ece1393ab95feb78af1d25b38104f7951",
-      "bytes": 1660,
-      "category": "method",
-      "bucket": "procedural-nag"
     },
     {
       "name": "nano-banana-3",
@@ -84,68 +39,14 @@
       "bucket": "tool-and-primitive-pointers"
     },
     {
-      "name": "overmind",
-      "description": "Write a product intent, then launch, steer or recover its Overmind job through delivery. Not for: design concepts or standalone verification.",
-      "path": "skills/overmind/SKILL.md",
-      "sha256": "b753a87328116dfb1c0af247acb0709e6b33554e2ff45faa151f0a57ed7fc397",
-      "bytes": 4370,
-      "category": "method",
-      "bucket": "tool-and-primitive-pointers"
-    },
-    {
-      "name": "present",
-      "description": "Catch a reader up with a scannable visual briefing, trace-backed route map or project diagram. Not for: exploring design variants or investigating recurring mistakes.",
-      "path": "skills/present/SKILL.md",
-      "sha256": "9cd36902f63915aa5d0e7e97a47f3276ce884fcc22264bd27228f00a436dd83a",
-      "bytes": 2797,
-      "category": "communication",
-      "bucket": "positive-craft"
-    },
-    {
-      "name": "reflect",
-      "description": "Review agent session logs to learn taste, diagnose recurring mistakes and improve repository ergonomics. Not for: production refactoring or status briefings.",
-      "path": "skills/reflect/SKILL.md",
-      "sha256": "c8c2e269c2ff76562fbbe6c081756f97aa4bcf69229bf29ff6c8dd266682aadb",
-      "bytes": 884,
-      "category": "reflection",
-      "bucket": "procedural-nag"
-    },
-    {
-      "name": "research",
-      "description": "Compare dependencies or architectures. Verify the key assumption against primary docs and real limits on memory or API usage. Not for: model benchmarks or release verification.",
-      "path": "skills/research/SKILL.md",
-      "sha256": "87232fcd895bf919863b16d187578c5d0830550ecd5f097da6641ce13543be62",
-      "bytes": 867,
-      "category": "research",
-      "bucket": "procedural-nag"
-    },
-    {
       "name": "sci-fi-capabilities",
-      "description": "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits. Not for: architecture comparisons or offline benchmarks.",
+      "description": "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits of scoring cutoffs. Not for: architecture comparisons or offline benchmarks.",
       "path": "skills/sci-fi-capabilities/SKILL.md",
-      "sha256": "be9c23f66d4306e8f921fc1ac538b52358a9a85376ec73a2b941ff5cd01d925f",
-      "bytes": 3144,
+      "sha256": "912cf0c0c779c18369c834886c48745275461d1711904d0815a8361f0ee38a12",
+      "bytes": 3106,
       "category": "method",
       "bucket": "tool-and-primitive-pointers",
       "usage_pruning": "never"
-    },
-    {
-      "name": "socratic-tutor",
-      "description": "Teach, quiz or drill a learner to mastery on explicit request. Not for: one-off questions or quick explanations.",
-      "path": "skills/socratic-tutor/SKILL.md",
-      "sha256": "6559c47c0f32d83ad42ca78478a00cb17c4eae552e23328773dba1158021f4e2",
-      "bytes": 667,
-      "category": "communication",
-      "bucket": "procedural-nag"
-    },
-    {
-      "name": "video-craft",
-      "description": "Make a product launch film, teaser or paid video ad in Remotion, from spoken hook through blind review. Not for: character animation or still imagery.",
-      "path": "skills/video-craft/SKILL.md",
-      "sha256": "3e0fbdf7a5ea779178de33cde5be1b6e93369c1d2b4eae05a6fbb84601a966d0",
-      "bytes": 3759,
-      "category": "design",
-      "bucket": "positive-craft"
     }
   ]
 }

@@ -34,21 +34,23 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 
 ## Original prompts and sources
 
-- The [framing experiment](skills/eval-engineering/references/harness-experiments.md) tests a short excerpt from Matt Shumer’s ambition prompt, “Be as ambitious as John Carmack.” The [collaboration audit](skills/reflect/references/session-retro.md) adapts Varun Srinivasan’s idea in our own words.
+Historical credits include retired prompts; see catalog.json for what ships.
 
-- The contributor supplied the [master prompt](skills/misty/references/be-delusional.md), [simplification](skills/misty/references/simplify.md) and [100 commandments](skills/reflect/references/taste.md). We retained the wording, including the screenshot transcription.
-- [Jakub Krehel](https://x.com/jakubkrehel) wrote the [cleanup prompt](skills/misty/references/cleanup.md). [Eric Zakariasson](https://x.com/ericzakariasson) wrote [Commercial kitchen](skills/reflect/references/commercial-kitchen.md). We separated the supplied prompt text from the surrounding posts and formatted headings and lists.
+- The [framing experiment](skills/eval-engineering/references/harness-experiments.md) tests a short excerpt from Matt Shumer’s ambition prompt, “Be as ambitious as John Carmack.” The collaboration audit adapts Varun Srinivasan’s idea in our own words.
+
+- The contributor supplied the master prompt, simplification and 100 commandments. We retained the wording, including the screenshot transcription.
+- [Jakub Krehel](https://x.com/jakubkrehel) wrote the cleanup prompt. [Eric Zakariasson](https://x.com/ericzakariasson) wrote Commercial kitchen. We separated the supplied prompt text from the surrounding posts and formatted headings and lists.
 - The [AI for UI index](skills/design/references/ai-for-ui.md) links to all 16 entries in [Emil Kowalski’s collection](https://aiforui.dev/prompts) as of 14 December 2026. The publisher hosts the text, credits and source links.
 - [Samim’s Unhobble the Agents](https://samim.io/p/2026-12-10-unhobble-the-agents/) informed the focus on ambitious outcomes, agent discretion and rapid experiments.
-- [Socratic Tutor](skills/socratic-tutor/references/original.md) and [i-have-adhd](skills/i-have-adhd/references/original.md) match the original upstream hashes below. Spellbook provides short entry points for both.
+- Socratic Tutor and i-have-adhd matched the original upstream hashes below before retirement.
 
 ## Source map
 
 | Upstream revision | Material adapted here | Licence |
 | --- | --- | --- |
 | [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) | Inspired the visual-reference-to-canvas workflow in `design-extract`. Spellbook implements its own measurement tool, viewer and pixel-audit workflow. | MIT, Ibelick |
-| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | Original in `skills/socratic-tutor/references/original.md`. Spellbook wrote the current entry point. The upstream root `LICENSE.md` ships byte for byte as [skills/socratic-tutor/LICENSE](skills/socratic-tutor/LICENSE). Pin and original file hash: [Upstream pins](#upstream-pins). | MIT, Jane Street Group, LLC |
-| [ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd) | Original in `skills/i-have-adhd/references/original.md`. Spellbook wrote the current entry point. The upstream root `LICENSE` ships byte for byte as [skills/i-have-adhd/LICENSE](skills/i-have-adhd/LICENSE). Upstream hooks, extensions and harness adapters are not bundled. | MIT, Ayoub Ghriss |
+| [janestreet/agent_skills@45a7e47ad18b692e0df94df5619bc38b482f3d51](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) | Original in `skills/socratic-tutor/references/original.md`. Spellbook wrote the current entry point. The upstream root `LICENSE.md` ships byte for byte as skills/socratic-tutor/LICENSE. Pin and original file hash: [Upstream pins](#upstream-pins). | MIT, Jane Street Group, LLC |
+| [ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd) | Original in `skills/i-have-adhd/references/original.md`. Spellbook wrote the current entry point. The upstream root `LICENSE` ships byte for byte as skills/i-have-adhd/LICENSE. Upstream hooks, extensions and harness adapters are not bundled. | MIT, Ayoub Ghriss |
 | [OpenAI’s GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?site_locale=en) | Test removing broad instructions while retaining product requirements. | Guidance only |
 | [Gemini frontend design](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) and [Emil Kowalski’s skills](https://github.com/emilkowalski/skills/tree/main/skills) | The design rewrite draws on subject-specific art direction, attention throughout a visit, interruption testing and working alternatives. The older integrations below record provenance. | Independent synthesis |
 | [google-gemini/demolab@482f4ef68d6faf4daca4443aca7a63d073f8f21d](https://github.com/google-gemini/demolab) | `gemini-frontend-design`, with Misty Step brand and image-spend guidance, formerly adapted in [skills/design/references/interaction-craft.md](skills/design/references/interaction-craft.md) (2026-12-11). The Apache-2.0 licence ships in [skills/design/LICENSE](skills/design/LICENSE). | Apache-2.0, Google Gemini |

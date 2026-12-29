@@ -47,7 +47,7 @@ the side of simplicity."
 
 ## Decision
 
-The mode is one self-contained page, [misty](../../skills/misty/SKILL.md), with no
+The mode is one self-contained page, misty, with no
 base document beneath it. It states the work loop, code ownership, the actions
 that need no approval and the ones that wait for the owner, the conditions for
 delegation, and what a report carries. Principles are one supporting file. The

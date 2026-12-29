@@ -114,7 +114,7 @@ test('every skill has positive coverage and a distinct exclusion', () => {
     covered.add(excluded);
   }
   assert.deepEqual(covered, new Set(docs.map(d => d.name)));
-  assert.deepEqual(docs.filter(d => d.manual).map(d => d.name), ['i-have-adhd']);
+  assert.deepEqual(docs.filter(d => d.manual).map(d => d.name), []);
 });
 
 test(`${cases.length} routing decisions including abstentions and close competitors`, () => {

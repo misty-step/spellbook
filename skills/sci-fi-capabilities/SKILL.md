@@ -1,6 +1,6 @@
 ---
 name: sci-fi-capabilities
-description: "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits. Not for: architecture comparisons or offline benchmarks."
+description: "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits of scoring cutoffs. Not for: architecture comparisons or offline benchmarks."
 metadata:
   category: method
   bucket: tool-and-primitive-pointers
@@ -11,12 +11,12 @@ metadata:
 
 ## Compute and models
 
-- **Google Colab** ([MCP](https://colaboratory.googleapis.com/mcp)) · Google AI Ultra GPUs for fine-tuning, evals and renders.
+- **Google Colab** ([MCP](https://colaboratory.googleapis.com/mcp)) · GPUs for training, evals and rendering.
   - `uv tool install google-colab-cli` → `colab run --gpu L4 job.py` or `colab run --gpu A100 job.py`
   - Blender · Confirm A100 GPU rendering in Cycles logs. Reject CPU fallback.
   - `colab new -s job --gpu L4` → `colab exec -s job -f notebook.ipynb` → `colab stop -s job`
-- **OpenRouter** · Overmind provisions per-job POST budgets for cheap multimodal models and image, audio or video generation.
-- **System 1 Decision Models** · [Yes/no probabilities](references/api.md) for routing and [rule audits](references/rule-audit.md) via `POST /api/alpha/decisions`.
+- **OpenRouter** · Overmind budgets multimodal generation per job.
+- **System 1 Decision Models** · [Yes/no probabilities](references/api.md) for routing and [rule audits of scoring cutoffs](references/rule-audit.md) via `POST /api/alpha/decisions`.
   `liquid/d1.3-ultra` · `typesafe/jev-1.16` · `google/gemini-decision-2`
 
 ## Sources and media

@@ -39,9 +39,9 @@ Spellbook is version 0: useful now, still changing. The newest changes come firs
 
 **Start with your task.** The home page asks what you’re working on, finds the skill that fits and gives you one command to run. Every skill page opens with the same command.
 
-**Write a clear product brief on the first try.** The [Overmind skill](../skills/overmind/SKILL.md) now teaches by example: a short, complete brief to copy, and a table that turns technical requests into what a person will notice.
+**Write a clear product brief on the first try.** The Overmind skill now teaches by example: a short, complete brief to copy, and a table that turns technical requests into what a person will notice.
 
-**See what good looks like.** The [design](../skills/design/SKILL.md), [presentation](../skills/present/SKILL.md) and [exploration](../skills/design-exploration/SKILL.md) skills each open real finished work and say what to learn from it.
+**See what good looks like.** The [design](../skills/design/SKILL.md), presentation and [exploration](../skills/design-exploration/SKILL.md) skills each open real finished work and say what to learn from it.
 
 **Know what you’re getting.** [What Spellbook is](../IDENTITY.md) fits on one short page.
 

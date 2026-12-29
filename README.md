@@ -8,52 +8,36 @@ Maximize ambition, always. Keep prompts exceedingly simple. Give the agent the g
 
 ## Take one piece
 
-- [The master prompt](skills/misty/references/be-delusional.md)
-- [Keeping codebases clean](skills/misty/references/cleanup.md)
-- [Simplification](skills/misty/references/simplify.md)
-- [Commercial kitchen](skills/reflect/references/commercial-kitchen.md)
-- [100 commandments](skills/reflect/references/taste.md)
 - [All 16 AI for UI originals](skills/design/references/ai-for-ui.md)
 - [Blind comparison: Moneyball Stats](skills/design/references/anti-slop.md#blind-comparison-moneyball-stats)
 
 The [content index](https://spellbook.mistystep.io/content-index.json) lists every skill, reference, [core rule set](rules/core.md) and the [Constitution](CONSTITUTION.md). Fetch just the Markdown at `/source/<id>`. No install needed.
 
 ```sh
-curl -fsSL https://spellbook.mistystep.io/source/skills/reflect/references/taste.md
+curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-load.md
 ```
 
 ## What ships
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — 16 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — 5 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
 
   [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `sci-fi-capabilities` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
 
   | Skill | Use it for |
   | --- | --- |
-  | `misty` | Product intent, first-principles redesign, cleanup and simplification |
-  | `overmind` | Write a product intent in plain words, start one run, steer it and check the result |
   | [`sci-fi-capabilities`](skills/sci-fi-capabilities/SKILL.md) | Find Colab GPUs, OpenRouter Decision Models, Exa, Firecrawl, Fal, Marmalade, Blood, Manaburn and the live waterfall probe |
-  | `research` | Prior art, primary evidence and decisive experiments |
   | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
   | `design-exploration` | Six independent Boat builds in one live gallery |
-  | `design-extract` | Measuring a visual reference into a Taste Canvas (`measure.mjs`) |
   | `nano-banana-3` | Earned bespoke images with spend caps |
-  | `animation-direction` | Plan a scene, stage contact and run a motion test |
-  | `animation-review` | Compare takes and find the first broken frame |
-  | `video-craft` | Write the spoken hook, time real product proof to the audio and test the finished film blind |
   | `eval-engineering` | Evals, paired experiments, harness experiments |
-  | `reflect` | Session retros, recurring failures, repository feedback and taste from history |
-  | `present` | Show, don’t tell: medium selection, 5-question catch-ups, trace route maps and project anatomy |
-  | `socratic-tutor` | Teaching to mastery on request |
-  | `i-have-adhd` | Output shaped for ADHD readers (manual only) |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
 - Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes). It caught 14 of 24 planted faults (it could miss up to 61%) and wrongly flagged 0 of 12 good pages (at worst 24%).
 - [`evals/`](evals/README.md) — real past bugs that decide which guidance stays, and planted faults that show how often a reviewer misses. [Read the results](https://spellbook.mistystep.io/evidence/).
 - Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.
-- [`catalog.json`](catalog.json) — generated skill index (name, description, category and evaluation bucket from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills misty,design --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
+- [`catalog.json`](catalog.json) — generated skill index (name, description, category and evaluation bucket from each `SKILL.md` frontmatter, SHA-256, bytes). Run `node scripts/compose.mjs compose --skills design-exploration,design --json` to emit the composed prompt plus exact SHA-256 digests in `file_hashes`. Regenerate with `catalog --write` and validate with `catalog --check`.
 - [`project-skills.json`](project-skills.json) — declarative project-skill registry indexing canonical project-owned skills directly in their repositories (supporting both root `SKILL.md` and `skills/<name>/SKILL.md`) with zero duplicate `SKILL.md` copies inside Spellbook. Run `spellbook list`, `spellbook search <query>`, or `spellbook registry --resolve <name>` (and `registry --check` to validate) to inspect core and project skills together with live sibling-checkout resolution and `.agents/skills/` mount paths.
 - [`.githooks/`](.githooks/) — TruffleHog secret scanning on commit and push (`./scripts/bootstrap`).
 - [`docs/philosophy.md`](docs/philosophy.md) — the why, for humans; never auto-loaded into agent prompts. [`docs/verification-philosophy.md`](docs/verification-philosophy.md) diagnoses why adversarial critics bloat code and describes a simpler review.
@@ -68,7 +52,7 @@ Read [catalog.json](catalog.json) at one pinned revision. The CLI and [public ca
 | `tool-and-primitive-pointers` | Identifies a specific capability, when it helps and where to start. |
 | `procedural-nag` | Prescribes how to work or check the work. Its value is an open empirical question. |
 
-Classify mixed skills by their primary job. For example, animation review teaches the eye to see broken contact.
+Classify mixed skills by their primary job.
 
 For A, inject no skills. For B, select craft and pointers in catalog order. For C, compose the entire catalog. Record the revision, `catalog_sha256`, ordered names and `file_hashes`. Pass only `prompt_markdown` to the model. Keep the same task and harness across arms, with automatic skill loading off.
 
@@ -118,7 +102,7 @@ voice-distill --transcript - --check-tts --json <<< "Send the brief after review
 openrouter-tts --text "Welcome to the library." --out brief.mp3 --dry-run --json
 ```
 
-For a launch read, follow [video craft](skills/video-craft/SKILL.md). Send one complete script including any inline direction. Voice settings limit the cascade to ElevenLabs. Optional `--word-timestamps words.json` sends the rendered audio to [Scribe v2](https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/) for a separate, billable transcription. Confirm access and spend first. If alignment fails, keep the saved take.
+For a launch read, send one complete script including any inline direction. Voice settings limit the cascade to ElevenLabs. Optional `--word-timestamps words.json` sends the rendered audio to [Scribe v2](https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/) for a separate, billable transcription. Confirm access and spend first. If alignment fails, keep the saved take.
 
 Mix aligned stems with `audio-mix --voice voice.wav --music bed.wav --foley clicks.wav --out master.wav --beats grid.json`. Music, pre-balanced Foley and timing output are optional. Use fresh output paths. The JSON report measures the finished WAV; the grid estimates a steady pulse in seconds, not guaranteed downbeats. The speech test uses FFmpeg built with libflite.
 
@@ -126,10 +110,10 @@ Both `gemini-decision-2` and the compatible `gemini-decision-1` command default 
 
 ## Simplify an interface
 
-After installing the CLI, compose [Misty](skills/misty/SKILL.md) with [Design](skills/design/SKILL.md) to simplify a product and refine its interface:
+After installing the CLI, compose [Design exploration](skills/design-exploration/SKILL.md) with [Design](skills/design/SKILL.md) to compare alternatives and refine the interface:
 
 ```sh
-spellbook compose --skills misty,design --json
+spellbook compose --skills design-exploration,design --json
 ```
 
 The local repository scorecard and its allow file are retired. Remove those steps from automation. For portfolio health, use live evidence in Overmind’s portfolio view and calibrated [decision models](skills/sci-fi-capabilities/SKILL.md).

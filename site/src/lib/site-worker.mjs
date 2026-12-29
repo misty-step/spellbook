@@ -160,7 +160,7 @@ const QUICKSTART = [
   'curl -s {origin}/index.md',
   'curl -s {origin}/catalog.json',
   'curl -s {origin}/project-skills.json',
-  'curl -s "{origin}/api/skills?skills=misty,design,scry"',
+  'curl -s "{origin}/api/skills?skills=design,scry"',
   'curl -s {origin}/release.json',
   `curl -s -X POST {origin}/api/find -H 'Content-Type: application/json' -d '{"query":"run a fine-tuning notebook on a Colab GPU"}'`,
   'curl -s {origin}/content-index.json',
@@ -168,8 +168,8 @@ const QUICKSTART = [
   'curl -s {origin}/source/scripts/project-skills.mjs',
   'curl -s {origin}/source/IDENTITY.md',
   'curl -s {origin}/source/CONSTITUTION.md',
-  'curl -s {origin}/source/skills/reflect/references/taste.md',
-  'curl -s {origin}/source/skills/misty/SKILL.md',
+  'curl -s {origin}/source/skills/design/references/first-load.md',
+  'curl -s {origin}/source/skills/design/SKILL.md',
 ];
 
 const NOTES = [
@@ -235,10 +235,6 @@ export function createWorker({ index, version, catalog = { skills: [] }, project
       const url = new URL(request.url);
       url.pathname += '/';
       return env.ASSETS.fetch(new Request(url, request));
-    }
-    // Relative links in raw Markdown use the repository name. Serve the HTML template as text.
-    if (pathname === '/source/skills/design-extract/canvas/index.html') {
-      return env.ASSETS.fetch(new Request(new URL(pathname + '.txt', request.url), request));
     }
     return env.ASSETS.fetch(request);
   }

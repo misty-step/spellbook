@@ -22,7 +22,7 @@ function makeFixture() {
 		writeFileSync(dest, content);
 	};
 	put("rules/core.md", "---\ntrigger: always_on\nalwaysApply: true\n---\n# Core\n\n- Keep it lean.\n");
-	put("skills/misty/SKILL.md", "---\nname: misty\ndescription: \"Core loop.\"\n---\n# Misty\n\nVerify on the real artifact.\n");
+	put("skills/design/SKILL.md", "---\nname: design\ndescription: \"Core loop.\"\n---\n# Misty\n\nVerify on the real artifact.\n");
 	put(
 		".claude-plugin/plugin.json",
 		JSON.stringify({
@@ -45,16 +45,16 @@ function makeFixture() {
 	return { root, put };
 }
 
-test("current lean repository passes strict plugin lint with 16 skills", () => {
+test("current lean repository passes strict plugin lint with 5 skills", () => {
 	const report = lintPlugin(repoRoot, true);
 	expect(report.errors).toEqual([]);
 	expect(report.warnings).toEqual([]);
-	expect(report.skillCount).toBe(16);
+	expect(report.skillCount).toBe(5);
 });
 
 test("rejects personal names, external companion packs, oversized core, and broken links", () => {
 	const { root, put } = makeFixture();
-	put("skills/misty/SKILL.md", "---\nname: misty\ndescription: \"Core.\"\n---\nAsk Ousterhout and read [missing](nope.md).\n");
+	put("skills/design/SKILL.md", "---\nname: design\ndescription: \"Core.\"\n---\nAsk Ousterhout and read [missing](nope.md).\n");
 	put(
 		".claude-plugin/marketplace.json",
 		JSON.stringify({
@@ -74,9 +74,9 @@ test("rejects personal names, external companion packs, oversized core, and brok
 
 test("rejects the show-don't-tell credit holder's name inside a portable skill", () => {
 	const { root, put } = makeFixture();
-	put("skills/misty/SKILL.md", "---\nname: misty\ndescription: \"Core.\"\n---\nPresent the way Putri Karunia does.\n");
+	put("skills/design/SKILL.md", "---\nname: design\ndescription: \"Core.\"\n---\nPresent the way Putri Karunia does.\n");
 	const report = lintPlugin(root, true);
-	expect(report.errors).toContain("skills/misty/SKILL.md: portable skills and rules must not contain personal names");
+	expect(report.errors).toContain("skills/design/SKILL.md: portable skills and rules must not contain personal names");
 });
 
 test("rejects lineage names in portable rules and renaming the stable Claude install identifier", () => {

@@ -23,7 +23,7 @@ test('both design entry points deliver six isolated directions to installed prom
 });
 
 test('visual prompts keep product identity and offer multiple routes without the old intent cues', () => {
-  for (const name of ['design', 'design-exploration', 'present', 'overmind,design,design-extract,present']) {
+  for (const name of ['design', 'design-exploration', 'design-exploration,design']) {
     const { code, stdout, stderr } = run(['compose', '--skills', name], REPO);
     assert.equal(code, 0, stderr);
     assert.doesNotMatch(stdout, /paper book|cream paper|serif type|at the ribbon|#(?:f2ecdc|ece7db)/i);
@@ -207,12 +207,10 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the 16 domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists exactly the 5 domain skills, each with a category and lean SKILL.md', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
-    'animation-direction', 'animation-review', 'design', 'design-exploration', 'design-extract', 'eval-engineering',
-    'i-have-adhd', 'misty', 'nano-banana-3', 'overmind', 'present', 'reflect', 'research', 'sci-fi-capabilities',
-    'socratic-tutor', 'video-craft',
+    'design', 'design-exploration', 'eval-engineering', 'nano-banana-3', 'sci-fi-capabilities',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
   for (const skill of catalog.skills) {
@@ -231,16 +229,16 @@ test('the npm package ships the references and attribution needed after composit
   }
 });
 
-test('the quickstart composes simplification and interface design from the shipped skills', () => {
-  const result = run(['compose', '--skills', 'misty,design', '--json'], REPO);
+test('the quickstart composes exploration and interface design from the shipped skills', () => {
+  const result = run(['compose', '--skills', 'design-exploration,design', '--json'], REPO);
   assert.equal(result.code, 0, result.stderr);
   const { skills, prompt_markdown } = JSON.parse(result.stdout);
-  assert.deepEqual(skills.map(s => s.name), ['misty', 'design']);
+  assert.deepEqual(skills.map(s => s.name), ['design-exploration', 'design']);
   for (const skill of skills) {
     const body = readFileSync(path.join(REPO, skill.path), 'utf8').split('---\n').at(-1).trim();
     assert.ok(prompt_markdown.includes(body), skill.path);
   }
-  assert.match(prompt_markdown, /Replay the journey/i);
+  assert.match(prompt_markdown, /six independent Boat agents/i);
   assert.match(prompt_markdown, /Stable layout/i);
 });
 
@@ -327,17 +325,13 @@ test('catalog, composer, and the fully composed library carry zero private data'
 test('every skill that drives a browser or a desktop stops anywhere but a Boat box', () => {
   const read = (name) => readFileSync(path.join(REPO, 'skills', name, 'SKILL.md'), 'utf8');
   assert.ok(read('design-exploration').includes('only on a Boat box made for the job'));
-  for (const name of ['animation-direction', 'animation-review', 'design', 'design-extract', 'misty', 'nano-banana-3', 'overmind', 'present', 'video-craft']) {
+  for (const name of ['design', 'nano-banana-3']) {
     assert.match(read(name), /only on a Boat box made for the job, never on the owner’s own computer\. Anywhere else, stop/, name);
   }
 });
 
-test('Overmind and the core rules set the real-intelligence standard: fake AI heuristics block', () => {
+test('the core rules set the real-intelligence standard: fake AI heuristics block', () => {
   const read = (file) => readFileSync(path.join(REPO, file), 'utf8');
-  const overmind = read('skills/overmind/SKILL.md');
-  assert.match(overmind, /Real intelligence, never fake AI/);
-  assert.match(overmind, /System 1 decision models\]\(\.\.\/sci-fi-capabilities\/SKILL\.md\)/);
-  assert.match(overmind, /treat fake intelligence as a blocker/);
   assert.match(read('rules/core.md'), /Promised intelligence must be real/);
 });
 

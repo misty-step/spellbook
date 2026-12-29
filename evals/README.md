@@ -37,7 +37,7 @@ Nothing here is quietly dropped. Each set-aside round is still in `runs/`.
 
 ## First-use success
 
-In an Eval Studio pilot, [agent handoffs](../skills/overmind/SKILL.md#lead-it) that named the user and the observable result raised independent first-pass success from 61.1% to 88.9% (11 to 16 of 18). Rework fell from 44.4% to 11.1%. Five pairs improved, 13 tied and none regressed (exact paired p = 0.0625). Replicate before assuming the gain generalizes. This comparison did not isolate the effect of independent review guidance.
+In an Eval Studio pilot, agent handoffs that named the user and the observable result raised independent first-pass success from 61.1% to 88.9% (11 to 16 of 18). Rework fell from 44.4% to 11.1%. Five pairs improved, 13 tied and none regressed (exact paired p = 0.0625). Replicate before assuming the gain generalizes. This comparison did not isolate the effect of independent review guidance.
 
 ## Visual design
 

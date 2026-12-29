@@ -21,22 +21,11 @@ const literal = (value) => ({ type: 'text', value });
 const addClass = (node, name) => { node.properties.className = [...(node.properties.className ?? []), name]; };
 
 const SKILL_ORDER = [
-  'misty',
-  'overmind',
   'sci-fi-capabilities',
-  'research',
   'design',
   'design-exploration',
-  'design-extract',
   'nano-banana-3',
-  'animation-direction',
-  'animation-review',
-  'video-craft',
   'eval-engineering',
-  'reflect',
-  'present',
-  'socratic-tutor',
-  'i-have-adhd',
 ];
 
 export const TOOL_SCRIPTS = [];
@@ -50,9 +39,6 @@ export const publicTools = [
   'skills/design/scripts/audit.mjs',
   'skills/design-exploration/scripts/studio.mjs',
   'skills/design/scripts/references.mjs',
-  'skills/design-extract/measure.mjs',
-  'skills/design-extract/canvas/index.html',
-  'skills/design-extract/canvas/canvas.js',
   'bin/audio-mix', 'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-2', 'bin/gemini-decision-1',
 ];
 export const downloadPath = (file) => file.endsWith('.html') ? file + '.txt' : file;
@@ -61,7 +47,6 @@ const rootRoutes = {
   'rules/core.md': '/library/core/',
   'IDENTITY.md': '/about/',
   'CONSTITUTION.md': '/library/constitution/',
-  'skills/misty/SKILL.md': '/library/misty/',
   'docs/philosophy.md': '/philosophy/',
   'docs/whats-new.md': '/changelog/',
 };
@@ -274,11 +259,7 @@ export async function createGraph(entries) {
     const kind = kindFor(id);
     const raw = readFileSync(path.join(repoRoot, id), 'utf8');
     const parsed = parseSource(id, raw);
-    // The original master prompt uses single line breaks for paragraph boundaries.
-    // Keep the raw prompt intact while avoiding lazy list continuations in the reader.
-    const ast = markdown.parse(id === 'skills/misty/references/be-delusional.md'
-      ? parsed.body.replace(/\n(?=\S)/g, '\n\n')
-      : parsed.body);
+    const ast = markdown.parse(parsed.body);
     const h1 = ast.children.find((node) => node.type === 'heading' && node.depth === 1);
     if (!h1) throw new Error(`${id}: a document needs an H1 title`);
     const doc = {

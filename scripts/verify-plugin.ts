@@ -181,7 +181,6 @@ export function lintPlugin(root: string, strict = false) {
 		errors.push(`rules/core.md: ${error instanceof Error ? error.message : String(error)}`);
 	}
 
-	if (!existsSync(join(root, "skills/misty/SKILL.md"))) errors.push("skills/misty/SKILL.md: missing core skill");
 
 	const names = new Set(skills.map((file) => basename(dirname(file))));
 	const references = new Set<string>();

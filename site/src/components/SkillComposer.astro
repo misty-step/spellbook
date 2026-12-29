@@ -3,7 +3,7 @@ import { icon } from '@misty-step/brand/spine';
 import { previewComposition } from '../lib/composer.mjs';
 
 const { catalog, projectSkills = [] } = Astro.props;
-const initial = ['misty', 'design'].filter((name) => catalog.skills.some((skill) => skill.name === name));
+const initial = ['design-exploration', 'design'].filter((name) => catalog.skills.some((skill) => skill.name === name));
 const skills = new Map(catalog.skills.map((skill) => [skill.name, skill]));
 const preview = previewComposition(initial, skills);
 ---

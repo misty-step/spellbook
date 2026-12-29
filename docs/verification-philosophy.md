@@ -6,7 +6,7 @@ This page explains the case for a shorter review.
 
 Verification is one principle: **observed proof, on the real running artifact, that the change keeps what its intent promises.** The real artifact is why mocks, summaries and green CI are never proof. The intent's promises are why the review starts from the intent and acts as the user it describes, and why findings outside those promises do not block. Independence — someone other than the builder, ideally from another model family, doing the breaking — is preferred because builders see what they meant to build.
 
-The principle also says what verification is not. Refactoring, tidying, redesign and full-project recompilation are valuable, but they answer a different question ("is this the codebase we would build today?") on a different cadence. Folded into a slice's review, they turn a bounded proof into an open-ended rewrite, so they run in separately scheduled passes: the [`reflect`](../skills/reflect/SKILL.md) loops, a recompile, a [design exploration](../skills/design-exploration/SKILL.md).
+The principle also says what verification is not. Refactoring, tidying, redesign and full-project recompilation are valuable, but they answer a different question ("is this the codebase we would build today?") on a different cadence. Folded into a slice's review, they turn a bounded proof into an open-ended rewrite, so they run in separately scheduled passes: the `reflect` loops, a recompile, a [design exploration](../skills/design-exploration/SKILL.md).
 
 ## The symptom
 
@@ -37,6 +37,6 @@ It states a goal and a boundary, not a procedure. Frontier models are good at de
 
 ## How to tell it works
 
-Count, in fresh traces, review time, passes to convergence and net lines added per review pass after the first. All three should fall without an increase in post-merge regressions. If regressions rise, intents are promising too little; fix them there, not by reopening the gate. The [trace mining](../skills/reflect/references/trace-mining.md) skill owns that measurement, and the [`reflect`](../skills/reflect/SKILL.md) loops keep the verification suite itself lean.
+Count, in fresh traces, review time, passes to convergence and net lines added per review pass after the first. All three should fall without an increase in post-merge regressions. If regressions rise, intents are promising too little; fix them there, not by reopening the gate. The trace mining skill owns that measurement, and the `reflect` loops keep the verification suite itself lean.
 
 Named credit for the ideas here lives in [`ATTRIBUTION.md`](../ATTRIBUTION.md).

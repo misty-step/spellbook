@@ -207,7 +207,7 @@ function entry(result) {
   const name = text(result.name) ?? text(result.id) ?? '';
   // Spellbook's own skills open in the reader; others open at their source.
   const own = text(record(result.source)?.pack) === 'mistystack';
-  const link = resultAnchor(name, own ? (name === 'misty' ? '/library/misty/' : `/library/skills/${name}/`) : result.url);
+  const link = resultAnchor(name, own ? `/library/skills/${name}/` : result.url);
   const title = slot(item, 'name');
   if (link) title.append(link);
   else title.textContent = name;

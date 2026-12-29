@@ -280,10 +280,9 @@ async function main() {
   }
   required('library/index.html');
   required('library/core/index.html');
-  required('library/misty/index.html');
   const coreSkills = JSON.parse(catalog?.toString('utf8') ?? '{"skills":[]}').skills;
   for (const { name } of coreSkills) {
-    const page = required(name === 'misty' ? 'library/misty/index.html' : `library/skills/${name}/index.html`)?.toString('utf8') ?? '';
+    const page = required(`library/skills/${name}/index.html`)?.toString('utf8') ?? '';
     expect(page.includes(`<code class="sp-code-inline">${name}</code>`), `${name}: skill page must show its exact name so search finds it`);
   }
   required('philosophy/index.html');
@@ -341,7 +340,7 @@ async function main() {
     expect(/404|not found/i.test(notFound), '404.html: must explain the missing page');
     const recovery = pages.get('404.html')?.links.some(({ value }) => /^\/(search|library)\/(?:[?#]|$)/.test(value));
     expect(recovery, '404.html: must link to search or library recovery');
-    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/(?:skills\/[^/]+\/|misty\/)$/.test(value)).length ?? 0) >= coreSkills.length, '404.html: must be the bespoke torn-page 404 with a route to every skill');
+    expect(/class="lost-art"/.test(notFound) && (pages.get('404.html')?.links.filter(({ value }) => /^\/library\/skills\/[^/]+\/$/.test(value)).length ?? 0) >= coreSkills.length, '404.html: must be the bespoke torn-page 404 with a route to every skill');
   }
 
   const index = json('content-index.json');

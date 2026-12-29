@@ -12,12 +12,12 @@ const cli = (args) => JSON.parse(execFileSync(process.execPath, [fileURLToPath(n
 
 test('the catalog the composer reads has no presets', () => {
   assert.equal(catalog.presets, undefined);
-  assert.equal(catalog.skills.length, 16);
+  assert.equal(catalog.skills.length, 5);
 });
 
 test('composer reproduces the CLI manifest for any selection, in selection order', () => {
   const names = catalog.skills.map(({ name }) => name);
-  for (const selection of [['misty', 'design'], ['design', 'misty'], names, [...names].reverse().slice(0, 4)]) {
+  for (const selection of [['design-exploration', 'design'], ['design', 'design-exploration'], names, [...names].reverse().slice(0, 4)]) {
     const preview = previewComposition(selection, skills);
     const [, ...args] = preview.command.split(' ');
     assert.deepEqual(args.slice(0, 2), ['compose', '--skills']);
@@ -39,12 +39,12 @@ test('composer supports combined core and project skills with honest available v
     ...projectRegistry.skills.map((skill) => [skill.name, { ...skill, sourceKind: 'project' }]),
   ]);
 
-  const preview = previewComposition(['misty', 'scry', 'manaburn'], unified);
-  assert.equal(preview.command, 'spellbook list --skills misty,scry,manaburn --json');
+  const preview = previewComposition(['design-exploration', 'scry', 'manaburn'], unified);
+  assert.equal(preview.command, 'spellbook list --skills design-exploration,scry,manaburn --json');
   assert.equal(preview.count, 3);
   const plan = JSON.parse(preview.hashes);
-  assert.equal(plan['.agents/skills/misty/SKILL.md'].source, 'skills/misty/SKILL.md');
-  assert.equal(plan['.agents/skills/misty/SKILL.md'].status, 'available');
+  assert.equal(plan['.agents/skills/design-exploration/SKILL.md'].source, 'skills/design-exploration/SKILL.md');
+  assert.equal(plan['.agents/skills/design-exploration/SKILL.md'].status, 'available');
   assert.equal(plan['.agents/skills/scry/SKILL.md'].source, 'misty-step/scry@skills/scry/SKILL.md');
   assert.equal(plan['.agents/skills/scry/SKILL.md'].status, 'available');
   assert.match(plan['.agents/skills/scry/SKILL.md'].raw_url, /raw\.githubusercontent\.com\/misty-step\/scry\/master\/skills\/scry\/SKILL\.md$/);
@@ -55,5 +55,5 @@ test('composer supports combined core and project skills with honest available v
   // Verify the generated CLI command actually executes and returns the matching skills in order.
   const [, ...args] = preview.command.split(' ');
   const resolved = cli(args);
-  assert.deepEqual(resolved.skills.map((s) => s.name), ['misty', 'scry', 'manaburn']);
+  assert.deepEqual(resolved.skills.map((s) => s.name), ['design-exploration', 'scry', 'manaburn']);
 });

@@ -1,6 +1,6 @@
 ---
 name: design-exploration
-description: "Compare six independent interactive design concepts or visual directions with switchable prototypes in a navigable Exploratory Playground. Not for: polishing a chosen UI or extracting references."
+description: "Compare six independent interactive themes, navigation concepts or visual directions with switchable prototypes in a navigable browser playground. Not for: polishing a chosen UI or extracting references."
 metadata:
   bucket: positive-craft
   category: design

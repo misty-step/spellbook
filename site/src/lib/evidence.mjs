@@ -23,7 +23,6 @@ const tested = {
 const known = {
   design: `Its page checker missed ${count(pageCheck.missed)} broken pages (${worst(pageCheck.missed)}) and wrongly flagged ${count(pageCheck.falseAlarms)} good ones (${worst(pageCheck.falseAlarms)}). On four interface tasks, pairing visual families with eight craft rules beat either prompt alone.`,
   'eval-engineering': 'In a calibration task, both models kept test labels out of tuning with the safeguard prompt. Both missed that boundary without it.',
-  'animation-review': 'Not tested yet. It judges finished work, and we don’t know how often it’s wrong. Treat a pass as an opinion.',
 };
 export const statusFor = ({ name }) => ({
   measured: Object.hasOwn(tested, name),

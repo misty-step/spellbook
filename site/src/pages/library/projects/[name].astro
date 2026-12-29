@@ -25,7 +25,7 @@ const rawUrl = `https://raw.githubusercontent.com/${skill.repo}/${encodedBranch}
 const mountPath = `.agents/skills/${skill.name}/SKILL.md`;
 const siblingPath = `../${repoShort}/${skill.path}`;
 const resolveCmd = `spellbook registry --resolve ${skill.name} --json`;
-const mountCmd = `spellbook list --skills misty,${skill.name} --json`;
+const mountCmd = `spellbook list --skills design-exploration,${skill.name} --json`;
 ---
 <SiteLayout title={skill.name} section="Project" description={skill.description}>
   <div class="frame page">

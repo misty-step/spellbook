@@ -31,7 +31,7 @@ applied when they were written.
 | 8. Forge | Drop the override in favor of one names-adapter section. Use gh for PRs and Linear for work items. Git-native task state is welcome, including pushed branches, session pickup and show-me-your-work decision trails committed when stakes need them. Neither Origin nor Graphite is required. |
 | 9. Prose | Drop the override and delete Misty's prose skill and its publications guide. Pstack's unslop, technical-writing and Writing the reply govern, including punctuation bans and claim labels. The forge adapter owns the single Linear closing-reference line. |
 
-[The Misty router](../../skills/misty/SKILL.md) owns the surviving method deltas.
+The Misty router owns the surviving method deltas.
 [The names adapter](https://github.com/misty-step/spellbook/blob/a8c877edff14408338b7908618529ea24593556f/skills/misty/harnesses/pstack-names.md) owns native role,
 execution and forge mappings. [The core](../../rules/core.md) stays at most 20
 lines and keeps only guidance pstack does not already provide.
