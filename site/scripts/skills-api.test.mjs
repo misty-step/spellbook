@@ -16,7 +16,7 @@ test('/api/skills lists all 5 core and 7 project skills together with zero dupli
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.schema, 'spellbook.skills-list/v1');
-  assert.deepEqual(body.counts, { total: 12, core: 5, project: 7, available: 7, pending: 5 });
+  assert.deepEqual(body.counts, { total: 12, core: 5, project: 7, available: 12, pending: 0 });
   assert.equal(new Set(body.skills.map((s) => s.name)).size, 12);
   for (const skill of catalog.skills) {
     assert.equal(body.skills.find(s => s.name === skill.name).bucket, skill.bucket, skill.name);
@@ -24,7 +24,7 @@ test('/api/skills lists all 5 core and 7 project skills together with zero dupli
   }
 });
 
-test('/api/skills?skills= resolves ordered core + available project + pending project subset and fails closed on unknown names', async () => {
+test('/api/skills?skills= resolves ordered core + available project subset and fails closed on unknown names', async () => {
   const res = call('?skills=design-exploration,scry,parlor,manaburn');
   assert.equal(res.status, 200);
   const body = await res.json();
@@ -33,7 +33,7 @@ test('/api/skills?skills= resolves ordered core + available project + pending pr
     'design-exploration:core:core:true',
     'scry:project:remote:false',
     'parlor:project:remote:false',
-    'manaburn:project:pending:false',
+    'manaburn:project:remote:false',
   ]);
   assert.equal(body.skills[1].source_ref, 'misty-step/scry@skills/scry/SKILL.md');
   assert.equal(body.skills[1].local_sibling_path, '../scry/skills/scry/SKILL.md');
@@ -70,8 +70,10 @@ test('studio tools lead to one core pointer in search', async () => {
 
 test('/api/skills honors scope, status, HEAD, and 405 Method Not Allowed', async () => {
   const pending = await call('?scope=project&status=pending').json();
-  assert.equal(pending.counts.total, 5);
-  assert.ok(pending.skills.every((s) => s.source_kind === 'project' && s.status === 'pending'));
+  assert.equal(pending.counts.total, 0);
+  const fixture = { ...projectSkills, skills: [{ ...projectSkills.skills[0], status: 'pending' }] };
+  const result = await handleSkills(new Request('https://example.org/api/skills?status=pending'), { catalog, projectSkills: fixture }).json();
+  assert.deepEqual(result.skills.map(s => s.name), [fixture.skills[0].name]);
 
   const head = call('', 'HEAD');
   assert.equal(head.status, 200);

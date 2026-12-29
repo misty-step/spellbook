@@ -126,16 +126,18 @@ test('committed project-skills.json passes schema, covers all 7 repos, and has z
   assert.equal(byRepo.get('misty-step/parlor').path, 'skills/parlor/SKILL.md');
   assert.equal(byRepo.get('misty-step/parlor').status, 'available');
 
-  for (const pendingRepo of [
+  for (const rootRepo of [
     'misty-step/overmind',
     'misty-step/manaburn',
     'misty-step/cantrip',
     'misty-step/proviso',
     'misty-step/pitchrail',
   ]) {
-    assert.equal(byRepo.get(pendingRepo).path, 'SKILL.md', `${pendingRepo} should use root SKILL.md`);
-    assert.equal(byRepo.get(pendingRepo).status, 'pending', `${pendingRepo} should be honestly marked pending`);
+    assert.equal(byRepo.get(rootRepo).path, 'SKILL.md', `${rootRepo} should use root SKILL.md`);
+    assert.equal(byRepo.get(rootRepo).status, 'available', `${rootRepo} should be available at source`);
   }
+
+  assert.equal(byRepo.get('misty-step/overmind').default_branch, 'one');
 
   // Zero duplicate copies of scry/parlor or any project skill inside Spellbook's skills/ tree.
   for (const skill of skills) {

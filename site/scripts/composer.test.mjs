@@ -49,8 +49,10 @@ test('composer supports combined core and project skills with honest available v
   assert.equal(plan['.agents/skills/scry/SKILL.md'].status, 'available');
   assert.match(plan['.agents/skills/scry/SKILL.md'].raw_url, /raw\.githubusercontent\.com\/misty-step\/scry\/master\/skills\/scry\/SKILL\.md$/);
   assert.equal(plan['.agents/skills/manaburn/SKILL.md'].source, 'misty-step/manaburn@SKILL.md');
-  assert.equal(plan['.agents/skills/manaburn/SKILL.md'].status, 'pending');
-  assert.match(plan['.agents/skills/manaburn/SKILL.md'].note, /Not yet present on master/i);
+  assert.equal(plan['.agents/skills/manaburn/SKILL.md'].status, 'available');
+  unified.get('manaburn').status = 'pending';
+  const pending = JSON.parse(previewComposition(['manaburn'], unified).hashes);
+  assert.match(pending['.agents/skills/manaburn/SKILL.md'].note, /Not yet present on master/i);
 
   // Verify the generated CLI command actually executes and returns the matching skills in order.
   const [, ...args] = preview.command.split(' ');

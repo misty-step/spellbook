@@ -6,7 +6,7 @@
       "repo": "misty-step/cantrip",
       "path": "SKILL.md",
       "default_branch": "master",
-      "status": "pending",
+      "status": "available",
       "description": "Work on Cantrip macOS and Linux dictation, audio transcripts, and local or cloud transcription workflows.",
       "when_to_mount": "Editing, debugging, or verifying the misty-step/cantrip repository or its dictation workflows."
     },
@@ -15,7 +15,7 @@
       "repo": "misty-step/manaburn",
       "path": "SKILL.md",
       "default_branch": "master",
-      "status": "pending",
+      "status": "available",
       "description": "Build and verify interfaces using Manaburn design tokens, DESIGN.md, per-app variance, and Light/Dark system themes.",
       "when_to_mount": "Working inside misty-step/manaburn or applying Manaburn tokens, kit previews, and theme architecture."
     },
@@ -23,9 +23,9 @@
       "name": "overmind-project",
       "repo": "misty-step/overmind",
       "path": "SKILL.md",
-      "default_branch": "master",
-      "status": "pending",
-      "description": "Develop and operate the Overmind autonomous software factory cockpit, worker, and Boat orchestration internals.",
+      "default_branch": "one",
+      "status": "available",
+      "description": "Find decisions, coordinate with Kaylee and hand in evidence from a Boat job.",
       "when_to_mount": "Modifying or operating misty-step/overmind itself."
     },
     {
@@ -42,7 +42,7 @@
       "repo": "misty-step/pitchrail",
       "path": "SKILL.md",
       "default_branch": "master",
-      "status": "pending",
+      "status": "available",
       "description": "Work inside the Pitchrail repository and its product workflows.",
       "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/pitchrail."
     },
@@ -51,7 +51,7 @@
       "repo": "misty-step/proviso",
       "path": "SKILL.md",
       "default_branch": "master",
-      "status": "pending",
+      "status": "available",
       "description": "Work inside the Proviso repository and its product workflows.",
       "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/proviso."
     },
