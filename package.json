@@ -7,6 +7,7 @@
   },
   "bin": {
     "spellbook": "./scripts/compose.mjs",
+    "spellbook-mcp": "./bin/spellbook-mcp",
     "nano-banana-3": "./bin/nano-banana-3",
     "gemini-decision-2": "./bin/gemini-decision-1",
     "gemini-decision-1": "./bin/gemini-decision-1",

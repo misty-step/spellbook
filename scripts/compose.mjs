@@ -32,6 +32,7 @@ export const ROOT_ENV = 'SPELLBOOK_ROOT';
 
 const SKILL_PATH_RE = /^skills\/[^/\\]+\/SKILL\.md$/;
 const BUCKETS = ['positive-craft', 'tool-and-primitive-pointers', 'procedural-nag'];
+export const TIERS = ['decide', 'ship', 'evolve', 'on-demand-specialist'];
 const CATEGORY_RE = /^[a-z0-9][a-z0-9-]*$/;
 
 const USAGE = `Usage:
@@ -155,6 +156,17 @@ function requireBucket(name, bucket) {
   return bucket;
 }
 
+export function tierFor(name, data) {
+  const declared = typeof data.tier === 'string' ? data.tier
+    : data.metadata && typeof data.metadata === 'object' && typeof data.metadata.tier === 'string'
+      ? data.metadata.tier
+      : undefined;
+  if (declared === undefined) return undefined;
+  const tier = declared.trim().toLowerCase();
+  if (!TIERS.includes(tier)) throw new Error(`skill ${name}: tier must be one of ${TIERS.join(', ')}`);
+  return tier;
+}
+
 const byCodepoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Build the catalog object from skills/<dir>/SKILL.md under root. */
@@ -179,6 +191,8 @@ export function buildCatalog(root) {
       name, description, path: rel, sha256: sha256Hex(bytes), bytes: bytes.length,
       category: categoryFor(name, data), bucket: requireBucket(name, data.metadata?.bucket),
     };
+    const tier = tierFor(name, data);
+    if (tier !== undefined) entry.tier = tier;
     if (data.metadata?.usage_pruning === 'never') entry.usage_pruning = 'never';
     skills.push(entry);
   }
@@ -281,10 +295,14 @@ export function compose(root, names) {
     }
     const { data, body } = parseFrontmatter(bytes.toString('utf8'), entry.path);
     if (data.metadata?.bucket !== entry.bucket) throw new Error(`skill ${name}: bucket mismatch for ${entry.path}`);
-    skills.push({
+    const parsedTier = tierFor(name, data);
+    if (parsedTier !== entry.tier) throw new Error(`skill ${name}: tier mismatch for ${entry.path}`);
+    const skillInfo = {
       name, path: entry.path, sha256: digest, bytes: bytes.length,
       category: entry.category, bucket: entry.bucket, usage_pruning: entry.usage_pruning,
-    });
+    };
+    if (entry.tier !== undefined) skillInfo.tier = entry.tier;
+    skills.push(skillInfo);
     sections.push(`## Skill: ${name}\n\n<!-- source: ${entry.path} sha256: ${digest} -->\n\n${body.trim()}\n`);
   }
   const header = `# Composed skills\n\n<!-- ${COMPOSE_SCHEMA} catalog_sha256: ${catalogSha256} -->\n\nSkills in order: ${names.join(', ')}.\n`;

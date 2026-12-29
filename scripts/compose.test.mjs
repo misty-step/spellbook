@@ -207,16 +207,27 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists exactly the 5 domain skills, each with a category and lean SKILL.md', () => {
+test('the repository catalog lists the 3-tier elemental stack and 5 on-demand specialist packs, each lean with a category and tier', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
-    'design', 'design-exploration', 'eval-engineering', 'nano-banana-3', 'sci-fi-capabilities',
+    'code-review',
+    'create-skill',
+    'design',
+    'design-exploration',
+    'design-principles',
+    'empirical-research',
+    'eval-engineering',
+    'nano-banana-3',
+    'perf-analysis',
+    'project-goals',
+    'sci-fi-capabilities',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
   for (const skill of catalog.skills) {
     const lines = readFileSync(path.join(REPO, skill.path), 'utf8').split('\n').length;
     assert.ok(lines < 300, `${skill.path} has ${lines} lines`);
     assert.match(skill.category, /^(?:method|research|design|verification|reflection|communication)$/);
+    assert.match(skill.tier, /^(?:decide|ship|evolve|on-demand-specialist)$/);
   }
 });
 

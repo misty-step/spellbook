@@ -1,0 +1,503 @@
+#!/usr/bin/env node
+/**
+ * Spellbook MCP Server (stdio JSON-RPC 2.0, MCP protocol 2025-06-18).
+ *
+ * Exposes:
+ *   - spellbook_list        List skills grouped by tier (decide / ship / evolve / on-demand-specialist)
+ *   - spellbook_get         Fetch verified SKILL.md content (or a Level 3 reference) by skill name
+ *   - spellbook_eval_status Inspect blinded A/B skill gate ledger and baseline eval status
+ *
+ * Zero external dependencies — Node built-ins only.
+ */
+
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { compose, parseFrontmatter, ROOT_ENV, sha256Hex, TIERS } from '../scripts/compose.mjs';
+import { listUnifiedSkills, resolveWorkspaceDirs } from '../scripts/project-skills.mjs';
+
+export const PROTOCOL_VERSION = '2025-06-18';
+export const SERVER_NAME = 'spellbook-mcp';
+const DEFAULT_EVAL_STATUS_REL = 'evals/skill-ab-status.json';
+
+const USAGE = `Usage:
+  spellbook-mcp [--root <dir>] [--eval-status <file>] [--help]
+
+Starts the Spellbook stdio MCP server (${PROTOCOL_VERSION}) exposing:
+  - spellbook_list         Skills grouped by tier (decide, ship, evolve, on-demand-specialist)
+  - spellbook_get          Digest-verified skill body and references
+  - spellbook_eval_status  Blinded A/B skill gate status and baseline eval evidence
+
+Environment:
+  ${ROOT_ENV}             Override repository root
+  SPELLBOOK_EVAL_STATUS    Override path to skill A/B status ledger`;
+
+const TOOLS = [
+  {
+    name: 'spellbook_list',
+    description: 'List Spellbook skills grouped by tier (decide, ship, evolve, on-demand-specialist) with token budgets and digests.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        tier: {
+          type: 'string',
+          enum: ['all', ...TIERS],
+          description: 'Optional tier filter (default: all).',
+        },
+        include_project: {
+          type: 'boolean',
+          description: 'Include declarative project-owned skills from project-skills.json (default: false).',
+        },
+      },
+    },
+  },
+  {
+    name: 'spellbook_get',
+    description: 'Fetch a digest-verified Spellbook skill body (and optionally one of its references/*.md files) by exact skill name.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['name'],
+      properties: {
+        name: {
+          type: 'string',
+          minLength: 1,
+          description: 'Exact core skill name (e.g., design-principles, code-review, create-skill, design).',
+        },
+        reference: {
+          type: 'string',
+          description: 'Optional reference filename inside skills/<name>/references/ (e.g., manaburn.md).',
+        },
+      },
+    },
+  },
+  {
+    name: 'spellbook_eval_status',
+    description: 'Return blinded A/B skill gate status, latest verdicts per skill, token deltas, and baseline eval summary.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        skill: {
+          type: 'string',
+          description: 'Optional skill name filter.',
+        },
+      },
+    },
+  },
+];
+
+function approxTokens(text) {
+  const clean = String(text ?? '').trim();
+  return clean.length === 0 ? 0 : Math.ceil(clean.length / 4);
+}
+
+function defaultRoot() {
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+}
+
+function readJsonFile(filePath) {
+  return JSON.parse(readFileSync(filePath, 'utf8'));
+}
+
+function loadPackageVersion(root) {
+  try {
+    const pkg = readJsonFile(path.join(root, 'package.json'));
+    return typeof pkg.version === 'string' ? pkg.version : '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
+
+function loadCatalog(root) {
+  const file = path.join(root, 'catalog.json');
+  if (!existsSync(file)) throw new Error(`catalog.json not found under ${root}`);
+  return readJsonFile(file);
+}
+
+function listSkillReferences(root, name) {
+  const refDir = path.join(root, 'skills', name, 'references');
+  if (!existsSync(refDir)) return [];
+  return readdirSync(refDir)
+    .filter((f) => f.endsWith('.md'))
+    .sort()
+    .map((file) => ({
+      file,
+      path: `skills/${name}/references/${file}`,
+    }));
+}
+
+export function handleSpellbookList(root, args = {}) {
+  const tierFilter = typeof args.tier === 'string' ? args.tier.trim().toLowerCase() : 'all';
+  if (tierFilter !== 'all' && !TIERS.includes(tierFilter)) {
+    throw new Error(`invalid tier "${args.tier}": expected all or one of ${TIERS.join(', ')}`);
+  }
+  const includeProject = Boolean(args.include_project);
+  const catalog = loadCatalog(root);
+
+  const enriched = catalog.skills.map((skill) => {
+    const raw = readFileSync(path.join(root, skill.path), 'utf8');
+    const { body } = parseFrontmatter(raw, skill.path);
+    const trimmed = body.trim();
+    const tier = skill.tier ?? 'on-demand-specialist';
+    return {
+      name: skill.name,
+      tier,
+      category: skill.category,
+      bucket: skill.bucket,
+      ...(skill.usage_pruning ? { usage_pruning: skill.usage_pruning } : {}),
+      description: skill.description,
+      path: skill.path,
+      sha256: skill.sha256,
+      bytes: skill.bytes,
+      body_words: trimmed ? trimmed.split(/\s+/).length : 0,
+      approx_tokens: approxTokens(trimmed),
+    };
+  });
+
+  const filtered = tierFilter === 'all' ? enriched : enriched.filter((s) => s.tier === tierFilter);
+  const tiers = Object.fromEntries(TIERS.map((t) => [t, filtered.filter((s) => s.tier === t)]));
+  const tierCounts = Object.fromEntries(TIERS.map((t) => [t, tiers[t].length]));
+  const tierTokens = Object.fromEntries(TIERS.map((t) => [t, tiers[t].reduce((sum, s) => sum + s.approx_tokens, 0)]));
+
+  const result = {
+    schema: 'spellbook.mcp.list/v1',
+    filter: { tier: tierFilter, include_project: includeProject },
+    counts: {
+      total_core: filtered.length,
+      by_tier: tierCounts,
+    },
+    token_budget: {
+      total_approx_tokens: filtered.reduce((sum, s) => sum + s.approx_tokens, 0),
+      by_tier: tierTokens,
+    },
+    tiers,
+  };
+
+  if (includeProject) {
+    const unified = listUnifiedSkills(root, catalog, {
+      scope: 'project',
+      workspaceDirs: resolveWorkspaceDirs(root),
+    });
+    result.project_skills = unified.skills;
+  }
+  return result;
+}
+
+export function handleSpellbookGet(root, args = {}) {
+  const name = typeof args.name === 'string' ? args.name.trim() : '';
+  if (!name) throw new Error('missing required argument: name');
+
+  const manifest = compose(root, [name]);
+  const entry = manifest.skills[0];
+  const rawBytes = readFileSync(path.join(root, entry.path));
+  const raw = rawBytes.toString('utf8');
+  const { data, body } = parseFrontmatter(raw, entry.path);
+  const trimmedBody = body.trim();
+  const references = listSkillReferences(root, name);
+
+  const result = {
+    schema: 'spellbook.mcp.get/v1',
+    name: entry.name,
+    tier: entry.tier ?? 'on-demand-specialist',
+    category: entry.category,
+    bucket: entry.bucket,
+    ...(entry.usage_pruning ? { usage_pruning: entry.usage_pruning } : {}),
+    description: typeof data.description === 'string' ? data.description.trim() : '',
+    path: entry.path,
+    sha256: entry.sha256,
+    bytes: entry.bytes,
+    body_words: trimmedBody ? trimmedBody.split(/\s+/).length : 0,
+    approx_tokens: approxTokens(trimmedBody),
+    references,
+    body: trimmedBody,
+  };
+
+  if (typeof args.reference === 'string' && args.reference.trim()) {
+    const refName = args.reference.trim();
+    if (refName.includes('/') || refName.includes('\\') || refName.includes('..') || !refName.endsWith('.md')) {
+      throw new Error(`invalid reference filename "${refName}"`);
+    }
+    const refPath = path.join(root, 'skills', name, 'references', refName);
+    if (!existsSync(refPath)) {
+      throw new Error(`reference "${refName}" not found for skill "${name}"`);
+    }
+    const refBytes = readFileSync(refPath);
+    const refText = refBytes.toString('utf8');
+    result.reference = {
+      file: refName,
+      path: `skills/${name}/references/${refName}`,
+      sha256: sha256Hex(refBytes),
+      bytes: refBytes.length,
+      approx_tokens: approxTokens(refText),
+      content: refText,
+    };
+  }
+  return result;
+}
+
+export function handleSpellbookEvalStatus(root, evalStatusPath, args = {}) {
+  const skillFilter = typeof args.skill === 'string' && args.skill.trim() ? args.skill.trim() : null;
+  const statusFile = path.resolve(evalStatusPath ?? process.env.SPELLBOOK_EVAL_STATUS ?? path.join(root, DEFAULT_EVAL_STATUS_REL));
+  const catalog = loadCatalog(root);
+
+  let ledger = { schema: 'spellbook.skill-ab-status/v1', updated_at: null, runs: [] };
+  let ledgerPresent = false;
+  if (existsSync(statusFile)) {
+    ledgerPresent = true;
+    ledger = readJsonFile(statusFile);
+  }
+
+  const allRuns = Array.isArray(ledger.runs) ? ledger.runs : [];
+  const runs = skillFilter ? allRuns.filter((r) => r.skill === skillFilter) : allRuns;
+  const latestBySkill = {};
+  for (const run of runs) {
+    latestBySkill[run.skill] = run;
+  }
+
+  let baseline = null;
+  const resultsFile = path.join(root, 'evals/results.json');
+  if (existsSync(resultsFile)) {
+    try {
+      const raw = readJsonFile(resultsFile);
+      baseline = {
+        file: 'evals/results.json',
+        has_review_arms: Boolean(raw.review?.arms),
+        has_page_checks: Boolean(raw.pages),
+      };
+    } catch {
+      baseline = { file: 'evals/results.json', parse_error: true };
+    }
+  }
+
+  return {
+    schema: 'spellbook.mcp.eval-status/v1',
+    gate_script: 'scripts/skill-ab-eval.mjs',
+    status_file: path.relative(root, statusFile).startsWith('..') ? statusFile : path.relative(root, statusFile),
+    ledger_present: ledgerPresent,
+    updated_at: ledger.updated_at ?? null,
+    filter: { skill: skillFilter },
+    summary: {
+      total_runs: runs.length,
+      passed: runs.filter((r) => r.passed).length,
+      rejected: runs.filter((r) => !r.passed).length,
+      core_skills_total: catalog.skills.length,
+      skills_with_gate_runs: Object.keys(latestBySkill).length,
+    },
+    latest_by_skill: latestBySkill,
+    runs,
+    baseline,
+  };
+}
+
+export function createDispatcher({ root, evalStatusPath }) {
+  const version = loadPackageVersion(root);
+
+  return function handleMessage(msg) {
+    if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0') {
+      return { jsonrpc: '2.0', id: msg?.id ?? null, error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' } };
+    }
+
+    const { id, method, params } = msg;
+    const isNotification = id === undefined;
+
+    if (method === 'notifications/initialized' || method === 'notifications/cancelled') {
+      return null;
+    }
+
+    if (method === 'initialize') {
+      const requested = typeof params?.protocolVersion === 'string' ? params.protocolVersion : PROTOCOL_VERSION;
+      const protocolVersion = requested === PROTOCOL_VERSION ? PROTOCOL_VERSION : PROTOCOL_VERSION;
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          protocolVersion,
+          capabilities: {
+            tools: { listChanged: false },
+          },
+          serverInfo: {
+            name: SERVER_NAME,
+            version,
+          },
+          instructions: 'Spellbook 3-tier Elemental Skills Stack (decide, ship, evolve) plus on-demand specialist craft packs.',
+        },
+      };
+    }
+
+    if (method === 'ping') {
+      return isNotification ? null : { jsonrpc: '2.0', id, result: {} };
+    }
+
+    if (method === 'tools/list') {
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: { tools: TOOLS },
+      };
+    }
+
+    if (method === 'tools/call') {
+      const toolName = params?.name;
+      const toolArgs = params?.arguments ?? {};
+      try {
+        let data;
+        if (toolName === 'spellbook_list') {
+          data = handleSpellbookList(root, toolArgs);
+        } else if (toolName === 'spellbook_get') {
+          data = handleSpellbookGet(root, toolArgs);
+        } else if (toolName === 'spellbook_eval_status') {
+          data = handleSpellbookEvalStatus(root, evalStatusPath, toolArgs);
+        } else {
+          return {
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: `Unknown tool: ${String(toolName)}` },
+          };
+        }
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
+            structuredContent: data,
+            isError: false,
+          },
+        };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: message }],
+            isError: true,
+          },
+        };
+      }
+    }
+
+    if (isNotification) return null;
+    return {
+      jsonrpc: '2.0',
+      id,
+      error: { code: -32601, message: `Method not found: ${String(method)}` },
+    };
+  };
+}
+
+function serveStdio({ root, evalStatusPath }) {
+  const dispatch = createDispatcher({ root, evalStatusPath });
+  let buffer = Buffer.alloc(0);
+  let framingMode = 'ndjson';
+
+  function send(response) {
+    if (!response) return;
+    const payload = JSON.stringify(response);
+    if (framingMode === 'lsp') {
+      const header = `Content-Length: ${Buffer.byteLength(payload, 'utf8')}\r\n\r\n`;
+      process.stdout.write(header + payload);
+    } else {
+      process.stdout.write(`${payload}\n`);
+    }
+  }
+
+  function processRawMessage(text) {
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
+      return;
+    }
+    if (Array.isArray(parsed)) {
+      const responses = parsed.map((item) => dispatch(item)).filter(Boolean);
+      if (responses.length > 0) send(responses);
+      return;
+    }
+    send(dispatch(parsed));
+  }
+
+  function drain() {
+    while (buffer.length > 0) {
+      const preview = buffer.toString('utf8', 0, Math.min(buffer.length, 64));
+      if (/^Content-Length:\s*\d+/i.test(preview)) {
+        framingMode = 'lsp';
+        const sepIdx = buffer.indexOf('\r\n\r\n');
+        if (sepIdx === -1) return;
+        const headerStr = buffer.toString('utf8', 0, sepIdx);
+        const match = /Content-Length:\s*(\d+)/i.exec(headerStr);
+        if (!match) {
+          buffer = buffer.subarray(sepIdx + 4);
+          continue;
+        }
+        const contentLen = Number(match[1]);
+        const bodyStart = sepIdx + 4;
+        if (buffer.length < bodyStart + contentLen) return;
+        const bodyText = buffer.toString('utf8', bodyStart, bodyStart + contentLen);
+        buffer = buffer.subarray(bodyStart + contentLen);
+        processRawMessage(bodyText);
+        continue;
+      }
+
+      const nl = buffer.indexOf(0x0a);
+      if (nl === -1) return;
+      const line = buffer.toString('utf8', 0, nl).trim();
+      buffer = buffer.subarray(nl + 1);
+      if (!line) continue;
+      processRawMessage(line);
+    }
+  }
+
+  process.stdin.on('data', (chunk) => {
+    buffer = Buffer.concat([buffer, chunk]);
+    drain();
+  });
+
+  process.stdin.on('end', () => {
+    const tail = buffer.toString('utf8').trim();
+    if (tail) processRawMessage(tail);
+  });
+}
+
+function parseCliArgs(argv) {
+  const opts = { root: undefined, evalStatus: undefined, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '-h' || arg === '--help') {
+      opts.help = true;
+    } else if (arg === '--root') {
+      opts.root = argv[++i];
+    } else if (arg === '--eval-status') {
+      opts.evalStatus = argv[++i];
+    } else {
+      throw new Error(`unknown argument: ${arg}`);
+    }
+  }
+  return opts;
+}
+
+function invokedDirectly() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (invokedDirectly()) {
+  try {
+    const opts = parseCliArgs(process.argv.slice(2));
+    if (opts.help) {
+      process.stdout.write(`${USAGE}\n`);
+      process.exit(0);
+    }
+    const root = path.resolve(opts.root ?? process.env[ROOT_ENV] ?? defaultRoot());
+    serveStdio({ root, evalStatusPath: opts.evalStatus });
+  } catch (err) {
+    process.stderr.write(`error: ${err instanceof Error ? err.message : String(err)}\n`);
+    process.exit(2);
+  }
+}

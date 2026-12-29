@@ -1,10 +1,13 @@
 ---
 name: sci-fi-capabilities
 description: "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits of scoring cutoffs. Not for: architecture comparisons or offline benchmarks."
+tier: on-demand-specialist
+category: method
 metadata:
   category: method
   bucket: tool-and-primitive-pointers
   usage_pruning: never
+  tier: on-demand-specialist
 ---
 
 # Sci-fi capabilities

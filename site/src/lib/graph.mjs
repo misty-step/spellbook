@@ -21,6 +21,12 @@ const literal = (value) => ({ type: 'text', value });
 const addClass = (node, name) => { node.properties.className = [...(node.properties.className ?? []), name]; };
 
 const SKILL_ORDER = [
+  'design-principles',
+  'project-goals',
+  'empirical-research',
+  'code-review',
+  'perf-analysis',
+  'create-skill',
   'sci-fi-capabilities',
   'design',
   'design-exploration',
@@ -36,10 +42,11 @@ export const publicTools = [
   'intent/design/README.md',
   'scripts/compose.mjs',
   'scripts/project-skills.mjs',
+  'scripts/skill-ab-eval.mjs',
   'skills/design/scripts/audit.mjs',
   'skills/design-exploration/scripts/studio.mjs',
   'skills/design/scripts/references.mjs',
-  'bin/audio-mix', 'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-2', 'bin/gemini-decision-1',
+  'bin/audio-mix', 'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-2', 'bin/gemini-decision-1', 'bin/spellbook-mcp',
 ];
 export const downloadPath = (file) => file.endsWith('.html') ? file + '.txt' : file;
 

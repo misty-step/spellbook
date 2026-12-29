@@ -1,10 +1,13 @@
 ---
 name: eval-engineering
 description: "Build an offline benchmark or evaluation suite, run a paired model or skill bake-off, or calibrate an LLM judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification."
+tier: on-demand-specialist
+category: verification
 metadata:
   bucket: procedural-nag
   usage_pruning: never
   category: verification
+  tier: on-demand-specialist
 ---
 
 # Eval engineering

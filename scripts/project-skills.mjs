@@ -381,7 +381,7 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
 }
 
 function mapCoreSkill(root, entry) {
-  return {
+  const mapped = {
     name: entry.name,
     source_kind: 'core',
     category: entry.category,
@@ -397,6 +397,8 @@ function mapCoreSkill(root, entry) {
     sha256: entry.sha256,
     bytes: entry.bytes,
   };
+  if (entry.tier !== undefined) mapped.tier = entry.tier;
+  return mapped;
 }
 
 /**

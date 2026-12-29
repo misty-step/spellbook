@@ -21,19 +21,27 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — 5 domain skills indexed in the [catalog](catalog.json), each in three levels of progressive disclosure: a sharp YAML `description` that decides when it loads, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when the task needs them.
+- [`skills/`](skills/) — 11 tiered skills indexed in the [catalog](catalog.json): the **3-Tier Elemental Skills Stack** (6 ultra-terse durable judgment skills across `decide`, `ship`, and `evolve`) plus 5 **on-demand specialist packs** (`tier: on-demand-specialist`, never loaded always-on). Each skill uses three levels of progressive disclosure: a sharp YAML `description`, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when needed.
 
-  [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `sci-fi-capabilities` and `eval-engineering` available even when rarely used. The catalog and JSON manifests expose their `metadata.usage_pruning` setting as `usage_pruning: never`. Load them when the task calls for them.
+  [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `sci-fi-capabilities` and `eval-engineering` available even when rarely used (`usage_pruning: never`).
 
-  | Skill | Use it for |
-  | --- | --- |
-  | [`sci-fi-capabilities`](skills/sci-fi-capabilities/SKILL.md) | Find Colab GPUs, OpenRouter Decision Models, Exa, Firecrawl, Fal, Marmalade, Blood, Manaburn and the live waterfall probe |
-  | `design` | Visual direction, interaction, loading performance and browser diagnostics (`audit.mjs`) |
-  | `design-exploration` | Six independent Boat builds in one live gallery |
-  | `nano-banana-3` | Earned bespoke images with spend caps |
-  | `eval-engineering` | Evals, paired experiments, harness experiments |
+  | Tier | Skill | Use it for |
+  | --- | --- | --- |
+  | `decide` | [`design-principles`](skills/design-principles/SKILL.md) | Headless-first defaults, MCP-by-default, Manaburn/Cantrip/Teenage Engineering craft, serialized `master` merges, delete > add |
+  | `decide` | [`project-goals`](skills/project-goals/SKILL.md) | Real studio outcome metrics (approval→live median, first-pass rate, `INFRA_BROKEN`, live Simulacra MP4 proof, zero-work guards, blinded eval lift) |
+  | `decide` | [`empirical-research`](skills/empirical-research/SKILL.md) | Primary sources over memory, falsifying prototypes, controlled paired/ABBA measurements, honest uncertainty |
+  | `ship` | [`code-review`](skills/code-review/SKILL.md) | Blinded cross-model review, live issue audit, block only on live repros, 1–2 rounds max |
+  | `ship` | [`perf-analysis`](skills/perf-analysis/SKILL.md) | Live hardware/runtime counters, interleaved ABBA runs, memory/cold-load gates, Perf Demon discipline |
+  | `evolve` | [`create-skill`](skills/create-skill/SKILL.md) | Real friction to minimal judgment edit, strip mechanics into code, blinded A/B eval + ablation cut (`scripts/skill-ab-eval.mjs`) |
+  | `on-demand-specialist` | [`sci-fi-capabilities`](skills/sci-fi-capabilities/SKILL.md) | Colab GPUs, OpenRouter Decision Models, Exa, Firecrawl, Fal, Marmalade, Blood, Manaburn, live waterfall probe |
+  | `on-demand-specialist` | [`design`](skills/design/SKILL.md) | Interface craft, Marmalade MCP stochastic seeding, Manaburn imports + `manaburn-audit`, `audit.mjs` |
+  | `on-demand-specialist` | [`design-exploration`](skills/design-exploration/SKILL.md) | Six independent Boat builds seeded via Marmalade MCP in one live gallery |
+  | `on-demand-specialist` | [`nano-banana-3`](skills/nano-banana-3/SKILL.md) | Earned bespoke images with spend caps |
+  | `on-demand-specialist` | [`eval-engineering`](skills/eval-engineering/SKILL.md) | Offline benchmarks, judge calibration, paired experiments |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
+- **Blinded A/B Skill Gate** — [`scripts/skill-ab-eval.mjs`](scripts/skill-ab-eval.mjs) runs paired blinded trials (`--base`, `--candidate`, `--tasks`) with randomized A/B labels, a blind outcome judge, and token-budget delta enforcement (`PASS` only on outcome lift or strictly fewer tokens via ablation cut; `REJECT (zero-lift)` otherwise).
+- **Spellbook MCP** — [`bin/spellbook-mcp`](bin/spellbook-mcp) serves MCP `2025-06-18` over stdio exposing `spellbook_list` (grouped by tier), `spellbook_get`, and `spellbook_eval_status`.
 - Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes). It caught 14 of 24 planted faults (it could miss up to 61%) and wrongly flagged 0 of 12 good pages (at worst 24%).
 - [`evals/`](evals/README.md) — real past bugs that decide which guidance stays, and planted faults that show how often a reviewer misses. [Read the results](https://spellbook.mistystep.io/evidence/).
 - Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.

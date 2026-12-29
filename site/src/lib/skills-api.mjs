@@ -43,7 +43,7 @@ function projectEntry(skill) {
 }
 
 function coreEntry(skill) {
-  return {
+  const entry = {
     name: skill.name,
     source_kind: 'core',
     category: skill.category,
@@ -59,6 +59,8 @@ function coreEntry(skill) {
     bytes: skill.bytes,
     cli_command: `spellbook compose --skills ${skill.name} --json`,
   };
+  if (skill.tier !== undefined) entry.tier = skill.tier;
+  return entry;
 }
 
 function scoreEntry(entry, rawQuery, tokens) {

@@ -2,50 +2,115 @@
   "schema": "spellbook.catalog/v1",
   "skills": [
     {
+      "name": "code-review",
+      "description": "Conduct a blinded cross-model code review and live issue audit that blocks merges only on reproduced defects within one to two rounds. Not for: style formatting checks, UI visual exploration, or runtime performance profiling.",
+      "path": "skills/code-review/SKILL.md",
+      "sha256": "62e3089c8361d9edec8a4410b9f18e533bcc4f0114670fb4774789e50a1dd7ef",
+      "bytes": 1574,
+      "category": "verification",
+      "bucket": "procedural-nag",
+      "tier": "ship"
+    },
+    {
+      "name": "create-skill",
+      "description": "Author, tighten, or prune a skill from recurring task friction by moving mechanical rules into code, deleting zero-lift prose, and enforcing the blinded skill gate. Not for: offline benchmark suites, paired harness evals, building application features, styling user interfaces, or reviewing pull requests.",
+      "path": "skills/create-skill/SKILL.md",
+      "sha256": "fd3f28630210ed47a32975e15c7f5e00149901113e38bf5718991a44caefa135",
+      "bytes": 1739,
+      "category": "method",
+      "bucket": "procedural-nag",
+      "tier": "evolve"
+    },
+    {
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile layout, typography hierarchy, spacing, tap targets, motion, tab order, keyboard navigation and first-load layout. Not for: comparing navigation concepts, comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "037816f863a1bfc94ed6ea7a98c41ce70f51c90a2a01c2d57e481d3fbf221470",
-      "bytes": 6197,
+      "sha256": "f2128e40a4f622e6956e6f03af8ed192390e82d9c38d2ab7ac4a9e21807aa0d2",
+      "bytes": 4329,
       "category": "design",
-      "bucket": "positive-craft"
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist"
     },
     {
       "name": "design-exploration",
-      "description": "Compare six independent interactive themes, navigation concepts or visual directions with switchable prototypes in a navigable browser playground. Not for: polishing a chosen UI or extracting references.",
+      "description": "Compare six independent interactive themes, navigation concepts or visual directions with switchable prototypes in a navigable browser playground. Not for: polishing a chosen UI, PR verification, or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "9cfd613f43a796a6749b49a31a31963e17bd845d38d2b2e56239c0bbeb342297",
-      "bytes": 2572,
+      "sha256": "a40899808148bde4fdb2503456b361e7a3c891262930d9d8cfb43c6ac27288c2",
+      "bytes": 2783,
       "category": "design",
-      "bucket": "positive-craft"
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist"
+    },
+    {
+      "name": "design-principles",
+      "description": "Make architectural and product tradeoffs using studio defaults and hard invariants: headless-first boundaries, MCP-by-default interfaces, serialized master merges, and subtraction over addition. Not for: visual CSS polish, multi-variant UI playgrounds, or runtime performance profiling.",
+      "path": "skills/design-principles/SKILL.md",
+      "sha256": "e50af111c15041d7b452113edb8463deaf28075460bf1e261e6617e662346a54",
+      "bytes": 2261,
+      "category": "design",
+      "bucket": "positive-craft",
+      "tier": "decide"
+    },
+    {
+      "name": "empirical-research",
+      "description": "Investigate technical unknowns using primary sources, disproof prototypes, and controlled ABBA experiments with honest uncertainty instead of guesswork. Not for: database architecture comparisons, routine file edits, UI visual styling, or running production code reviews.",
+      "path": "skills/empirical-research/SKILL.md",
+      "sha256": "9e44ed046ec10823638fefd50cc101bf155ad7af2472935240b610f4430b06ce",
+      "bytes": 1594,
+      "category": "research",
+      "bucket": "positive-craft",
+      "tier": "decide"
     },
     {
       "name": "eval-engineering",
       "description": "Build an offline benchmark or evaluation suite, run a paired model or skill bake-off, or calibrate an LLM judge. Measure errors against held-out ground truth. Not for: release verification or runtime classification.",
       "path": "skills/eval-engineering/SKILL.md",
-      "sha256": "25716b3443082af9e517101988a4c963163d71a5875e7b7fbf12533e3f228a90",
-      "bytes": 2026,
+      "sha256": "94c2fa113d35fd8b4d2c15922fa6127b2a0cf6c610c80ffcfe269a89f0919d87",
+      "bytes": 2105,
       "category": "verification",
       "bucket": "procedural-nag",
+      "tier": "on-demand-specialist",
       "usage_pruning": "never"
     },
     {
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, spending cap and cost ledger. Not for: extracting visual references or making films.",
       "path": "skills/nano-banana-3/SKILL.md",
-      "sha256": "d9da8b139d5cb2b1caa047fad99f8eef7a3fe79c7008ffff3a33ddaf6678d78b",
-      "bytes": 1402,
+      "sha256": "a9bc760c5a657f061a031988161a05a0e6ff960fafbc0db01d5064f529b03650",
+      "bytes": 1458,
       "category": "design",
-      "bucket": "tool-and-primitive-pointers"
+      "bucket": "tool-and-primitive-pointers",
+      "tier": "on-demand-specialist"
+    },
+    {
+      "name": "perf-analysis",
+      "description": "Diagnose latency, memory, and cold-load bottlenecks using hardware or runtime counters and interleaved ABBA benchmarks with strict regression gates. Not for: release rollout verification, speculative code refactoring, offline LLM evals, or visual layout critiques.",
+      "path": "skills/perf-analysis/SKILL.md",
+      "sha256": "6c7534215828be2d29ce1a5e1e16863b6e5f64f571994ea82c82b2d9430bff62",
+      "bytes": 1407,
+      "category": "verification",
+      "bucket": "positive-craft",
+      "tier": "ship"
+    },
+    {
+      "name": "project-goals",
+      "description": "Measure real studio outcomes across projects and subsystems using approval-to-live median, rework ratios, infra breakage, Simulacra walkthrough video, and zero-work guards instead of vanity metrics. Not for: release verification, offline benchmarks, paired harness evals, reviewing pull requests, or profiling hot loops.",
+      "path": "skills/project-goals/SKILL.md",
+      "sha256": "2f4c49f1d0d6141f934cebd7029ef64d7261246328b22a14872b1232ce239220",
+      "bytes": 2003,
+      "category": "method",
+      "bucket": "positive-craft",
+      "tier": "decide"
     },
     {
       "name": "sci-fi-capabilities",
       "description": "Find Colab GPU notebooks, cheap OpenRouter Decision Models, Exa Monitors, Firecrawl, Fal media, Marmalade and Blood proofs. Manaburn primitives for optimistic form rollback, Cloudflare R2 and WebGL2. Live Feel waterfall for HTTPS TTFB. System 1 probabilities for spam screening, screenshots and rule audits of scoring cutoffs. Not for: architecture comparisons or offline benchmarks.",
       "path": "skills/sci-fi-capabilities/SKILL.md",
-      "sha256": "912cf0c0c779c18369c834886c48745275461d1711904d0815a8361f0ee38a12",
-      "bytes": 3106,
+      "sha256": "51c355f14a376bf5c45623fad67fe965b06976ae7619645ed12e30931a14fa2f",
+      "bytes": 3179,
       "category": "method",
       "bucket": "tool-and-primitive-pointers",
+      "tier": "on-demand-specialist",
       "usage_pruning": "never"
     }
   ]

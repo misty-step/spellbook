@@ -1,0 +1,54 @@
+{
+  "schema": "spellbook.skill-ab-status/v1",
+  "updated_at": "2026-12-29T19:48:21.031Z",
+  "runs": [
+    {
+      "recorded_at": "2026-12-29T19:47:55.161Z",
+      "skill": "code-review-bloated-smoke",
+      "verdict": "REJECT",
+      "reason": "regression",
+      "passed": false,
+      "runner": "codex",
+      "judge_runner": "codex",
+      "tasks_count": 2,
+      "base_sha256": "62e3089c8361d9edec8a4410b9f18e533bcc4f0114670fb4774789e50a1dd7ef",
+      "candidate_sha256": "d5a107f683631c23f22e52806fc484eea4b29025bd68d36a16cdbbafec3b103f",
+      "base_tokens": 305,
+      "candidate_tokens": 577,
+      "token_delta": 272,
+      "base_mean_score": 9.75,
+      "candidate_mean_score": 9.5,
+      "outcome_lift": -0.25,
+      "wins": {
+        "candidate": 1,
+        "base": 1,
+        "ties": 0
+      },
+      "summary": "REJECT (regression): candidate regressed outcomes (lift=-0.25, wins=1-1-0, token_delta=272)"
+    },
+    {
+      "recorded_at": "2026-12-29T19:48:21.031Z",
+      "skill": "code-review",
+      "verdict": "PASS",
+      "reason": "outcome-lift",
+      "passed": true,
+      "runner": "codex",
+      "judge_runner": "codex",
+      "tasks_count": 2,
+      "base_sha256": "7eb72b5681972c1688dc8c6f5b315ba84efdcab77956a233933652c8fc1f5343",
+      "candidate_sha256": "62e3089c8361d9edec8a4410b9f18e533bcc4f0114670fb4774789e50a1dd7ef",
+      "base_tokens": 232,
+      "candidate_tokens": 305,
+      "token_delta": 73,
+      "base_mean_score": 5.5,
+      "candidate_mean_score": 10,
+      "outcome_lift": 4.5,
+      "wins": {
+        "candidate": 2,
+        "base": 0,
+        "ties": 0
+      },
+      "summary": "PASS (outcome-lift): candidate beat base (lift=+4.5, wins=2-0-0, token_delta=+73)"
+    }
+  ]
+}
