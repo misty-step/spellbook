@@ -45,8 +45,8 @@
       "name": "design-principles",
       "description": "Make architectural and product tradeoffs using studio defaults and hard invariants: headless-first boundaries, MCP-by-default interfaces, serialized master merges, and subtraction over addition. Not for: visual CSS polish, multi-variant UI playgrounds, or runtime performance profiling.",
       "path": "skills/design-principles/SKILL.md",
-      "sha256": "e50af111c15041d7b452113edb8463deaf28075460bf1e261e6617e662346a54",
-      "bytes": 2261,
+      "sha256": "a13be54becaf6a0053bfff5b8606c44eeff737bbbcb0ba3929d6889c175156be",
+      "bytes": 2316,
       "category": "design",
       "bucket": "positive-craft",
       "tier": "decide"
