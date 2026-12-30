@@ -1,3 +1,10 @@
+# [0.7.10](https://github.com/misty-step/spellbook/compare/v0.7.9...v0.7.10) (2026-12-30)
+<!-- landmark:protected-release previous=v0.7.9 source=3d88daf76c35f3f7a3c3d2340d38a8eb4845a3780732445886ba7afdae781c0a -->
+
+### Features
+
+* **skills:** adopt 3-tier elemental stack, blinded A/B skill gate, and Spellbook MCP ([75d6df0](https://github.com/misty-step/spellbook/commit/75d6df03ea2fc650dcf3619e67879a82058ca85f))
+* **library:** add a routed skill library, MCP registry and earned eval status ([668261d](https://github.com/misty-step/spellbook/commit/668261d1e8a1319cb313d864541353b6e9781baa))
 # [0.7.9](https://github.com/misty-step/spellbook/compare/v0.7.8...v0.7.9) (2026-12-26)
 
 ### Features
