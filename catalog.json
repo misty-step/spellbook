@@ -9,7 +9,28 @@
       "bytes": 1574,
       "category": "verification",
       "bucket": "procedural-nag",
-      "tier": "ship"
+      "tier": "ship",
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "Someone asks for a review of a diff or pull request",
+        "A change needs an independent check before merging"
+      ],
+      "anti_triggers": [
+        "Style or formatting that a linter covers",
+        "The task is to write the change, not judge it"
+      ],
+      "approx_tokens": 305,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": "evals/skill-ab-status.json#/runs/1",
+      "eval_reason": "Beat an earlier version 2–0. Not yet compared with no skill."
     },
     {
       "name": "create-skill",
@@ -19,7 +40,27 @@
       "bytes": 1739,
       "category": "method",
       "bucket": "procedural-nag",
-      "tier": "evolve"
+      "tier": "evolve",
+      "domains": [
+        "skills"
+      ],
+      "triggers": [
+        "Write, tighten or prune a SKILL.md",
+        "A judgment mistake keeps recurring and no tool can catch it"
+      ],
+      "anti_triggers": [
+        "The mistake can be caught by a type, lint rule or test",
+        "Building product features"
+      ],
+      "approx_tokens": 328,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "design",
@@ -29,7 +70,28 @@
       "bytes": 4329,
       "category": "design",
       "bucket": "positive-craft",
-      "tier": "on-demand-specialist"
+      "tier": "on-demand-specialist",
+      "domains": [
+        "design",
+        "motion"
+      ],
+      "triggers": [
+        "Build, polish or critique a screen",
+        "Fix spacing, hierarchy, contrast, focus or tap targets"
+      ],
+      "anti_triggers": [
+        "The visual direction is still open and needs competing options",
+        "No interface is involved"
+      ],
+      "approx_tokens": 961,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "design-exploration",
@@ -39,7 +101,27 @@
       "bytes": 2783,
       "category": "design",
       "bucket": "positive-craft",
-      "tier": "on-demand-specialist"
+      "tier": "on-demand-specialist",
+      "domains": [
+        "design"
+      ],
+      "triggers": [
+        "Compare several visual or navigation directions before choosing one",
+        "Asked for switchable prototypes"
+      ],
+      "anti_triggers": [
+        "A direction is already chosen",
+        "A small fix to an existing screen"
+      ],
+      "approx_tokens": 595,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "design-principles",
@@ -49,7 +131,27 @@
       "bytes": 2316,
       "category": "design",
       "bucket": "positive-craft",
-      "tier": "decide"
+      "tier": "decide",
+      "domains": [
+        "engineering",
+        "product"
+      ],
+      "triggers": [
+        "Choose between architectures or product tradeoffs under studio defaults"
+      ],
+      "anti_triggers": [
+        "Visual styling",
+        "The decision is already made and only needs building"
+      ],
+      "approx_tokens": 474,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "empirical-research",
@@ -59,7 +161,27 @@
       "bytes": 1594,
       "category": "research",
       "bucket": "positive-craft",
-      "tier": "decide"
+      "tier": "decide",
+      "domains": [
+        "research"
+      ],
+      "triggers": [
+        "The answer depends on current external facts or an untested assumption",
+        "A dependency or design needs a spike before committing"
+      ],
+      "anti_triggers": [
+        "The repository already answers the question",
+        "Routine edits"
+      ],
+      "approx_tokens": 298,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "eval-engineering",
@@ -70,7 +192,27 @@
       "category": "verification",
       "bucket": "procedural-nag",
       "tier": "on-demand-specialist",
-      "usage_pruning": "never"
+      "usage_pruning": "never",
+      "domains": [
+        "evaluation"
+      ],
+      "triggers": [
+        "Build a benchmark, bake-off or judge",
+        "Measure whether a prompt, model or skill helps"
+      ],
+      "anti_triggers": [
+        "Verifying one release",
+        "Classifying live traffic"
+      ],
+      "approx_tokens": 416,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "nano-banana-3",
@@ -80,7 +222,26 @@
       "bytes": 1458,
       "category": "design",
       "bucket": "tool-and-primitive-pointers",
-      "tier": "on-demand-specialist"
+      "tier": "on-demand-specialist",
+      "domains": [
+        "imagery"
+      ],
+      "triggers": [
+        "Generate or edit an original raster image within a spending cap"
+      ],
+      "anti_triggers": [
+        "Icons or diagrams that code can draw",
+        "Video"
+      ],
+      "approx_tokens": 286,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "perf-analysis",
@@ -90,7 +251,27 @@
       "bytes": 1407,
       "category": "verification",
       "bucket": "positive-craft",
-      "tier": "ship"
+      "tier": "ship",
+      "domains": [
+        "performance"
+      ],
+      "triggers": [
+        "Latency, memory or startup regressed and needs profiling",
+        "Compare two implementations for speed"
+      ],
+      "anti_triggers": [
+        "No measurement is possible",
+        "Visual critique"
+      ],
+      "approx_tokens": 254,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "project-goals",
@@ -100,7 +281,28 @@
       "bytes": 2003,
       "category": "method",
       "bucket": "positive-craft",
-      "tier": "decide"
+      "tier": "decide",
+      "domains": [
+        "product",
+        "evaluation"
+      ],
+      "triggers": [
+        "Define how a project or subsystem measures success",
+        "A metric looks good while outcomes don’t"
+      ],
+      "anti_triggers": [
+        "Profiling code",
+        "Reviewing a diff"
+      ],
+      "approx_tokens": 389,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     },
     {
       "name": "sci-fi-capabilities",
@@ -111,7 +313,354 @@
       "category": "method",
       "bucket": "tool-and-primitive-pointers",
       "tier": "on-demand-specialist",
-      "usage_pruning": "never"
+      "usage_pruning": "never",
+      "domains": [
+        "models",
+        "web-data",
+        "compute",
+        "performance"
+      ],
+      "triggers": [
+        "Find which studio tool, model or primitive can do something",
+        "Use decision models, GPU notebooks or edge media"
+      ],
+      "anti_triggers": [
+        "The needed tool is already mounted",
+        "Architecture comparisons"
+      ],
+      "approx_tokens": 639,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    }
+  ],
+  "library": [
+    {
+      "name": "browser-live-feel",
+      "description": "Find why a deployed page feels slow or jumpy using a browser waterfall: serial requests, cache misses, click delay and layout shift. Not for: backend profiling, visual restyling, or localhost benchmarks.",
+      "path": "library/browser-live-feel/SKILL.md",
+      "sha256": "068feb9df8d5cd28bfbbe48fa2f1ebda6de449a7ba82caf05312d87a71d58744",
+      "bytes": 2326,
+      "category": "verification",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "performance",
+        "browser"
+      ],
+      "triggers": [
+        "A deployed page loads or responds slowly and nobody knows why",
+        "Requests run one after another, or assets download again on every visit",
+        "Content jumps after paint or a click seems ignored"
+      ],
+      "anti_triggers": [
+        "Backend or CPU profiling with no page involved",
+        "Localhost benchmarks",
+        "A visual restyle"
+      ],
+      "approx_tokens": 487,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "explorable-visuals",
+      "description": "Explain a system, result or tradeoff with a diagram, small multiples or a single-file interactive explorable. Not for: product interface polish, marketing films, or routine prose edits.",
+      "path": "library/explorable-visuals/SKILL.md",
+      "sha256": "e78dcf64c3857ddace7f714ddff2551cfca15d4ff179422d2509051f82ea4416",
+      "bytes": 2195,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "visual-communication"
+      ],
+      "triggers": [
+        "Explain how a system behaves or why a result matters, visually",
+        "Turn a long analysis into a diagram or interactive page",
+        "A table or paragraph is hiding a shape, sequence or comparison"
+      ],
+      "anti_triggers": [
+        "Polishing a product interface",
+        "A marketing film",
+        "The answer is one fact or a short list"
+      ],
+      "approx_tokens": 455,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "factory-craft",
+      "description": "Turn repeated agent mistakes into structure: types, lint rules, codemods, CI gates and feature maps in an agent-maintained codebase. Not for: reviewing one pull request, or writing a single feature.",
+      "path": "library/factory-craft/SKILL.md",
+      "sha256": "ef7072aceaa27d241340e29bccf5aa646ec180c176f9604c382077ee4e15d856",
+      "bytes": 2355,
+      "category": "method",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "engineering"
+      ],
+      "triggers": [
+        "The same correction to agents keeps recurring",
+        "Set up lint rules, gates or a feature map for an agent-maintained codebase",
+        "Decide whether a rule belongs in code or in prose"
+      ],
+      "anti_triggers": [
+        "Reviewing one pull request",
+        "Writing one feature in a healthy codebase"
+      ],
+      "approx_tokens": 494,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "functional-motion",
+      "description": "Decide whether an interface should animate, then tune timing, easing and interruption for transitions, gestures and press feedback. Not for: films, video editing, static layout, or typography.",
+      "path": "library/functional-motion/SKILL.md",
+      "sha256": "4903d65fc80a3b0e4fcd2f936f941136049b38c34f0d57cd34bccf30c4ccb3c8",
+      "bytes": 2040,
+      "category": "design",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "motion",
+        "design"
+      ],
+      "triggers": [
+        "Decide whether an element should animate",
+        "A transition feels slow, floaty or can’t be interrupted",
+        "Tune easing, duration or press feedback"
+      ],
+      "anti_triggers": [
+        "Editing or rendering video",
+        "A static layout",
+        "Backend work"
+      ],
+      "approx_tokens": 422,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "simulacra-walkthrough",
+      "description": "Run a persona study of a live product: fresh users with no inside knowledge attempt a real goal while everything is recorded. Not for: unit tests, code review, or visual restyling.",
+      "path": "library/simulacra-walkthrough/SKILL.md",
+      "sha256": "f2e1029ac9a0668b6baa48083452afada0e6f596f13f52c5898813bc894af12c",
+      "bytes": 2241,
+      "category": "verification",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "verification",
+        "product"
+      ],
+      "triggers": [
+        "Learn whether a stranger can reach a goal in a live product",
+        "A flow passes its tests but people get stuck",
+        "Asked for a persona study or usability walk"
+      ],
+      "anti_triggers": [
+        "No running product exists",
+        "Checking code correctness",
+        "Real customers are available to ask today"
+      ],
+      "approx_tokens": 462,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "state-machine-verification",
+      "description": "Model a workflow, protocol or concurrent feature as a state machine, then use TLA+ or property tests to find sequences that break its invariants. Not for: pure functions, visual states in a mockup, or load testing.",
+      "path": "library/state-machine-verification/SKILL.md",
+      "sha256": "fcd108ccd9a664257ffa4ba788e3831ac87da00dea60078d5989dd912e7c5f8f",
+      "bytes": 2335,
+      "category": "verification",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "A workflow has retries, timeouts, concurrency or resumable steps",
+        "A bug depends on the order of events",
+        "Asked for a statechart, TLA+ or model checking"
+      ],
+      "anti_triggers": [
+        "A pure function",
+        "A form with one path",
+        "Load testing"
+      ],
+      "approx_tokens": 482,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "strategic-simplicity",
+      "description": "Design or refactor modules, interfaces and abstractions so complexity hides behind deep modules. Not for: visual design, performance tuning, or one-line fixes.",
+      "path": "library/strategic-simplicity/SKILL.md",
+      "sha256": "2e70f23c7526c92c9123e470cbafd073df2d2a75493ac922ae7a4f446f007161",
+      "bytes": 2120,
+      "category": "method",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "engineering"
+      ],
+      "triggers": [
+        "Design a module boundary or public interface",
+        "Small changes keep touching many files",
+        "A refactor should reduce what callers must know"
+      ],
+      "anti_triggers": [
+        "Visual design",
+        "A one-line fix",
+        "Tuning performance"
+      ],
+      "approx_tokens": 449,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "technical-writing-diataxis",
+      "description": "Write or restructure documentation: tutorial, how-to guide, reference, explanation, RFD, postmortem or changelog. Not for: button labels, marketing copy, or code comments.",
+      "path": "library/technical-writing-diataxis/SKILL.md",
+      "sha256": "4251c7a5a46b243ff319861f4b900e3cb2bf219685442419fda398ce75253344",
+      "bytes": 2343,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "writing"
+      ],
+      "triggers": [
+        "Write or restructure docs, a guide, an RFD, a postmortem or a changelog",
+        "A document mixes teaching, steps and reference"
+      ],
+      "anti_triggers": [
+        "Interface labels and errors",
+        "Marketing copy",
+        "Code comments"
+      ],
+      "approx_tokens": 489,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "ui-microcopy",
+      "description": "Write or fix interface copy: button labels, empty states, inline errors, confirmation dialogs, toasts and loading text. Not for: documentation, marketing pages, or visual layout.",
+      "path": "library/ui-microcopy/SKILL.md",
+      "sha256": "7943e80b3ec16f0c7bd3c949bd4a7f9a74983063265ca0cb39499b6cd6034b1f",
+      "bytes": 2153,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "writing",
+        "design"
+      ],
+      "triggers": [
+        "Write or fix a button, error, empty state, dialog or toast",
+        "Interface text is wordy or leaks internals"
+      ],
+      "anti_triggers": [
+        "Documentation or articles",
+        "Marketing pages",
+        "Layout with no copy change"
+      ],
+      "approx_tokens": 446,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "video-production",
+      "description": "Produce a product film, explainer video or AI-generated clip, from idea and storyboard to final cut. Not for: interface animation, still imagery, or live product walkthrough evidence.",
+      "path": "library/video-production/SKILL.md",
+      "sha256": "8f415dddd4f1bca2fb0234a034e09c1fa21cb680f289dbe096fff441c0d16858",
+      "bytes": 2313,
+      "category": "design",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "video"
+      ],
+      "triggers": [
+        "Make a launch film, explainer or ad",
+        "Generate or edit a clip with a video model",
+        "Turn a script into a storyboard and cut"
+      ],
+      "anti_triggers": [
+        "Interface animation",
+        "A still image",
+        "Recording a walkthrough as test evidence"
+      ],
+      "approx_tokens": 485,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     }
   ]
 }

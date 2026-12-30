@@ -40,7 +40,7 @@ function callMcp(messages, args = [], env = {}) {
   });
 }
 
-test('spellbook-mcp serves MCP 2025-06-18 initialize, tools/list, and all three tools over stdio', async () => {
+test('spellbook-mcp serves MCP 2025-06-18 initialize, tools/list, and all four tools over stdio', async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'spellbook-mcp-test-'));
   created.push(dir);
   const statusFile = path.join(dir, 'status.json');
@@ -82,7 +82,7 @@ test('spellbook-mcp serves MCP 2025-06-18 initialize, tools/list, and all three 
   const listTools = responses.find((r) => r.id === 2);
   assert.deepEqual(
     listTools.result.tools.map((t) => t.name),
-    ['spellbook_list', 'spellbook_get', 'spellbook_eval_status'],
+    ['spellbook_list', 'spellbook_get', 'spellbook_capabilities', 'spellbook_eval_status'],
   );
 
   // 3. spellbook_list grouped by tier

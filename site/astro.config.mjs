@@ -182,6 +182,7 @@ export const siteRedirects = {
   '/library/skills/research/depth/': '/library/',
   '/library/skills/research/pre-design/': '/library/',
   '/library/skills/socratic-tutor/original/': '/library/',
+  '/library/projects/overmind-project/': '/library/projects/kaylee-overmind/',
   ...retired('/library/skills/', legacyCapabilitySkills, '/library/skills/sci-fi-capabilities/'),
   ...retired('/library/skills/security-audit/references/', legacySecurityRefs, '/evidence/#reviews'),
   ...retired('/library/playbooks/', legacyPlaybooks, '/library/'),

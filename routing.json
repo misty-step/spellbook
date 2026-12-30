@@ -1,0 +1,431 @@
+{
+  "schema": "spellbook.routing/v1",
+  "domains": {
+    "design": "Interface look, layout and interaction",
+    "motion": "Movement and transitions in an interface",
+    "writing": "Words people read, in a product or a document",
+    "visual-communication": "Diagrams, charts and explorable explanations",
+    "video": "Films, clips and narration",
+    "imagery": "Still pictures",
+    "engineering": "Code structure and codebase upkeep",
+    "verification": "Finding out whether something really works",
+    "performance": "Speed, memory and loading",
+    "research": "Answering unknowns from sources or experiments",
+    "evaluation": "Benchmarks, judges and paired comparisons",
+    "product": "Goals, outcomes and what people need",
+    "skills": "Authoring and curating skills",
+    "models": "Calling other models",
+    "web-data": "Search, crawl and extraction",
+    "browser": "Driving a real browser",
+    "memory": "Recall across sessions",
+    "coordination": "Dispatching and tracking agents",
+    "compute": "Remote machines and GPUs"
+  },
+  "skills": {
+    "browser-live-feel": {
+      "domains": [
+        "performance",
+        "browser"
+      ],
+      "triggers": [
+        "A deployed page loads or responds slowly and nobody knows why",
+        "Requests run one after another, or assets download again on every visit",
+        "Content jumps after paint or a click seems ignored"
+      ],
+      "anti_triggers": [
+        "Backend or CPU profiling with no page involved",
+        "Localhost benchmarks",
+        "A visual restyle"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "code-review": {
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "Someone asks for a review of a diff or pull request",
+        "A change needs an independent check before merging"
+      ],
+      "anti_triggers": [
+        "Style or formatting that a linter covers",
+        "The task is to write the change, not judge it"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "create-skill": {
+      "domains": [
+        "skills"
+      ],
+      "triggers": [
+        "Write, tighten or prune a SKILL.md",
+        "A judgment mistake keeps recurring and no tool can catch it"
+      ],
+      "anti_triggers": [
+        "The mistake can be caught by a type, lint rule or test",
+        "Building product features"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "design": {
+      "domains": [
+        "design",
+        "motion"
+      ],
+      "triggers": [
+        "Build, polish or critique a screen",
+        "Fix spacing, hierarchy, contrast, focus or tap targets"
+      ],
+      "anti_triggers": [
+        "The visual direction is still open and needs competing options",
+        "No interface is involved"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "design-exploration": {
+      "domains": [
+        "design"
+      ],
+      "triggers": [
+        "Compare several visual or navigation directions before choosing one",
+        "Asked for switchable prototypes"
+      ],
+      "anti_triggers": [
+        "A direction is already chosen",
+        "A small fix to an existing screen"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "design-principles": {
+      "domains": [
+        "engineering",
+        "product"
+      ],
+      "triggers": [
+        "Choose between architectures or product tradeoffs under studio defaults"
+      ],
+      "anti_triggers": [
+        "Visual styling",
+        "The decision is already made and only needs building"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "empirical-research": {
+      "domains": [
+        "research"
+      ],
+      "triggers": [
+        "The answer depends on current external facts or an untested assumption",
+        "A dependency or design needs a spike before committing"
+      ],
+      "anti_triggers": [
+        "The repository already answers the question",
+        "Routine edits"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "eval-engineering": {
+      "domains": [
+        "evaluation"
+      ],
+      "triggers": [
+        "Build a benchmark, bake-off or judge",
+        "Measure whether a prompt, model or skill helps"
+      ],
+      "anti_triggers": [
+        "Verifying one release",
+        "Classifying live traffic"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "explorable-visuals": {
+      "domains": [
+        "visual-communication"
+      ],
+      "triggers": [
+        "Explain how a system behaves or why a result matters, visually",
+        "Turn a long analysis into a diagram or interactive page",
+        "A table or paragraph is hiding a shape, sequence or comparison"
+      ],
+      "anti_triggers": [
+        "Polishing a product interface",
+        "A marketing film",
+        "The answer is one fact or a short list"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "factory-craft": {
+      "domains": [
+        "engineering"
+      ],
+      "triggers": [
+        "The same correction to agents keeps recurring",
+        "Set up lint rules, gates or a feature map for an agent-maintained codebase",
+        "Decide whether a rule belongs in code or in prose"
+      ],
+      "anti_triggers": [
+        "Reviewing one pull request",
+        "Writing one feature in a healthy codebase"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "functional-motion": {
+      "domains": [
+        "motion",
+        "design"
+      ],
+      "triggers": [
+        "Decide whether an element should animate",
+        "A transition feels slow, floaty or can’t be interrupted",
+        "Tune easing, duration or press feedback"
+      ],
+      "anti_triggers": [
+        "Editing or rendering video",
+        "A static layout",
+        "Backend work"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "nano-banana-3": {
+      "domains": [
+        "imagery"
+      ],
+      "triggers": [
+        "Generate or edit an original raster image within a spending cap"
+      ],
+      "anti_triggers": [
+        "Icons or diagrams that code can draw",
+        "Video"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "perf-analysis": {
+      "domains": [
+        "performance"
+      ],
+      "triggers": [
+        "Latency, memory or startup regressed and needs profiling",
+        "Compare two implementations for speed"
+      ],
+      "anti_triggers": [
+        "No measurement is possible",
+        "Visual critique"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "project-goals": {
+      "domains": [
+        "product",
+        "evaluation"
+      ],
+      "triggers": [
+        "Define how a project or subsystem measures success",
+        "A metric looks good while outcomes don’t"
+      ],
+      "anti_triggers": [
+        "Profiling code",
+        "Reviewing a diff"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "sci-fi-capabilities": {
+      "domains": [
+        "models",
+        "web-data",
+        "compute",
+        "performance"
+      ],
+      "triggers": [
+        "Find which studio tool, model or primitive can do something",
+        "Use decision models, GPU notebooks or edge media"
+      ],
+      "anti_triggers": [
+        "The needed tool is already mounted",
+        "Architecture comparisons"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "simulacra-walkthrough": {
+      "domains": [
+        "verification",
+        "product"
+      ],
+      "triggers": [
+        "Learn whether a stranger can reach a goal in a live product",
+        "A flow passes its tests but people get stuck",
+        "Asked for a persona study or usability walk"
+      ],
+      "anti_triggers": [
+        "No running product exists",
+        "Checking code correctness",
+        "Real customers are available to ask today"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "state-machine-verification": {
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "A workflow has retries, timeouts, concurrency or resumable steps",
+        "A bug depends on the order of events",
+        "Asked for a statechart, TLA+ or model checking"
+      ],
+      "anti_triggers": [
+        "A pure function",
+        "A form with one path",
+        "Load testing"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "strategic-simplicity": {
+      "domains": [
+        "engineering"
+      ],
+      "triggers": [
+        "Design a module boundary or public interface",
+        "Small changes keep touching many files",
+        "A refactor should reduce what callers must know"
+      ],
+      "anti_triggers": [
+        "Visual design",
+        "A one-line fix",
+        "Tuning performance"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "technical-writing-diataxis": {
+      "domains": [
+        "writing"
+      ],
+      "triggers": [
+        "Write or restructure docs, a guide, an RFD, a postmortem or a changelog",
+        "A document mixes teaching, steps and reference"
+      ],
+      "anti_triggers": [
+        "Interface labels and errors",
+        "Marketing copy",
+        "Code comments"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "ui-microcopy": {
+      "domains": [
+        "writing",
+        "design"
+      ],
+      "triggers": [
+        "Write or fix a button, error, empty state, dialog or toast",
+        "Interface text is wordy or leaks internals"
+      ],
+      "anti_triggers": [
+        "Documentation or articles",
+        "Marketing pages",
+        "Layout with no copy change"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "video-production": {
+      "domains": [
+        "video"
+      ],
+      "triggers": [
+        "Make a launch film, explainer or ad",
+        "Generate or edit a clip with a video model",
+        "Turn a script into a storyboard and cut"
+      ],
+      "anti_triggers": [
+        "Interface animation",
+        "A still image",
+        "Recording a walkthrough as test evidence"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    }
+  }
+}

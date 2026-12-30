@@ -23,6 +23,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, sha256Hex } from './compose.mjs';
+import { loadEvalRuns } from './routing.mjs';
 
 export const EVAL_SCHEMA = 'spellbook.skill-ab-eval/v1';
 
@@ -430,16 +431,8 @@ export function recordEvalStatus(ledgerPath, report, skillName) {
   const resolved = path.resolve(ledgerPath);
   mkdirSync(path.dirname(resolved), { recursive: true });
   let ledger = { schema: 'spellbook.skill-ab-status/v1', updated_at: null, runs: [] };
-  if (existsSync(resolved)) {
-    try {
-      const existing = JSON.parse(readFileSync(resolved, 'utf8'));
-      if (existing && typeof existing === 'object' && Array.isArray(existing.runs)) {
-        ledger = existing;
-      }
-    } catch {
-      // overwrite malformed ledger cleanly
-    }
-  }
+  // The ledger is the only evidence behind eval_status. Never replace one we can't read.
+  if (existsSync(resolved)) ledger = { ...ledger, runs: loadEvalRuns(resolved) };
   const entry = {
     recorded_at: report.timestamp,
     skill: skillName || report.candidate.name,

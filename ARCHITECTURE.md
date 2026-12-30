@@ -13,6 +13,9 @@ Each domain lives in `intent/<slug>.md`. A top-level dash starts a promise, numb
 | Component | Files | Role |
 | --- | --- | --- |
 | Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | The skills, in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
+| Library | `library/<name>/SKILL.md`, `library/<name>/references/*.md` | Skills in the same format that no harness installs. `compose` and `spellbook_get` load them by name. Keep them out of `skills/`: every harness, and Overmind’s worker setup, mounts that whole tree. |
+| Routing | `routing.json`, `mcps/catalog.json`, `scripts/routing.mjs` | Domains, triggers, anti-triggers and harnesses for each skill and MCP server. `catalog --write` joins them with token counts and an `eval_status` derived from `evals/skill-ab-status.json`. |
+| Boat admission | `mise.toml`, `env/smoke` | Overmind refuses a checkout without both. Smoke checks the box, not the code, and exits 78 when a tool is missing. |
 | Identity | `IDENTITY.md` | What Spellbook is and is not, in twelve lines or fewer. |
 | Core | `rules/core.md` | Always-on standing rules injected by each harness. |
 | Catalog and compose | `catalog.json`, `scripts/compose.mjs` | `catalog --write/--check` index every `SKILL.md` by name, description, frontmatter `category`, evaluation `bucket`, SHA-256 and bytes. `compose --skills a,b [--json]` re-hashes each file and fails closed on unknown names or digest drift. |

@@ -60,6 +60,28 @@ unless a slash command invokes the skill. Manual skills require that command. A 
 miss, false activation or close tie fails the run. Only a live agent trial can
 measure actual invocations.
 
+## Eval status
+
+`catalog --write` derives each skill’s `eval_status` from `skill-ab-status.json`. Nobody sets it by hand, and `routing.json` is refused if it tries.
+
+| Status | Means |
+| --- | --- |
+| `proven` | These exact bytes beat **no skill** in a real blinded run, with an exact one-sided sign test at p ≤ 0.05. That takes at least five wins and no losses. |
+| `flagged_for_pruning` | The latest real run rejected these bytes. A later pass clears it. |
+| `candidate` | Everything else: never run, too few tasks, compared only with an older version, or edited since. |
+
+Mock runs never count. `eval_evidence_ref` points at the ledger entry, and `eval_reason` says what is missing. As of 30 December 2026 no skill is proven. `code-review` has one real run, 2–0 against its own earlier version.
+
+To test a skill against nothing, use the empty file `no-skill.md` as the base:
+
+```sh
+node scripts/skill-ab-eval.mjs --base evals/no-skill.md --candidate library/ui-microcopy/SKILL.md \
+  --tasks tasks.jsonl --record-status evals/skill-ab-status.json
+node scripts/compose.mjs catalog --write
+```
+
+MCP servers have no evidence format yet, so every entry in `mcps/catalog.json` stays a candidate.
+
 ## Run it
 
 ```sh

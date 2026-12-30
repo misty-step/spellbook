@@ -182,9 +182,9 @@ export function lintPlugin(root: string, strict = false) {
 	}
 
 
-	const names = new Set(skills.map((file) => basename(dirname(file))));
+	const names = new Set([...skills, ...new Bun.Glob("library/*/SKILL.md").scanSync({ cwd: root })].map((file) => basename(dirname(file))));
 	const references = new Set<string>();
-	for (const file of [...new Bun.Glob("{skills,rules}/**/*").scanSync({ cwd: root, dot: true })].sort()) {
+	for (const file of [...new Bun.Glob("{skills,library,rules}/**/*").scanSync({ cwd: root, dot: true })].sort()) {
 		const bytes = readFileSync(join(root, file));
 		if (bytes.includes(0)) continue;
 		const text = bytes.toString("utf8");

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Admission check: can this box work on Spellbook? A failing test or stale
+# catalog is the job's problem, so neither belongs here.
+set -eu
+fail() { echo "INFRA_BROKEN: $*" >&2; exit 78; }
+cd "$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+for tool in git node bun python3 jq; do
+  command -v "$tool" >/dev/null || fail "missing $tool"
+done
+node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 ? 0 : 1)' || fail "node 22 or newer is required, found $(node -v)"
+test -f scripts/compose.mjs && test -d skills && test -w . || fail 'not a writable spellbook checkout'
+node scripts/compose.mjs --help >/dev/null || fail 'the composer does not start'
+echo 'spellbook env/smoke: PASS'

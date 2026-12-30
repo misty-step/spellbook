@@ -8,7 +8,28 @@
       "default_branch": "master",
       "status": "available",
       "description": "Work on Cantrip macOS and Linux dictation, audio transcripts, and local or cloud transcription workflows.",
-      "when_to_mount": "Editing, debugging, or verifying the misty-step/cantrip repository or its dictation workflows."
+      "when_to_mount": "Editing, debugging, or verifying the misty-step/cantrip repository or its dictation workflows.",
+      "domains": [
+        "engineering"
+      ],
+      "anti_triggers": [
+        "Any other repository"
+      ]
+    },
+    {
+      "name": "kaylee-overmind",
+      "repo": "misty-step/overmind",
+      "path": "skills/kaylee-overmind/SKILL.md",
+      "default_branch": "master",
+      "status": "available",
+      "description": "Coordinate Overmind: check health, dispatch and steer Boat workers, review evidence and handle decisions. Coordinator only.",
+      "when_to_mount": "Running as the Overmind coordinator. Never mount it on a worker, including one editing misty-step/overmind.",
+      "domains": [
+        "coordination"
+      ],
+      "anti_triggers": [
+        "Any Boat worker, including one changing misty-step/overmind"
+      ]
     },
     {
       "name": "manaburn",
@@ -17,16 +38,14 @@
       "default_branch": "master",
       "status": "available",
       "description": "Build and verify interfaces using Manaburn design tokens, DESIGN.md, per-app variance, and Light/Dark system themes.",
-      "when_to_mount": "Working inside misty-step/manaburn or applying Manaburn tokens, kit previews, and theme architecture."
-    },
-    {
-      "name": "overmind-project",
-      "repo": "misty-step/overmind",
-      "path": "SKILL.md",
-      "default_branch": "one",
-      "status": "available",
-      "description": "Find decisions, coordinate with Kaylee and hand in evidence from a Boat job.",
-      "when_to_mount": "Modifying or operating misty-step/overmind itself."
+      "when_to_mount": "Working inside misty-step/manaburn or applying Manaburn tokens, kit previews, and theme architecture.",
+      "domains": [
+        "design",
+        "engineering"
+      ],
+      "anti_triggers": [
+        "The product doesn’t use Manaburn"
+      ]
     },
     {
       "name": "parlor",
@@ -35,7 +54,13 @@
       "default_branch": "master",
       "status": "available",
       "description": "Build, review, and verify phone-first multiplayer games with Parlor on Convex and React.",
-      "when_to_mount": "Integrating Parlor guest auth, rooms, presence, frozen match participants, or working inside misty-step/parlor."
+      "when_to_mount": "Integrating Parlor guest auth, rooms, presence, frozen match participants, or working inside misty-step/parlor.",
+      "domains": [
+        "engineering"
+      ],
+      "anti_triggers": [
+        "Single-player apps and other backends"
+      ]
     },
     {
       "name": "pitchrail",
@@ -43,8 +68,15 @@
       "path": "SKILL.md",
       "default_branch": "master",
       "status": "available",
-      "description": "Work inside the Pitchrail repository and its product workflows.",
-      "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/pitchrail."
+      "description": "Build or review PitchRail, integrate its ad checks, or produce launch films and ads grounded in the live product.",
+      "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/pitchrail.",
+      "domains": [
+        "engineering",
+        "product"
+      ],
+      "anti_triggers": [
+        "General marketing work outside the product"
+      ]
     },
     {
       "name": "proviso",
@@ -52,8 +84,15 @@
       "path": "SKILL.md",
       "default_branch": "master",
       "status": "available",
-      "description": "Work inside the Proviso repository and its product workflows.",
-      "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/proviso."
+      "description": "Build, review or integrate Proviso, the commercial property and casualty renewal comparison tool, or make its films and ads.",
+      "when_to_mount": "Implementing, debugging, or verifying changes inside misty-step/proviso.",
+      "domains": [
+        "engineering",
+        "product"
+      ],
+      "anti_triggers": [
+        "Insurance questions unrelated to the product"
+      ]
     },
     {
       "name": "scry",
@@ -62,7 +101,14 @@
       "default_branch": "master",
       "status": "available",
       "description": "Use Scry to teach a concept, write atomic recall cards, inspect or rewrite cards by reference, and practice what is due.",
-      "when_to_mount": "Working with Scry recall cards, spaced repetition review, or inside misty-step/scry."
+      "when_to_mount": "Working with Scry recall cards, spaced repetition review, or inside misty-step/scry.",
+      "domains": [
+        "memory",
+        "writing"
+      ],
+      "anti_triggers": [
+        "Notes nobody needs to recall later"
+      ]
     }
   ]
 }

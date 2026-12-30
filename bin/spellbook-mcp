@@ -5,6 +5,7 @@
  * Exposes:
  *   - spellbook_list        List skills grouped by tier (decide / ship / evolve / on-demand-specialist)
  *   - spellbook_get         Fetch verified SKILL.md content (or a Level 3 reference) by skill name
+ *   - spellbook_capabilities  Routing metadata for every core, library and project skill and MCP server
  *   - spellbook_eval_status Inspect blinded A/B skill gate ledger and baseline eval status
  *
  * Zero external dependencies — Node built-ins only.
@@ -13,12 +14,13 @@
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compose, parseFrontmatter, ROOT_ENV, sha256Hex, TIERS } from '../scripts/compose.mjs';
+import { allSkills, compose, parseFrontmatter, ROOT_ENV, sha256Hex, TIERS } from '../scripts/compose.mjs';
 import { listUnifiedSkills, resolveWorkspaceDirs } from '../scripts/project-skills.mjs';
+import { approxTokens, deriveEvalStatus, EVAL_LEDGER_FILE, EVAL_STATUSES, loadEvalRuns, loadMcps } from '../scripts/routing.mjs';
 
 export const PROTOCOL_VERSION = '2025-06-18';
 export const SERVER_NAME = 'spellbook-mcp';
-const DEFAULT_EVAL_STATUS_REL = 'evals/skill-ab-status.json';
+const KINDS = ['core', 'library', 'project', 'mcp'];
 
 const USAGE = `Usage:
   spellbook-mcp [--root <dir>] [--eval-status <file>] [--help]
@@ -26,6 +28,7 @@ const USAGE = `Usage:
 Starts the Spellbook stdio MCP server (${PROTOCOL_VERSION}) exposing:
   - spellbook_list         Skills grouped by tier (decide, ship, evolve, on-demand-specialist)
   - spellbook_get          Digest-verified skill body and references
+  - spellbook_capabilities Routing metadata for core, library and project skills and MCP servers
   - spellbook_eval_status  Blinded A/B skill gate status and baseline eval evidence
 
 Environment:
@@ -63,12 +66,25 @@ const TOOLS = [
         name: {
           type: 'string',
           minLength: 1,
-          description: 'Exact core skill name (e.g., design-principles, code-review, create-skill, design).',
+          description: 'Exact core or library skill name (e.g., design-principles, code-review, create-skill, design).',
         },
         reference: {
           type: 'string',
-          description: 'Optional reference filename inside skills/<name>/references/ (e.g., manaburn.md).',
+          description: 'Optional reference filename from the skill’s references/ (e.g., manaburn.md).',
         },
+      },
+    },
+  },
+  {
+    name: 'spellbook_capabilities',
+    description: 'Routing metadata for choosing what to mount: domains, triggers, anti-triggers, token cost, harnesses and earned eval status for every skill and MCP server. Returns no skill bodies and picks nothing for you.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        kind: { type: 'string', enum: KINDS, description: 'core skills are installed everywhere; library skills load only when chosen.' },
+        domain: { type: 'string', description: 'Keep entries in this domain. The response lists every domain.' },
+        eval_status: { type: 'string', enum: [...EVAL_STATUSES] },
       },
     },
   },
@@ -87,11 +103,6 @@ const TOOLS = [
     },
   },
 ];
-
-function approxTokens(text) {
-  const clean = String(text ?? '').trim();
-  return clean.length === 0 ? 0 : Math.ceil(clean.length / 4);
-}
 
 function defaultRoot() {
   return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -116,16 +127,91 @@ function loadCatalog(root) {
   return readJsonFile(file);
 }
 
-function listSkillReferences(root, name) {
-  const refDir = path.join(root, 'skills', name, 'references');
-  if (!existsSync(refDir)) return [];
-  return readdirSync(refDir)
+function listSkillReferences(root, skillPath) {
+  const dir = `${path.posix.dirname(skillPath)}/references`;
+  if (!existsSync(path.join(root, dir))) return [];
+  return readdirSync(path.join(root, dir))
     .filter((f) => f.endsWith('.md'))
     .sort()
-    .map((file) => ({
-      file,
-      path: `skills/${name}/references/${file}`,
-    }));
+    .map((file) => ({ file, path: `${dir}/${file}` }));
+}
+
+function evalStatusFile(root, evalStatusPath) {
+  return path.resolve(evalStatusPath ?? process.env.SPELLBOOK_EVAL_STATUS ?? path.join(root, EVAL_LEDGER_FILE));
+}
+
+/** The npm package ships no ledger, so fall back to the status the catalog was generated with. */
+function evalStatusOf(skill, runs) {
+  if (runs) return deriveEvalStatus(skill, runs);
+  const { eval_status = 'candidate', eval_evidence_ref = null, eval_reason = 'No ledger available.' } = skill;
+  return { eval_status, eval_evidence_ref, eval_reason };
+}
+
+/** One flat list for a router. It filters on exact fields and never ranks: choosing takes a model. */
+export function handleSpellbookCapabilities(root, evalStatusPath, args = {}) {
+  const { kind, domain, eval_status: status } = args;
+  const { domains } = readJsonFile(path.join(root, 'routing.json'));
+  if (kind !== undefined && !KINDS.includes(kind)) throw new Error(`invalid kind "${kind}": expected one of ${KINDS.join(', ')}`);
+  if (domain !== undefined && !Object.hasOwn(domains, domain)) throw new Error(`unknown domain "${domain}": expected one of ${Object.keys(domains).join(', ')}`);
+  if (status !== undefined && !EVAL_STATUSES.includes(status)) throw new Error(`invalid eval_status "${status}": expected one of ${EVAL_STATUSES.join(', ')}`);
+
+  const catalog = loadCatalog(root);
+  const runs = loadEvalRuns(evalStatusFile(root, evalStatusPath));
+  const skillEntries = (skillKind, skills = []) => skills.map((skill) => ({
+    name: skill.name,
+    kind: skillKind,
+    description: skill.description,
+    domains: skill.domains,
+    triggers: skill.triggers,
+    anti_triggers: skill.anti_triggers,
+    approx_tokens: skill.approx_tokens,
+    harnesses: skill.harnesses,
+    ...evalStatusOf(skill, runs),
+    path: skill.path,
+    sha256: skill.sha256,
+  }));
+  const registry = readJsonFile(path.join(root, 'project-skills.json'));
+  const local = listUnifiedSkills(root, catalog, { scope: 'project', workspaceDirs: resolveWorkspaceDirs(root) }).skills;
+  const projects = local.map((skill) => {
+    const { domains: own, anti_triggers } = registry.skills.find((entry) => entry.name === skill.name);
+    return {
+      name: skill.name,
+      kind: 'project',
+      description: skill.description,
+      domains: own ?? [],
+      triggers: [skill.when_to_mount],
+      anti_triggers: anti_triggers ?? [],
+      // Known only when the owning repository is checked out alongside.
+      approx_tokens: skill.present
+        ? approxTokens(parseFrontmatter(readFileSync(skill.local_path, 'utf8'), skill.path).body)
+        : null,
+      harnesses: ['claude', 'codex', 'antigravity'],
+      eval_status: 'candidate',
+      eval_evidence_ref: null,
+      eval_reason: 'Project skills have no blinded run here.',
+      raw_url: skill.raw_url,
+      resolution: skill.resolution,
+    };
+  });
+  const mcps = loadMcps(root).entries.map(({ kind: protocol, ...entry }) => ({
+    ...entry, kind: 'mcp', protocol, approx_tokens: entry.token_overhead.approx_tokens,
+  }));
+
+  const entries = [...skillEntries('core', catalog.skills), ...skillEntries('library', catalog.library), ...projects, ...mcps]
+    .filter((entry) => (kind === undefined || entry.kind === kind)
+      && (domain === undefined || entry.domains.includes(domain))
+      && (status === undefined || entry.eval_status === status));
+  return {
+    schema: 'spellbook.mcp.capabilities/v1',
+    filter: { kind: kind ?? null, domain: domain ?? null, eval_status: status ?? null },
+    counts: {
+      total: entries.length,
+      by_kind: Object.fromEntries(KINDS.map((k) => [k, entries.filter((entry) => entry.kind === k).length])),
+      by_eval_status: Object.fromEntries(EVAL_STATUSES.map((s) => [s, entries.filter((entry) => entry.eval_status === s).length])),
+    },
+    domains,
+    entries,
+  };
 }
 
 export function handleSpellbookList(root, args = {}) {
@@ -195,7 +281,7 @@ export function handleSpellbookGet(root, args = {}) {
   const raw = rawBytes.toString('utf8');
   const { data, body } = parseFrontmatter(raw, entry.path);
   const trimmedBody = body.trim();
-  const references = listSkillReferences(root, name);
+  const references = listSkillReferences(root, entry.path);
 
   const result = {
     schema: 'spellbook.mcp.get/v1',
@@ -219,15 +305,15 @@ export function handleSpellbookGet(root, args = {}) {
     if (refName.includes('/') || refName.includes('\\') || refName.includes('..') || !refName.endsWith('.md')) {
       throw new Error(`invalid reference filename "${refName}"`);
     }
-    const refPath = path.join(root, 'skills', name, 'references', refName);
-    if (!existsSync(refPath)) {
+    const known = references.find((reference) => reference.file === refName);
+    if (!known) {
       throw new Error(`reference "${refName}" not found for skill "${name}"`);
     }
-    const refBytes = readFileSync(refPath);
+    const refBytes = readFileSync(path.join(root, known.path));
     const refText = refBytes.toString('utf8');
     result.reference = {
       file: refName,
-      path: `skills/${name}/references/${refName}`,
+      path: known.path,
       sha256: sha256Hex(refBytes),
       bytes: refBytes.length,
       approx_tokens: approxTokens(refText),
@@ -239,7 +325,7 @@ export function handleSpellbookGet(root, args = {}) {
 
 export function handleSpellbookEvalStatus(root, evalStatusPath, args = {}) {
   const skillFilter = typeof args.skill === 'string' && args.skill.trim() ? args.skill.trim() : null;
-  const statusFile = path.resolve(evalStatusPath ?? process.env.SPELLBOOK_EVAL_STATUS ?? path.join(root, DEFAULT_EVAL_STATUS_REL));
+  const statusFile = evalStatusFile(root, evalStatusPath);
   const catalog = loadCatalog(root);
 
   let ledger = { schema: 'spellbook.skill-ab-status/v1', updated_at: null, runs: [] };
@@ -285,6 +371,9 @@ export function handleSpellbookEvalStatus(root, evalStatusPath, args = {}) {
       core_skills_total: catalog.skills.length,
       skills_with_gate_runs: Object.keys(latestBySkill).length,
     },
+    status_by_skill: Object.fromEntries(allSkills(catalog)
+      .filter((skill) => !skillFilter || skill.name === skillFilter)
+      .map((skill) => [skill.name, evalStatusOf(skill, ledgerPresent ? allRuns : null)])),
     latest_by_skill: latestBySkill,
     runs,
     baseline,
@@ -321,7 +410,7 @@ export function createDispatcher({ root, evalStatusPath }) {
             name: SERVER_NAME,
             version,
           },
-          instructions: 'Spellbook 3-tier Elemental Skills Stack (decide, ship, evolve) plus on-demand specialist craft packs.',
+          instructions: 'Spellbook 3-tier Elemental Skills Stack (decide, ship, evolve) plus on-demand specialist craft packs. Call spellbook_capabilities to choose what to mount, then spellbook_get for each choice.',
         },
       };
     }
@@ -347,6 +436,8 @@ export function createDispatcher({ root, evalStatusPath }) {
           data = handleSpellbookList(root, toolArgs);
         } else if (toolName === 'spellbook_get') {
           data = handleSpellbookGet(root, toolArgs);
+        } else if (toolName === 'spellbook_capabilities') {
+          data = handleSpellbookCapabilities(root, evalStatusPath, toolArgs);
         } else if (toolName === 'spellbook_eval_status') {
           data = handleSpellbookEvalStatus(root, evalStatusPath, toolArgs);
         } else {

@@ -127,7 +127,6 @@ test('committed project-skills.json passes schema, covers all 7 repos, and has z
   assert.equal(byRepo.get('misty-step/parlor').status, 'available');
 
   for (const rootRepo of [
-    'misty-step/overmind',
     'misty-step/manaburn',
     'misty-step/cantrip',
     'misty-step/proviso',
@@ -137,7 +136,10 @@ test('committed project-skills.json passes schema, covers all 7 repos, and has z
     assert.equal(byRepo.get(rootRepo).status, 'available', `${rootRepo} should be available at source`);
   }
 
-  assert.equal(byRepo.get('misty-step/overmind').default_branch, 'one');
+  assert.ok(skills.every((skill) => skill.default_branch === 'master'));
+  // Overmind's root SKILL.md lives only on the retired branch. Master ships this one.
+  assert.equal(byRepo.get('misty-step/overmind').name, 'kaylee-overmind');
+  assert.equal(byRepo.get('misty-step/overmind').path, 'skills/kaylee-overmind/SKILL.md');
 
   // Zero duplicate copies of scry/parlor or any project skill inside Spellbook's skills/ tree.
   for (const skill of skills) {
@@ -338,7 +340,7 @@ test('CLI list, search, and registry commands cleanly surface core and project s
   assert.equal(listRes.code, 0, listRes.stderr);
   const listed = JSON.parse(listRes.stdout);
   assert.equal(listed.schema, 'spellbook.skills-list/v1');
-  assert.deepEqual(listed.counts, { total: 6, core: 2, project: 4, available: 4, pending: 2 });
+  assert.deepEqual(listed.counts, { total: 6, core: 2, library: 0, project: 4, available: 4, pending: 2 });
   assert.deepEqual(
     listed.skills.map((s) => `${s.name}:${s.source_kind}:${s.resolution}`),
     [
@@ -390,20 +392,21 @@ test('CLI list, search, and registry commands cleanly surface core and project s
   // Human-readable text outputs
   const textList = run(['list'], root);
   assert.equal(textList.code, 0, textList.stderr);
-  assert.match(textList.stdout, /Skills: 6 \(2 core, 4 project/);
+  assert.match(textList.stdout, /Skills: 6 \(2 core, 0 library, 4 project/);
   assert.match(textList.stdout, /scry \[project\/local\] acme\/scry@skills\/scry\/SKILL\.md -> \.agents\/skills\/scry\/SKILL\.md/);
 
   const textSearch = run(['search', 'multiplayer'], root);
   assert.equal(textSearch.code, 0, textSearch.stderr);
   assert.match(textSearch.stdout, /parlor \[project\/remote\]/);
 
-  // Real repository combined listing check (11 core + 7 project = 18 unique skills)
+  // Real repository combined listing check (11 core + 10 library + 7 project = 28 unique skills)
   const repoCatalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   const repoList = listUnifiedSkills(REPO, repoCatalog, { workspaceDirs: [makeTempDir('no-siblings-')] });
   assert.equal(repoList.counts.core, 11);
+  assert.equal(repoList.counts.library, 10);
   assert.equal(repoList.counts.project, 7);
-  assert.equal(repoList.counts.total, 18);
-  assert.equal(new Set(repoList.skills.map((s) => s.name)).size, 18);
+  assert.equal(repoList.counts.total, 28);
+  assert.equal(new Set(repoList.skills.map((s) => s.name)).size, 28);
 
   const repoSearch = searchUnifiedSkills(REPO, repoCatalog, 'parlor', { workspaceDirs: [makeTempDir('no-siblings-2-')] });
   assert.equal(repoSearch.results[0].name, 'parlor');

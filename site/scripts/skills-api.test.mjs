@@ -50,7 +50,7 @@ test('/api/skills?q= searches across both core and project skills cleanly', asyn
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.schema, 'spellbook.skills-search/v1');
-  assert.deepEqual(body.results.map((r) => r.name), ['overmind-project']);
+  assert.deepEqual(body.results.map((r) => r.name), ['kaylee-overmind']);
   assert.equal(body.counts.core, 0);
   assert.equal(body.counts.project, 1);
 

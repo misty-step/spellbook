@@ -18,7 +18,7 @@ export const SKILL_RESOLVE_SCHEMA = 'spellbook.skill-resolve/v1';
 export const WORKSPACES_ENV = 'SPELLBOOK_WORKSPACES';
 
 export const VALID_STATUSES = Object.freeze(['available', 'pending']);
-export const VALID_SCOPES = Object.freeze(['all', 'core', 'project']);
+export const VALID_SCOPES = Object.freeze(['all', 'core', 'library', 'project']);
 
 const SKILL_NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -151,7 +151,7 @@ export function validateProjectRegistry(root, coreCatalog) {
     return { ok: false, problems, registry };
   }
 
-  const coreNames = new Set((coreCatalog?.skills ?? []).map((skill) => skill?.name).filter(Boolean));
+  const coreNames = new Set([...(coreCatalog?.skills ?? []), ...(coreCatalog?.library ?? [])].map((skill) => skill?.name).filter(Boolean));
   const seenNames = new Set();
   const seenSources = new Set();
   const namesInOrder = [];
@@ -380,10 +380,10 @@ export function resolveProjectSkill(entry, { workspaceDirs = [] } = {}) {
   };
 }
 
-function mapCoreSkill(root, entry) {
+function mapLocalSkill(root, entry, kind) {
   const mapped = {
     name: entry.name,
-    source_kind: 'core',
+    source_kind: kind,
     category: entry.category,
     bucket: entry.bucket,
     usage_pruning: entry.usage_pruning,
@@ -391,13 +391,14 @@ function mapCoreSkill(root, entry) {
     status: 'available',
     description: entry.description,
     mount_path: `.agents/skills/${entry.name}/SKILL.md`,
-    resolution: 'core',
+    resolution: kind,
     present: existsSync(path.join(root, entry.path)),
     local_path: path.join(root, entry.path),
     sha256: entry.sha256,
     bytes: entry.bytes,
   };
   if (entry.tier !== undefined) mapped.tier = entry.tier;
+  if (entry.eval_status !== undefined) mapped.eval_status = entry.eval_status;
   return mapped;
 }
 
@@ -417,9 +418,10 @@ export function listUnifiedSkills(root, coreCatalog, options = {}) {
     throw new Error(`${PROJECT_SKILLS_FILE} is invalid:\n${check.problems.map((p) => `  - ${p}`).join('\n')}`);
   }
 
-  const coreEntries = coreCatalog.skills.map((skill) => mapCoreSkill(root, skill));
+  const coreEntries = coreCatalog.skills.map((skill) => mapLocalSkill(root, skill, 'core'));
+  const libraryEntries = (coreCatalog.library ?? []).map((skill) => mapLocalSkill(root, skill, 'library'));
   const projectEntries = check.registry.skills.map((skill) => resolveProjectSkill(skill, { workspaceDirs }));
-  const combined = [...coreEntries, ...projectEntries].sort((a, b) => byCodepoint(a.name, b.name));
+  const combined = [...coreEntries, ...libraryEntries, ...projectEntries].sort((a, b) => byCodepoint(a.name, b.name));
 
   let filtered = combined;
   if (requestedSkills) {
@@ -442,6 +444,7 @@ export function listUnifiedSkills(root, coreCatalog, options = {}) {
     counts: {
       total: filtered.length,
       core: filtered.filter((entry) => entry.source_kind === 'core').length,
+      library: filtered.filter((entry) => entry.source_kind === 'library').length,
       project: filtered.filter((entry) => entry.source_kind === 'project').length,
       available: filtered.filter((entry) => entry.status === 'available').length,
       pending: filtered.filter((entry) => entry.status === 'pending').length,
@@ -509,6 +512,7 @@ export function searchUnifiedSkills(root, coreCatalog, query, options = {}) {
     counts: {
       total: matches.length,
       core: matches.filter((entry) => entry.source_kind === 'core').length,
+      library: matches.filter((entry) => entry.source_kind === 'library').length,
       project: matches.filter((entry) => entry.source_kind === 'project').length,
     },
     results: matches,
@@ -525,13 +529,13 @@ export function resolveSingleSkill(root, coreCatalog, name, options = {}) {
 
 export function formatUnifiedList(result) {
   const lines = [
-    `Skills: ${result.counts.total} (${result.counts.core} core, ${result.counts.project} project; ${result.counts.available} available, ${result.counts.pending} pending)`,
+    `Skills: ${result.counts.total} (${result.counts.core} core, ${result.counts.library} library, ${result.counts.project} project; ${result.counts.available} available, ${result.counts.pending} pending)`,
   ];
   for (const skill of result.skills) {
-    const source = skill.source_kind === 'core' ? skill.path : skill.source_ref;
-    const tag = skill.source_kind === 'core'
-      ? `core/${skill.category}`
-      : `project/${skill.resolution}`;
+    const source = skill.source_kind === 'project' ? skill.source_ref : skill.path;
+    const tag = skill.source_kind === 'project'
+      ? `project/${skill.resolution}`
+      : `${skill.source_kind}/${skill.category}`;
     lines.push(`- ${skill.name} [${tag}] ${source} -> ${skill.mount_path}`);
     lines.push(`  ${skill.description}`);
   }
@@ -543,13 +547,13 @@ export function formatSearchResults(result) {
     return `No skills matched "${result.query}".\n`;
   }
   const lines = [
-    `Matches for "${result.query}": ${result.counts.total} (${result.counts.core} core, ${result.counts.project} project)`,
+    `Matches for "${result.query}": ${result.counts.total} (${result.counts.core} core, ${result.counts.library} library, ${result.counts.project} project)`,
   ];
   for (const skill of result.results) {
-    const source = skill.source_kind === 'core' ? skill.path : skill.source_ref;
-    const tag = skill.source_kind === 'core'
-      ? `core/${skill.category}`
-      : `project/${skill.resolution}`;
+    const source = skill.source_kind === 'project' ? skill.source_ref : skill.path;
+    const tag = skill.source_kind === 'project'
+      ? `project/${skill.resolution}`
+      : `${skill.source_kind}/${skill.category}`;
     lines.push(`- ${skill.name} [${tag}] ${source} -> ${skill.mount_path}`);
     lines.push(`  ${skill.description}`);
   }

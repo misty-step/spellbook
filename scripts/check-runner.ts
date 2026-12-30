@@ -19,6 +19,7 @@ const SHELL_SCRIPTS = [
 	"scripts/bootstrap",
 	"scripts/check",
 	"scripts/verify",
+	"env/smoke",
 	".githooks/pre-commit",
 	".githooks/pre-push",
 ];
@@ -35,6 +36,7 @@ const NON_EXEC_EXACT = new Set([
 	"ARCHITECTURE.md",
 	"LICENSE",
 	"docs/decisions/0000-template.md",
+	"mise.toml",
 	"site/.gitignore",
 ]);
 
@@ -46,6 +48,7 @@ const SHARED_EXACT = new Set([
 	"catalog.json",
 	"package.json",
 	"project-skills.json",
+	"routing.json",
 ]);
 
 const SITE_ROOT_DOCS = new Set([
@@ -80,6 +83,9 @@ export function classifyRepoPath(repoPath: string): ClosureClass {
 		SHARED_EXACT.has(p) ||
 		p.startsWith("scripts/") ||
 		p.startsWith("automations/") ||
+		p.startsWith("env/") ||
+		p.startsWith("library/") ||
+		p.startsWith("mcps/") ||
 		p.startsWith(".github/") ||
 		p.startsWith(".githooks/")
 	) {
@@ -378,7 +384,7 @@ async function runFast(root: string, args: string[]): Promise<number> {
 	const steps = [
 		["node", "--test", "skills/design/scripts/audit.test.mjs", "skills/design/scripts/references.test.mjs", "skills/design-exploration/scripts/studio.test.mjs"],
 		["node", "--test", "bin/workstation-tools.test.mjs", "bin/spellbook-mcp.test.mjs"],
-		["node", "--test", "scripts/compose.test.mjs", "scripts/skill-ab-eval.test.mjs"],
+		["node", "--test", "scripts/compose.test.mjs", "scripts/routing.test.mjs", "scripts/skill-ab-eval.test.mjs"],
 		["node", "--test", "scripts/project-skills.test.mjs"],
 		["node", "--test", "evals/skill-triggers.test.mjs"],
 		["node", "scripts/compose.mjs", "catalog", "--check"],

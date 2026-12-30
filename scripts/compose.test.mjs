@@ -222,7 +222,7 @@ test('the repository catalog lists the 3-tier elemental stack and 5 on-demand sp
     'project-goals',
     'sci-fi-capabilities',
   ]);
-  assert.deepEqual(Object.keys(catalog), ['schema', 'skills']);
+  assert.deepEqual(Object.keys(catalog), ['schema', 'skills', 'library']);
   for (const skill of catalog.skills) {
     const lines = readFileSync(path.join(REPO, skill.path), 'utf8').split('\n').length;
     assert.ok(lines < 300, `${skill.path} has ${lines} lines`);
@@ -322,7 +322,8 @@ test('catalog, composer, and the fully composed library carry zero private data'
   const email = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/i;
   const publicInputs = ['catalog.json', 'scripts/compose.mjs'];
   const texts = publicInputs.map((rel) => [rel, readFileSync(path.join(REPO, rel), 'utf8')]);
-  const names = JSON.parse(texts[0][1]).skills.map((skill) => skill.name);
+  const { skills, library } = JSON.parse(texts[0][1]);
+  const names = [...skills, ...library].map((skill) => skill.name);
   const result = run(['compose', '--skills', names.join(','), '--json'], REPO);
   assert.equal(result.code, 0, result.stderr);
   texts.push(['composed library', result.stdout]);
