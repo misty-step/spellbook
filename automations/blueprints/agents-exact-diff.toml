@@ -1,0 +1,14 @@
+trigger = "after-task"
+action = """
+Compare a reproducible failure receipt with the AGENTS.md in force at that revision.
+Identify the misleading or missing instruction and replay the corrected step in scratch.
+Propose the smallest deletion or replacement in the nearest applicable section;
+add a line only when nothing existing can carry the correction."""
+fence = """
+No causal failure, no proposal. Skip transient outages, preferences, duplicates and fixes
+better enforced in code. Never append a lessons log, change permissions or weaken safeguards.
+Human review only: do not edit the checkout, commit or apply the suggestion."""
+proof = """
+Return the redacted failing and corrected outcomes, receipt ID, base revision, path,
+section and one unified diff with exact old/new lines. Verify git apply --check against
+the base. If the file moved on, revalidate before offering it."""

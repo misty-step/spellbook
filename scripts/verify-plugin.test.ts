@@ -2,6 +2,7 @@ import { afterEach, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import catalog from "../catalog.json";
 import { lintPlugin } from "./verify-plugin";
 
 const repoRoot = resolve(import.meta.dir, "..");
@@ -45,11 +46,11 @@ function makeFixture() {
 	return { root, put };
 }
 
-test("current lean repository passes strict plugin lint with 11 tiered skills", () => {
+test("current lean repository passes strict plugin lint with every cataloged core skill", () => {
 	const report = lintPlugin(repoRoot, true);
 	expect(report.errors).toEqual([]);
 	expect(report.warnings).toEqual([]);
-	expect(report.skillCount).toBe(11);
+	expect(report.skillCount).toBe(catalog.skills.length);
 });
 
 test("rejects personal names, external companion packs, oversized core, and broken links", () => {

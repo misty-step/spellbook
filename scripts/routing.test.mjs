@@ -91,7 +91,12 @@ test('routing rejects missing, stray, unknown-domain and self-awarded entries', 
 
 test('the MCP registry validates and cannot claim proof, plain-http endpoints or literal keys', () => {
   const root = sandbox();
-  assert.ok(loadMcps(root).entries.length >= 10);
+  const { entries } = loadMcps(root);
+  assert.ok(entries.length >= 10);
+  const launches = readJson(root, 'mcps/registry.json');
+  for (const name of ['chrome-devtools', 'exa', 'manaburn', 'marmalade', 'playwright']) {
+    assert.deepEqual(entries.find(e => e.name === name).connect, launches.servers[name]);
+  }
   const original = readJson(root, 'mcps/catalog.json');
   const breaks = [
     [(e) => { e.eval_status = 'proven'; }, /eval_status must be candidate/],
@@ -105,6 +110,10 @@ test('the MCP registry validates and cannot claim proof, plain-http endpoints or
     writeFileSync(path.join(root, 'mcps/catalog.json'), JSON.stringify(registry));
     assert.throws(() => loadMcps(root), message);
   }
+  writeFileSync(path.join(root, 'mcps/catalog.json'), JSON.stringify(original));
+  launches.servers.exa.headers = { Authorization: 'not-a-scope' };
+  writeFileSync(path.join(root, 'mcps/registry.json'), JSON.stringify(launches));
+  assert.throws(() => loadMcps(root), /invalid launch .*exa/);
 });
 
 test('the sign test needs five clean wins', () => {

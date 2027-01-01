@@ -1,0 +1,14 @@
+trigger = "0 9 1 * *"
+action = """
+Pick one aging rule, skill or MCP mount. Replay representative past tasks and its original
+failure in scratch sessions, current harness vs the same harness minus that single item.
+Hide later fixes. Pin inputs, model, tools, seed and budget. Randomize arm order and judge
+finished outcomes blind against the same rubric and fast deterministic checks."""
+fence = """
+Use only approved replay data and budget. Never ablate human gates, rare safeguards or
+live contracts. No live mutations or automatic pruning. Predeclare sample size and acceptable
+loss; insufficient coverage, missing runs or inconclusive results mean defer."""
+proof = """
+Report revision, removed item, task and run IDs, paired wins/ties/losses, uncertainty,
+token and step deltas. Keep on a critical regression. Propose removal only with evidence
+of better outcomes or equivalent quality at lower cost. Attach the smallest failing replay."""

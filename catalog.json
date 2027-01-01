@@ -66,8 +66,8 @@
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile layout, typography hierarchy, spacing, tap targets, motion, tab order, keyboard navigation and first-load layout. Not for: comparing navigation concepts, comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "f2128e40a4f622e6956e6f03af8ed192390e82d9c38d2ab7ac4a9e21807aa0d2",
-      "bytes": 4329,
+      "sha256": "1e3bb370577d79206fa8c19e9a678de6e0e5b2f2ceca57a74065a7bd2b5c2e8e",
+      "bytes": 5471,
       "category": "design",
       "bucket": "positive-craft",
       "tier": "on-demand-specialist",
@@ -83,7 +83,7 @@
         "The visual direction is still open and needs competing options",
         "No interface is involved"
       ],
-      "approx_tokens": 961,
+      "approx_tokens": 1245,
       "harnesses": [
         "claude",
         "codex",
@@ -329,6 +329,39 @@
         "Architecture comparisons"
       ],
       "approx_tokens": 639,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "visual-communicator",
+      "description": "Build or critique a visual executive brief. Turn dense findings into a recommendation with an interactive diagram, comparison chart or screenshot comparator. Not for: product UI polish, visual exploration or prose-only reports.",
+      "path": "skills/visual-communicator/SKILL.md",
+      "sha256": "6e5ec6279b6f7dd5338c904ca17b316d5a5dcfe3c49ac74aef201608a0a735bf",
+      "bytes": 2650,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "visual-communication",
+        "writing",
+        "design"
+      ],
+      "triggers": [
+        "Turn technical findings into a visual executive brief",
+        "Check that a decision and its visual evidence read in ten seconds"
+      ],
+      "anti_triggers": [
+        "A standalone diagram without an executive decision",
+        "Product screen polish or visual direction exploration",
+        "A prose-only report"
+      ],
+      "approx_tokens": 558,
       "harnesses": [
         "claude",
         "codex",

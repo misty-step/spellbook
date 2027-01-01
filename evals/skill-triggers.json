@@ -133,5 +133,8 @@
   ["design", "Critique the visual layout hierarchy and spacing on this marketing card.", "perf-analysis"],
   ["create-skill", "Author and tighten a skill from recurring task friction by moving mechanical rules into code and enforcing the blinded skill gate."],
   ["create-skill", "Prune zero-lift prose from this skill using the blinded skill gate."],
-  ["code-review", "Review this pull request for reproduced defects in one to two rounds.", "create-skill"]
+  ["code-review", "Review this pull request for reproduced defects in one to two rounds.", "create-skill"],
+  ["visual-communicator", "Turn this dense release report into an executive brief with a chart showing the tradeoff."],
+  ["visual-communicator", "Make a visual decision brief with a diagram our directors can understand at a glance."],
+  ["design", "Polish the product UI typography and keyboard navigation on this settings page.", "visual-communicator"]
 ]

@@ -32,13 +32,20 @@ Open the product and its design sources. Preserve its identity. Where the look i
 
 Import the real [Manaburn foundation](references/manaburn.md) (`instrument` register where it fits; reserve `editorial-ink` for explicitly requested literary work). Reject generic broadsheets with mastheads and ruled columns. If a logo swap works, score Generic SaaS low on originality and rebuild around a distinctive interaction.
 
+## Make the interaction smaller
+
+- **Use the browser inside the kit.** Use CSS for layout and focus styles, Popover for non-modal help and `showModal()` on a `<dialog>` to make the background inert. Delete mirrored state, effects and document listeners when the platform already owns dismissal. Two owners drift on Escape.
+- **[Move only what changed](references/motion.md).** Keep the hit area still. Use interruptible transitions or damped springs for touch, View Transitions between screens and 2D FLIP for live reordering. The eye should follow the same object, not hunt for its replacement.
+- **Teach the reason.** Record a non-obvious choice in `intent/design/` as constraint, user consequence and exception. “Keep Save anchored so a retry lands on Save; stack actions if translated labels collide.” The next screen needs the reason, not a copy of this layout.
+
 ## Mechanical enforcement vs. judgment
 
 Do not carry prose checklists in prompts when deterministic tooling enforces the mechanics:
 
 1. **Real Manaburn imports + `manaburn-audit`.** Import Manaburn tokens and primitives directly and run `manaburn-audit` to verify token lock, spacing scale, contrast, concentric corners, and clean surface separation (no colored accent-stripe slop).
-2. **Native semantics & Stable layout.** Keep keyboard navigation, URL-synced tabs/filters, and compare [loading and final geometry](references/first-load.md) on desktop and phone for shifts or horizontal overflow.
-3. **Final cut.** [Keep the version](references/anti-slop.md) people recognize and act on faster; show particle states through color, shape, and motion rather than static icons.
+2. **Strict Oxlint.** Run the project’s pinned lint command. Require zero warnings and zero errors. Enforce token use, visible focus and reduced motion at source; fix the primitive or call site, never suppress, exclude or weaken a rule. Agents repeat whatever passes.
+3. **Native semantics & stable layout.** Keep keyboard navigation, URL-synced tabs/filters, and compare [loading and final geometry](references/first-load.md) on desktop and phone for shifts or horizontal overflow.
+4. **Final cut.** [Keep the version](references/anti-slop.md) people recognize and act on faster; show particle states through color, shape, and motion rather than static icons.
 
 For [exploration](../design-exploration/SKILL.md), run six independent Boat agents in parallel—one private direction each—and stitch their builds around the same live data with System/Light/Dark parity. Use [original art](../nano-banana-3/SKILL.md) within budget and verified photos for real people and places.
 

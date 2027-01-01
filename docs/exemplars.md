@@ -31,7 +31,9 @@ Add an entry with a primary-source link, what to channel and any skill where it 
 
 - [pstack by Lauren Tan (poteto)](https://github.com/cursor/plugins/tree/main/pstack) provided the mode, principles, playbooks and craft skills behind Misty.
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) informed shaping, domain language and instructions agents can follow. Current adaptations remain in `research`. [Attribution](../ATTRIBUTION.md) preserves the sources of retired planning and prose adaptations.
-- [Emil Kowalski's skills](https://github.com/emilkowalski/skills): design engineering and purposeful motion. Already in `design`.
+- [Emil Kowalski's skills](https://github.com/emilkowalski/skills) and [AI for UI](https://aiforui.dev/prompts): name the tactile response and test its interruption in [motion](../skills/design/references/motion.md).
+- Jakub Krehel’s [subtraction pass](https://x.com/jakubkrehel/status/2131775832758583661) and [Outtrue](https://github.com/jakubkrehel/outtrue): use the browser before adding state, enforce repeatable decisions with Oxlint in [design](../skills/design/SKILL.md).
+- [Teaching agents product design at Vercel](https://vercel.com/blog/teaching-agents-product-design-at-vercel): preserve why a decision holds and where it stops applying in the project’s design intent.
 - [Impeccable — Paul Bakaus](https://github.com/pbakaus/impeccable): interface critique, accessibility and polish. Already in `design`.
 - [Taste — Leon Lin](https://github.com/Leonxlnx/taste-skill): deliberate visual choices rather than generic output.
 - [Hallmark — Nutlope](https://github.com/Nutlope/hallmark): coherent design direction for coding agents.

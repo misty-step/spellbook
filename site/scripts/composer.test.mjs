@@ -10,9 +10,9 @@ const catalog = JSON.parse(readFileSync(new URL('catalog.json', source)));
 const skills = new Map(catalog.skills.map((skill) => [skill.name, skill]));
 const cli = (args) => JSON.parse(execFileSync(process.execPath, [fileURLToPath(new URL('scripts/compose.mjs', source)), ...args]));
 
-test('the catalog the composer reads has no presets', () => {
+test('the catalog the composer reads has unique names and no presets', () => {
   assert.equal(catalog.presets, undefined);
-  assert.equal(catalog.skills.length, 11);
+  assert.equal(skills.size, catalog.skills.length);
 });
 
 test('composer reproduces the CLI manifest for any selection, in selection order', () => {

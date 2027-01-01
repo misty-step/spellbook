@@ -111,13 +111,7 @@
         "antigravity"
       ],
       "connect": {
-        "transport": "stdio",
-        "command": "npx",
-        "args": [
-          "-y",
-          "chrome-devtools-mcp@1.17.0",
-          "--headless"
-        ]
+        "registry": "chrome-devtools"
       },
       "auth": {
         "type": "none",
@@ -194,8 +188,7 @@
         "antigravity"
       ],
       "connect": {
-        "transport": "http",
-        "url": "https://mcp.exa.ai/mcp"
+        "registry": "exa"
       },
       "auth": {
         "type": "api-key",
@@ -298,6 +291,44 @@
       "notes": "Without a key the hosted server exposes 3 tools with usage limits. The stdio package lists 41 tools, about 25,196 tokens, so mount it only for crawls or monitors."
     },
     {
+      "name": "manaburn",
+      "kind": "mcp",
+      "description": "Inspect the design kit, start a screen or audit a rendered interface.",
+      "domains": [
+        "design",
+        "verification"
+      ],
+      "triggers": [
+        "Use real design tokens, register imports or kit components",
+        "Audit a screen against the Manaburn foundation"
+      ],
+      "anti_triggers": [
+        "Looking for visual references rather than implementation primitives",
+        "No application interface is involved"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "registry": "manaburn"
+      },
+      "auth": {
+        "type": "none",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": null,
+        "approx_tokens": null,
+        "measured_at": null,
+        "method": "Not measured: inspect tools/list on the mounted project build."
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "notes": "Use the audit only on trusted inputs in a dedicated Boat box."
+    },
+    {
       "name": "marmalade",
       "kind": "mcp",
       "description": "Browse and sample a curated visual reference library.",
@@ -318,9 +349,7 @@
         "antigravity"
       ],
       "connect": {
-        "transport": "stdio",
-        "command": "marmalade-mcp",
-        "args": []
+        "registry": "marmalade"
       },
       "auth": {
         "type": "none",
@@ -334,7 +363,6 @@
       },
       "eval_status": "candidate",
       "eval_evidence_ref": null,
-      "source": null,
       "notes": "Private library. Keep its images out of external prompts and published work."
     },
     {
@@ -440,13 +468,7 @@
         "antigravity"
       ],
       "connect": {
-        "transport": "stdio",
-        "command": "npx",
-        "args": [
-          "-y",
-          "@playwright/mcp@0.0.88",
-          "--headless"
-        ]
+        "registry": "playwright"
       },
       "auth": {
         "type": "none",

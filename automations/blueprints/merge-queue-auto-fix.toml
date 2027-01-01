@@ -1,0 +1,16 @@
+trigger = "merge-queue-conflict"
+action = """
+Lock the queue item and snapshot its base and head. In a disposable checkout, rebase the
+linear topic branch onto that base once. Resolve only conflicts confined to allowlisted
+generated files by rerunning the pinned generator on cleanly merged inputs. Require a second
+generation with no diff, inspect the range-diff and run the project's fast checks.
+If authorized, hand the verified replacement head back to the queue for normal checks."""
+fence = """
+Only trusted, opted-in bot branches. No credentials in the build. Abort on source conflicts,
+unexpected edits, dropped commits, failed checks or changed refs. Require an atomic queue
+update conditional on both original SHAs; otherwise return a patch only. No blanket ours/theirs,
+force pushes, direct merges or gate bypass. One attempt per item; never retry the bot's own update."""
+proof = """
+Record queue ID, base, original and candidate heads, conflicted paths, regeneration command,
+range-diff, check exits and queue acknowledgment. On refusal, leave refs untouched and
+escalate with the reproducer, remaining conflicts and owner."""

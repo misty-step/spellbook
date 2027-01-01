@@ -19,6 +19,6 @@ import { mountCanvasViz } from '@misty-step/manaburn/canvas-viz.mjs';
 
 Never spoon-feed a single static reference plate as an aesthetic template.
 
-1. Query **Marmalade MCP** (`marmalade pack`, `marmalade similar --owner-only`) with stochastic seeds across distinct materials, lighting, and typographic grammars.
+1. Query **Marmalade MCP** (`marmalade_sample`, then `marmalade_get` with `include_images: true`) with stochastic seeds across distinct materials, lighting, and typographic grammars.
 2. Inspect the returned images directly and extract one concrete visual or interaction principle you can justify for the current user task.
 3. Combine seeds with product identity and System/Light/Dark parity; discard any seed that only works as a surface reskin.

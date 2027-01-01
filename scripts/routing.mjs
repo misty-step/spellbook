@@ -10,6 +10,7 @@ import path from 'node:path';
 export const ROUTING_FILE = 'routing.json';
 export const ROUTING_SCHEMA = 'spellbook.routing/v1';
 export const MCPS_FILE = 'mcps/catalog.json';
+const MCP_REGISTRY = 'mcps/registry.json';
 export const MCPS_SCHEMA = 'spellbook.mcps/v1';
 export const EVAL_LEDGER_FILE = 'evals/skill-ab-status.json';
 export const EVAL_STATUSES = Object.freeze(['proven', 'candidate', 'flagged_for_pruning']);
@@ -66,10 +67,46 @@ export function loadRouting(root, names) {
   return routing;
 }
 
+// Closed launch shapes: no inline environment, arbitrary flags or authenticated URLs.
+function validLaunch(name, server) {
+  if (!server || !/^[a-z][a-z0-9-]*$/.test(name)) return false;
+  const { transport, repo, command, args, url, credential_scopes: scopes, ...extra } = server;
+  if (Object.keys(extra).length || !Array.isArray(scopes)) return false;
+  if (transport === 'http') {
+    return repo === undefined && command === undefined && args === undefined &&
+      typeof url === 'string' && /^https:\/\/[a-z0-9.-]+\/mcp$/.test(url) &&
+      scopes.length === 1 && scopes[0] === name;
+  }
+  if (transport !== 'stdio' || url !== undefined || scopes.length || !Array.isArray(args)) return false;
+  if (repo !== undefined) {
+    return repo === `misty-step/${name}` && command === `bin/${name}-mcp` && args.length === 0;
+  }
+  return command === 'npx' && args.length === 3 && args[0] === '-y' && args[2] === '--headless' &&
+    typeof args[1] === 'string' && /^(@[a-z0-9-]+\/)?[a-z0-9-]+@\d+\.\d+\.\d+$/.test(args[1]);
+}
+
+function resolveAgentLaunches(root, entries) {
+  const registry = readJson(root, MCP_REGISTRY);
+  const servers = registry?.servers;
+  if (registry?.schema !== 'spellbook.mcp-registry/v1' || !servers || typeof servers !== 'object' ||
+      Array.isArray(servers) || Object.keys(registry).length !== 2) throw new Error(`Invalid ${MCP_REGISTRY}`);
+
+  for (const [name, server] of Object.entries(servers)) {
+    const route = entries.find((entry) => entry?.name === name);
+    if (route?.kind !== 'mcp' || route.connect?.registry !== name || Object.keys(route.connect).length !== 1) {
+      throw new Error(`${MCP_REGISTRY}: ${name} needs a matching catalog pointer`);
+    }
+    if (!validLaunch(name, server)) throw new Error(`${MCP_REGISTRY}: invalid launch or credential scopes for ${name}`);
+    route.connect = server;
+    if (server.repo) route.source = `https://github.com/${server.repo}`;
+  }
+}
+
 /** Validate and return the MCP registry. MCP entries have no eval harness yet, so none may claim proof. */
 export function loadMcps(root) {
   const registry = readJson(root, MCPS_FILE);
   if (registry?.schema !== MCPS_SCHEMA || !Array.isArray(registry.entries)) throw new Error(`${MCPS_FILE} is not ${MCPS_SCHEMA}`);
+  resolveAgentLaunches(root, registry.entries);
   const { domains } = readJson(root, ROUTING_FILE);
   const problems = [];
   const names = registry.entries.map((entry) => entry?.name);

@@ -426,6 +426,27 @@
         "codex",
         "antigravity"
       ]
+    },
+    "visual-communicator": {
+      "domains": [
+        "visual-communication",
+        "writing",
+        "design"
+      ],
+      "triggers": [
+        "Turn technical findings into a visual executive brief",
+        "Check that a decision and its visual evidence read in ten seconds"
+      ],
+      "anti_triggers": [
+        "A standalone diagram without an executive decision",
+        "Product screen polish or visual direction exploration",
+        "A prose-only report"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
     }
   }
 }

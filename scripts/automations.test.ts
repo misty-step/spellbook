@@ -16,7 +16,7 @@ test("Spellbook inherits the studio packs and declares one fenced action per aut
 	expect(Bun.TOML.parse(read(packs)).packs).toEqual(["foundations", "craft"]);
 	const orders = files("automations", ".toml").filter(path => path !== packs);
 	expect(orders.length).toBeGreaterThan(0);
-	for (const path of orders) {
+	for (const path of [...orders, ...files("automations/blueprints", ".toml")]) {
 		const order = Bun.TOML.parse(read(path));
 		for (const field of ["trigger", "action", "fence", "proof"]) {
 			expect(order[field], `${path} ${field}`).toMatch(/\S/);

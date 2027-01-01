@@ -1,0 +1,36 @@
+{
+  "schema": "spellbook.mcp-registry/v1",
+  "servers": {
+    "chrome-devtools": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@1.17.0", "--headless"],
+      "credential_scopes": []
+    },
+    "exa": {
+      "transport": "http",
+      "url": "https://mcp.exa.ai/mcp",
+      "credential_scopes": ["exa"]
+    },
+    "manaburn": {
+      "repo": "misty-step/manaburn",
+      "transport": "stdio",
+      "command": "bin/manaburn-mcp",
+      "args": [],
+      "credential_scopes": []
+    },
+    "marmalade": {
+      "repo": "misty-step/marmalade",
+      "transport": "stdio",
+      "command": "bin/marmalade-mcp",
+      "args": [],
+      "credential_scopes": []
+    },
+    "playwright": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.88", "--headless"],
+      "credential_scopes": []
+    }
+  }
+}

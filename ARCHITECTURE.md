@@ -6,7 +6,7 @@ How the repository runs today. This page is descriptive; intent lives in [`inten
 
 Each domain lives in `intent/<slug>.md`. A top-level dash starts a promise, numbered from one in file order. Prose alone is one promise. Keep existing slugs and ordinals stable when editing. The design directory can change without renumbering promises.
 
-[Shared packs](automations/packs.toml) supply foundations and craft. Each sibling TOML file declares a single trigger, action, fence and proof. A [scheduled walk](automations/simulacra/) names its schedule and `verifies` IDs in TOML frontmatter. Only the visitor story goes to the visitor. The observer gets the evidence questions separately. The fast suite checks coverage in both directions. A mapping is an assignment, and a live verdict requires evidence on the tested revision.
+[Shared packs](automations/packs.toml) supply foundations and craft. Each sibling TOML file declares a single trigger, action, fence and proof. [Factory blueprints](automations/blueprints/README.md) use the same fields but are not active orders. A [scheduled walk](automations/simulacra/) names its schedule and `verifies` IDs in TOML frontmatter. Only the visitor story goes to the visitor. The observer gets the evidence questions separately. The fast suite checks coverage in both directions. A mapping is an assignment, and a live verdict requires evidence on the tested revision.
 
 ## Components
 
@@ -14,6 +14,7 @@ Each domain lives in `intent/<slug>.md`. A top-level dash starts a promise, numb
 | --- | --- | --- |
 | Skills | `skills/<name>/SKILL.md`, `skills/<name>/references/*.md`, `skills/<name>/scripts/` | The skills, in three levels: frontmatter `description` (when to load), a lean `SKILL.md` (under 300 lines), flat references and deterministic scripts loaded on demand. |
 | Library | `library/<name>/SKILL.md`, `library/<name>/references/*.md` | Skills in the same format that no harness installs. `compose` and `spellbook_get` load them by name. Keep them out of `skills/`: every harness, and Overmind’s worker setup, mounts that whole tree. |
+| Agent MCP launches | `mcps/registry.json` | `loadMcps` resolves catalog pointers to [worker launch settings](mcps/README.md) for `spellbook_capabilities`. |
 | Routing | `routing.json`, `mcps/catalog.json`, `scripts/routing.mjs` | Domains, triggers, anti-triggers and harnesses for each skill and MCP server. `catalog --write` joins them with token counts and an `eval_status` derived from `evals/skill-ab-status.json`. |
 | Boat admission | `mise.toml`, `env/smoke` | Overmind refuses a checkout without both. Smoke checks the box, not the code, and exits 78 when a tool is missing. |
 | Identity | `IDENTITY.md` | What Spellbook is and is not, in twelve lines or fewer. |

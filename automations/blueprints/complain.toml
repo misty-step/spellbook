@@ -1,0 +1,12 @@
+trigger = "before-task-settle"
+action = """
+Ask once, even after failure: What about the system cost you the most unnecessary work?
+If a concrete incident exists, append the worst one to the existing private friction ledger.
+Nightly, group by project, step and failure signature. Rank by distinct runs and time lost;
+turn the leading repeat into a replay case. Replay after a fix and append the outcome."""
+fence = """
+No incident, no write. Deduplicate by run ID; never log transcripts, secrets or personal data.
+Do not fix it in the reporting run, open issues or block task completion. Surface sink failures separately."""
+proof = """
+One redacted record: timestamp, project, revision, run ID, step, expected vs observed,
+lost time if known and receipt link. Each replay links the source runs and before/after result."""
