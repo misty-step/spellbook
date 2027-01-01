@@ -9,7 +9,7 @@ import path from 'node:path';
 
 export const ROUTING_FILE = 'routing.json';
 export const ROUTING_SCHEMA = 'spellbook.routing/v1';
-export const MCPS_FILE = 'mcps/catalog.json';
+export const MCPS_FILE = 'mcps/registry.json';
 export const MCPS_SCHEMA = 'spellbook.mcps/v1';
 export const EVAL_LEDGER_FILE = 'evals/skill-ab-status.json';
 export const EVAL_STATUSES = Object.freeze(['proven', 'candidate', 'flagged_for_pruning']);
@@ -82,6 +82,11 @@ export function loadMcps(root) {
     if (!['mcp', 'http-api'].includes(entry.kind)) problems.push(`${label}: kind must be mcp or http-api`);
     const { connect, auth, token_overhead: overhead } = entry;
     if (connect?.transport === 'http' ? !/^https:\/\//.test(connect.url ?? '') : connect?.transport !== 'stdio') problems.push(`${label}: connect needs stdio, or http with an https url`);
+    if (connect?.transport === 'stdio') {
+      if (connect.command !== null && !filled(connect.command)) problems.push(`${label}: stdio needs a command or null`);
+      if (!Array.isArray(connect.args) || !connect.args.every(filled)) problems.push(`${label}: stdio needs a string argument list`);
+    }
+    if (auth?.scope !== undefined && (!filled(auth.scope) || !/^[a-z][a-z0-9-]*$/.test(auth.scope))) problems.push(`${label}: invalid credential scope name`);
     if (!AUTH_TYPES.includes(auth?.type) || !Array.isArray(auth.env) || !auth.env.every((key) => /^[A-Z][A-Z0-9_]*$/.test(key))) problems.push(`${label}: auth needs a type and the names of its environment variables`);
     if (!filled(overhead?.method) || ![overhead.tools, overhead.approx_tokens].every((n) => n === null || isCount(n))) problems.push(`${label}: token_overhead needs counts or null, and how they were measured`);
     if (entry.eval_status !== 'candidate' || entry.eval_evidence_ref !== null) problems.push(`${label}: no MCP evidence format exists yet, so eval_status must be candidate`);

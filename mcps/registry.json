@@ -1,0 +1,507 @@
+{
+  "schema": "spellbook.mcps/v1",
+  "entries": [
+    {
+      "name": "brave-search",
+      "kind": "mcp",
+      "description": "Web, news, image, video and local search with an independent index.",
+      "domains": [
+        "web-data"
+      ],
+      "triggers": [
+        "Primary search is down or returned thin results",
+        "Local, news or image results are needed"
+      ],
+      "anti_triggers": [
+        "A known URL only needs reading",
+        "The first search tool already answered"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@brave/brave-search-mcp-server@2.2.0",
+          "--transport",
+          "stdio"
+        ]
+      },
+      "auth": {
+        "type": "api-key",
+        "env": [
+          "BRAVE_API_KEY"
+        ]
+      },
+      "token_overhead": {
+        "tools": 9,
+        "approx_tokens": 9496,
+        "measured_at": "2026-12-30",
+        "method": "stdio tools/list with a placeholder key"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/brave/brave-search-mcp-server",
+      "notes": "The largest overhead per useful tool here. Prefer Exa and mount this as the fallback."
+    },
+    {
+      "name": "chief-memory",
+      "kind": "mcp",
+      "description": "Append-only long-term memory for one coordinating agent.",
+      "domains": [
+        "memory"
+      ],
+      "triggers": [
+        "A coordinator needs an earlier decision or conversation"
+      ],
+      "anti_triggers": [
+        "A disposable worker, which must not read or write the coordinator’s memory",
+        "The repository or its history already holds the answer"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": null,
+        "args": []
+      },
+      "auth": {
+        "type": "api-key",
+        "env": [
+          "OPENROUTER_API_KEY"
+        ],
+        "optional": true
+      },
+      "token_overhead": {
+        "tools": 10,
+        "approx_tokens": 2086,
+        "measured_at": "2026-12-30",
+        "method": "stdio tools/list against an empty store"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": null,
+      "notes": "Private and coordinator only. The coordinator supplies the launch command. The key is only for semantic compression."
+    },
+    {
+      "name": "chrome-devtools",
+      "kind": "mcp",
+      "description": "Performance traces, network, console, CSS and Lighthouse in a real Chrome.",
+      "domains": [
+        "browser",
+        "performance"
+      ],
+      "triggers": [
+        "Diagnose a slow load, a console error or a network waterfall"
+      ],
+      "anti_triggers": [
+        "Only clicking through a flow, where Playwright costs about half as much",
+        "Static page text, which a scraper returns cheaper"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@1.17.0",
+          "--headless"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": 38,
+        "approx_tokens": 8961,
+        "measured_at": "2026-12-30",
+        "method": "stdio tools/list"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "notes": "Boat boxes only. Don’t mount alongside Playwright unless both are needed."
+    },
+    {
+      "name": "colab-gpu",
+      "kind": "mcp",
+      "description": "Create Google Colab runtimes and run code on a GPU.",
+      "domains": [
+        "compute"
+      ],
+      "triggers": [
+        "Fine-tuning, GPU evals or GPU rendering"
+      ],
+      "anti_triggers": [
+        "The job fits on the current machine’s CPU",
+        "A long unattended run with nobody to release the runtime"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "http",
+        "url": "https://colaboratory.googleapis.com/mcp"
+      },
+      "auth": {
+        "type": "oauth",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": 10,
+        "approx_tokens": 3607,
+        "measured_at": "2026-12-30",
+        "method": "tools/list over HTTP without credentials"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://developers.google.com/colab/api/reference/mcp",
+      "notes": "Listing tools needs no sign-in; running them needs a Google account. Delete runtimes when finished. The google-colab-cli package is the shell alternative."
+    },
+    {
+      "name": "exa",
+      "kind": "mcp",
+      "description": "Semantic web search and page fetch.",
+      "domains": [
+        "web-data",
+        "research"
+      ],
+      "triggers": [
+        "Current facts, documentation or primary sources are needed",
+        "Find similar pages or companies"
+      ],
+      "anti_triggers": [
+        "The answer is in the repository",
+        "A whole site must be crawled"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "http",
+        "url": "https://mcp.exa.ai/mcp"
+      },
+      "auth": {
+        "type": "api-key",
+        "env": [
+          "EXA_API_KEY"
+        ],
+        "optional": true,
+        "scope": "exa"
+      },
+      "token_overhead": {
+        "tools": 2,
+        "approx_tokens": 645,
+        "measured_at": "2026-12-30",
+        "method": "tools/list over HTTP without credentials"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/exa-labs/exa-mcp-server",
+      "notes": "Cheapest search to mount. Default choice."
+    },
+    {
+      "name": "fal",
+      "kind": "mcp",
+      "description": "Find, price and run hosted image, video and audio models.",
+      "domains": [
+        "video",
+        "imagery",
+        "models"
+      ],
+      "triggers": [
+        "Generate or transform media with a model that OpenRouter doesn’t serve"
+      ],
+      "anti_triggers": [
+        "Text generation",
+        "No approved media budget",
+        "Interface graphics that code can draw"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "http",
+        "url": "https://mcp.fal.ai/mcp-relay"
+      },
+      "auth": {
+        "type": "oauth",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": null,
+        "approx_tokens": null,
+        "measured_at": null,
+        "method": "Not measured: the server requires browser sign-in. Its documentation lists 11 tools."
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://fal.ai/docs/model-apis/mcp",
+      "notes": "Every run spends money. Check get_pricing first and set a cap."
+    },
+    {
+      "name": "firecrawl",
+      "kind": "mcp",
+      "description": "Turn known URLs into Markdown or structured data.",
+      "domains": [
+        "web-data"
+      ],
+      "triggers": [
+        "Extract clean content or fields from a specific page or file"
+      ],
+      "anti_triggers": [
+        "Open-ended search",
+        "A page that needs clicking through as a user"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "http",
+        "url": "https://mcp.firecrawl.dev/v2/mcp"
+      },
+      "auth": {
+        "type": "api-key",
+        "env": [
+          "FIRECRAWL_API_KEY"
+        ],
+        "optional": true
+      },
+      "token_overhead": {
+        "tools": 3,
+        "approx_tokens": 5200,
+        "measured_at": "2026-12-30",
+        "method": "tools/list over HTTP without credentials"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "notes": "Without a key the hosted server exposes 3 tools with usage limits. The stdio package lists 41 tools, about 25,196 tokens, so mount it only for crawls or monitors."
+    },
+    {
+      "name": "manaburn",
+      "kind": "mcp",
+      "description": "Look up Manaburn design tokens and interface primitives.",
+      "domains": [
+        "design"
+      ],
+      "triggers": [
+        "Build an interface with the Manaburn foundation"
+      ],
+      "anti_triggers": [
+        "Searching for visual references",
+        "No interface work"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": "bin/manaburn-mcp",
+        "args": []
+      },
+      "auth": {
+        "type": "none",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": null,
+        "approx_tokens": null,
+        "measured_at": null,
+        "method": "Not measured yet."
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/misty-step/manaburn",
+      "notes": "Use the project implementation, not a copied token set."
+    },
+    {
+      "name": "marmalade",
+      "kind": "mcp",
+      "description": "Browse and sample a curated visual reference library.",
+      "domains": [
+        "design",
+        "imagery"
+      ],
+      "triggers": [
+        "The visual direction is open and needs varied references"
+      ],
+      "anti_triggers": [
+        "The product already has a settled identity",
+        "No visual work"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": "bin/marmalade-mcp",
+        "args": []
+      },
+      "auth": {
+        "type": "none",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": 5,
+        "approx_tokens": 1433,
+        "measured_at": "2026-12-30",
+        "method": "stdio tools/list"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/misty-step/marmalade",
+      "notes": "Private library. Keep its images out of external prompts and published work."
+    },
+    {
+      "name": "openrouter-decisions",
+      "kind": "http-api",
+      "description": "Yes or no probabilities from small decision models, for routing and screening.",
+      "domains": [
+        "models",
+        "evaluation"
+      ],
+      "triggers": [
+        "Classify, screen or route many items with a calibrated probability"
+      ],
+      "anti_triggers": [
+        "The answer needs an explanation",
+        "Exact rules already decide it",
+        "No labeled cases to set a threshold"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "http",
+        "url": "https://openrouter.ai/api/alpha/decisions"
+      },
+      "auth": {
+        "type": "api-key",
+        "env": [
+          "OPENROUTER_API_KEY"
+        ]
+      },
+      "token_overhead": {
+        "tools": 0,
+        "approx_tokens": 0,
+        "measured_at": null,
+        "method": "Not an MCP server. Nothing is mounted until code calls it."
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "skills/sci-fi-capabilities/references/api.md",
+      "notes": "Also available from the shell as gemini-decision-2."
+    },
+    {
+      "name": "overmind",
+      "kind": "mcp",
+      "description": "Dispatch, steer and inspect agent runs and publish evidence.",
+      "domains": [
+        "coordination"
+      ],
+      "triggers": [
+        "A coordinator dispatches work or checks runs"
+      ],
+      "anti_triggers": [
+        "Ordinary coding workers, unless the task requires it"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": "overmind-mcp",
+        "args": []
+      },
+      "auth": {
+        "type": "trusted-network",
+        "env": [
+          "OVERMIND_V1_URL"
+        ]
+      },
+      "token_overhead": {
+        "tools": 21,
+        "approx_tokens": 2930,
+        "measured_at": "2026-12-30",
+        "method": "stdio tools/list from a source build"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/misty-step/overmind",
+      "notes": "Coordinator only. Never copy its configuration into a worker."
+    },
+    {
+      "name": "playwright",
+      "kind": "mcp",
+      "description": "Drive a real browser through accessibility snapshots.",
+      "domains": [
+        "browser",
+        "verification"
+      ],
+      "triggers": [
+        "Walk a flow, fill a form or capture proof in a live page"
+      ],
+      "anti_triggers": [
+        "Static page text, which a scraper returns cheaper",
+        "Performance traces"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "connect": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@0.0.88",
+          "--headless"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "env": []
+      },
+      "token_overhead": {
+        "tools": 25,
+        "approx_tokens": 4791,
+        "measured_at": "2026-12-30",
+        "method": "stdio tools/list"
+      },
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "notes": "Boat boxes only."
+    }
+  ]
+}

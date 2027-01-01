@@ -399,14 +399,14 @@ test('CLI list, search, and registry commands cleanly surface core and project s
   assert.equal(textSearch.code, 0, textSearch.stderr);
   assert.match(textSearch.stdout, /parlor \[project\/remote\]/);
 
-  // Real repository combined listing check (11 core + 10 library + 7 project = 28 unique skills)
+  // Real repository combined listing check (12 core + 10 library + 7 project = 29 unique skills)
   const repoCatalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   const repoList = listUnifiedSkills(REPO, repoCatalog, { workspaceDirs: [makeTempDir('no-siblings-')] });
-  assert.equal(repoList.counts.core, 11);
+  assert.equal(repoList.counts.core, 12);
   assert.equal(repoList.counts.library, 10);
   assert.equal(repoList.counts.project, 7);
-  assert.equal(repoList.counts.total, 28);
-  assert.equal(new Set(repoList.skills.map((s) => s.name)).size, 28);
+  assert.equal(repoList.counts.total, 29);
+  assert.equal(new Set(repoList.skills.map((s) => s.name)).size, 29);
 
   const repoSearch = searchUnifiedSkills(REPO, repoCatalog, 'parlor', { workspaceDirs: [makeTempDir('no-siblings-2-')] });
   assert.equal(repoSearch.results[0].name, 'parlor');

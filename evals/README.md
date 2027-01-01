@@ -80,7 +80,7 @@ node scripts/skill-ab-eval.mjs --base evals/no-skill.md --candidate library/ui-m
 node scripts/compose.mjs catalog --write
 ```
 
-MCP servers have no evidence format yet, so every entry in `mcps/catalog.json` stays a candidate.
+MCP servers have no evidence format yet, so every entry in `mcps/registry.json` stays a candidate.
 
 ## Run it
 

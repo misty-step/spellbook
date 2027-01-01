@@ -1,4 +1,6 @@
 [
+  ["visual-communicator", "Turn this dense report into a visual executive brief with a recommendation and diagram."],
+  ["design", "Polish the interface layout, spacing and tap targets.", "visual-communicator"],
   ["sci-fi-capabilities", "What studio capabilities do we have for cheap models, GPUs and media generation?"],
   ["sci-fi-capabilities", "Which Manaburn primitives and Blood proofs can I reuse?"],
   ["sci-fi-capabilities", "Help with notebook setup on a headless Colab GPU."],

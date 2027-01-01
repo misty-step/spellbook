@@ -183,7 +183,8 @@
       "anti_triggers": [
         "Polishing a product interface",
         "A marketing film",
-        "The answer is one fact or a short list"
+        "The answer is one fact or a short list",
+        "An executive decision brief with a first-screen verdict"
       ],
       "harnesses": [
         "claude",
@@ -420,6 +421,25 @@
         "Interface animation",
         "A still image",
         "Recording a walkthrough as test evidence"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "visual-communicator": {
+      "domains": [
+        "visual-communication",
+        "writing"
+      ],
+      "triggers": [
+        "Turn evidence into an executive brief with a visual verdict",
+        "A decision page is too dense to understand at a glance"
+      ],
+      "anti_triggers": [
+        "Open-ended exploration without a decision",
+        "A product UI polish pass"
       ],
       "harnesses": [
         "claude",

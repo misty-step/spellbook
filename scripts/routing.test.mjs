@@ -92,9 +92,11 @@ test('routing rejects missing, stray, unknown-domain and self-awarded entries', 
 test('the MCP registry validates and cannot claim proof, plain-http endpoints or literal keys', () => {
   const root = sandbox();
   assert.ok(loadMcps(root).entries.length >= 10);
-  const original = readJson(root, 'mcps/catalog.json');
+  const original = readJson(root, 'mcps/registry.json');
   const breaks = [
     [(e) => { e.eval_status = 'proven'; }, /eval_status must be candidate/],
+    [(e) => { e.connect.args = "not an array"; }, /string argument list/],
+    [(e) => { e.auth.scope = "exa=value"; }, /credential scope name/],
     [(e) => { e.connect = { transport: 'http', url: 'http://example.com/mcp' }; }, /https url/],
     [(e) => { e.auth = { type: 'api-key', env: ['sk-not-a-variable-name'] }; }, /names of its environment variables/],
     [(e) => { e.token_overhead.approx_tokens = 'small'; }, /counts or null/],
@@ -102,7 +104,7 @@ test('the MCP registry validates and cannot claim proof, plain-http endpoints or
   for (const [change, message] of breaks) {
     const registry = structuredClone(original);
     change(registry.entries[0]);
-    writeFileSync(path.join(root, 'mcps/catalog.json'), JSON.stringify(registry));
+    writeFileSync(path.join(root, 'mcps/registry.json'), JSON.stringify(registry));
     assert.throws(() => loadMcps(root), message);
   }
 });

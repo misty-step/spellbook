@@ -32,6 +32,12 @@ Open the product and its design sources. Preserve its identity. Where the look i
 
 Import the real [Manaburn foundation](references/manaburn.md) (`instrument` register where it fits; reserve `editorial-ink` for explicitly requested literary work). Reject generic broadsheets with mastheads and ruled columns. If a logo swap works, score Generic SaaS low on originality and rebuild around a distinctive interaction.
 
+## Subtract before adding
+
+- Replace positioning effects and resize listeners with CSS layout or container queries. Use Popover for light dismissal and modal `<dialog>` for blocking decisions: the browser owns the top layer and modal focus, not a second state machine.
+- Prefer native View Transitions for discrete scene changes, with an instant fallback. For gestures, use [interruptible motion](references/motion.md): a snapshot cannot follow a finger.
+- Run the project’s pinned Oxlint with `--deny-warnings` on changed frontend files where configured. Fix violations at source; no blanket disables, dummy handlers or dead fallback branches. Encode repeated design-system mistakes in rules so the next change gets the same feedback.
+
 ## Mechanical enforcement vs. judgment
 
 Do not carry prose checklists in prompts when deterministic tooling enforces the mechanics:

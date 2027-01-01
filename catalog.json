@@ -66,8 +66,8 @@
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile layout, typography hierarchy, spacing, tap targets, motion, tab order, keyboard navigation and first-load layout. Not for: comparing navigation concepts, comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "f2128e40a4f622e6956e6f03af8ed192390e82d9c38d2ab7ac4a9e21807aa0d2",
-      "bytes": 4329,
+      "sha256": "98cffbdc4481d3e393c416dabfb9b17bf899aa45c98cf6a566e44c8c141b1b4e",
+      "bytes": 5068,
       "category": "design",
       "bucket": "positive-craft",
       "tier": "on-demand-specialist",
@@ -83,7 +83,7 @@
         "The visual direction is still open and needs competing options",
         "No interface is involved"
       ],
-      "approx_tokens": 961,
+      "approx_tokens": 1145,
       "harnesses": [
         "claude",
         "codex",
@@ -337,6 +337,37 @@
       "eval_status": "candidate",
       "eval_evidence_ref": null,
       "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "visual-communicator",
+      "description": "Build or critique a visual executive brief. Turn dense evidence into a recommendation, a first-screen diagram and optional drill-downs. Not for: general interface polish or open-ended data exploration.",
+      "path": "skills/visual-communicator/SKILL.md",
+      "sha256": "8200bec8a27920cd11e87d138f46e95ee857b0c4b632d635e8c629a2fe8e8dd7",
+      "bytes": 2167,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "visual-communication",
+        "writing"
+      ],
+      "triggers": [
+        "Turn evidence into an executive brief with a visual verdict",
+        "A decision page is too dense to understand at a glance"
+      ],
+      "anti_triggers": [
+        "Open-ended exploration without a decision",
+        "A product UI polish pass"
+      ],
+      "approx_tokens": 446,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
     }
   ],
   "library": [
@@ -393,7 +424,8 @@
       "anti_triggers": [
         "Polishing a product interface",
         "A marketing film",
-        "The answer is one fact or a short list"
+        "The answer is one fact or a short list",
+        "An executive decision brief with a first-screen verdict"
       ],
       "approx_tokens": 455,
       "harnesses": [
