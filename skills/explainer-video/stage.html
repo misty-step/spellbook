@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" class="mb" data-register="instrument" data-manaburn-register="hardware-instrument">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop the quota loop · Overmind</title>
+<style>
+/*fonts*/
+:root {
+  color-scheme: light dark;
+  --mb-surface: light-dark(#f7f9fb,#0e131b);
+  --mb-ink: light-dark(#05080c,#f4f8ff);
+  --mb-muted: light-dark(#3a4452,#a9b6c8);
+  --mb-accent: light-dark(#0047d6,#4d9bff);
+  --mb-hairline: 1px solid light-dark(#b0b4b9,#3a3d41);
+}
+body { margin:auto; width:min(1200px,91vw); background:var(--mb-surface); color:var(--mb-ink); font:16px/1.5 Plex }
+header,nav,button,summary { display:flex; align-items:center; gap:12px }
+header { padding:6vh 0 24px; border-bottom:var(--mb-hairline); margin-bottom:40px; color:var(--mb-muted) }
+strong { font-size:21px; letter-spacing:-.04em; color:var(--mb-ink) }
+header:after { content:""; margin-left:auto; width:8%; height:24px; transform:skew(-18deg); background:repeating-conic-gradient(var(--mb-ink) 0 25%,transparent 0 50%) 0 0/16px 16px }
+section { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(320px,1fr); gap:3.5vw }
+.screen { position:relative }
+video { display:block; width:100%; aspect-ratio:16/9; border-radius:3px; background:black }
+button,summary { min-height:44px; cursor:pointer; font:500 16px Plex; color:inherit }
+button { padding:0 16px; background:none; border:var(--mb-hairline); border-radius:2px; transition:transform .15s }
+button:active { transform:scale(.98) }
+button:hover { border-color:currentColor }
+:focus-visible { outline:3px solid var(--mb-accent); outline-offset:3px }
+#start { position:absolute; inset:auto auto 4% 3%; padding:0; border:none; color:white; font:16px Mono }
+#start[hidden] { display:none }
+#start b { background:#f4f8ff; color:black; width:clamp(44px,5vw,68px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center }
+#start:hover b, button[aria-pressed=true] { background:#dcff00; color:black }
+nav { margin-top:16px }
+nav button { border-radius:32px; font-size:15px }
+[aria-current=true],aside button:first-of-type { background:var(--mb-accent); color:light-dark(white,#05080c); border-color:transparent }
+time,small { font:14px Mono; color:var(--mb-muted) }
+time,output { margin-left:auto }
+h1 { margin:12px 0; font:600 clamp(32px,3vw,42px)/1.07 Plex; letter-spacing:-.05em }
+p { color:var(--mb-muted); margin:0 }
+aside p { font-size:18px }
+.choices { margin-top:24px; padding-top:20px; border-top:var(--mb-hairline); display:grid; gap:10px }
+.choices small { display:flex }
+.choices button { min-height:48px; justify-content:space-between }
+.choices button:after { content:"→" }
+.choices button[aria-pressed=true]:after { content:"✓" }
+details { margin-top:32px; border-block:var(--mb-hairline) }
+summary { min-height:64px; list-style:none; justify-content:space-between }
+summary:after { content:"+" }
+details[open] summary:after { content:"−" }
+article { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding-bottom:24px }
+@media(max-width:940px) {
+  header { padding:24px 0 16px; margin-bottom:24px; font-size:14px; gap:8px }
+  strong { font-size:18px }
+  #start { align-items:flex-end; padding-bottom:1px }
+  section,article { grid-template-columns:1fr; gap:20px }
+  nav { gap:6px; margin-top:12px }
+  button,nav button { flex:auto; justify-content:center; padding:0 6px; font-size:14px }
+  aside p { font-size:16px }
+  .choices { grid-template-columns:1fr 1fr; margin-top:16px; padding-top:16px }
+  .choices small { grid-column:1/-1 }
+  .choices button { justify-content:center }
+  .choices button:after,time { display:none }
+}
+</style>
+<header><strong>/// Overmind</strong> / Architecture proposal</header>
+<main>
+<section>
+<div>
+  <div class="screen">
+    <video controls playsinline preload="metadata" aria-label="Why a Cast win triggers another build" poster="data:image/png;base64,POSTER" src="data:video/mp4;base64,FILM"></video>
+    <button id="start" aria-label="Play DURATION-second explainer"><b>▶</b> 0:DURATION</button>
+  </div>
+  <nav aria-label="Jump to chapter">
+    <button aria-current="true">1. Problem</button><button>2. Fix</button><button>3. Payoff</button>
+    <time>0:00 / 0:DURATION</time>
+  </nav>
+</div>
+<aside>
+  <small>DIFF SMELL</small>
+  <h1>Stop the quota loop</h1>
+  <p>Make Automation recognize Cast wins before retiring the old engine. Otherwise retries keep draining quota.</p>
+  <div class="choices">
+    <small>DECISION <output aria-live="polite"></output></small>
+    <button data-stage-decide>Combine both</button>
+    <button data-stage-decide>Take Builder A</button>
+    <button data-stage-decide>Take Builder B</button>
+    <button data-stage-decide>Change nothing</button>
+  </div>
+</aside>
+</section>
+<details>
+  <summary>Technical details</summary>
+  <article>
+    <p><b>Why builds repeat</b><br>Only the old engine returns proof Automation understands. A Cast win leaves the feature open, scheduling another race.</p>
+    <p><b>1. Verify the handoff · A</b><br>Connect Cast to the same check. A verified win must close only its matching feature without a retry. A failed race must leave it open.</p>
+    <p><b>2. Remove the fallback · B</b><br>Deleting the old engine first loses the only working proof path. Remove it once the check passes, then rerun the check.</p>
+  </article>
+</details>
+</main>
+<script>
+const video = document.querySelector('video'), start = document.querySelector('#start');
+const chapters = document.querySelectorAll('nav button'), cuts = CUTS;
+video.controls = false;
+function reveal() { start.hidden = true; video.controls = true }
+video.onplay = reveal;
+function play(t) {
+  reveal();
+  video.currentTime = t;
+  video.play().catch(() => { start.hidden = false });
+}
+start.onclick = () => play(0);
+chapters.forEach((button,i) => button.onclick = () => play(cuts[i]));
+video.ontimeupdate = () => {
+  const t = video.currentTime;
+  const active = cuts.findLastIndex(cut => cut <= t);
+  chapters.forEach((button,i) => button.setAttribute('aria-current',i === active));
+  document.querySelector('time').textContent = '0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:DURATION';
+};
+const choices = document.querySelectorAll('[data-stage-decide]');
+choices.forEach(button => {
+  button.dataset.stageDecide = button.textContent;
+  button.onclick = () => {
+    choices.forEach(other => other.setAttribute('aria-pressed',other === button));
+    document.querySelector('output').textContent = 'Selected';
+    if (parent !== window) parent.postMessage({type:'stage-decide',decision:button.dataset.stageDecide}, '*');
+  };
+});
+</script>
+</html>

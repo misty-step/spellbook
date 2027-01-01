@@ -215,6 +215,71 @@
       "eval_reason": "No blinded run yet."
     },
     {
+      "name": "explainer-video",
+      "description": "Make a short code-generated explainer video for Stage. Animate a state diagram and kinetic type into a chaptered MP4 with Playwright and FFmpeg. Not for: launch ads, live walkthrough recordings or still briefs.",
+      "path": "skills/explainer-video/SKILL.md",
+      "sha256": "cde0c128a2ef480ac3f32c0ff317b3596aef0ff57e03d32e94ca8491fd866c8e",
+      "bytes": 4257,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "video",
+        "visual-communication"
+      ],
+      "triggers": [
+        "Explain a decision in a short deterministic video",
+        "Animate a chaptered state diagram for Stage"
+      ],
+      "anti_triggers": [
+        "Launch ads or generated footage",
+        "Live walkthrough evidence",
+        "Static briefs"
+      ],
+      "approx_tokens": 960,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "factory-self-improve",
+      "description": "Build self-improving factory loops: a pre-exit complain hook for agent friction, trace-to-eval mining of failing or split runs, and harness-rot ablation audits of stale AGENTS.md rules. Not for: standalone benchmarks, individual code reviews or writing a feature.",
+      "path": "skills/factory-self-improve/SKILL.md",
+      "sha256": "48fbc9f339d2395a291c9d2d819fb1d8d3225f981ca3162deff14be53b6a265a",
+      "bytes": 1552,
+      "category": "reflection",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "evaluation",
+        "skills",
+        "engineering"
+      ],
+      "triggers": [
+        "Capture agent friction at session exit",
+        "Mine split runs for regression evals",
+        "Audit stale harness rules after a model upgrade"
+      ],
+      "anti_triggers": [
+        "One pull request",
+        "Standalone benchmark design"
+      ],
+      "approx_tokens": 281,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, spending cap and cost ledger. Not for: extracting visual references or making films.",
       "path": "skills/nano-banana-3/SKILL.md",
@@ -329,6 +394,37 @@
         "Architecture comparisons"
       ],
       "approx_tokens": 639,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "statechart-formal",
+      "description": "Shift formal verification left: model concurrent merge queues, Cast retries, leases, quota pools and turn/steer coordination with statecharts, TLA+ and invariant checks before implementation. Not for: pure functions, UI mockups or load testing.",
+      "path": "skills/statechart-formal/SKILL.md",
+      "sha256": "1ebbb3fc5cbbda12f3442d39127cfaf83c307bb55728eaf2f99a4a0b6bc9b5f0",
+      "bytes": 4482,
+      "category": "verification",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "Design a stateful protocol before shipping",
+        "Check invariants across retries, stale leases and concurrent workers"
+      ],
+      "anti_triggers": [
+        "Pure functions",
+        "Load testing"
+      ],
+      "approx_tokens": 986,
       "harnesses": [
         "claude",
         "codex",
@@ -556,7 +652,8 @@
       "anti_triggers": [
         "A pure function",
         "A form with one path",
-        "Load testing"
+        "Load testing",
+        "Pre-implementation protocol design with a formal statechart"
       ],
       "approx_tokens": 482,
       "harnesses": [
@@ -676,14 +773,15 @@
         "video"
       ],
       "triggers": [
-        "Make a launch film, explainer or ad",
+        "Make a launch film or ad",
         "Generate or edit a clip with a video model",
         "Turn a script into a storyboard and cut"
       ],
       "anti_triggers": [
         "Interface animation",
         "A still image",
-        "Recording a walkthrough as test evidence"
+        "Recording a walkthrough as test evidence",
+        "Code-generated decision explainers"
       ],
       "approx_tokens": 485,
       "harnesses": [

@@ -16,6 +16,9 @@ pstack is no longer vendored ([ADR 0026](docs/decisions/0026-one-page-method.md)
 | Information hiding (*On the Criteria To Be Used in Decomposing Systems into Modules*, 1972) | David Parnas |
 | Deep modules (*A Philosophy of Software Design*) | John Ousterhout |
 | Evidence before confidence (`pstack`) | Lauren Tan |
+| [Statechart-first verification](skills/statechart-formal/SKILL.md) | [Lauren Tan (@poteto), pstack](https://x.com/poteto/status/2115880102601101414) |
+| [Factory loops](skills/factory-self-improve/SKILL.md) | Kent C. Dodds (complaints), [Ben Holmes, Warp](https://x.com/BHolmesDev/status/2133925534094491979) (trace replay), [@PatrickToulme](https://x.com/PatrickToulme/status/2137622937284833301) (harness rot) |
+| [Code-generated explainers](skills/explainer-video/SKILL.md) | Misty Step, Manaburn instrument register and the blind selection of Video 3 (jade-comet). Original animation; reference media omitted. |
 | Spend inference once | Kent C. Dodds |
 | Fast-loop shipping | Zach Lloyd |
 | Good taste in data structures and control flow | Linus Torvalds and John Carmack |

@@ -171,6 +171,26 @@
         "antigravity"
       ]
     },
+    "explainer-video": {
+      "domains": [
+        "video",
+        "visual-communication"
+      ],
+      "triggers": [
+        "Explain a decision in a short deterministic video",
+        "Animate a chaptered state diagram for Stage"
+      ],
+      "anti_triggers": [
+        "Launch ads or generated footage",
+        "Live walkthrough evidence",
+        "Static briefs"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
     "explorable-visuals": {
       "domains": [
         "visual-communication"
@@ -203,6 +223,27 @@
       "anti_triggers": [
         "Reviewing one pull request",
         "Writing one feature in a healthy codebase"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "factory-self-improve": {
+      "domains": [
+        "evaluation",
+        "skills",
+        "engineering"
+      ],
+      "triggers": [
+        "Capture agent friction at session exit",
+        "Mine split runs for regression evals",
+        "Audit stale harness rules after a model upgrade"
+      ],
+      "anti_triggers": [
+        "One pull request",
+        "Standalone benchmark design"
       ],
       "harnesses": [
         "claude",
@@ -340,6 +381,26 @@
       "anti_triggers": [
         "A pure function",
         "A form with one path",
+        "Load testing",
+        "Pre-implementation protocol design with a formal statechart"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "statechart-formal": {
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "Design a stateful protocol before shipping",
+        "Check invariants across retries, stale leases and concurrent workers"
+      ],
+      "anti_triggers": [
+        "Pure functions",
         "Load testing"
       ],
       "harnesses": [
@@ -412,14 +473,15 @@
         "video"
       ],
       "triggers": [
-        "Make a launch film, explainer or ad",
+        "Make a launch film or ad",
         "Generate or edit a clip with a video model",
         "Turn a script into a storyboard and cut"
       ],
       "anti_triggers": [
         "Interface animation",
         "A still image",
-        "Recording a walkthrough as test evidence"
+        "Recording a walkthrough as test evidence",
+        "Code-generated decision explainers"
       ],
       "harnesses": [
         "claude",

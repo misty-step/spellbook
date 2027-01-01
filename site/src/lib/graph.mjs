@@ -32,6 +32,10 @@ const SKILL_ORDER = [
   'design-exploration',
   'nano-banana-3',
   'eval-engineering',
+  'visual-communicator',
+  'explainer-video',
+  'statechart-formal',
+  'factory-self-improve',
 ];
 
 export const TOOL_SCRIPTS = [];
@@ -46,6 +50,8 @@ export const publicTools = [
   'skills/design/scripts/audit.mjs',
   'skills/design-exploration/scripts/studio.mjs',
   'skills/design/scripts/references.mjs',
+  'skills/explainer-video/render-template.mjs',
+  'skills/explainer-video/stage.html',
   'bin/audio-mix', 'bin/voice-distill', 'bin/openrouter-tts', 'bin/nano-banana-3', 'bin/gemini-decision-2', 'bin/gemini-decision-1', 'bin/spellbook-mcp',
 ];
 export const downloadPath = (file) => file.endsWith('.html') ? file + '.txt' : file;

@@ -1,0 +1,11 @@
+# Trace-to-Eval · weekly blueprint
+
+Warp-style replay: Preserve the task, not the winning implementation.
+
+1. **Sample.** Freeze a date range and seed. Stratify by project and outcome: failed, split (same prompt and revision, different worker outcomes), matched clean wins. Sample a few from each, log population and sampled counts. Separate infrastructure failures. Do not call this enriched sample the fleet failure rate. Split by task family before tuning so sibling traces cannot leak into holdout.
+2. **Replay.** In an isolated checkout pin pre-fix SHA, sanitized initial prompt, fixture, toolchain, model/config and budget. Keep the winning diff, private traces and hidden grading checks out of the worker context. Reduce to the shortest input that still separates failure from success. Reject flaky replays.
+3. **Grade in order.** System-1: cheap deterministic build, invariant or artifact checks; a hard failure cannot be overruled. For residual judgment shuffle finished artifacts, hide worker and arm, and score one anchored criterion (0 absent/wrong, 1 incomplete, 2 complete with cited evidence). Require a human tie-break on disagreement or uncertain evidence. Calibrate offline against held-out human calls using [eval-engineering](../../eval-engineering/SKILL.md); never make a live judge a CI dependency.
+4. **Prove sensitivity.** Run the original failure, known fix, alternate correct fix and a plausible near miss. A missed injected bug or rejected valid fix invalidates the scorer. Freeze thresholds and count every attempt including timeouts. Keep one minimal regression, not the whole transcript.
+5. **Draft one change.** Record trace IDs, failing assertion, root cause, exact file and proposed delta. For example: two renderers pass the codec probe, only one scrubs. Seek chapter 2 and assert playback starts at 10s; a highlighted button alone fails. If the harness omitted playback, add that observation to its config, not a page of prompt advice. Replay baseline vs candidate on untouched tasks. Report paired outcomes, cost, latency and misses; reject regressions, roll back on recurrence.
+
+For a skill-only comparison, export one JSONL row per task with `id`, `prompt` and `rubric` for the [blinded gate](../../create-skill/SKILL.md). Keep revision and fixture in the replay manifest; a text-only judge cannot verify an executable outcome.

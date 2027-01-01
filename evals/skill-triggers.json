@@ -1,4 +1,10 @@
 [
+  ["explainer-video", "Make a chaptered explainer video with kinetic type and FFmpeg for Stage."],
+  [null, "Edit two launch ads for radio.", "explainer-video"],
+  ["factory-self-improve", "Mine split runs for trace-to-eval tasks and audit harness rot."],
+  [null, "I am writing a feature.", "factory-self-improve"],
+  ["statechart-formal", "Model concurrent leases and retries with TLA+ and statecharts."],
+  [null, "Run load testing on the API.", "statechart-formal"],
   ["sci-fi-capabilities", "What studio capabilities do we have for cheap models, GPUs and media generation?"],
   ["sci-fi-capabilities", "Which Manaburn primitives and Blood proofs can I reuse?"],
   ["sci-fi-capabilities", "Help with notebook setup on a headless Colab GPU."],

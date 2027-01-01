@@ -21,7 +21,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — 12 tiered skills indexed in the [catalog](catalog.json): the **3-Tier Elemental Skills Stack** (6 ultra-terse durable judgment skills across `decide`, `ship`, and `evolve`) plus 6 **on-demand specialist packs** (`tier: on-demand-specialist`, never loaded always-on). Each skill uses three levels of progressive disclosure: a sharp YAML `description`, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when needed.
+- [`skills/`](skills/) — 15 tiered skills indexed in the [catalog](catalog.json): the **3-Tier Elemental Skills Stack** (6 ultra-terse durable judgment skills across `decide`, `ship`, and `evolve`) plus 9 **on-demand specialist packs** (`tier: on-demand-specialist`, never loaded always-on). Each skill uses three levels of progressive disclosure: a sharp YAML `description`, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when needed.
 
   [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `sci-fi-capabilities` and `eval-engineering` available even when rarely used (`usage_pruning: never`).
 
@@ -39,6 +39,9 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-
   | `on-demand-specialist` | [`design-exploration`](skills/design-exploration/SKILL.md) | Six independent Boat builds seeded via Marmalade MCP in one live gallery |
   | `on-demand-specialist` | [`nano-banana-3`](skills/nano-banana-3/SKILL.md) | Earned bespoke images with spend caps |
   | `on-demand-specialist` | [`eval-engineering`](skills/eval-engineering/SKILL.md) | Offline benchmarks, judge calibration, paired experiments |
+  | `on-demand-specialist` | [`explainer-video`](skills/explainer-video/SKILL.md) | Jade-comet decision films, deterministic renderer and chaptered Stage player |
+  | `on-demand-specialist` | [`statechart-formal`](skills/statechart-formal/SKILL.md) | Statecharts and bounded TLA+ checks before implementing concurrent workflows |
+  | `on-demand-specialist` | [`factory-self-improve`](skills/factory-self-improve/SKILL.md) | Pre-exit complaints, trace-to-eval mining and harness ablation |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
 - **Blinded A/B Skill Gate** — [`scripts/skill-ab-eval.mjs`](scripts/skill-ab-eval.mjs) runs paired blinded trials (`--base`, `--candidate`, `--tasks`) with randomized A/B labels, a blind outcome judge, and token-budget delta enforcement (`PASS` only on outcome lift or strictly fewer tokens via ablation cut; `REJECT (zero-lift)` otherwise).
