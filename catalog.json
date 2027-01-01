@@ -215,6 +215,72 @@
       "eval_reason": "No blinded run yet."
     },
     {
+      "name": "explainer-video",
+      "description": "Make a short code-generated explainer video for an architecture proposal. Render kinetic typography and state diagrams to MP4 with a chaptered Stage player. Not for: launch ads, live walkthrough evidence or interface animation.",
+      "path": "skills/explainer-video/SKILL.md",
+      "sha256": "5a411468e2abb59bed4d46a6f83028b3eff0ecda91795833e1177e5c780b06c2",
+      "bytes": 4797,
+      "category": "communication",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "video",
+        "visual-communication"
+      ],
+      "triggers": [
+        "Make a short explainer video for a decision or proposal",
+        "Render a jade-comet MP4 with kinetic captions and a chaptered Stage player"
+      ],
+      "anti_triggers": [
+        "Launch ads or generative clips",
+        "Live walkthrough evidence",
+        "Static visual briefs"
+      ],
+      "approx_tokens": 1097,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "factory-self-improve",
+      "description": "Close factory feedback loops: capture agent complaints at pre-exit, distill split or failed traces into regression evals, and audit harness rot by ablation. Not for: fixing one feature, pull request review or general benchmark design.",
+      "path": "skills/factory-self-improve/SKILL.md",
+      "sha256": "b26444a0d755aed894538973b61163943c761ae37c227956066e9a25d779814c",
+      "bytes": 3918,
+      "category": "method",
+      "bucket": "procedural-nag",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "evaluation",
+        "skills",
+        "engineering"
+      ],
+      "triggers": [
+        "Capture pre-exit coding agent complaints in Fodder",
+        "Distill split or failed traces into regression evals and targeted factory fixes",
+        "Audit harness rot by removing rules or skills in paired replays"
+      ],
+      "anti_triggers": [
+        "One feature or pull request",
+        "General benchmark design",
+        "Authoring a single skill"
+      ],
+      "approx_tokens": 879,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
       "name": "nano-banana-3",
       "description": "Generate or edit original imagery with the nano-banana-3 CLI, spending cap and cost ledger. Not for: extracting visual references or making films.",
       "path": "skills/nano-banana-3/SKILL.md",
@@ -329,6 +395,38 @@
         "Architecture comparisons"
       ],
       "approx_tokens": 639,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
+      "name": "statechart-formal",
+      "description": "Check concurrent protocols before implementation with a statechart, TLA+ and bounded invariant checks. Find retry races in merge queues, leases, quota pools or turn coordination. Not for: pure functions, static UI or load testing.",
+      "path": "skills/statechart-formal/SKILL.md",
+      "sha256": "92de372d17701513eb938d120cf1a83c40b543942e3e151de7198befaeeb293e",
+      "bytes": 3977,
+      "category": "verification",
+      "bucket": "positive-craft",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "Check a concurrent design with statecharts and TLA+ before implementation",
+        "Prove a bounded invariant across retries, stale leases or duplicate delivery"
+      ],
+      "anti_triggers": [
+        "Pure functions or static UI",
+        "Load tests",
+        "A general introduction to state machines"
+      ],
+      "approx_tokens": 893,
       "harnesses": [
         "claude",
         "codex",
@@ -551,12 +649,13 @@
       "triggers": [
         "A workflow has retries, timeouts, concurrency or resumable steps",
         "A bug depends on the order of events",
-        "Asked for a statechart, TLA+ or model checking"
+        "Choose between property tests and a model checker"
       ],
       "anti_triggers": [
         "A pure function",
         "A form with one path",
-        "Load testing"
+        "Load testing",
+        "Pre-implementation statechart and TLA+ checks"
       ],
       "approx_tokens": 482,
       "harnesses": [
@@ -665,10 +764,10 @@
     },
     {
       "name": "video-production",
-      "description": "Produce a product film, explainer video or AI-generated clip, from idea and storyboard to final cut. Not for: interface animation, still imagery, or live product walkthrough evidence.",
+      "description": "Produce a product film, launch ad or AI-generated clip, from idea and storyboard to final cut. Not for: decision explainers, interface animation, still imagery or live product walkthrough evidence.",
       "path": "library/video-production/SKILL.md",
-      "sha256": "8f415dddd4f1bca2fb0234a034e09c1fa21cb680f289dbe096fff441c0d16858",
-      "bytes": 2313,
+      "sha256": "21a8a5f1e7df54d567927a8822ef61fa45644479181b100b7fedc8df9988e674",
+      "bytes": 2327,
       "category": "design",
       "bucket": "positive-craft",
       "tier": "on-demand-specialist",
@@ -676,14 +775,15 @@
         "video"
       ],
       "triggers": [
-        "Make a launch film, explainer or ad",
+        "Make a launch film or ad",
         "Generate or edit a clip with a video model",
         "Turn a script into a storyboard and cut"
       ],
       "anti_triggers": [
         "Interface animation",
         "A still image",
-        "Recording a walkthrough as test evidence"
+        "Recording a walkthrough as test evidence",
+        "A code-generated decision explainer"
       ],
       "approx_tokens": 485,
       "harnesses": [

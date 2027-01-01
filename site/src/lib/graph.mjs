@@ -31,6 +31,9 @@ const SKILL_ORDER = [
   'design',
   'design-exploration',
   'nano-banana-3',
+  'explainer-video',
+  'statechart-formal',
+  'factory-self-improve',
   'eval-engineering',
 ];
 
@@ -43,6 +46,7 @@ export const publicTools = [
   'scripts/compose.mjs',
   'scripts/project-skills.mjs',
   'scripts/skill-ab-eval.mjs',
+  'skills/explainer-video/render-template.mjs',
   'skills/design/scripts/audit.mjs',
   'skills/design-exploration/scripts/studio.mjs',
   'skills/design/scripts/references.mjs',

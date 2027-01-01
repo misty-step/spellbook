@@ -171,6 +171,26 @@
         "antigravity"
       ]
     },
+    "explainer-video": {
+      "domains": [
+        "video",
+        "visual-communication"
+      ],
+      "triggers": [
+        "Make a short explainer video for a decision or proposal",
+        "Render a jade-comet MP4 with kinetic captions and a chaptered Stage player"
+      ],
+      "anti_triggers": [
+        "Launch ads or generative clips",
+        "Live walkthrough evidence",
+        "Static visual briefs"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
     "explorable-visuals": {
       "domains": [
         "visual-communication"
@@ -203,6 +223,28 @@
       "anti_triggers": [
         "Reviewing one pull request",
         "Writing one feature in a healthy codebase"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "factory-self-improve": {
+      "domains": [
+        "evaluation",
+        "skills",
+        "engineering"
+      ],
+      "triggers": [
+        "Capture pre-exit coding agent complaints in Fodder",
+        "Distill split or failed traces into regression evals and targeted factory fixes",
+        "Audit harness rot by removing rules or skills in paired replays"
+      ],
+      "anti_triggers": [
+        "One feature or pull request",
+        "General benchmark design",
+        "Authoring a single skill"
       ],
       "harnesses": [
         "claude",
@@ -335,12 +377,33 @@
       "triggers": [
         "A workflow has retries, timeouts, concurrency or resumable steps",
         "A bug depends on the order of events",
-        "Asked for a statechart, TLA+ or model checking"
+        "Choose between property tests and a model checker"
       ],
       "anti_triggers": [
         "A pure function",
         "A form with one path",
-        "Load testing"
+        "Load testing",
+        "Pre-implementation statechart and TLA+ checks"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
+    "statechart-formal": {
+      "domains": [
+        "verification",
+        "engineering"
+      ],
+      "triggers": [
+        "Check a concurrent design with statecharts and TLA+ before implementation",
+        "Prove a bounded invariant across retries, stale leases or duplicate delivery"
+      ],
+      "anti_triggers": [
+        "Pure functions or static UI",
+        "Load tests",
+        "A general introduction to state machines"
       ],
       "harnesses": [
         "claude",
@@ -412,14 +475,15 @@
         "video"
       ],
       "triggers": [
-        "Make a launch film, explainer or ad",
+        "Make a launch film or ad",
         "Generate or edit a clip with a video model",
         "Turn a script into a storyboard and cut"
       ],
       "anti_triggers": [
         "Interface animation",
         "A still image",
-        "Recording a walkthrough as test evidence"
+        "Recording a walkthrough as test evidence",
+        "A code-generated decision explainer"
       ],
       "harnesses": [
         "claude",

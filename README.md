@@ -21,7 +21,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-
 
 - [`CONSTITUTION.md`](CONSTITUTION.md) — five human-amended articles governing agents and repositories.
 - [`rules/core.md`](rules/core.md) — the always-on guidance: two safeguards.
-- [`skills/`](skills/) — 12 tiered skills indexed in the [catalog](catalog.json): the **3-Tier Elemental Skills Stack** (6 ultra-terse durable judgment skills across `decide`, `ship`, and `evolve`) plus 6 **on-demand specialist packs** (`tier: on-demand-specialist`, never loaded always-on). Each skill uses three levels of progressive disclosure: a sharp YAML `description`, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when needed.
+- [`skills/`](skills/) — 15 tiered skills indexed in the [catalog](catalog.json): the **3-Tier Elemental Skills Stack** (6 ultra-terse durable judgment skills across `decide`, `ship`, and `evolve`) plus 9 **on-demand specialist packs** (`tier: on-demand-specialist`, never loaded always-on). Each skill uses three levels of progressive disclosure: a sharp YAML `description`, a lean `SKILL.md` (under 300 lines), and flat `references/` loaded only when needed.
 
   [Review trials](evals/README.md) measured the verification question. Wave 2 tested specific design and safeguard prompts. Keep `sci-fi-capabilities` and `eval-engineering` available even when rarely used (`usage_pruning: never`).
 
@@ -38,6 +38,9 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-
   | `on-demand-specialist` | [`visual-communicator`](skills/visual-communicator/SKILL.md) | Decision-first executive briefs, visual evidence above the fold and a [three-view publication rubric](skills/visual-communicator/references/rubric.md) |
   | `on-demand-specialist` | [`design-exploration`](skills/design-exploration/SKILL.md) | Six independent Boat builds seeded via Marmalade MCP in one live gallery |
   | `on-demand-specialist` | [`nano-banana-3`](skills/nano-banana-3/SKILL.md) | Earned bespoke images with spend caps |
+  | `on-demand-specialist` | [`explainer-video`](skills/explainer-video/SKILL.md) | Three-beat jade-comet decision videos, deterministic [Playwright + FFmpeg renderer](skills/explainer-video/render-template.mjs) and Stage playback |
+  | `on-demand-specialist` | [`statechart-formal`](skills/statechart-formal/SKILL.md) | Model concurrent boundaries before coding; break and repair a lease invariant with TLC |
+  | `on-demand-specialist` | [`factory-self-improve`](skills/factory-self-improve/SKILL.md) | Pre-exit complaints, trace-to-eval replays and harness-rot ablation |
   | `on-demand-specialist` | [`eval-engineering`](skills/eval-engineering/SKILL.md) | Offline benchmarks, judge calibration, paired experiments |
 
   Upstream material is adapted into `references/`; [`ATTRIBUTION.md`](ATTRIBUTION.md) credits it and each skill that carries it ships the upstream `LICENSE`.
@@ -46,7 +49,7 @@ curl -fsSL https://spellbook.mistystep.io/source/skills/design/references/first-
 - [`library/`](library/) — ten candidate skills that nothing installs. An orchestrator reads the routing metadata, loads one with `compose` or `spellbook_get`, and unrelated work pays nothing for the rest: `browser-live-feel`, `explorable-visuals`, `factory-craft`, `functional-motion`, `simulacra-walkthrough`, `state-machine-verification`, `strategic-simplicity`, `technical-writing-diataxis`, `ui-microcopy` and `video-production`. None has been evaluated yet.
 - [`routing.json`](routing.json) and [`mcps/catalog.json`](mcps/catalog.json) — when to mount each skill or MCP server, when not to, and what it costs in tokens. `spellbook_capabilities` returns both with project skills in one list. [How a skill earns `proven`](evals/README.md#eval-status).
 - [Agent MCP registry](mcps/README.md) — [launch settings](mcps/registry.json) for Manaburn, Marmalade, Exa, Playwright and Chrome DevTools. Servers stay in their projects.
-- [Factory blueprints](automations/blueprints/README.md) — opt-in friction capture, harness ablation, AGENTS.md corrections and merge-queue repair.
+- [Factory blueprints](automations/blueprints/README.md) — opt-in friction capture, trace-to-eval triage, harness ablation, AGENTS.md corrections and merge-queue repair.
 - Browser checks — [`audit.mjs`](skills/design/scripts/audit.mjs) (browser checks for page errors, overflow and requested outcomes). It caught 14 of 24 planted faults (it could miss up to 61%) and wrongly flagged 0 of 12 good pages (at worst 24%).
 - [`evals/`](evals/README.md) — real past bugs that decide which guidance stays, and planted faults that show how often a reviewer misses. [Read the results](https://spellbook.mistystep.io/evidence/).
 - Standalone workstation CLIs ([`bin/`](bin/)) — Node executables without npm dependencies (`nano-banana-3`, `gemini-decision-2`, `voice-distill`, `openrouter-tts`, `audio-mix`) that run directly on `PATH` without Overmind CLI.

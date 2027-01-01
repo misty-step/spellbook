@@ -207,7 +207,7 @@ test('--preset is gone: compose and catalog reject it as an unknown argument', (
   assert.equal(JSON.parse(readFileSync(path.join(root, 'catalog.json'), 'utf8')).presets, undefined);
 });
 
-test('the repository catalog lists the 3-tier elemental stack and 6 on-demand specialist packs, each lean with a category and tier', () => {
+test('the repository catalog lists the 3-tier elemental stack and 9 on-demand specialist packs, each lean with a category and tier', () => {
   const catalog = JSON.parse(readFileSync(path.join(REPO, 'catalog.json'), 'utf8'));
   assert.deepEqual(catalog.skills.map((s) => s.name), [
     'code-review',
@@ -217,10 +217,13 @@ test('the repository catalog lists the 3-tier elemental stack and 6 on-demand sp
     'design-principles',
     'empirical-research',
     'eval-engineering',
+    'explainer-video',
+    'factory-self-improve',
     'nano-banana-3',
     'perf-analysis',
     'project-goals',
     'sci-fi-capabilities',
+    'statechart-formal',
     'visual-communicator',
   ]);
   assert.deepEqual(Object.keys(catalog), ['schema', 'skills', 'library']);
@@ -236,7 +239,7 @@ test('the npm package ships the references and attribution needed after composit
   const pack = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: REPO, encoding: 'utf8' });
   assert.equal(pack.status, 0, pack.stderr);
   const shipped = new Set(JSON.parse(pack.stdout)[0].files.map(file => file.path));
-  for (const file of ['ATTRIBUTION.md', ...globSync('skills/*/references/*.md', { cwd: REPO })]) {
+  for (const file of ['ATTRIBUTION.md', 'skills/explainer-video/render-template.mjs', ...globSync('skills/*/references/*.md', { cwd: REPO })]) {
     assert.ok(shipped.has(file), `missing from npm package: ${file}`);
   }
 });
@@ -338,7 +341,7 @@ test('catalog, composer, and the fully composed library carry zero private data'
 test('every skill that drives a browser or a desktop stops anywhere but a Boat box', () => {
   const read = (name) => readFileSync(path.join(REPO, 'skills', name, 'SKILL.md'), 'utf8');
   assert.ok(read('design-exploration').includes('only on a Boat box made for the job'));
-  for (const name of ['design', 'nano-banana-3']) {
+  for (const name of ['design', 'explainer-video', 'nano-banana-3']) {
     assert.match(read(name), /only on a Boat box made for the job, never on the owner’s own computer\. Anywhere else, stop/, name);
   }
 });

@@ -1,6 +1,6 @@
 ---
 name: video-production
-description: "Produce a product film, explainer video or AI-generated clip, from idea and storyboard to final cut. Not for: interface animation, still imagery, or live product walkthrough evidence."
+description: "Produce a product film, launch ad or AI-generated clip, from idea and storyboard to final cut. Not for: decision explainers, interface animation, still imagery or live product walkthrough evidence."
 tier: on-demand-specialist
 category: design
 metadata:

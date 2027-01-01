@@ -1,12 +1,12 @@
 trigger = "before-task-settle"
 action = """
-Ask once, even after failure: What about the system cost you the most unnecessary work?
-If a concrete incident exists, append the worst one to the existing private friction ledger.
-Nightly, group by project, step and failure signature. Rank by distinct runs and time lost;
-turn the leading repeat into a replay case. Replay after a fix and append the outcome."""
+Ask each coding agent once, even after failure: What about this repo, rules or tooling
+cost the most unnecessary work? Append at most one concrete incident to private Fodder
+as a compact JSON line with source: "agent-complain". See factory-self-improve for an example."""
 fence = """
-No incident, no write. Deduplicate by run ID; never log transcripts, secrets or personal data.
-Do not fix it in the reporting run, open issues or block task completion. Surface sink failures separately."""
+No incident, no write. Deduplicate by project and run ID. No backlog reads, transcripts,
+secrets or personal data. Do not repair, open issues or block task completion.
+Surface missing sink or write failure separately; never fall back to the checkout."""
 proof = """
-One redacted record: timestamp, project, revision, run ID, step, expected vs observed,
-lost time if known and receipt link. Each replay links the source runs and before/after result."""
+One redacted record with source, timestamp (UTC), project, revision, run_id, step,
+signature, expected, observed, optional lost_seconds and an opaque receipt reference."""
