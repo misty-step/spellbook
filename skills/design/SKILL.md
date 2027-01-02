@@ -32,6 +32,19 @@ Open the product and its design sources. Preserve its identity. Where the look i
 
 Import the real [Manaburn foundation](references/manaburn.md) (`instrument` register where it fits; reserve `editorial-ink` for explicitly requested literary work). Reject generic broadsheets with mastheads and ruled columns. If a logo swap works, score Generic SaaS low on originality and rebuild around a distinctive interaction.
 
+## Hold the craft floor
+
+- **One Frame Rule.** One border or fill per region. Never put a card in a card or a border in a border. Separate sections with whitespace, type and `1px` hairlines or one drawn grid (Chanh Dai, Linear, Teenage Engineering).
+- **Sharp concentric radii.** Use `0–6px`; `r_inner = max(0, r_outer - padding)`. No `14–24px` bubble cards on operational tools.
+- **Four OKLCH surfaces.** `--mb-inset` for wells, `--mb-canvas` for the page, `--mb-surface` for cards, `--mb-float` for popovers and menus. Cards stay flat (`--mb-shadow: none`); only floats take `--mb-shadow-float`. Dark canvases are never `#000`. Text holds WCAG AA (`4.5:1`) on all four, including under the `8%` hover and `14%` press washes.
+- **Plain icons.** One `16×16` set with `1.5px` geometric strokes (Manaburn, Heroicons or Radix). Ban `Hammer`, `Rocket`, `4-Point Sparkles`, `EKG Heart`, `Smokestack` and `Lotus`.
+- **Measured telemetry.** Show progress and phase as segmented geometric blocks; set metrics and timers in monospaced `tabular-nums`. Ban decorative pulsing dots, pastel status pills and colored left or top stripes.
+- **Direct microcopy.** Name the object, the consequence and the next step.
+  - CTAs are verb + object in 2–3 words: “Confirm” → “Send invoice”.
+  - Errors give the fix: “Validation error: end_at” → “Choose an end date after May 6.”
+  - Loading names the step: “Working our magic ✨” → “Uploading 4 of 12 photos”.
+  - Ban folksy or poetic copy, `a · b · c` or piped metadata, raw `snake_case`, eyebrow pills and “X, not Y” filler. Never promise an undo or retry the product lacks.
+
 ## Make the interaction smaller
 
 - **Use the browser inside the kit.** Use CSS for layout and focus styles, Popover for non-modal help and `showModal()` on a `<dialog>` to make the background inert. Delete mirrored state, effects and document listeners when the platform already owns dismissal. Two owners drift on Escape.
@@ -42,7 +55,7 @@ Import the real [Manaburn foundation](references/manaburn.md) (`instrument` regi
 
 Do not carry prose checklists in prompts when deterministic tooling enforces the mechanics:
 
-1. **Real Manaburn imports + `manaburn-audit`.** Import Manaburn tokens and primitives directly and run `manaburn-audit` to verify token lock, spacing scale, contrast, concentric corners, and clean surface separation (no colored accent-stripe slop).
+1. **Real Manaburn imports + `manaburn-audit`.** Import Manaburn tokens and primitives directly and run `manaburn-audit` to verify token lock, spacing scale, contrast, corners and surface separation.
 2. **Strict Oxlint.** Run the project’s pinned lint command. Require zero warnings and zero errors. Enforce token use, visible focus and reduced motion at source; fix the primitive or call site, never suppress, exclude or weaken a rule. Agents repeat whatever passes.
 3. **Native semantics & stable layout.** Keep keyboard navigation, URL-synced tabs/filters, and compare [loading and final geometry](references/first-load.md) on desktop and phone for shifts or horizontal overflow.
 4. **Final cut.** [Keep the version](references/anti-slop.md) people recognize and act on faster; show particle states through color, shape, and motion rather than static icons.

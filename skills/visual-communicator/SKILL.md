@@ -22,7 +22,9 @@ At **1440×900 and 390×844**, the untouched first viewport must show the headli
 
 ## Progressive disclosure
 
-Keep the default view airy: decision, main risk, picture. Put **every** technical drill-down, file citation, raw number table and secondary branch behind an inactive tab, closed drawer or collapsed `<details>`. “How we measured the wait” beats “More”. Never hide a risk that would reverse the verdict. Opening evidence must not lose the comparison or the reader’s place.
+**In chat**, answer in one sentence, then show the evidence as an inline Manaburn `viz` card: a chart for a comparison, a KPI for a single number with its unit and baseline. Link the full brief below it. No nested bullet walls; at `390×844` the verdict and card fit one screen without sideways scroll.
+
+Keep the default view airy: decision, main risk, picture. Put **every** technical drill-down, commit SHA, file citation, raw number table and secondary branch behind an inactive tab, closed drawer or collapsed `<details>`. “How we measured the wait” beats “More”. Never hide a risk that would reverse the verdict. Opening evidence must not lose the comparison or the reader’s place.
 
 ## Before publishing
 

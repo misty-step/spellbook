@@ -23,13 +23,17 @@ Give each direction a distinct [Marmalade anchor](../design/references/exemplars
 
 [Mix families](../design/SKILL.md#choose-a-visual-family) where identity is open: Linear Hairline Dark for triage, Technical Instrument for inspection, Stripe Crisp Precision for comparison, and Tactile Arcade for play. Reject generic broadsheets and interchangeable Generic SaaS.
 
+Themes vary inside the [craft floor](../design/SKILL.md#hold-the-craft-floor): one frame per region, `0–6px` concentric radii, four OKLCH surfaces, plain icons and direct microcopy. Diverge through layout, type, material and interaction. Six recolored card grids count as one direction.
+
 Every visualization reveals real data or system structure. [Motion](../design/references/motion-audit.md) shows where trains bunch up. No decorative WebGL blobs.
+
+**Log decisions.** While building, each agent lists the taste calls its brief left open and returns at most five lines, `@trq212`-style: choice, options rejected, reason. “Split pane over drawer or tabs: triage needs the queue in view.”
 
 ## Stitch
 
 [Run the studio](scripts/studio.mjs) with `node scripts/studio.mjs < studio.json` from this skill. Share only the goal and live data contract. The lightweight assembler joins all six finished builds in one [navigable gallery](references/prototype.md) with a switcher outside the work.
 
-Publish the generated gallery at a durable HTTPS URL that allows frames so people can try the same task at equal finish and return to a favorite. The owner chooses what carries forward.
+Publish the generated gallery at a durable HTTPS URL that allows frames so people can try the same task at equal finish and return to a favorite. Put each decision log beside its direction, outside the work. The owner chooses what carries forward.
 
 **On Overmind, do not stage the generated `index.html`.** The CSP on `/things/{id}` sets `frame-src 'none'`. Staged galleries MUST NOT nest directions in `<iframe src="./...">`.
 
