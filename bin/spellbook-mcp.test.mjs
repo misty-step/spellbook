@@ -94,7 +94,7 @@ test('spellbook-mcp serves MCP 2025-06-18 initialize, tools/list, and all four t
   assert.deepEqual(listed.tiers.evolve.map((s) => s.name), ['create-skill']);
   assert.deepEqual(listed.tiers['on-demand-specialist'].map((s) => s.name), [
     'design', 'design-exploration', 'eval-engineering', 'explainer-video', 'factory-self-improve',
-    'nano-banana-3', 'sci-fi-capabilities', 'statechart-formal', 'visual-communicator',
+    'nano-banana-3', 'sci-fi-capabilities', 'statechart-formal', 'truesight', 'visual-communicator',
   ]);
 
   // 4. spellbook_get verified core skill

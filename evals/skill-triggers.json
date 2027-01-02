@@ -142,5 +142,7 @@
   ["statechart-formal", "Model lease retry races as a statechart and check the invariant with TLA+."],
   [null, "Load testing: measure sustained requests per second.", "statechart-formal"],
   ["factory-self-improve", "Turn failed factory traces into regression evals and audit harness rot."],
-  ["code-review", "Run a pull request review for reproduced defects.", "factory-self-improve"]
+  ["code-review", "Run a pull request review for reproduced defects.", "factory-self-improve"],
+  ["truesight", "Query the Project Observatory for portfolio health, telemetry, and design kit tokens."],
+  [null, "Run local unit tests after editing product code in this repo.", "truesight"]
 ]

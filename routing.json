@@ -450,6 +450,25 @@
         "antigravity"
       ]
     },
+    "truesight": {
+      "domains": [
+        "product",
+        "verification"
+      ],
+      "triggers": [
+        "Inspect portfolio health, project state, telemetry, architecture, or design kit via Truesight MCP",
+        "Check live studio project status without scraping repos or treating not_configured as zero"
+      ],
+      "anti_triggers": [
+        "Editing product code or running local unit tests",
+        "Inventing metrics when a source is not_configured"
+      ],
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ]
+    },
     "ui-microcopy": {
       "domains": [
         "writing",

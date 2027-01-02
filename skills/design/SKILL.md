@@ -32,6 +32,14 @@ Open the product and its design sources. Preserve its identity. Where the look i
 
 Import the real [Manaburn foundation](references/manaburn.md) (`instrument` register where it fits; reserve `editorial-ink` for explicitly requested literary work). Reject generic broadsheets with mastheads and ruled columns. If a logo swap works, score Generic SaaS low on originality and rebuild around a distinctive interaction.
 
+## Zero-AI-Slop craft
+
+- **One Frame Rule.** Never nest cards-within-cards or borders-within-borders. Separate sections with whitespace, typography, and `1px` architectural hairlines or drawn grids (Chanh Dai / Linear / Teenage Engineering).
+- **Sharp concentric radii.** Use `0–6px` architectural radii with `r_inner = max(0, r_outer - padding)`. Ban `14–24px` bubble cards on operational tools.
+- **4-Role OKLCH surfaces.** Step surfaces through `--mb-inset`, `--mb-canvas`, `--mb-surface`, and `--mb-float`. Keep cards flat (`--mb-shadow: none`), reserve `--mb-shadow-float` for popovers and menus, avoid pure-black dark canvases (`L >= 0.155` floor), and verify `>= 4.5:1` WCAG AA contrast on `8%` hover and `14%` press washes (`--mb-wash-hover`, `--mb-wash-press`).
+- **Icon & telemetry discipline.** Use uniform `16×16` `1.5px` geometric stroke icons (Heroicons/Manaburn/Radix geometry). Ban cartoon clichés (`Hammer`, `Rocket`, `4-Point Sparkles`, `EKG Heart`, `Smokestack`, `Lotus`), decorative pulsing status dots, pastel status candy pills, and colored left/top border stripes. Prefer segmented geometric progress/phase blocks and strict `tabular-nums` monospaced metrics/timers.
+- **Direct operational microcopy.** Use 2–3 word verb+object CTAs that name the real outcome (`Send invoice`, `Download CSV`, `Delete notebook`). Ban folksy/poetic AI copy, dot/pipe metadata soup (`a · b · c`), raw `snake_case` leaks, eyebrow pills, and `"X, not Y"` filler. On errors, state what happened, what is safe, and the recovery action.
+
 ## Make the interaction smaller
 
 - **Use the browser inside the kit.** Use CSS for layout and focus styles, Popover for non-modal help and `showModal()` on a `<dialog>` to make the background inert. Delete mirrored state, effects and document listeners when the platform already owns dismissal. Two owners drift on Escape.

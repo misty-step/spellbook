@@ -66,8 +66,8 @@
       "name": "design",
       "description": "Build or critique an interface. Write AI for UI prompts. Polish mobile layout, typography hierarchy, spacing, tap targets, motion, tab order, keyboard navigation and first-load layout. Not for: comparing navigation concepts, comparing design concepts, switchable prototypes or extracting references.",
       "path": "skills/design/SKILL.md",
-      "sha256": "1e3bb370577d79206fa8c19e9a678de6e0e5b2f2ceca57a74065a7bd2b5c2e8e",
-      "bytes": 5471,
+      "sha256": "20b928a1532e6cdb51877f83769de37e3f445d86bd004e94cfa08eec7af83288",
+      "bytes": 7018,
       "category": "design",
       "bucket": "positive-craft",
       "tier": "on-demand-specialist",
@@ -83,7 +83,7 @@
         "The visual direction is still open and needs competing options",
         "No interface is involved"
       ],
-      "approx_tokens": 1245,
+      "approx_tokens": 1629,
       "harnesses": [
         "claude",
         "codex",
@@ -97,8 +97,8 @@
       "name": "design-exploration",
       "description": "Compare six independent interactive themes, navigation concepts or visual directions with switchable prototypes in a navigable browser playground. Not for: polishing a chosen UI, PR verification, or extracting references.",
       "path": "skills/design-exploration/SKILL.md",
-      "sha256": "a40899808148bde4fdb2503456b361e7a3c891262930d9d8cfb43c6ac27288c2",
-      "bytes": 2783,
+      "sha256": "3b28713e8027cba481000a92697fcacdde51603668a0a2fee74a56b53a2c42f3",
+      "bytes": 3784,
       "category": "design",
       "bucket": "positive-craft",
       "tier": "on-demand-specialist",
@@ -113,7 +113,7 @@
         "A direction is already chosen",
         "A small fix to an existing screen"
       ],
-      "approx_tokens": 595,
+      "approx_tokens": 843,
       "harnesses": [
         "claude",
         "codex",
@@ -437,11 +437,42 @@
       "eval_reason": "No blinded run yet."
     },
     {
+      "name": "truesight",
+      "description": "Query the standalone Project Observatory (truesight) via its 5 typed MCP tools for portfolio health, project state, telemetry, architecture, and design kits. Not for: editing product code, running local unit tests, or inventing metrics when a source is not_configured.",
+      "path": "skills/truesight/SKILL.md",
+      "sha256": "b351e2e730831c4151031e2a2b9d37424905fd089206da1d358eb095aee34354",
+      "bytes": 1781,
+      "category": "method",
+      "bucket": "tool-and-primitive-pointers",
+      "tier": "on-demand-specialist",
+      "domains": [
+        "product",
+        "verification"
+      ],
+      "triggers": [
+        "Inspect portfolio health, project state, telemetry, architecture, or design kit via Truesight MCP",
+        "Check live studio project status without scraping repos or treating not_configured as zero"
+      ],
+      "anti_triggers": [
+        "Editing product code or running local unit tests",
+        "Inventing metrics when a source is not_configured"
+      ],
+      "approx_tokens": 337,
+      "harnesses": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "eval_status": "candidate",
+      "eval_evidence_ref": null,
+      "eval_reason": "No blinded run yet."
+    },
+    {
       "name": "visual-communicator",
       "description": "Build or critique a visual executive brief. Turn dense findings into a recommendation with an interactive diagram, comparison chart or screenshot comparator. Not for: product UI polish, visual exploration or prose-only reports.",
       "path": "skills/visual-communicator/SKILL.md",
-      "sha256": "6e5ec6279b6f7dd5338c904ca17b316d5a5dcfe3c49ac74aef201608a0a735bf",
-      "bytes": 2650,
+      "sha256": "b607f42529fdf00517794bbaf1ce41ddcf5cf2d0f9d6f846d92ac516440bbef2",
+      "bytes": 2951,
       "category": "communication",
       "bucket": "positive-craft",
       "tier": "on-demand-specialist",
@@ -459,7 +490,7 @@
         "Product screen polish or visual direction exploration",
         "A prose-only report"
       ],
-      "approx_tokens": 558,
+      "approx_tokens": 633,
       "harnesses": [
         "claude",
         "codex",

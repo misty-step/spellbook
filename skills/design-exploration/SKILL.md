@@ -23,6 +23,10 @@ Give each direction a distinct [Marmalade anchor](../design/references/exemplars
 
 [Mix families](../design/SKILL.md#choose-a-visual-family) where identity is open: Linear Hairline Dark for triage, Technical Instrument for inspection, Stripe Crisp Precision for comparison, and Tactile Arcade for play. Reject generic broadsheets and interchangeable Generic SaaS.
 
+Enforce the [Zero-AI-Slop craft bar](../design/SKILL.md#zero-ai-slop-craft) in every direction: One Frame Rule (no nested cards or borders; `1px` hairlines or drawn grids), sharp concentric radii (`0–6px`, `r_inner = max(0, r_outer - padding)`, no `14–24px` bubble cards), 4-role OKLCH surfaces (`--mb-inset`/`--mb-canvas`/`--mb-surface`/`--mb-float`, flat `--mb-shadow: none` cards, `--mb-shadow-float` popovers, non-pure-black dark mode, `8%`/`14%` wash-aware WCAG AA), uniform `16×16` `1.5px` stroke icons (no cartoon clichés, pulsing dots, candy pills, or colored border stripes; segmented phase blocks + `tabular-nums` mono telemetry), and direct 2–3 word verb+object microcopy (no folksy copy, `a · b · c` soup, `snake_case` leaks, eyebrow pills, or `"X, not Y"` filler).
+
+Attach a brief `@trq212`-style decision log to each direction (3–5 terse bullets: aesthetic bet, key tradeoff, what was cut, and why it fits the task) so the owner compares rationale alongside the live build.
+
 Every visualization reveals real data or system structure. [Motion](../design/references/motion-audit.md) shows where trains bunch up. No decorative WebGL blobs.
 
 ## Stitch
